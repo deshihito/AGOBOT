@@ -1,112 +1,134 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py",
+ "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 54,
- "converted": 38,
- "coverage_percent": 70.4,
- "full": 27,
- "partial": 11,
- "unsupported_count": 16,
+ "total": 57,
+ "full": 35,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:9:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:10:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:12:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:22:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:23:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:29:4",
-   "node": "Assign",
+   "src": "tests/test_vc_hub_panel_fallback.py:29:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:30:4",
-   "node": "Assign",
+   "src": "tests/test_vc_hub_panel_fallback.py:30:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:33:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `code` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `not_found` has unannotated parameter(s): code"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:37:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `defer_side_effect` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_interaction` has unannotated parameter(s): defer_side_effect"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:50:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:16:4",
+   "src": "tests/test_vc_hub_panel_fallback.py:16:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:19:4",
+   "src": "tests/test_vc_hub_panel_fallback.py:19:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:20:33",
+   "src": "tests/test_vc_hub_panel_fallback.py:20:33",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `types.ModuleType` has no rule"
+   "rule": "py-import-types",
+   "reason": "`types.ModuleType()` has no Rust equivalent"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:20:0",
+   "src": "tests/test_vc_hub_panel_fallback.py:20:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:85:4",
+   "src": "tests/test_vc_hub_panel_fallback.py:85:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:18:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:18:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

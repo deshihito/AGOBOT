@@ -1,75 +1,343 @@
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:1:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import array (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:3:0)
+// UNIMPLEMENTED: import `array` has no Rust mapping (core/vc/globalvc/textlink.py:2:0)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:5:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:6:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:9:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:10:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:11:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:12:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:13:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:14:0)
+// import types (types) (erased)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:15:0)
+// typing import (Optional) (erased)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/globalvc/textlink.py:13:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:17:0)
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/globalvc/textlink.py:14:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:18:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/globalvc/textlink.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:19:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/globalvc/textlink.py:16:0)
 
-// UNIMPLEMENTED: import core.vc.voice_recv_patch (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:20:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:21:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/textlink.py:18:0)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:22:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/globalvc/textlink.py:19:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:28:0)
+pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
-// UNIMPLEMENTED: import core.vc.globalvc.rooms (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:29:0)
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/globalvc/textlink.py:21:0)
 
-struct TextLink {}
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/textlink.py:22:0)
 
+// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/textlink.py:28:0)
+
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS (core/vc/globalvc/textlink.py:29:0)
+
+pub struct TextLink {
+    pub guild_id: i64,
+    pub channel_id: i64,
+}
 impl TextLink {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:36:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:37:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:38:4)
+    pub fn new(guild_id: i64, channel_id: i64) -> Self {
+        Self {
+            guild_id,
+            channel_id,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/globalvc/textlink.py:38:4)
 }
 
-// UNIMPLEMENTED: function _text_link_to_dict: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:47:0)
-
-fn _persist_text_links() {
-    "ROOM_TEXT_LINKS の全連携をスナップショットへ書く。失敗してもグロチャ機能は止めない。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:64:4)
-    let mut store = voice_restore.get_store();
-    store.set_section("gvc_text_links", unimplemented!());
-    store.flush();
+pub fn __data_ROOM_TEXT_LINKS() -> &'static HashMap<String, Vec<TextLink>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Vec<TextLink>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
 }
 
-fn main() {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:23:0)
-    // UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:24:4)
-    let mut logger = logging::getLogger("cogs.sio_globalVC");
-    let mut ROOM_TEXT_LINKS: HashMap<String, Vec<TextLink>> = HashMap::new();
-    let mut CHANNEL_TO_ROOM: HashMap<i64, String> = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:75:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:133:0)
+pub fn __data_CHANNEL_TO_ROOM() -> &'static HashMap<i64, String> {
+    static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+// UNIMPLEMENTED: function _text_link_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/textlink.py:47:0)
+
+pub fn _persist_text_links() {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut store = crate::core::vc::voice_restore::get_store();
+                store.set_section(
+                    "gvc_text_links",
+                    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1"),
+                );
+                store.flush();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                logger.debug("グローバルVC: グロチャ連携の保存に失敗しました");
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
+}
+
+// UNIMPLEMENTED: function `_restore_text_links` has unannotated parameter(s): bot (core/vc/globalvc/textlink.py:75:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/globalvc/textlink.py:133:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/textlink.py:24:4)
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut np = ();
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

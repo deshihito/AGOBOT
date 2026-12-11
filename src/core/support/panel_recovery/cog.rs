@@ -30,41 +30,96 @@
 //! - ViewStore の内部構造が想定と違う等で判定できない場合は「応答する
 //!   見込みあり」に倒して従来どおり待つ (安全側)。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:34:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:36:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:37:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:39:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:40:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/panel_recovery/cog.py:39:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:42:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/panel_recovery/cog.py:40:0)
 
-// UNIMPLEMENTED: function _recovery_wait_seconds: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:47:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (core/support/panel_recovery/cog.py:42:0)
 
-const CUSTOM_ID_PREFIX: &str = "panel:";
+// UNIMPLEMENTED: return type of `_recovery_wait_seconds` cannot be determined uniquely from its return statements (core/support/panel_recovery/cog.py:47:0)
 
-const FALLBACK_MESSAGE: &str =
+pub const CUSTOM_ID_PREFIX: &str = "panel:";
+
+pub const FALLBACK_MESSAGE: &str =
     "パネルを再表示できませんでした。お手数ですが、コマンドをもう一度実行してください。";
 
-const RECOVERY_POLL_INTERVAL_SECONDS: f64 = 0.05;
+pub const RECOVERY_POLL_INTERVAL_SECONDS: f64 = 0.05;
 
-const UNKNOWN_INTERACTION_CODE: i64 = 10062;
+pub const UNKNOWN_INTERACTION_CODE: i64 = 10062;
 
-const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
+pub const ALREADY_ACKNOWLEDGED_CODE: i64 = 40060;
 
-// UNIMPLEMENTED: function _live_callback_expected: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:71:0)
+// UNIMPLEMENTED: function `_live_callback_expected` has unannotated parameter(s): bot, interaction (core/support/panel_recovery/cog.py:71:0)
 
-// UNIMPLEMENTED: function build_panel: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:129:0)
+// UNIMPLEMENTED: function `_wait_for_live_response` has unannotated parameter(s): interaction (core/support/panel_recovery/cog.py:108:0)
 
-// UNIMPLEMENTED: class PanelRecoveryCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:172:0)
+// UNIMPLEMENTED: function `_send_fallback_message` has unannotated parameter(s): interaction (core/support/panel_recovery/cog.py:121:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut KNOWN_ROOTS = frozenset(unimplemented!());
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:108:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:121:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_recovery/cog.py:232:0)
+// UNIMPLEMENTED: function `build_panel` has unannotated parameter(s): bot (core/support/panel_recovery/cog.py:129:0)
+
+// UNIMPLEMENTED: class PanelRecoveryCog: inheritance from commands.Cog is not supported in v1 (core/support/panel_recovery/cog.py:172:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/panel_recovery/cog.py:232:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.panel_recovery.cog");
+    let mut KNOWN_ROOTS = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
 }

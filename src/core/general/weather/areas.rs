@@ -14,33 +14,31 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: function offices_of_block: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:65:0)
+// UNIMPLEMENTED: function offices_of_block: return type annotation has no Rust equivalent in v1 (core/general/weather/areas.py:65:0)
 
-fn office_name(code: Option<String>) -> Option<String> {
-    "office コードの表示名（表に無ければ None）。";
-    if !code {
+pub fn office_name(code: Option<String>) -> Option<String> {
+    if !(code.is_some()) {
         return None;
     }
-    Some(OFFICE_NAMES.get((code.to_string())))
+    Some(OFFICE_NAMES.get(format!("{}", code)))
 }
 
-fn resolve_area(query: Option<String>) -> Option<String> {
-    "コード／名称から office コードを解決する（/quick 等の文字列指定用）。\n\n    - 6桁のコードがそのまま表にあればそれを返す。\n    - 表示名の完全一致・部分一致（前方優先）でも解決する。\n    - 解決できなければ None。\n    ";
-    if !query {
+pub fn resolve_area(query: Option<String>) -> Option<String> {
+    if !(query.is_some()) {
         return None;
     }
-    let mut text = (query.to_string()).trim().to_string();
+    let mut text = format!("{}", query).trim().to_string();
     if OFFICE_NAMES.contains(&text) {
         return Some(text);
     }
-    for (code, name) in OFFICE_NAMES.items() {
+    for (code, name) in OFFICE_NAMES.iter() {
         if name == text {
             return Some(code);
         }
     }
-    for (code, name) in OFFICE_NAMES.items() {
+    for (code, name) in OFFICE_NAMES.iter() {
         if name.startswith(text) || name.contains(&text) {
             return Some(code);
         }
@@ -48,10 +46,13 @@ fn resolve_area(query: Option<String>) -> Option<String> {
     None
 }
 
-fn main() {
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:20:0)
-    let mut OFFICE_NAMES: HashMap<String, String> = unimplemented!();
-    let mut OFFICE_BLOCK: HashMap<String, String> = unimplemented!();
-    let mut BLOCK_LABELS: HashMap<String, String> = unimplemented!();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:49:0)
+pub fn main() {
+    // UNIMPLEMENTED: annotated assignment `BLOCKS` has an unsupported type annotation (core/general/weather/areas.py:20:0)
+    let mut OFFICE_NAMES: HashMap<String, String> =
+        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut OFFICE_BLOCK: HashMap<String, String> =
+        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    let mut BLOCK_LABELS: HashMap<String, String> =
+        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    // UNIMPLEMENTED: annotated assignment `MAJOR_CITIES` has an unsupported type annotation (core/general/weather/areas.py:49:0)
 }

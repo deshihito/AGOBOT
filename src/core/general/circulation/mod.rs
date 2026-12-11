@@ -1,14 +1,8 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "economy_pool.rs"]
 pub mod economy_pool;
-#[path = "steal.rs"]
 pub mod steal;
-#[path = "worldbox_chat.rs"]
 pub mod worldbox_chat;
-#[path = "worldbox_discord.rs"]
 pub mod worldbox_discord;
-#[path = "worldbox_economy.rs"]
 pub mod worldbox_economy;
+
+fn main() {}

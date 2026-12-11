@@ -1,113 +1,125 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py",
+ "source": "tests/test_bot_status_snapshot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 50,
- "converted": 34,
- "coverage_percent": 68.0,
- "full": 30,
- "partial": 4,
- "unsupported_count": 16,
+ "total": 61,
+ "full": 41,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:6:0",
+   "src": "tests/test_bot_status_snapshot.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:8:0",
+   "src": "tests/test_bot_status_snapshot.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.bot_status.snapshot` has unresolved symbol(s): build_history, build_snapshot, collect_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.bot_status.snapshot` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:25:0",
+   "src": "tests/test_bot_status_snapshot.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:32:0",
+   "src": "tests/test_bot_status_snapshot.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guilds` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:38:0",
+   "src": "tests/test_bot_status_snapshot.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:72:0",
+   "src": "tests/test_bot_status_snapshot.py:72:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:104:0",
+   "src": "tests/test_bot_status_snapshot.py:104:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:14:39",
+   "src": "tests/test_bot_status_snapshot.py:14:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:14:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:14:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:16:4",
+   "src": "tests/test_bot_status_snapshot.py:16:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:21:6",
+   "src": "tests/test_bot_status_snapshot.py:21:6",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:21:6",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `datetime.datetime` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:22:10",
+   "src": "tests/test_bot_status_snapshot.py:22:10",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:22:10",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `datetime.datetime` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bot_status_snapshot.py:139:4",
+   "src": "tests/test_bot_status_snapshot.py:139:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_bot_status_snapshot.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_status_snapshot.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

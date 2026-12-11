@@ -1,96 +1,89 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py",
+ "source": "core/general/exp/levelup_card.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 287,
- "converted": 275,
- "coverage_percent": 95.8,
- "full": 256,
- "partial": 19,
- "unsupported_count": 12,
+ "total": 97,
+ "full": 85,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:6:0",
+   "src": "core/general/exp/levelup_card.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "src": "core/general/exp/levelup_card.py:50:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function palette: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:59:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:62:17",
+   "src": "core/general/exp/levelup_card.py:62:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `index` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:66:12",
+   "src": "core/general/exp/levelup_card.py:66:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load_local` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:66:12",
+   "src": "core/general/exp/levelup_card.py:66:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:67:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:68:16",
+   "src": "core/general/exp/levelup_card.py:68:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:84:0",
+   "src": "core/general/exp/levelup_card.py:78:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup_card.py:80:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/exp/levelup_card.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:12:9",
+   "src": "core/general/exp/levelup_card.py:12:9",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:74:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/exp/levelup_card.py:15:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `THEMES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:15:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `THEMES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "src": "core/general/exp/levelup_card.py:80:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

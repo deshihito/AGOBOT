@@ -5,32 +5,44 @@
 //! 確認し、/general へのジャンル追加が action_registry に伝播すること、
 //! meme_create が AI tools の代理実行候補に入らないことを確認する。
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:8:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:11:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.general.entry (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_meme.py:11:0)
 
-// UNIMPLEMENTED: function _image_bytes: parameter `size` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:22:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_meme.py:17:0)
 
-// UNIMPLEMENTED: function _font_path: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:32:0)
+// project import `core.general.entry` resolved via crate::
 
-// UNIMPLEMENTED: class RenderMemeTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:40:0)
+// UNIMPLEMENTED: function `_image_bytes` has unannotated parameter(s): size, color (tests/test_meme.py:22:0)
 
-// UNIMPLEMENTED: class MemeFontTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:123:0)
+// UNIMPLEMENTED: return type of `_font_path` cannot be determined uniquely from its return statements (tests/test_meme.py:32:0)
 
-// UNIMPLEMENTED: class MemeAttachmentTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:130:0)
+// UNIMPLEMENTED: class RenderMemeTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_meme.py:40:0)
 
-// UNIMPLEMENTED: function _ai_candidate_ids: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:154:0)
+// UNIMPLEMENTED: class MemeFontTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_meme.py:123:0)
 
-// UNIMPLEMENTED: class MemeRegistryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_meme.py:166:0)
+// UNIMPLEMENTED: class MemeAttachmentTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_meme.py:130:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements (tests/test_meme.py:154:0)
+
+// UNIMPLEMENTED: class MemeRegistryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_meme.py:166:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

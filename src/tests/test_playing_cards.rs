@@ -6,42 +6,43 @@
 //! - 秘匿: ダウトの場／ババ抜きの相手手札の共有画像は「枚数だけ」から作られ、
 //!   中身が違っても同枚数なら同一バイト列になる（構造的に混入しない）。
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:11:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_playing_cards.py:11:0)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:12:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:13:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_playing_cards.py:13:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:15:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_playing_cards.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:18:0)
+pub use crate::core::game::hub::board_image::CARD_JOKER;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): card_spec, render_card, render_card_hand, render_card_pile, render_card_rows (tests/test_playing_cards.py:18:0)
 
-// UNIMPLEMENTED: import core.game.poker (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:22:0)
+// project import `core.game.poker` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.daifugo (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:23:0)
+// project import `core.game.daifugo` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.doubt (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:24:0)
+// project import `core.game.doubt` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.babanuki (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:25:0)
+// project import `core.game.babanuki` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.highlow (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:26:0)
+// project import `core.game.highlow` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.highlow.highlow (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:27:0)
+// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): new_deck (tests/test_playing_cards.py:27:0)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:28:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: function png_size: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:31:0)
+// UNIMPLEMENTED: return type of `png_size` cannot be determined uniquely from its return statements (tests/test_playing_cards.py:31:0)
 
-// UNIMPLEMENTED: function full_deck_specs: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:35:0)
+// UNIMPLEMENTED: return type of `full_deck_specs` cannot be determined uniquely from its return statements (tests/test_playing_cards.py:35:0)
 
-// UNIMPLEMENTED: class CardRenderTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:40:0)
+// UNIMPLEMENTED: class CardRenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_playing_cards.py:40:0)
 
-// UNIMPLEMENTED: class ConverterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:96:0)
+// UNIMPLEMENTED: class ConverterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_playing_cards.py:96:0)
 
-// UNIMPLEMENTED: class SecrecyStructureTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_playing_cards.py:128:0)
+// UNIMPLEMENTED: class SecrecyStructureTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_playing_cards.py:128:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

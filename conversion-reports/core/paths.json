@@ -1,47 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/paths.py",
+ "source": "core/paths.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 67,
- "converted": 62,
- "coverage_percent": 92.5,
- "full": 48,
- "partial": 14,
- "unsupported_count": 5,
+ "total": 67,
+ "full": 59,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:26:11",
+   "src": "core/paths.py:26:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_file` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:26:44",
+   "src": "core/paths.py:26:44",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_dir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:54:0",
+   "src": "core/paths.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/paths.py:59:0",
+   "src": "core/paths.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/paths.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/paths.py:25:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

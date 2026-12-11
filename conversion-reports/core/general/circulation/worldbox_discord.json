@@ -1,355 +1,180 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py",
+ "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 382,
- "converted": 326,
- "coverage_percent": 85.3,
- "full": 311,
- "partial": 15,
- "unsupported_count": 56,
+ "total": 133,
+ "full": 105,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:58:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:62:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:63:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:70:0",
+   "src": "core/general/circulation/worldbox_discord.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `global_channel_ids` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_as_obj` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:93:0",
+   "src": "core/general/circulation/worldbox_discord.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `build_directory_entry` has unannotated parameter(s): channels, global_channel_ids"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:107:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/general/circulation/worldbox_discord.py:93:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `parse_nation_guild_ids` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:109:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/general/circulation/worldbox_discord.py:104:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `parse_union_link` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:113:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/general/circulation/worldbox_discord.py:125:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `parse_directory_entry` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:114:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/general/circulation/worldbox_discord.py:132:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `resolve_receive_channel_id` has unannotated parameter(s): directory"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:114:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:119:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:120:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:120:35",
+   "src": "core/general/circulation/worldbox_discord.py:149:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `match` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:127:11",
+   "src": "core/general/circulation/worldbox_discord.py:154:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:127:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:127:41",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:142:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:143:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:143:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:149:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `match` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:149:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:154:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:158:18",
+   "src": "core/general/circulation/worldbox_discord.py:158:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sub` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:160:14",
+   "src": "core/general/circulation/worldbox_discord.py:160:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sub` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:161:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:161:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:162:19",
+   "src": "core/general/circulation/worldbox_discord.py:162:19",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:168:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/general/circulation/worldbox_discord.py:165:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `parse_board` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:172:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:174:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:176:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:176:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:176:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:178:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:178:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:178:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:180:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:181:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:187:0",
+   "src": "core/general/circulation/worldbox_discord.py:187:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:211:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/general/circulation/worldbox_discord.py:205:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `append_board_entry` has unannotated parameter(s): board, entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:212:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:212:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sort` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:213:17",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:216:0",
+   "src": "core/general/circulation/worldbox_discord.py:216:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_directory_kv` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:30:9",
+   "src": "core/general/circulation/worldbox_discord.py:47:17",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:47:17",
-   "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:48:19",
+   "src": "core/general/circulation/worldbox_discord.py:48:19",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:50:4",
+   "src": "core/general/circulation/worldbox_discord.py:50:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:51:4",
+   "src": "core/general/circulation/worldbox_discord.py:51:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:52:4",
+   "src": "core/general/circulation/worldbox_discord.py:52:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:54:14",
+   "src": "core/general/circulation/worldbox_discord.py:54:14",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/circulation/worldbox_discord.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/circulation/worldbox_discord.py:157:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

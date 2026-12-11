@@ -6,48 +6,54 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:9:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:12:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:14:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:24:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_gvc_room_themes.py:13:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:25:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_gvc_room_themes.py:14:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:26:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.vc.globalvc.manage (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:27:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.globalvc.rooms (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:28:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: class ThemeForTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:35:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: class RoomPersistenceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:55:0)
+pub use crate::core::vc::globalvc::manage::ManageMixin;
 
-// UNIMPLEMENTED: class RotateRoomThemesTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:89:0)
+pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
-const ADMIN_ID: i64 = 999;
+// UNIMPLEMENTED: class ThemeForTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:35:0)
 
-// UNIMPLEMENTED: class FakeBot: field `_admin_ids` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:129:0)
+// UNIMPLEMENTED: class RoomPersistenceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:55:0)
 
-// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:137:0)
+// UNIMPLEMENTED: class RotateRoomThemesTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:89:0)
 
-// UNIMPLEMENTED: class AdminGateTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:153:0)
+pub const ADMIN_ID: i64 = 999;
 
-// UNIMPLEMENTED: class AdminDeleteTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:227:0)
+// UNIMPLEMENTED: class FakeBot: field `_admin_ids` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_themes.py:129:0)
 
-// UNIMPLEMENTED: class ThemePoolExpansionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:283:0)
+// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_themes.py:137:0)
 
-// UNIMPLEMENTED: class GvcPermCommandTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_themes.py:294:0)
+// UNIMPLEMENTED: class AdminGateTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:153:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class AdminDeleteTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:227:0)
+
+// UNIMPLEMENTED: class ThemePoolExpansionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_themes.py:283:0)
+
+// UNIMPLEMENTED: class GvcPermCommandTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_themes.py:294:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -60,7 +66,7 @@ fn main() {
         os.environ.setdefault(_name, _value);
     }
     let mut JST = themes.JST;
-    let mut DAY1 = datetime::datetime(2026, 11, 8, 12, 0);
-    let mut DAY2 = datetime::datetime(2026, 11, 9, 12, 0);
-    unittest::main();
+    let mut DAY1 = datetime.datetime(2026, 11, 8, 12, 0);
+    let mut DAY2 = datetime.datetime(2026, 11, 9, 12, 0);
+    unittest.main();
 }

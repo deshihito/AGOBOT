@@ -1,65 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py",
+ "source": "core/general/attachment_wait.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 11,
- "converted": 3,
- "coverage_percent": 27.3,
- "full": 3,
- "partial": 0,
- "unsupported_count": 8,
+ "total": 11,
+ "full": 5,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:8:0",
+   "src": "core/general/attachment_wait.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:18:0",
+   "src": "core/general/attachment_wait.py:18:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:15:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/attachment_wait.py:44:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:44:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/attachment_wait.py:67:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/attachment_wait.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/attachment_wait.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/attachment_wait.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

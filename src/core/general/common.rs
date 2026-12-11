@@ -1,70 +1,133 @@
 //! 汎用機能の共通基盤（定数・ジャンル定義）。元 cogs/general.py の冒頭部。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:3:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:5:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:6:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:7:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/general/common.py:6:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:9:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:10:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:12:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:14:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:15:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:18:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:19:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:20:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:21:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:22:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:23:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/common.py:18:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/common.py:19:0)
 
-// UNIMPLEMENTED: import core.general.exp (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:25:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/common.py:20:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:26:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/common.py:21:0)
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:27:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_guides (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:28:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:29:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:30:0)
+// project import `core.general.exp` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:31:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.libretranslate (/home/hatch/workspace/BOT-xlate-src/core/general/common.py:32:0)
+// project import `core.general.ai` resolved via crate::
 
-const CHAT_EXP_BASE: i64 = 50;
+pub use crate::core::game::hub::game_guides::GAME_ORDER;
+// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/general/common.py:28:0)
 
-const CHAT_EXP_RATIO: f64 = 1.25;
+// project import `core.general` resolved via crate::
 
-const VC_EXP_BASE: i64 = 50;
+// project import `core.support.localization` resolved via crate::
 
-const VC_EXP_RATIO: f64 = 1.25;
+pub use crate::core::support::messages::CIRCULATION_NOT_LOADED;
+pub use crate::core::support::messages::GAMBLING_NOT_LOADED;
+pub use crate::core::support::messages::ITEMS_NOT_LOADED;
+pub use crate::core::support::messages::MARKET_NOT_LOADED;
+pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
-const CHAT_EXP_PER_GRANT: i64 = 5;
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (core/general/common.py:32:0)
 
-const VC_EXP_PER_GRANT: i64 = 5;
+pub const CHAT_EXP_BASE: i64 = 50;
 
-const HISTORY_FUTURE_TOLERANCE: i64 = 60;
+pub const CHAT_EXP_RATIO: f64 = 1.25;
 
-const EXP_STORE_KEY: &str = "exp";
+pub const VC_EXP_BASE: i64 = 50;
 
-const GENERAL_GENRES: &[(&str, (&str, &str))] = &[
+pub const VC_EXP_RATIO: f64 = 1.25;
+
+pub const CHAT_EXP_PER_GRANT: i64 = 5;
+
+pub const VC_EXP_PER_GRANT: i64 = 5;
+
+pub const HISTORY_FUTURE_TOLERANCE: i64 = 60;
+
+pub const EXP_STORE_KEY: &str = "exp";
+
+pub const GENERAL_GENRES: &[(&str, (&str, &str))] = &[
     ("money", ("マネー", "")),
     ("trade_craft", ("取引・生産", "")),
     ("play", ("あそぶ", "")),
@@ -80,13 +143,13 @@ const GENERAL_GENRES: &[(&str, (&str, &str))] = &[
     ("make_image", ("画像作成", "")),
 ];
 
-const GENERAL_GENRE_ALIASES: &[(&str, &str)] = &[
+pub const GENERAL_GENRE_ALIASES: &[(&str, &str)] = &[
     ("translation", "custom"),
     ("miq", "make_image"),
     ("meme", "make_image"),
 ];
 
-const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[
+pub const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[
     ("money_panel", "home"),
     ("money_panel_market", "market"),
     ("money_panel_items", "items"),
@@ -95,7 +158,7 @@ const MONEY_PANEL_CATEGORY_VALUES: &[(&str, &str)] = &[
     ("money_panel_more", "more"),
 ];
 
-const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[
+pub const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[
     (
         "money",
         &[
@@ -221,10 +284,12 @@ const GENERAL_ACTIONS: &[(&str, &[(&str, &str)])] = &[
     ),
 ];
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.general");
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut CHAT_EXP_INTERVAL = 5 * 60;
     let mut VC_EXP_INTERVAL = 5 * 60;
     let mut VC_MAX_GAP_SECONDS = 3 * 60;
-    let mut MONEY_PRISON_BLOCKED_VALUES = frozenset(unimplemented!());
+    let mut MONEY_PRISON_BLOCKED_VALUES = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
 }

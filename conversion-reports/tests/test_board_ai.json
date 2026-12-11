@@ -1,90 +1,87 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py",
+ "source": "tests/test_board_ai.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 14,
- "converted": 1,
- "coverage_percent": 7.1,
- "full": 1,
+ "total": 15,
+ "full": 2,
  "partial": 0,
- "unsupported_count": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:1:0",
+   "src": "tests/test_board_ai.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:2:0",
+   "src": "tests/test_board_ai.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:3:0",
+   "src": "tests/test_board_ai.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:4:0",
+   "src": "tests/test_board_ai.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:6:0",
+   "src": "tests/test_board_ai.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.othello.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.othello.cog` has unresolved symbol(s): BLACK, WHITE, choose_ai_move, legal_moves, new_board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:7:0",
+   "src": "tests/test_board_ai.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): Shogi, ShogiMoveView, ShogiRenderer, ShogiSession, _shogi_candidates, make_labels"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:8:0",
+   "src": "tests/test_board_ai.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shogi.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.shogi.cog` has unresolved symbol(s): choose_ai_move, paginate_labels"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:9:0",
+   "src": "tests/test_board_ai.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shogi.shogi_engine` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:12:0",
+   "src": "tests/test_board_ai.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:115:0",
+   "src": "tests/test_board_ai.py:115:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:229:0",
+   "src": "tests/test_board_ai.py:229:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:272:0",
+   "src": "tests/test_board_ai.py:272:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ai.py:319:4",
+   "src": "tests/test_board_ai.py:319:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

@@ -13,109 +13,138 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:14:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:17:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:18:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:19:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:21:0)
+// typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:22:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/radio.py:21:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:24:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/radio.py:22:0)
 
-// UNIMPLEMENTED: import core.support.guild_settings (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:25:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:26:0)
+pub use crate::core::support::guild_settings::get_store;
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:27:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/radio.py:26:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/radio.py:27:0)
 
-const FEATURE: &str = "radio";
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/radio.py:28:0)
 
-const SOURCE_KEY: &str = "radio";
+pub const FEATURE: &str = "radio";
 
-const SECTION: &str = "radio";
+pub const SOURCE_KEY: &str = "radio";
 
-const RESTART_BACKOFF_START: f64 = 5.0;
+pub const SECTION: &str = "radio";
 
-const RESTART_BACKOFF_MAX: f64 = 60.0;
+pub const RESTART_BACKOFF_START: f64 = 5.0;
 
-const FFMPEG_BEFORE_OPTIONS: &str = "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5";
+pub const RESTART_BACKOFF_MAX: f64 = 60.0;
 
-struct Station {}
+pub const FFMPEG_BEFORE_OPTIONS: &str = "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5";
 
+pub struct Station {}
 impl Station {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:45:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:46:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:47:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:48:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:45:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:46:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:47:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/radio.py:48:4)
 }
 
-const DEFAULT_STATION: &str = "groovesalad";
+pub const DEFAULT_STATION: &str = "groovesalad";
 
-fn clean_radio_settings(raw: Any) -> HashMap<String, Any> {
-    "保存済みラジオ設定を検証して正規化する（壊れた値は既定に落とす）。";
-    raw = if isinstance(raw, dict) {
-        raw
-    } else {
-        HashMap::new()
-    };
-    let mut station = raw.get("station");
-    if !STATION_BY_ID.contains(&station) {
-        station = DEFAULT_STATION;
-    }
-    let mut channel_id = raw.get("channel_id");
-    if !isinstance(channel_id, int) || isinstance(channel_id, bool) || channel_id <= 0 {
-        channel_id = ();
-    }
-    HashMap::from([
-        ("station", station),
-        ("channel_id", channel_id),
-        ("always_on", bool(raw.get("always_on", false))),
-        ("playing", bool(raw.get("playing", false))),
-    ])
+// UNIMPLEMENTED: function `clean_radio_settings` has unannotated parameter(s): raw (core/vc/radio.py:70:0)
+
+// UNIMPLEMENTED: function radio_settings: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:87:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/radio.py:91:0)
+
+// UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (core/vc/radio.py:95:0)
+
+pub struct RadioState {
+    pub guild_id: i64,
+    pub channel_id: Option<i64>,
+    pub desired: bool,
 }
-
-fn radio_settings(guild_id: i64) -> HashMap<String, Any> {
-    clean_radio_settings(get_store().get(guild_id, SECTION))
-}
-
-// UNIMPLEMENTED: function make_stream_source: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:95:0)
-
-struct RadioState {}
-
 impl RadioState {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:106:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:107:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:108:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:109:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:110:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:111:4)
+    pub fn new(guild_id: i64, channel_id: Option<i64>, desired: bool) -> Self {
+        Self {
+            guild_id,
+            channel_id,
+            desired,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:107:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:110:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/radio.py:111:4)
 }
 
-// UNIMPLEMENTED: class RadioCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:114:0)
+// UNIMPLEMENTED: class RadioCog: inheritance from commands.Cog is not supported in v1 (core/vc/radio.py:114:0)
 
-// UNIMPLEMENTED: class RadioPanelView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:332:0)
+// UNIMPLEMENTED: class RadioPanelView: inheritance from discord.ui.View is not supported in v1 (core/vc/radio.py:332:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:52:0)
-    let mut STATION_BY_ID: HashMap<String, Station> = unimplemented!();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:91:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:447:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/radio.py:447:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.vc.radio");
+    // UNIMPLEMENTED: annotated assignment `STATIONS` has an unsupported type annotation (core/vc/radio.py:52:0)
+    let mut STATION_BY_ID: HashMap<String, Station> =
+        todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
 }

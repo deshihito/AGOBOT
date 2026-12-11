@@ -6,14 +6,121 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:8:0)
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-const ABILITIES: (&str, &str, &str, &str, &str, &str) =
+// import random (mapped)
+
+pub const ABILITIES: (&str, &str, &str, &str, &str, &str) =
     ("筋力", "敏捷", "体力", "知力", "精神", "魅力");
 
-fn __data_CORE_SKILLS() -> &'static HashMap<String, (String, i64)> {
+pub fn __data_CORE_SKILLS() -> &'static HashMap<String, (String, i64)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, i64)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
@@ -42,15 +149,15 @@ fn __data_CORE_SKILLS() -> &'static HashMap<String, (String, i64)> {
     })
 }
 
-const OCCUPATION_BONUS: i64 = 30;
+pub const OCCUPATION_BONUS: i64 = 30;
 
-const INTEREST_BONUS: i64 = 20;
+pub const INTEREST_BONUS: i64 = 20;
 
-const SKILL_CAP: i64 = 85;
+pub const SKILL_CAP: i64 = 85;
 
-const MAX_REROLLS: i64 = 1;
+pub const MAX_REROLLS: i64 = 1;
 
-const LEVEL_LABELS: &[(&str, &str)] = &[
+pub const LEVEL_LABELS: &[(&str, &str)] = &[
     ("critical", "決定的成功"),
     ("hard", "難しい成功"),
     ("success", "成功"),
@@ -58,36 +165,36 @@ const LEVEL_LABELS: &[(&str, &str)] = &[
     ("fumble", "決定的失敗"),
 ];
 
-const SUCCESS_LEVELS: (&str, &str, &str) = ("critical", "hard", "success");
+pub const SUCCESS_LEVELS: (&str, &str, &str) = ("critical", "hard", "success");
 
-// UNIMPLEMENTED: function roll_d100: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:60:0)
+// UNIMPLEMENTED: function `roll_d100` has unannotated parameter(s): rng (core/game/trpg/system.py:60:0)
 
-// UNIMPLEMENTED: function roll_dice: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:64:0)
+// UNIMPLEMENTED: function `roll_dice` has unannotated parameter(s): rng (core/game/trpg/system.py:64:0)
 
-// UNIMPLEMENTED: function success_level: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:69:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/system.py:69:0)
 
-fn is_success(level: String) -> bool {
+pub fn is_success(level: String) -> bool {
     SUCCESS_LEVELS.contains(&level)
 }
 
-// UNIMPLEMENTED: function roll_abilities: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:90:0)
+// UNIMPLEMENTED: function `roll_abilities` has unannotated parameter(s): rng (core/game/trpg/system.py:90:0)
 
-fn max_hp_for(abilities: HashMap<String, i64>) -> i64 {
-    (abilities.get(&"体力").cloned().unwrap_or(50) as i64) / 5 + 10
+pub fn max_hp_for(abilities: HashMap<String, i64>) -> i64 {
+    __floordiv((abilities.get(&"体力").cloned().unwrap_or(50) as i64), 5) + 10
 }
 
-fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
-    (abilities.get(&"敏捷").cloned().unwrap_or(50) as i64) / 2
+pub fn dodge_for(abilities: HashMap<String, i64>) -> i64 {
+    __floordiv((abilities.get(&"敏捷").cloned().unwrap_or(50) as i64), 2)
 }
 
-// UNIMPLEMENTED: function skill_table_for_pack: parameter `pack` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:104:0)
+// UNIMPLEMENTED: function `skill_table_for_pack` has unannotated parameter(s): pack (core/game/trpg/system.py:104:0)
 
-// UNIMPLEMENTED: function create_character: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:114:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/trpg/system.py:114:0)
 
-// UNIMPLEMENTED: function abilities_text: parameter `abilities` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:155:0)
+// UNIMPLEMENTED: function `abilities_text` has unannotated parameter(s): abilities (core/game/trpg/system.py:155:0)
 
-// UNIMPLEMENTED: function full_sheet_text: parameter `character` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:160:0)
+// UNIMPLEMENTED: function `full_sheet_text` has unannotated parameter(s): character (core/game/trpg/system.py:160:0)
 
-// UNIMPLEMENTED: function sheet_text: parameter `character` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:190:0)
+// UNIMPLEMENTED: function `sheet_text` has unannotated parameter(s): character (core/game/trpg/system.py:190:0)
 
 fn main() {}

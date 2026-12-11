@@ -1,88 +1,80 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py",
+ "source": "tests/test_nav_opt_small.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 23,
- "converted": 11,
- "coverage_percent": 47.8,
- "full": 10,
- "partial": 1,
- "unsupported_count": 12,
+ "total": 21,
+ "full": 8,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:4:0",
+   "src": "tests/test_nav_opt_small.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:9:0",
+   "src": "tests/test_nav_opt_small.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:14:0",
+   "src": "tests/test_nav_opt_small.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:30:0",
+   "src": "tests/test_nav_opt_small.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:43:0",
+   "src": "tests/test_nav_opt_small.py:43:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:54:0",
+   "src": "tests/test_nav_opt_small.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:64:0",
+   "src": "tests/test_nav_opt_small.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:73:0",
+   "src": "tests/test_nav_opt_small.py:73:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:6:39",
+   "src": "tests/test_nav_opt_small.py:6:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:6:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:6:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_small.py:85:4",
+   "src": "tests/test_nav_opt_small.py:85:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_small.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -1,113 +1,120 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py",
+ "source": "core/game/zeta/entry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 30,
- "converted": 14,
- "coverage_percent": 46.7,
- "full": 10,
- "partial": 4,
- "unsupported_count": 16,
+ "total": 30,
+ "full": 13,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:1:0",
+   "src": "core/game/zeta/entry.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:2:0",
+   "src": "core/game/zeta/entry.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `uuid` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:4:0",
+   "src": "core/game/zeta/entry.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:5:0",
+   "src": "core/game/zeta/entry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:6:0",
+   "src": "core/game/zeta/entry.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `uuid` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeButton, ModeBackButton, CharacterSelect, CharacterSelectView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:8:0",
+   "src": "core/game/zeta/entry.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): logger, PRESETS, CUSTOM_FILE, validate_custom_fields"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:9:0",
+   "src": "core/game/zeta/entry.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.custom_ui` has unresolved symbol(s): logger, CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:12:0",
+   "src": "core/game/zeta/entry.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.store` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.chat_ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.custom_ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:35:0",
+   "src": "core/game/zeta/entry.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:19:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:322:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/zeta/entry.py:322:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/zeta/entry.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/entry.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

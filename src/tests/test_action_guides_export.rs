@@ -6,19 +6,142 @@
 //! を確かめる。Web 側の解説はこの JSON を正として描画するので、ここが
 //! 「手書きリストが古くなる」再発防止の固定点になる。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:12:0)
-
-// UNIMPLEMENTED: import core.general.action_registry (/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:19:0)
-
-// UNIMPLEMENTED: import tools.export_action_guides (/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:20:0)
-
-// UNIMPLEMENTED: class ActionGuidesExportTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:25:0)
-
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
-    let mut COMMITTED = ROOT / "web" / "data" / "action-guides.json";
-    unittest::main();
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
+// import json (mapped)
+
+// import sys (mapped)
+
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_action_guides_export.py:12:0)
+
+// import pathlib (mapped)
+
+pub use crate::core::general::action_registry::default_registry;
+
+// UNIMPLEMENTED: project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides (tests/test_action_guides_export.py:20:0)
+
+// UNIMPLEMENTED: class ActionGuidesExportTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_guides_export.py:25:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
+        }
+        let mut COMMITTED = __truediv(
+            (__truediv(
+                (__truediv((ROOT as f64), ("web" as f64)) as f64),
+                ("data" as f64),
+            ) as f64),
+            ("action-guides.json" as f64),
+        );
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

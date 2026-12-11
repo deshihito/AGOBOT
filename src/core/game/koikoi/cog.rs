@@ -5,74 +5,127 @@
 //! 進行は core/game/koikoi/koikoi.py の状態機械に従い、手番は120秒で自動プレイする。
 //! 勝者は core/game/hub/party_ranking.py の koikoi に記録する。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:9:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:10:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:11:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:12:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:14:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:15:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/koikoi/cog.py:14:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:17:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/koikoi/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:18:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:20:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/game/koikoi/cog.py:19:0)
 
-// UNIMPLEMENTED: import core.game.koikoi.koikoi (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:21:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/koikoi/cog.py:20:0)
 
-const GAME_ID: &str = "koikoi";
+pub use crate::core::game::koikoi::koikoi::card_label;
+// UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, KoikoiMatch, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate (core/game/koikoi/cog.py:21:0)
 
-const COLOR: i64 = 16777215;
+pub const GAME_ID: &str = "koikoi";
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const COLOR: i64 = 16777215;
 
-const TURN_SECONDS: i64 = 120;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const CPU_ID: i64 = 0;
+pub const TURN_SECONDS: i64 = 120;
 
-const BOARD_IMAGE_NAME: &str = "koikoi_board.png";
+pub const CPU_ID: i64 = 0;
 
-const HAND_IMAGE_NAME: &str = "koikoi_hand.png";
+pub const BOARD_IMAGE_NAME: &str = "koikoi_board.png";
 
-const _KIND_ORDER: (&str, &str, &str, &str) = ("hikari", "tane", "tanzaku", "kasu");
+pub const HAND_IMAGE_NAME: &str = "koikoi_hand.png";
 
-const _KIND_LABELS: &[(&str, &str)] = &[
+pub const _KIND_ORDER: (&str, &str, &str, &str) = ("hikari", "tane", "tanzaku", "kasu");
+
+pub const _KIND_LABELS: &[(&str, &str)] = &[
     ("hikari", "光"),
     ("tane", "種"),
     ("tanzaku", "短冊"),
     ("kasu", "カス"),
 ];
 
-// UNIMPLEMENTED: function _cards_text: parameter `cards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:39:0)
+// UNIMPLEMENTED: function `_cards_text` has unannotated parameter(s): cards (core/game/koikoi/cog.py:39:0)
 
-// UNIMPLEMENTED: function public_board_rows: parameter `members` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:44:0)
+// UNIMPLEMENTED: function `public_board_rows` has unannotated parameter(s): members (core/game/koikoi/cog.py:44:0)
 
-// UNIMPLEMENTED: function public_board_file: parameter `members` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:65:0)
+// UNIMPLEMENTED: function `public_board_file` has unannotated parameter(s): members (core/game/koikoi/cog.py:65:0)
 
-// UNIMPLEMENTED: function hand_image_data: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:77:0)
+// UNIMPLEMENTED: function `hand_image_data` has unannotated parameter(s): hand, field_months (core/game/koikoi/cog.py:77:0)
 
-// UNIMPLEMENTED: function hand_file: parameter `pid` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:88:0)
+// UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): pid (core/game/koikoi/cog.py:88:0)
 
-// UNIMPLEMENTED: function public_state_text: parameter `members` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:95:0)
+// UNIMPLEMENTED: function `public_state_text` has unannotated parameter(s): members (core/game/koikoi/cog.py:95:0)
 
-// UNIMPLEMENTED: class CaptureSelectView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:110:0)
+// UNIMPLEMENTED: class CaptureSelectView: inheritance from discord.ui.View is not supported in v1 (core/game/koikoi/cog.py:110:0)
 
-// UNIMPLEMENTED: class HandView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:146:0)
+// UNIMPLEMENTED: class HandView: inheritance from discord.ui.View is not supported in v1 (core/game/koikoi/cog.py:146:0)
 
-// UNIMPLEMENTED: class KoikoiPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:191:0)
+// UNIMPLEMENTED: class KoikoiPanel: inheritance from GamePanelView is not supported in v1 (core/game/koikoi/cog.py:191:0)
 
-// UNIMPLEMENTED: class Koikoi: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:241:0)
+// UNIMPLEMENTED: class Koikoi: inheritance from commands.Cog is not supported in v1 (core/game/koikoi/cog.py:241:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/koikoi/cog.py:417:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.koikoi.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut PanelView = KoikoiPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/cog.py:417:0)
 }

@@ -9,27 +9,32 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import itertools (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:13:0)
+// UNIMPLEMENTED: import `itertools` has no Rust mapping (tests/test_ads_partner_serving.py:13:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:27:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ads_partner_serving.py:16:0)
 
-const REGISTRY: &[(&str, &[(&str, &str)])] =
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// project import `core` resolved via crate::
+
+pub const REGISTRY: &[(&str, &[(&str, &str)])] =
     &[("111", &[("name", "対象鯖")]), ("222", &[("name", "別鯖")])];
 
-// UNIMPLEMENTED: function record: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:35:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_ads_partner_serving.py:35:0)
 
-// UNIMPLEMENTED: class FakeKv: field `data` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:48:0)
+// UNIMPLEMENTED: class FakeKv: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_ads_partner_serving.py:48:0)
 
-struct AdsStateMixin {}
-
+pub struct AdsStateMixin {}
 impl AdsStateMixin {
-    fn setUp(&mut self) {
+    pub fn setUp(&self) {
         self._old = (
             ads._slot_counter,
             ads._house_counter,
@@ -38,36 +43,28 @@ impl AdsStateMixin {
             ads._partner_loaded_at,
             ads._kv_factory,
         );
-        ads._slot_counter = itertools::count();
-        ads._house_counter = itertools::count();
-        ads._partner_counter = itertools::count();
+        ads._slot_counter = itertools.count();
+        ads._house_counter = itertools.count();
+        ads._partner_counter = itertools.count();
         ads._partner_creatives = vec![];
         ads._partner_loaded_at = ads.time.monotonic();
         self.addCleanup(self._restore);
     }
-
-    fn _restore(&self) {
-        (
-            ads._slot_counter,
-            ads._house_counter,
-            ads._partner_counter,
-            ads._partner_creatives,
-            ads._partner_loaded_at,
-            ads._kv_factory,
-        ) = self._old;
+    pub fn _restore(&self) {
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_ads_partner_serving.py:77:8)
     }
 }
 
-// UNIMPLEMENTED: class RecordFilterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:81:0)
+// UNIMPLEMENTED: class RecordFilterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_ads_partner_serving.py:81:0)
 
-// UNIMPLEMENTED: class DistributionTest: inheritance from AdsStateMixin, unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:132:0)
+// UNIMPLEMENTED: class DistributionTest: inheritance from AdsStateMixin, unittest.TestCase is not supported in v1 (tests/test_ads_partner_serving.py:132:0)
 
-// UNIMPLEMENTED: class RefreshTest: inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ads_partner_serving.py:160:0)
+// UNIMPLEMENTED: class RefreshTest: inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ads_partner_serving.py:160:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -82,5 +79,5 @@ fn main() {
     let mut NOW = datetime(2026, 11, 10, 0, 0, 0);
     let mut FUTURE = NOW + timedelta().isoformat();
     let mut PAST = NOW - timedelta().isoformat();
-    unittest::main();
+    unittest.main();
 }

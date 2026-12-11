@@ -1,136 +1,116 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py",
+ "source": "tests/test_server_assist_panel_refresh.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 41,
- "converted": 21,
- "coverage_percent": 51.2,
- "full": 18,
- "partial": 3,
- "unsupported_count": 20,
+ "total": 40,
+ "full": 21,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:2:0",
+   "src": "tests/test_server_assist_panel_refresh.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:6:0",
+   "src": "tests/test_server_assist_panel_refresh.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:7:0",
+   "src": "tests/test_server_assist_panel_refresh.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:8:0",
+   "src": "tests/test_server_assist_panel_refresh.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:9:0",
+   "src": "tests/test_server_assist_panel_refresh.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:15:0",
+   "src": "tests/test_server_assist_panel_refresh.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:17:0",
+   "src": "tests/test_server_assist_panel_refresh.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.features` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:38:0",
+   "src": "tests/test_server_assist_panel_refresh.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:54:0",
+   "src": "tests/test_server_assist_panel_refresh.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:80:0",
+   "src": "tests/test_server_assist_panel_refresh.py:80:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:115:0",
+   "src": "tests/test_server_assist_panel_refresh.py:115:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:11:39",
+   "src": "tests/test_server_assist_panel_refresh.py:11:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:11:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:11:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:13:4",
+   "src": "tests/test_server_assist_panel_refresh.py:13:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_panel_refresh.py:189:4",
+   "src": "tests/test_server_assist_panel_refresh.py:189:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

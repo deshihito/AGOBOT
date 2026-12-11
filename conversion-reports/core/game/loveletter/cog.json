@@ -1,125 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py",
+ "source": "core/game/loveletter/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 35,
- "converted": 17,
- "coverage_percent": 48.6,
- "full": 17,
- "partial": 0,
- "unsupported_count": 18,
+ "total": 35,
+ "full": 21,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:8:0",
+   "src": "core/game/loveletter/cog.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:9:0",
+   "src": "core/game/loveletter/cog.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:10:0",
+   "src": "core/game/loveletter/cog.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_loveletter_cards"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:11:0",
+   "src": "core/game/loveletter/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:13:0",
+   "src": "core/game/loveletter/cog.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): NEEDS_TARGET, LoveLetterGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.loveletter.loveletter` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:33:0",
+   "src": "core/game/loveletter/cog.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `members` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `public_state_text` has unannotated parameter(s): members"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:49:0",
+   "src": "core/game/loveletter/cog.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:105:0",
+   "src": "core/game/loveletter/cog.py:105:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:173:0",
+   "src": "core/game/loveletter/cog.py:173:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:25:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/loveletter/cog.py:308:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/loveletter/cog.py:308:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/loveletter/cog.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

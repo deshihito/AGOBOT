@@ -1,16 +1,9 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "coin_distribution.rs"]
 pub mod coin_distribution;
-#[path = "economy_reset.rs"]
 pub mod economy_reset;
-#[path = "export_action_guides.rs"]
 pub mod export_action_guides;
-#[path = "export_commands.rs"]
 pub mod export_commands;
-#[path = "import_bot_kv_json.rs"]
 pub mod import_bot_kv_json;
-#[path = "pr_overwrite_guard.rs"]
 pub mod pr_overwrite_guard;
-#[path = "worldbox_backup.rs"]
 pub mod worldbox_backup;
+
+fn main() {}

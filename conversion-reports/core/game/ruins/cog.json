@@ -1,119 +1,125 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py",
+ "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 120,
- "converted": 103,
- "coverage_percent": 85.8,
- "full": 94,
- "partial": 9,
- "unsupported_count": 17,
+ "total": 127,
+ "full": 109,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:9:0",
+   "src": "core/game/ruins/cog.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:10:0",
+   "src": "core/game/ruins/cog.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:11:0",
+   "src": "core/game/ruins/cog.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_tiles"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:13:0",
+   "src": "core/game/ruins/cog.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:14:0",
+   "src": "core/game/ruins/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.ruins.ruins` has unresolved symbol(s): RuinsGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:16:0",
-   "node": "Import",
+   "src": "core/game/ruins/cog.py:45:37",
+   "node": "Call",
    "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:17:0",
-   "node": "Import",
+   "src": "core/game/ruins/cog.py:45:37",
+   "node": "Call",
    "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
+   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.ruins.ruins` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:45:18",
+   "src": "core/game/ruins/cog.py:45:18",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:46:11",
+   "src": "core/game/ruins/cog.py:46:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:46:11",
+   "src": "core/game/ruins/cog.py:46:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_tiles` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:49:0",
+   "src": "core/game/ruins/cog.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `event` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `event_text` has unannotated parameter(s): event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:67:0",
+   "src": "core/game/ruins/cog.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:21:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:23:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:189:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/ruins/cog.py:189:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/ruins/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/ruins/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/ruins/cog.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/ruins/cog.py:38:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/cog.py:45:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

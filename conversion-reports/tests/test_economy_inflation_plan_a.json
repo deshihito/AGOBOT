@@ -1,209 +1,185 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py",
+ "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 46,
- "converted": 14,
- "coverage_percent": 30.4,
- "full": 6,
+ "total": 48,
+ "full": 18,
  "partial": 8,
- "unsupported_count": 32,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:16:0",
+   "src": "tests/test_economy_inflation_plan_a.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:18:0",
+   "src": "tests/test_economy_inflation_plan_a.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:20:0",
+   "src": "tests/test_economy_inflation_plan_a.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.gambling.cog` has unresolved symbol(s): _double_status_text"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:42:0",
+   "src": "tests/test_economy_inflation_plan_a.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:58:0",
+   "src": "tests/test_economy_inflation_plan_a.py:58:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from _FakeWallet is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:70:0",
+   "src": "tests/test_economy_inflation_plan_a.py:70:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:78:0",
+   "src": "tests/test_economy_inflation_plan_a.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:108:0",
+   "src": "tests/test_economy_inflation_plan_a.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _economy: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:115:0",
+   "src": "tests/test_economy_inflation_plan_a.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_cog` has unannotated parameter(s): wallet, economy, rng, item_store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:126:0",
+   "src": "tests/test_economy_inflation_plan_a.py:126:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_total` has unannotated parameter(s): wallet, economy"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:135:0",
+   "src": "tests/test_economy_inflation_plan_a.py:135:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:193:0",
+   "src": "tests/test_economy_inflation_plan_a.py:193:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_randoms` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:210:0",
+   "src": "tests/test_economy_inflation_plan_a.py:210:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:237:0",
+   "src": "tests/test_economy_inflation_plan_a.py:237:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:254:0",
+   "src": "tests/test_economy_inflation_plan_a.py:254:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:362:0",
+   "src": "tests/test_economy_inflation_plan_a.py:362:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:410:0",
+   "src": "tests/test_economy_inflation_plan_a.py:410:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:419:0",
+   "src": "tests/test_economy_inflation_plan_a.py:419:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `rows` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:435:0",
+   "src": "tests/test_economy_inflation_plan_a.py:435:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_reset_fixture` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:456:0",
+   "src": "tests/test_economy_inflation_plan_a.py:456:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:26:0",
+   "src": "tests/test_economy_inflation_plan_a.py:26:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:532:4",
+   "src": "tests/test_economy_inflation_plan_a.py:532:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

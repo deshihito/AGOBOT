@@ -18,65 +18,155 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:20:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:22:0)
+// from __future__ import annotations (compile-time only)
 
-fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
-    "ルートごとのジャンル定義（key -> (表示名, 説明)）を正リストから取る。";
-    if root == "general" {
-        // UNIMPLEMENTED: import core.general.entry (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:34:8)
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/export_action_guides.py:22:0)
+
+// import json (mapped)
+
+// import sys (mapped)
+
+// import pathlib (mapped)
+
+pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
+    if root.as_str() == "general" {
+        // UNIMPLEMENTED: project import `core.general.entry` has unresolved symbol(s): GENERAL_GENRES (tools/export_action_guides.py:34:8)
         return dict(GENERAL_GENRES);
     }
-    if root == "support" {
-        // UNIMPLEMENTED: import cogs.support (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:38:8)
+    if root.as_str() == "support" {
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRES (tools/export_action_guides.py:38:8)
         return dict(SUPPORT_GENRES);
     }
-    if root == "vc" {
-        // UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:42:8)
+    if root.as_str() == "vc" {
+        use crate::core::vc::common::VOICE_GENRES;
         return dict(VOICE_GENRES);
     }
-    if root == "game" {
+    if root.as_str() == "game" {
         return HashMap::from([("games", ("ゲーム一覧", ""))]);
     }
     HashMap::from([("help", ("ヘルプ", ""))])
 }
 
-fn _vc_genre_by_value() -> HashMap<String, String> {
-    // UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:51:4)
-    unimplemented!()
+pub fn _vc_genre_by_value() -> HashMap<String, String> {
+    // UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tools/export_action_guides.py:51:4)
+    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
 }
 
-// UNIMPLEMENTED: function build_action_guides: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:60:0)
+// UNIMPLEMENTED: function build_action_guides: return type annotation has no Rust equivalent in v1 (tools/export_action_guides.py:60:0)
 
-// UNIMPLEMENTED: function export_action_guides: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:133:0)
+// UNIMPLEMENTED: function export_action_guides: return type annotation has no Rust equivalent in v1 (tools/export_action_guides.py:133:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: function `__py_main` has unannotated parameter(s): argv (tools/export_action_guides.py:140:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
+        }
+        __xlate_raise("SystemExit", format!("{}", __py_main(())));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    let mut parser = argparse::ArgumentParser();
-    parser.add_argument("-o", "--output");
-    let mut args = parser.parse_args(argv);
-    let mut output = if args.output {
-        std::path::PathBuf::from(args.output)
-    } else {
-        ()
-    };
-    let mut guides = export_action_guides();
-    let mut text = serde_json::to_string(&guides).unwrap() + "\n";
-    if output {
-        std::fs::write(&output, text).unwrap();
-        println!(
-            "{} 件のアクションを {} に書き出しました。",
-            guides["total"],
-            output.display()
-        );
-    } else {
-        sys.stdout.write(text);
-    }
-    return 0;
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/tools/export_action_guides.py:157:4)
-    panic!("raise");
 }

@@ -1,119 +1,119 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py",
+ "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 33,
- "converted": 16,
- "coverage_percent": 48.5,
- "full": 13,
- "partial": 3,
- "unsupported_count": 17,
+ "total": 34,
+ "full": 17,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:13:0",
+   "src": "tests/test_economy_pool_db.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:17:0",
+   "src": "tests/test_economy_pool_db.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:18:0",
+   "src": "tests/test_economy_pool_db.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.circulation.economy_pool` has unresolved symbol(s): EconomyPoolStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation.economy_pool` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:36:0",
+   "src": "tests/test_economy_pool_db.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:41:0",
+   "src": "tests/test_economy_pool_db.py:41:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:51:0",
+   "src": "tests/test_economy_pool_db.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:85:0",
+   "src": "tests/test_economy_pool_db.py:85:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `fail_rpc` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:162:0",
+   "src": "tests/test_economy_pool_db.py:162:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:27:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:27:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:27:6",
+   "src": "tests/test_economy_pool_db.py:27:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_pool_db.py:273:4",
+   "src": "tests/test_economy_pool_db.py:27:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:27:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:273:4",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_economy_pool_db.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

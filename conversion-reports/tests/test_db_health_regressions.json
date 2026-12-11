@@ -1,142 +1,146 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py",
+ "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 43,
- "converted": 22,
- "coverage_percent": 51.2,
- "full": 15,
- "partial": 7,
- "unsupported_count": 21,
+ "total": 45,
+ "full": 21,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:12:0",
+   "src": "tests/test_db_health_regressions.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ast` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ast` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:13:0",
+   "src": "tests/test_db_health_regressions.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:15:0",
+   "src": "tests/test_db_health_regressions.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:16:0",
+   "src": "tests/test_db_health_regressions.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.guild_settings` has unresolved symbol(s): GuildSettings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:17:0",
+   "src": "tests/test_db_health_regressions.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:18:0",
+   "src": "tests/test_db_health_regressions.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): APIError, FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:32:0",
+   "src": "tests/test_db_health_regressions.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:55:0",
+   "src": "tests/test_db_health_regressions.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:89:0",
+   "src": "tests/test_db_health_regressions.py:89:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:108:0",
+   "src": "tests/test_db_health_regressions.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:146:0",
+   "src": "tests/test_db_health_regressions.py:146:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:165:0",
+   "src": "tests/test_db_health_regressions.py:165:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `error` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:202:0",
+   "src": "tests/test_db_health_regressions.py:202:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:232:0",
+   "src": "tests/test_db_health_regressions.py:232:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:24:4",
+   "src": "tests/test_db_health_regressions.py:24:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_db_health_regressions.py:261:4",
+   "src": "tests/test_db_health_regressions.py:261:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_db_health_regressions.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_db_health_regressions.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

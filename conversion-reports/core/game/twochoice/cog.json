@@ -1,88 +1,80 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py",
+ "source": "core/game/twochoice/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 21,
- "converted": 9,
- "coverage_percent": 42.9,
- "full": 9,
- "partial": 0,
- "unsupported_count": 12,
+ "total": 21,
+ "full": 10,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:8:0",
+   "src": "core/game/twochoice/cog.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:9:0",
+   "src": "core/game/twochoice/cog.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:10:0",
+   "src": "core/game/twochoice/cog.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bars, render_cached"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:12:0",
+   "src": "core/game/twochoice/cog.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:13:0",
+   "src": "core/game/twochoice/cog.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.twochoice.twochoice` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:25:0",
+   "src": "core/game/twochoice/cog.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:54:0",
+   "src": "core/game/twochoice/cog.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:118:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/twochoice/cog.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/twochoice/cog.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/twochoice/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/twochoice/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -2,51 +2,59 @@
 //!
 //! 偽の Discord とDB APIは tests/test_all_commands.py のものを使う。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:6:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:9:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:10:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:11:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:13:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import tests.test_all_commands (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_pay_gvc.py:11:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:21:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:22:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_pay_gvc.py:13:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:24:0)
+pub use crate::tests::test_all_commands::FakeDBAPI;
+pub use crate::tests::test_all_commands::USER_ID;
+// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_context, fake_interaction (tests/test_pay_gvc.py:19:0)
 
-// UNIMPLEMENTED: import core.support.api_client (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:25:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_pay_gvc.py:21:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:26:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_pay_gvc.py:22:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:27:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.wallet (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:28:0)
+// UNIMPLEMENTED: project import `core.support.api_client` has unresolved symbol(s): APIError (tests/test_pay_gvc.py:25:0)
 
-// UNIMPLEMENTED: class ThreadSafeFakeDBAPI: inheritance from FakeDBAPI is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:33:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (tests/test_pay_gvc.py:26:0)
 
-// UNIMPLEMENTED: function make_interaction: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:64:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: function user: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:83:0)
+// project import `core.general.wallet` resolved via crate::
 
-// UNIMPLEMENTED: class PayTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:87:0)
+// UNIMPLEMENTED: class ThreadSafeFakeDBAPI: inheritance from FakeDBAPI is not supported in v1 (tests/test_pay_gvc.py:33:0)
 
-// UNIMPLEMENTED: class GvcDeleteTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_pay_gvc.py:266:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): bot, user_id (tests/test_pay_gvc.py:64:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: function `user` has unannotated parameter(s): user_id, bot (tests/test_pay_gvc.py:83:0)
+
+// UNIMPLEMENTED: class PayTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_pay_gvc.py:87:0)
+
+// UNIMPLEMENTED: class GvcDeleteTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_pay_gvc.py:266:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    (SENDER, RECEIVER, THIRD) = (
-        (USER_ID.to_string()),
-        (USER_ID + 1.to_string()),
-        (USER_ID + 2.to_string()),
+    let (mut SENDER, mut RECEIVER, mut THIRD) = (
+        format!("{}", USER_ID),
+        format!("{}", USER_ID + 1),
+        format!("{}", USER_ID + 2),
     );
-    unittest::main();
+    unittest.main();
 }

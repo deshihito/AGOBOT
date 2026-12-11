@@ -19,144 +19,294 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:21:0)
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:23:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:25:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import core.game.gambling.gambling (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:27:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/gambling/blackjack_image.py:25:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:28:0)
+pub use crate::core::game::gambling::gambling::calc_total;
 
-const FILENAME: &str = "blackjack_board.png";
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _font, circle_avatar (core/game/gambling/blackjack_image.py:28:0)
 
-const BOARD_W: i64 = 1000;
+pub const FILENAME: &str = "blackjack_board.png";
 
-const BOARD_H: i64 = 600;
+pub const BOARD_W: i64 = 1000;
 
-const CARD_W: i64 = 118;
+pub const BOARD_H: i64 = 600;
 
-const CARD_H: i64 = 164;
+pub const CARD_W: i64 = 118;
 
-const _CARD_GAP: i64 = 14;
+pub const CARD_H: i64 = 164;
 
-const FELT_TOP: (i64, i64, i64) = (15, 23, 52);
+pub const _CARD_GAP: i64 = 14;
 
-const FELT_BOTTOM: (i64, i64, i64) = (7, 55, 62);
+pub const FELT_TOP: (i64, i64, i64) = (15, 23, 52);
 
-const FELT_ARC: (i64, i64, i64) = (52, 168, 158);
+pub const FELT_BOTTOM: (i64, i64, i64) = (7, 55, 62);
 
-const GOLD: (i64, i64, i64) = (240, 200, 92);
+pub const FELT_ARC: (i64, i64, i64) = (52, 168, 158);
 
-const PAPER: (i64, i64, i64) = (250, 250, 247);
+pub const GOLD: (i64, i64, i64) = (240, 200, 92);
 
-const CARD_BORDER: (i64, i64, i64) = (196, 202, 214);
+pub const PAPER: (i64, i64, i64) = (250, 250, 247);
 
-const INK: (i64, i64, i64) = (24, 28, 40);
+pub const CARD_BORDER: (i64, i64, i64) = (196, 202, 214);
 
-const SUIT_RED: (i64, i64, i64) = (198, 42, 60);
+pub const INK: (i64, i64, i64) = (24, 28, 40);
 
-const BADGE_BG: (i64, i64, i64) = (10, 14, 28);
+pub const SUIT_RED: (i64, i64, i64) = (198, 42, 60);
 
-const BADGE_INK: (i64, i64, i64) = (240, 244, 252);
+pub const BADGE_BG: (i64, i64, i64) = (10, 14, 28);
 
-const LABEL_INK: (i64, i64, i64) = (214, 226, 238);
+pub const BADGE_INK: (i64, i64, i64) = (240, 244, 252);
 
-const WIN_INK: (i64, i64, i64) = (92, 224, 148);
+pub const LABEL_INK: (i64, i64, i64) = (214, 226, 238);
 
-const LOSE_INK: (i64, i64, i64) = (255, 110, 110);
+pub const WIN_INK: (i64, i64, i64) = (92, 224, 148);
 
-const PUSH_INK: (i64, i64, i64) = (200, 208, 224);
+pub const LOSE_INK: (i64, i64, i64) = (255, 110, 110);
 
-const _BACK_BASE: (i64, i64, i64) = (18, 26, 58);
+pub const PUSH_INK: (i64, i64, i64) = (200, 208, 224);
 
-const _BACK_LINE: (i64, i64, i64) = (46, 140, 132);
+pub const _BACK_BASE: (i64, i64, i64) = (18, 26, 58);
 
-const _SUITS: (&str, &str, &str, &str) = ("spade", "heart", "diamond", "club");
+pub const _BACK_LINE: (i64, i64, i64) = (46, 140, 132);
 
-const _OUTCOME_TEXT: &[(&str, &str)] = &[
+pub const _SUITS: (&str, &str, &str, &str) = ("spade", "heart", "diamond", "club");
+
+pub const _OUTCOME_TEXT: &[(&str, &str)] = &[
     ("win", "勝ち"),
     ("lose", "負け"),
     ("push", "引き分け"),
     ("bust", "バースト"),
 ];
 
-fn card_rank_label(value: i64) -> String {
-    "値モデル（1〜10）からカードのランク表記を作る。1 は A。";
+pub fn card_rank_label(value: i64) -> String {
     value = (value as i64);
     if value == 1 {
         return "A".to_string();
     }
-    (value.to_string())
+    format!("{}", value)
 }
 
-fn card_suit(value: i64, index: i64) -> String {
-    "演出専用スート。値と手札内の位置から決定的に決まる。\n\n    手札は末尾への追加しか起きないため、既存カードの (値, 位置) は\n    不変で、再描画のたびに同じスートになる（判定には無関係）。\n    ";
-    _SUITS[((value as i64) * 5 + (index as i64) * 3 % (_SUITS.len() as i64)) as usize]
+pub fn card_suit(value: i64, index: i64) -> String {
+    _SUITS[__pymod(
+        (value as i64) * 5 + (index as i64) * 3,
+        (_SUITS.len() as i64),
+    ) as usize]
 }
 
-fn dealer_visible_total(dealer_hand: Vec<i64>) -> i64 {
-    "伏せ札がある間に開示できるディーラー合計（先頭1枚分のみ）。\n\n    現行テキスト表示（先頭の値だけを見せる）と同じ規則。\n    ";
-    if dealer_hand.is_empty() {
+pub fn dealer_visible_total(dealer_hand: Vec<i64>) -> i64 {
+    if !(!dealer_hand.is_empty()) {
         return 0;
     }
-    calc_total(list(dealer_hand[unimplemented!()]))
+    calc_total(
+        __xlate_index(
+            &dealer_hand,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        )
+        .into_iter()
+        .collect::<Vec<_>>(),
+    )
 }
 
-// UNIMPLEMENTED: function dealer_badge_text: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:103:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:103:0)
 
-fn player_badge_text(player_hand: Vec<i64>) -> String {
-    "プレイヤーの合計バッジ文字列（calc_total と一致）。";
-    (calc_total(list(player_hand)).to_string())
+pub fn player_badge_text(player_hand: Vec<i64>) -> String {
+    format!(
+        "{}",
+        calc_total(player_hand.iter().cloned().collect::<Vec<_>>())
+    )
 }
 
-fn format_delta(delta: i64) -> String {
-    "精算時の増減表示。通貨表記は現行の経済表示（AGO）に統一。";
+pub fn format_delta(delta: i64) -> String {
     delta = (delta as i64);
     if delta == 0 {
         return "±0 AGO".to_string();
     }
-    unimplemented!()
+    todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1")
 }
 
-// UNIMPLEMENTED: function _draw_suit: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:127:0)
+// UNIMPLEMENTED: function `_draw_suit` has unannotated parameter(s): draw, color (core/game/gambling/blackjack_image.py:127:0)
 
-// UNIMPLEMENTED: function _draw_card_face: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:171:0)
+// UNIMPLEMENTED: function `_draw_card_face` has unannotated parameter(s): draw (core/game/gambling/blackjack_image.py:171:0)
 
-// UNIMPLEMENTED: function _card_back_tile: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:186:0)
+// UNIMPLEMENTED: function _card_back_tile: return type annotation has no Rust equivalent in v1 (core/game/gambling/blackjack_image.py:186:0)
 
-// UNIMPLEMENTED: function _draw_badge: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:213:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:213:0)
 
-fn _hand_xs(count: i64) -> Vec<i64> {
-    "手札カードの左端 x 列。多いときは重ねて盤面幅に収める。";
+pub fn _hand_xs(count: i64) -> Vec<i64> {
     if count <= 0 {
         return vec![];
     }
     if count == 1 {
-        return vec![BOARD_W - CARD_W / 2];
+        return vec![__floordiv(BOARD_W - CARD_W, 2)];
     }
     let mut step = CARD_W + _CARD_GAP;
-    let mut total_w = CARD_W + step * count - 1;
+    let mut total_w = CARD_W + step * (count - 1);
     if total_w > _HAND_MAX_W {
-        step = _HAND_MAX_W - CARD_W / count - 1;
-        total_w = CARD_W + step * count - 1;
+        step = __floordiv(_HAND_MAX_W - CARD_W, count - 1);
+        total_w = CARD_W + step * (count - 1);
     }
-    let mut start = BOARD_W - total_w / 2;
-    (0..count).iter().map(|i| start + step * *i).collect()
+    let mut start = __floordiv(BOARD_W - total_w, 2);
+    (0..count)
+        .collect::<Vec<i64>>()
+        .into_iter()
+        .map(|i| start + step * i)
+        .collect()
 }
 
-// UNIMPLEMENTED: function _felt_background: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:241:0)
+// UNIMPLEMENTED: function _felt_background: return type annotation has no Rust equivalent in v1 (core/game/gambling/blackjack_image.py:241:0)
 
-// UNIMPLEMENTED: function render_blackjack_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:266:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/blackjack_image.py:266:0)
 
-fn main() {
-    let mut _HAND_MAX_W = BOARD_W - 80;
-    let mut _RED_SUITS = frozenset(("heart", "diamond"));
-    let mut _OUTCOME_INK = HashMap::from([
-        ("win", WIN_INK),
-        ("lose", LOSE_INK),
-        ("push", PUSH_INK),
-        ("bust", LOSE_INK),
-    ]);
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _HAND_MAX_W = BOARD_W - 80;
+        let mut _RED_SUITS = frozenset(("heart", "diamond"));
+        let mut _OUTCOME_INK = HashMap::from([
+            ("win", WIN_INK),
+            ("lose", LOSE_INK),
+            ("push", PUSH_INK),
+            ("bust", LOSE_INK),
+        ]);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

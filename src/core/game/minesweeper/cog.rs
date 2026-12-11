@@ -15,31 +15,33 @@
 //! core/game/hub/game_records.py に難易度キー別で残る（従来キーは不変、
 //! 大盤面は新キー wide/expert）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:19:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:20:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:21:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:23:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/minesweeper/cog.py:23:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:24:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/minesweeper/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:26:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:27:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_minesweeper (core/game/minesweeper/cog.py:27:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_guides (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:28:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/game/minesweeper/cog.py:28:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:29:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/minesweeper/cog.py:29:0)
 
-// UNIMPLEMENTED: import core.game.minesweeper.minesweeper (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:30:0)
+pub use crate::core::game::minesweeper::minesweeper::COLS;
+pub use crate::core::game::minesweeper::minesweeper::ROWS;
+// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES, MinesweeperBoard (core/game/minesweeper/cog.py:30:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:31:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/minesweeper/cog.py:31:0)
 
-const GAME_ID: &str = "minesweeper";
+pub const GAME_ID: &str = "minesweeper";
 
-fn tile_for(cols: i64) -> i64 {
+pub fn tile_for(cols: i64) -> i64 {
     if cols <= 5 {
         return 52;
     }
@@ -49,23 +51,22 @@ fn tile_for(cols: i64) -> i64 {
     34
 }
 
-fn coord(col: i64, row: i64) -> String {
-    "座標の読み出し表記（X=横の列、Y=縦の行）。";
+pub fn coord(col: i64, row: i64) -> String {
     format!("X={}, Y={}", chr(ord("A") + col), row + 1)
 }
 
-// UNIMPLEMENTED: function board_states: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:49:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:49:0)
 
-// UNIMPLEMENTED: function board_png: parameter `selected` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:68:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:68:0)
 
-// UNIMPLEMENTED: function board_file: parameter `selected` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:75:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/minesweeper/cog.py:75:0)
 
-// UNIMPLEMENTED: class BoardPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:79:0)
+// UNIMPLEMENTED: class BoardPanel: inheritance from GamePanelView is not supported in v1 (core/game/minesweeper/cog.py:79:0)
 
-// UNIMPLEMENTED: class DifficultyPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:219:0)
+// UNIMPLEMENTED: class DifficultyPanel: inheritance from GamePanelView is not supported in v1 (core/game/minesweeper/cog.py:219:0)
 
-// UNIMPLEMENTED: class Minesweeper: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:250:0)
+// UNIMPLEMENTED: class Minesweeper: inheritance from commands.Cog is not supported in v1 (core/game/minesweeper/cog.py:250:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:259:0)
-}
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/minesweeper/cog.py:259:0)
+
+fn main() {}

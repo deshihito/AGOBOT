@@ -12,87 +12,250 @@
 //! （既定 data/elo_ratings.json、環境変数 ELO_RATINGS_PATH で変更可）。
 //! 対局は低頻度なので、記録のたびに原子的に書き出す。
 
-use std::collections::HashMap;
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __pypow_f64(__a: f64, __b: f64) -> f64 {
+    if __a == 0.0 && __b < 0.0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
+    }
+    __a.powf(__b)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:18:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/elo.py:18:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:20:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:22:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:24:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:26:0)
+// import threading (mapped)
 
-const STARTING_RATING: f64 = 1500.0;
+// import pathlib (mapped)
 
-const K_FACTOR: i64 = 32;
+// typing import (Any) (erased)
 
-const GAMES: (&str, &str, &str, &str, &str) = ("othello", "shogi", "chess", "gomoku", "connect4");
+// project import `core.support` resolved via crate::
 
-fn default_path() -> Path {
+pub const STARTING_RATING: f64 = 1500.0;
+
+pub const K_FACTOR: i64 = 32;
+
+pub const GAMES: (&str, &str, &str, &str, &str) =
+    ("othello", "shogi", "chess", "gomoku", "connect4");
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("ELO_RATINGS_PATH") || _DEFAULT_PATH)
 }
 
-fn expected_score(rating_a: f64, rating_b: f64) -> f64 {
-    1.0 / 1.0 + ((10.0).pow(rating_b - rating_a / 400.0 as u32) as f64)
+pub fn expected_score(rating_a: f64, rating_b: f64) -> f64 {
+    __truediv(
+        1.0,
+        1.0 + __pypow_f64(10.0, __truediv(rating_b - rating_a, 400.0)),
+    )
 }
 
-// UNIMPLEMENTED: function match_changes: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:48:0)
+// UNIMPLEMENTED: function match_changes: return type annotation has no Rust equivalent in v1 (core/game/hub/elo.py:48:0)
 
-// UNIMPLEMENTED: function draw_changes: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:54:0)
+// UNIMPLEMENTED: function draw_changes: return type annotation has no Rust equivalent in v1 (core/game/hub/elo.py:54:0)
 
-fn _clean_entry(raw: Any) -> HashMap<String, Any> {
-    if !isinstance(raw, dict) {
-        return HashMap::from([
-            ("rating", STARTING_RATING),
-            ("wins", 0),
-            ("losses", 0),
-            ("draws", 0),
-        ]);
-    }
-    HashMap::from([
-        ("rating", (raw.get("rating") || STARTING_RATING as f64)),
-        ("wins", (raw.get("wins") || 0 as i64)),
-        ("losses", (raw.get("losses") || 0 as i64)),
-        ("draws", (raw.get("draws") || 0 as i64)),
-    ])
-}
+// UNIMPLEMENTED: function `_clean_entry` has unannotated parameter(s): raw (core/game/hub/elo.py:61:0)
 
-// UNIMPLEMENTED: class EloStore: field `_path` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:72:0)
+// UNIMPLEMENTED: class EloStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/hub/elo.py:72:0)
 
-fn shared() -> EloStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:157:4)
-    if _shared == () {
-        let mut _shared = EloStore::new();
+pub fn shared() -> EloStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/elo.py:157:4)
+    if _shared.is_none() {
+        let mut _shared = EloStore::new(());
     }
     _shared
 }
 
-// UNIMPLEMENTED: function record_match_safely: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:163:0)
+// UNIMPLEMENTED: function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:163:0)
 
-// UNIMPLEMENTED: function record_draw_safely: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:171:0)
+// UNIMPLEMENTED: function `record_draw_safely` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:171:0)
 
-// UNIMPLEMENTED: function format_draw_line: parameter `player_a` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:179:0)
+// UNIMPLEMENTED: function `format_draw_line` has unannotated parameter(s): player_a, player_b, result (core/game/hub/elo.py:179:0)
 
-// UNIMPLEMENTED: function format_match_line: parameter `winner` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/elo.py:187:0)
+// UNIMPLEMENTED: function `format_match_line` has unannotated parameter(s): winner, loser, result (core/game/hub/elo.py:187:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("elo_ratings.json");
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .join("elo.py"),
-        "elo_ratings.json",
-    );
-    let mut _shared: Option<EloStore> = None;
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.hub.elo");
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("elo_ratings.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("elo.py"),
+            "elo_ratings.json",
+        );
+        let mut _shared: Option<EloStore> = ();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

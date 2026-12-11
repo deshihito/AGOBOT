@@ -1,52 +1,37 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py",
+ "source": "tests/test_ranking_jinrou.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 8,
- "converted": 1,
- "coverage_percent": 12.5,
- "full": 1,
+ "total": 8,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:3:0",
+   "src": "tests/test_ranking_jinrou.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:4:0",
+   "src": "tests/test_ranking_jinrou.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:6:0",
+   "src": "tests/test_ranking_jinrou.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:9:0",
+   "src": "tests/test_ranking_jinrou.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `player` has unannotated parameter(s): uid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_jinrou.py:13:0",
+   "src": "tests/test_ranking_jinrou.py:13:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"

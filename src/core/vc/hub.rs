@@ -1,65 +1,133 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:7:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:8:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:9:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:10:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:11:0)
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/hub.py:7:0)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:13:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:14:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:15:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:16:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:17:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:18:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/hub.py:13:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:19:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/hub.py:14:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/hub.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:21:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/hub.py:16:0)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:22:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::VOL;
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:23:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:25:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:26:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/hub.py:20:0)
 
-// UNIMPLEMENTED: import core.vc.trigger (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:27:0)
+pub use crate::core::vc::voice_session::feature_label;
+pub use crate::core::vc::voice_session::stop_hint;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/hub.py:21:0)
 
-// UNIMPLEMENTED: import core.vc.tts (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/hub.py:22:0)
 
-// UNIMPLEMENTED: class VoiceHub: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:33:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2, track_panel_message (core/vc/hub.py:23:0)
 
-// UNIMPLEMENTED: class VoiceGenreSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:396:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/hub.py:25:0)
 
-// UNIMPLEMENTED: class VoiceActionSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:417:0)
+pub use crate::core::vc::common::format_elapsed;
+pub use crate::core::vc::common::vc_genre_for_action;
+pub use crate::core::vc::common::COGS;
+pub use crate::core::vc::common::GVC_ROOM_FORMS;
+pub use crate::core::vc::common::LAZY_EXTENSIONS;
+pub use crate::core::vc::common::VC_GENRE_ALIASES;
+pub use crate::core::vc::common::VOICE_GENRES;
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): GVC_ROOM_ACTIONS, VOICE_ACTIONS_BY_GENRE (core/vc/hub.py:26:0)
 
-// UNIMPLEMENTED: class VoiceHistorySelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:442:0)
+// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerManageView, VoiceTriggerRegisterView, _scan_recent_audios (core/vc/hub.py:27:0)
 
-// UNIMPLEMENTED: class VoicePanelView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:464:0)
+// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): TTSSayModal, TTSSettingsModal (core/vc/hub.py:28:0)
 
-// UNIMPLEMENTED: class GlobalRoomModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:534:0)
+// UNIMPLEMENTED: class VoiceHub: inheritance from commands.Cog is not supported in v1 (core/vc/hub.py:33:0)
 
-// UNIMPLEMENTED: class GvcRoomModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:548:0)
+// UNIMPLEMENTED: class VoiceGenreSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/hub.py:396:0)
 
-// UNIMPLEMENTED: class MusicSearchModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/hub.py:569:0)
+// UNIMPLEMENTED: class VoiceActionSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/hub.py:417:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_voice");
+// UNIMPLEMENTED: class VoiceHistorySelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/hub.py:442:0)
+
+// UNIMPLEMENTED: class VoicePanelView: inheritance from discord.ui.View is not supported in v1 (core/vc/hub.py:464:0)
+
+// UNIMPLEMENTED: class GlobalRoomModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/hub.py:534:0)
+
+// UNIMPLEMENTED: class GvcRoomModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/hub.py:548:0)
+
+// UNIMPLEMENTED: class MusicSearchModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/hub.py:569:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
 }

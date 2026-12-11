@@ -4,15 +4,19 @@
 //! 警告そのものに意味がある箇所（UNO のドロー警告、ハニーポットの警告文、
 //! 市場の取引停止の見出し、統計行、設定プレビューの注意書き等）は対象外として残す。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_icon_fixes.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_icon_fixes.py:12:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_icon_fixes.py:18:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_icon_fixes.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_hcd_icon_fixes.py:12:0)
 
-const CONVERTED_FILES: &[&str] = &[
+// project import `core.support` resolved via crate::
+
+pub use crate::core::support::emojis::FAILED;
+
+pub const CONVERTED_FILES: &[&str] = &[
     "core/support/globalchat/cog.py",
     "core/support/server_setup/cog.py",
     "core/game/shiritori/cog.py",
@@ -34,14 +38,22 @@ const CONVERTED_FILES: &[&str] = &[
     "core/vc/voice_session.py",
 ];
 
-const ALLOWED_MARKERS: (&str,) = ("アンダーラン",);
+pub const ALLOWED_MARKERS: (&str,) = ("アンダーラン",);
 
-// UNIMPLEMENTED: class IconUnificationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_icon_fixes.py:48:0)
+// UNIMPLEMENTED: class IconUnificationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_icon_fixes.py:48:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

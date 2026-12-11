@@ -8,36 +8,48 @@
 //! - #6 サーバーアシストジャンル説明が部分列挙でないこと
 //! - #8 言語設定に実対応範囲の注記が出ること
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:12:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:23:0)
+// import types (types) (erased)
 
-// UNIMPLEMENTED: import core.help.help (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:24:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_hcd_copy_fixes.py:17:0)
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:25:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: class LogPointerRemovalTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:28:0)
+// project import `core.help.help` resolved via crate::
 
-// UNIMPLEMENTED: class NotLoadedRecoveryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:43:0)
+// project import `core.support.localization` resolved via crate::
 
-// UNIMPLEMENTED: class CoinHelpTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:55:0)
+// UNIMPLEMENTED: class LogPointerRemovalTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:28:0)
 
-// UNIMPLEMENTED: class ServerAssistHubRemovedTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:64:0)
+// UNIMPLEMENTED: class NotLoadedRecoveryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:43:0)
 
-// UNIMPLEMENTED: class GameCopyTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:78:0)
+// UNIMPLEMENTED: class CoinHelpTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:55:0)
 
-// UNIMPLEMENTED: class SupportGenreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:90:0)
+// UNIMPLEMENTED: class ServerAssistHubRemovedTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:64:0)
 
-// UNIMPLEMENTED: class LanguageNoteTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_copy_fixes.py:99:0)
+// UNIMPLEMENTED: class GameCopyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:78:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class SupportGenreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:90:0)
+
+// UNIMPLEMENTED: class LanguageNoteTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_hcd_copy_fixes.py:99:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

@@ -1,89 +1,77 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py",
+ "source": "core/support/log_viewer/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 3,
- "coverage_percent": 20.0,
- "full": 3,
- "partial": 0,
- "unsupported_count": 12,
+ "total": 15,
+ "full": 5,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:1:0",
+   "src": "core/support/log_viewer/cog.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:2:0",
+   "src": "core/support/log_viewer/cog.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:3:0",
+   "src": "core/support/log_viewer/cog.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "src": "core/support/log_viewer/cog.py:15:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_log_allowed` has unannotated parameter(s): ctx"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.terminal.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:22:0",
+   "src": "core/support/log_viewer/cog.py:22:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:8:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/log_viewer/cog.py:156:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:13:15",
+   "src": "core/support/log_viewer/cog.py:13:15",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:15:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:156:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/log_viewer/cog.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

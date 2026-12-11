@@ -1,13 +1,14 @@
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_ito.py:2:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_ito.py:3:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ito.py:3:0)
 
-// UNIMPLEMENTED: import core.game.ito.ito (/home/hatch/workspace/BOT-xlate-src/tests/test_ito.py:5:0)
+pub use crate::core::game::ito::ito::THEMES;
+// UNIMPLEMENTED: project import `core.game.ito.ito` has unresolved symbol(s): ItoSession (tests/test_ito.py:5:0)
 
-// UNIMPLEMENTED: class ItoBankTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ito.py:8:0)
+// UNIMPLEMENTED: class ItoBankTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_ito.py:8:0)
 
-// UNIMPLEMENTED: class ItoSessionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ito.py:14:0)
+// UNIMPLEMENTED: class ItoSessionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_ito.py:14:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

@@ -5,36 +5,40 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:9:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:10:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:12:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_vc_hub_panel_fallback.py:9:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:22:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:10:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:23:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:25:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:12:0)
 
-struct _Resp {}
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:22:0)
 
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_vc_hub_panel_fallback.py:23:0)
+
+// project import `core.vc` resolved via crate::
+
+pub struct _Resp {}
 impl _Resp {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:29:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:30:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_vc_hub_panel_fallback.py:29:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_vc_hub_panel_fallback.py:30:4)
 }
 
-// UNIMPLEMENTED: function not_found: parameter `code` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:33:0)
+// UNIMPLEMENTED: function `not_found` has unannotated parameter(s): code (tests/test_vc_hub_panel_fallback.py:33:0)
 
-// UNIMPLEMENTED: function make_interaction: parameter `defer_side_effect` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:37:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): defer_side_effect (tests/test_vc_hub_panel_fallback.py:37:0)
 
-// UNIMPLEMENTED: class VcPanelFallbackTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_hub_panel_fallback.py:50:0)
+// UNIMPLEMENTED: class VcPanelFallbackTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_vc_hub_panel_fallback.py:50:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:9"),
@@ -46,7 +50,9 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    sys.modules
-        .setdefault("yt_dlp", types::ModuleType("yt_dlp"));
-    unittest::main();
+    sys.modules.setdefault(
+        "yt_dlp",
+        todo!("UNIMPLEMENTED: `types.ModuleType()` has no Rust equivalent"),
+    );
+    unittest.main();
 }

@@ -1,377 +1,348 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py",
+ "source": "core/vc/globalvc/audio.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 152,
- "converted": 92,
- "coverage_percent": 60.5,
- "full": 82,
- "partial": 10,
- "unsupported_count": 60,
+ "total": 160,
+ "full": 105,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:1:0",
+   "src": "core/vc/globalvc/audio.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:2:0",
+   "src": "core/vc/globalvc/audio.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `array` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:3:0",
+   "src": "core/vc/globalvc/audio.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:4:0",
+   "src": "core/vc/globalvc/audio.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:5:0",
+   "src": "core/vc/globalvc/audio.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:6:0",
+   "src": "core/vc/globalvc/audio.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:9:0",
+   "src": "core/vc/globalvc/audio.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:10:0",
+   "src": "core/vc/globalvc/audio.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:11:0",
+   "src": "core/vc/globalvc/audio.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:12:0",
+   "src": "core/vc/globalvc/audio.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:13:0",
+   "src": "core/vc/globalvc/audio.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): FRAME_BYTE_SIZE, FRAME_SIZE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:14:0",
+   "src": "core/vc/globalvc/audio.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:15:0",
+   "src": "core/vc/globalvc/audio.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): GLOBAL_MUSIC_SOURCE_NAMES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.rooms` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:39:0",
+   "src": "core/vc/globalvc/audio.py:39:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from voice_recv.AudioSink is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "src": "core/vc/globalvc/audio.py:119:14",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "src": "core/vc/globalvc/audio.py:119:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `frombuffer` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:119:14",
+   "src": "core/vc/globalvc/audio.py:119:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:120:28",
+   "src": "core/vc/globalvc/audio.py:120:28",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:121:19",
+   "src": "core/vc/globalvc/audio.py:121:19",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:121:19",
+   "src": "core/vc/globalvc/audio.py:121:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `frombuffer` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:122:8",
+   "src": "core/vc/globalvc/audio.py:122:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:122:8",
+   "src": "core/vc/globalvc/audio.py:122:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:123:15",
+   "src": "core/vc/globalvc/audio.py:123:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:123:15",
+   "src": "core/vc/globalvc/audio.py:123:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:126:18",
+   "src": "core/vc/globalvc/audio.py:126:18",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `array.array` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:127:8",
+   "src": "core/vc/globalvc/audio.py:127:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `frombytes` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:129:12",
+   "src": "core/vc/globalvc/audio.py:129:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `byteswap` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:83",
-   "node": "Starred",
+   "src": "core/vc/globalvc/audio.py:131:12",
+   "node": "Call",
    "rule": null,
-   "reason": "starred expressions are not supported in v1"
+   "reason": "module function `array.array` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:79",
+   "src": "core/vc/globalvc/audio.py:131:79",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `zip` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:53",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
+   "src": "core/vc/globalvc/audio.py:131:83",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:131:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `array.array` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:133:8",
+   "src": "core/vc/globalvc/audio.py:133:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `byteswap` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:134:11",
+   "src": "core/vc/globalvc/audio.py:134:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:137:0",
+   "src": "core/vc/globalvc/audio.py:137:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `buf` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:147:0",
+   "src": "core/vc/globalvc/audio.py:147:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.AudioSource is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:214:0",
+   "src": "core/vc/globalvc/audio.py:214:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `error` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_log_play_end` has unannotated parameter(s): error"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:219:0",
+   "src": "core/vc/globalvc/audio.py:219:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ensure_playing` has unannotated parameter(s): vc"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:245:19",
+   "src": "core/vc/globalvc/audio.py:245:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:245:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:249:0",
+   "src": "core/vc/globalvc/audio.py:249:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_request_playback` has unannotated parameter(s): vc"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:264:0",
+   "src": "core/vc/globalvc/audio.py:264:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:272:0",
+   "src": "core/vc/globalvc/audio.py:272:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_room_name_of` has unannotated parameter(s): vc"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:279:0",
+   "src": "core/vc/globalvc/audio.py:279:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `origin_vc` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_relay_pcm` has unannotated parameter(s): origin_vc"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:309:0",
+   "src": "core/vc/globalvc/audio.py:309:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.AudioSource is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:23:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:24:4",
+   "src": "core/vc/globalvc/audio.py:24:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:33:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:36:0",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `patch_voice_recv_client` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/audio.py:109:11",
+   "src": "core/vc/globalvc/audio.py:109:11",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/globalvc/audio.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:120:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:125:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:245:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

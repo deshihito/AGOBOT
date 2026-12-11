@@ -1,130 +1,128 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py",
+ "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 53,
- "converted": 34,
- "coverage_percent": 64.2,
- "full": 32,
- "partial": 2,
- "unsupported_count": 19,
+ "total": 53,
+ "full": 34,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:19:0",
+   "src": "core/game/seizon/analysis.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.paths` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:42:0",
+   "src": "core/game/seizon/analysis.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `record` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_record_dt` has unannotated parameter(s): record"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:55:0",
+   "src": "core/game/seizon/analysis.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `analysis_window` has unannotated parameter(s): now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:65:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:65:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:66:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:66:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:67:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:67:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:68:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:68:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:69:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:69:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:70:4",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/analysis.py:70:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:73:0",
+   "src": "core/game/seizon/analysis.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `average_hourly_profile` has unannotated parameter(s): records, now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:111:0",
+   "src": "core/game/seizon/analysis.py:111:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:120:0",
+   "src": "core/game/seizon/analysis.py:120:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:27:15",
+   "src": "core/game/seizon/analysis.py:27:6",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timezone` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:27:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:27:15",
+   "src": "core/game/seizon/analysis.py:27:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:27:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/seizon/analysis.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

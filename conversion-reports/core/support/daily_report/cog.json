@@ -1,89 +1,59 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py",
+ "source": "core/support/daily_report/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 3,
- "coverage_percent": 20.0,
- "full": 3,
- "partial": 0,
- "unsupported_count": 12,
+ "total": 15,
+ "full": 8,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:15:0",
+   "src": "core/support/daily_report/cog.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:17:0",
+   "src": "core/support/daily_report/cog.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.daily_report` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:31:0",
+   "src": "core/support/daily_report/cog.py:31:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:28:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/cog.py:118:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/daily_report/cog.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/daily_report/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/daily_report/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/daily_report/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,37 +1,22 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py",
+ "source": "core/general/server_ranking/board.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 9,
- "converted": 5,
- "coverage_percent": 55.6,
- "full": 5,
+ "total": 9,
+ "full": 7,
  "partial": 0,
- "unsupported_count": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:8:0",
+   "src": "core/general/server_ranking/board.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): render_leaderboard_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scoring` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:18:0",
+   "src": "core/general/server_ranking/board.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `page_rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
  "partial_notes": [],

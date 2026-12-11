@@ -1,100 +1,92 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py",
+ "source": "tests/test_trpg.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 1,
- "coverage_percent": 6.7,
- "full": 1,
- "partial": 0,
- "unsupported_count": 14,
+ "total": 16,
+ "full": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:2:0",
+   "src": "tests/test_trpg.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:3:0",
+   "src": "tests/test_trpg.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:5:0",
+   "src": "tests/test_trpg.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.trpg` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:6:0",
+   "src": "tests/test_trpg.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.trpg.packs` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.trpg.store` has unresolved symbol(s): CharacterStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.trpg.session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.trpg.store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:11:0",
+   "src": "tests/test_trpg.py:11:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:30:0",
+   "src": "tests/test_trpg.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:88:0",
+   "src": "tests/test_trpg.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:102:0",
+   "src": "tests/test_trpg.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `pack_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_session` has unannotated parameter(s): pack_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:116:0",
+   "src": "tests/test_trpg.py:116:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:175:0",
+   "src": "tests/test_trpg.py:175:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:200:0",
+   "src": "tests/test_trpg.py:200:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_trpg.py:237:4",
+   "src": "tests/test_trpg.py:237:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_trpg.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

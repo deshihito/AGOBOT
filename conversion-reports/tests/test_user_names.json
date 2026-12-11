@@ -1,54 +1,45 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py",
+ "source": "tests/test_user_names.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 9,
- "converted": 2,
- "coverage_percent": 22.2,
- "full": 2,
+ "total": 10,
+ "full": 4,
  "partial": 0,
- "unsupported_count": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:3:0",
+   "src": "tests/test_user_names.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:4:0",
+   "src": "tests/test_user_names.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:6:0",
+   "src": "tests/test_user_names.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, display_name, fallback_name, resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:12:0",
+   "src": "tests/test_user_names.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cached` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:30:0",
+   "src": "tests/test_user_names.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_user_names.py:69:4",
+   "src": "tests/test_user_names.py:69:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

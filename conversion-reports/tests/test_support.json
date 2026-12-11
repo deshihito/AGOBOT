@@ -1,100 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py",
+ "source": "tests/test_support.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 1,
- "coverage_percent": 6.7,
- "full": 1,
- "partial": 0,
- "unsupported_count": 14,
+ "total": 16,
+ "full": 2,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:1:0",
+   "src": "tests/test_support.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:2:0",
+   "src": "tests/test_support.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:3:0",
+   "src": "tests/test_support.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:4:0",
+   "src": "tests/test_support.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AUTO_REACT_SECTION, AutoReactSettingsView, BINJOU_SECTION, EmojiBinjouView, MESSAGE_LOG_SECTION, MODERATION_LOG_SECTION, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, THINKING_SECTION, VC_LOG_SECTION, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:14:0",
+   "src": "tests/test_support.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:28:0",
+   "src": "tests/test_support.py:28:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `members` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `role_guild` has unannotated parameter(s): members"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:38:0",
+   "src": "tests/test_support.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:55:0",
+   "src": "tests/test_support.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:134:0",
+   "src": "tests/test_support.py:134:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:256:0",
+   "src": "tests/test_support.py:256:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:283:0",
+   "src": "tests/test_support.py:283:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:337:0",
+   "src": "tests/test_support.py:337:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support.py:460:4",
+   "src": "tests/test_support.py:460:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_support.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

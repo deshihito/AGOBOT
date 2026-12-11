@@ -1,329 +1,316 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py",
+ "source": "core/general/miq/miq_line.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 145,
- "converted": 93,
- "coverage_percent": 64.1,
- "full": 89,
- "partial": 4,
- "unsupported_count": 52,
+ "total": 152,
+ "full": 102,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:3:0",
+   "src": "core/general/miq/miq_line.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:5:0",
+   "src": "core/general/miq/miq_line.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_is_image_attachment, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_sticker_renderable, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap, miq_render_options, miq_resolve_format, render_miq_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:6:0",
+   "src": "core/general/miq/miq_line.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `miq` has no rule"
+   "rule": "project-import",
+   "reason": "project import `meme` has unresolved symbol(s): MEME_MAX_IMAGE_BYTES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:18:0",
+   "src": "core/general/miq/miq_line.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `meme` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng, render_miq_blueprint_png, render_miq_gif, render_miq_luxury_png, render_miq_manga_png, render_miq_music_png, render_miq_news_png, render_miq_novel_png, render_miq_pixel_png, render_miq_rpg_png, render_miq_tate_png, render_miq_xpost_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:19:0",
+   "src": "core/general/miq/miq_line.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `miq_styles` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq_cards` has unresolved symbol(s): render_miq_card_png, render_miq_dark_png, render_miq_glass_png, render_miq_neon_png, render_miq_note_png, render_miq_pastel_png, render_miq_pop_png, render_miq_ticket_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `miq_cards` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:65:0",
+   "src": "core/general/miq/miq_line.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _miq_ago_images: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:88:0",
+   "src": "core/general/miq/miq_line.py:88:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:130:0",
+   "src": "core/general/miq/miq_line.py:130:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `created_at` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:156:0",
+   "src": "core/general/miq/miq_line.py:156:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_field` has unannotated parameter(s): entry, key, default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:162:0",
+   "src": "core/general/miq/miq_line.py:162:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `created_at` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_time_str` has unannotated parameter(s): created_at"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:183:0",
+   "src": "core/general/miq/miq_line.py:183:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_avatar_image` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:206:4",
+   "src": "core/general/miq/miq_line.py:206:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:210:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_emoji_font_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:212:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:213:12",
+   "src": "core/general/miq/miq_line.py:213:12",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:215:19",
+   "src": "core/general/miq/miq_line.py:215:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `truetype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:216:18",
+   "src": "core/general/miq/miq_line.py:216:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `new` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:217:12",
+   "src": "core/general/miq/miq_line.py:217:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:217:12",
+   "src": "core/general/miq/miq_line.py:217:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:217:12",
+   "src": "core/general/miq/miq_line.py:217:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:218:15",
+   "src": "core/general/miq/miq_line.py:218:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `getbbox` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:225:0",
+   "src": "core/general/miq/miq_line.py:221:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:221:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:225:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_media_image` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:252:0",
+   "src": "core/general/miq/miq_line.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_entry_atoms` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:294:0",
+   "src": "core/general/miq/miq_line.py:294:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `atom` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_atom_width` has unannotated parameter(s): atom, draw, chain, emoji_path"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:305:0",
+   "src": "core/general/miq/miq_line.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `atoms` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_wrap_atoms` has unannotated parameter(s): atoms, draw, chain, emoji_path"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:325:0",
+   "src": "core/general/miq/miq_line.py:325:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_draw_atoms` has unannotated parameter(s): img, draw, line_atoms, chain, emoji_path, fill"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:352:0",
+   "src": "core/general/miq/miq_line.py:352:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `image` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_fit_media` has unannotated parameter(s): image"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:362:0",
+   "src": "core/general/miq/miq_line.py:362:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entries` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:561:0",
+   "src": "core/general/miq/miq_line.py:561:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entries` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:660:0",
+   "src": "core/general/miq/miq_line.py:660:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entries` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:842:0",
+   "src": "core/general/miq/miq_line.py:782:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `emoji_images` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:872:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:874:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:889:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:904:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:919:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:942:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:962:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:977:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1023:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1061:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1100:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1191:4",
+   "src": "core/general/miq/miq_line.py:842:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_line_split_segments` has unannotated parameter(s): emoji_images"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1202:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/miq/miq_line.py:874:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_render_line_file` has unannotated parameter(s): entries, prefs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1221:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/miq/miq_line.py:889:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_render_pair_file` has unannotated parameter(s): entries, prefs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:1240:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/miq/miq_line.py:904:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_render_versus_file` has unannotated parameter(s): entries, prefs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:54:31",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
+   "src": "core/general/miq/miq_line.py:919:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_line_segments_for` has unannotated parameter(s): msg, emoji_cache"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:54:21",
+   "src": "core/general/miq/miq_line.py:942:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_line_image_bytes_for` has unannotated parameter(s): msg"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:962:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_line_sticker_bytes_for` has unannotated parameter(s): msg"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:977:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_build_line_file` has unannotated parameter(s): chain_messages, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1023:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_build_pair_file` has unannotated parameter(s): chain_messages, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1061:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_build_versus_file` has unannotated parameter(s): chain_messages, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1100:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1191:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_line_channel_resolver` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1202:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_line_file_for` has unannotated parameter(s): target, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1221:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_pair_file_for` has unannotated parameter(s): target, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:1240:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_versus_file_for` has unannotated parameter(s): target, prefs"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:54:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:62:0",
+   "src": "core/general/miq/miq_line.py:54:31",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
+  },
+  {
+   "src": "core/general/miq/miq_line.py:62:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_MIQ_AGO_CACHE` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:782:0",
-   "node": "AsyncFunctionDef",
+   "src": "core/general/miq/miq_line.py:839:26",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_line.py:839:26",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "reason": "method `compile` has no rule"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

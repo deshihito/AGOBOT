@@ -6,71 +6,79 @@
 //! 採掘プール控除の flush-before-wallet）、E-5c（宝くじ購入の返金失敗時
 //! の critical ログ＋運営連絡文言）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:14:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:16:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:18:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:23:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_circulation.py:17:0)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:24:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:25:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:26:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:27:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:28:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:29:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:34:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: class _StubRng: field `_ints` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:43:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:59:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CirculationCog (tests/test_safety_circulation.py:29:0)
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:93:0)
+// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_circulation.py:34:0)
 
-// UNIMPLEMENTED: function _make_cog: parameter `tmp` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:101:0)
+// UNIMPLEMENTED: class _StubRng: field `_ints` has no usable type annotation (from the __init__ parameter) (tests/test_safety_circulation.py:43:0)
 
-// UNIMPLEMENTED: class StealReserveStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:125:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_safety_circulation.py:59:0)
 
-// UNIMPLEMENTED: class StealConcurrentCogTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:168:0)
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_safety_circulation.py:93:0)
 
-// UNIMPLEMENTED: class MiningRollbackDiffTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:206:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_circulation.py:101:0)
 
-// UNIMPLEMENTED: class PrisonMinerTimingTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:243:0)
+// UNIMPLEMENTED: class StealReserveStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:125:0)
 
-// UNIMPLEMENTED: class MiningIntervalDebtTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:291:0)
+// UNIMPLEMENTED: class StealConcurrentCogTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:168:0)
 
-// UNIMPLEMENTED: class FlushBeforeWalletTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:357:0)
+// UNIMPLEMENTED: class MiningRollbackDiffTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:206:0)
 
-// UNIMPLEMENTED: class LotteryBuyRefundTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:410:0)
+// UNIMPLEMENTED: class PrisonMinerTimingTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:243:0)
 
-// UNIMPLEMENTED: class BatonConsumptionOrderTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_circulation.py:443:0)
+// UNIMPLEMENTED: class MiningIntervalDebtTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:291:0)
 
-fn main() {
+// UNIMPLEMENTED: class FlushBeforeWalletTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:357:0)
+
+// UNIMPLEMENTED: class LotteryBuyRefundTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:410:0)
+
+// UNIMPLEMENTED: class BatonConsumptionOrderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_circulation.py:443:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
     let mut T0 = datetime(2026, 1, 1, 9, 0);
-    unittest::main();
+    unittest.main();
 }

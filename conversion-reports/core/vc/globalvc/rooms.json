@@ -1,528 +1,408 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py",
+ "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 302,
- "converted": 219,
- "coverage_percent": 72.5,
- "full": 194,
- "partial": 25,
- "unsupported_count": 83,
+ "total": 337,
+ "full": 271,
+ "partial": 19,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:1:0",
+   "src": "core/vc/globalvc/rooms.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:2:0",
+   "src": "core/vc/globalvc/rooms.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `array` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:3:0",
+   "src": "core/vc/globalvc/rooms.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:4:0",
+   "src": "core/vc/globalvc/rooms.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:5:0",
+   "src": "core/vc/globalvc/rooms.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:6:0",
+   "src": "core/vc/globalvc/rooms.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:9:0",
+   "src": "core/vc/globalvc/rooms.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:10:0",
+   "src": "core/vc/globalvc/rooms.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:11:0",
+   "src": "core/vc/globalvc/rooms.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:12:0",
+   "src": "core/vc/globalvc/rooms.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:13:0",
+   "src": "core/vc/globalvc/rooms.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.themes` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:37:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:38:4",
+   "src": "core/vc/globalvc/rooms.py:45:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:39:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:40:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:41:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:42:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:43:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:44:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:45:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:46:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:47:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:48:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:49:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:50:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:59:0",
+   "src": "core/vc/globalvc/rooms.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _room_to_dict: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:77:0",
+   "src": "core/vc/globalvc/rooms.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `data` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_room_from_dict` has unannotated parameter(s): data"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:138:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:144:8",
+   "src": "core/vc/globalvc/rooms.py:144:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `info` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:148:0",
+   "src": "core/vc/globalvc/rooms.py:148:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `rotate_room_themes` has unannotated parameter(s): now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:170:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:171:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:172:39",
+   "src": "core/vc/globalvc/rooms.py:172:39",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:172:8",
+   "src": "core/vc/globalvc/rooms.py:172:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_section` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:173:8",
+   "src": "core/vc/globalvc/rooms.py:173:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:180:4",
+   "src": "core/vc/globalvc/rooms.py:175:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:175:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:180:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (saved) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:181:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:181:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `section` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:185:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:191:0",
+   "src": "core/vc/globalvc/rooms.py:191:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `voice_channel_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_persist_join` has unannotated parameter(s): voice_channel_id, text_channel_id, user"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:207:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:208:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:209:8",
+   "src": "core/vc/globalvc/rooms.py:209:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:210:8",
+   "src": "core/vc/globalvc/rooms.py:210:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:215:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:237:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `vc` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:254:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:255:42",
+   "src": "core/vc/globalvc/rooms.py:212:8",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:257:23",
+   "src": "core/vc/globalvc/rooms.py:212:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:215:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _room_members: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:237:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_remove_vc_from_rooms` has unannotated parameter(s): vc"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:257:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:257:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:258:12",
+   "src": "core/vc/globalvc/rooms.py:258:12",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:259:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_connected` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:265:20",
+   "src": "core/vc/globalvc/rooms.py:265:20",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:269:16",
+   "src": "core/vc/globalvc/rooms.py:269:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `info` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:271:16",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:272:20",
+   "src": "core/vc/globalvc/rooms.py:272:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stop_listening` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:290:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `rooms` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "core/vc/globalvc/rooms.py:274:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:38",
+   "src": "core/vc/globalvc/rooms.py:274:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:277:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_disconnect_and_cleanup` has unannotated parameter(s): vc"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:290:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_watchdog_interval_seconds` has unannotated parameter(s): rooms"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:308:38",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:38",
+   "src": "core/vc/globalvc/rooms.py:308:38",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:75",
+   "src": "core/vc/globalvc/rooms.py:308:75",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `upper` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:87",
+   "src": "core/vc/globalvc/rooms.py:308:87",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `upper` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:38",
+   "src": "core/vc/globalvc/rooms.py:308:38",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:308:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:310:16",
+   "src": "core/vc/globalvc/rooms.py:310:16",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:310:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:313:0",
+   "src": "core/vc/globalvc/rooms.py:313:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_can_delete_room` has unannotated parameter(s): user, guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:23:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:24:4",
+   "src": "core/vc/globalvc/rooms.py:24:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:32:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:56:0",
+   "src": "core/vc/globalvc/rooms.py:56:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:277:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `GLOBAL_ROOMS` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:53:0",
+   "src": "core/vc/globalvc/rooms.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:53:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:106:0",
+   "src": "core/vc/globalvc/rooms.py:53:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:106:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `OFFICIAL_ROOMS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:106:55",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:134:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:135:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:185:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:256:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:257:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:307:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

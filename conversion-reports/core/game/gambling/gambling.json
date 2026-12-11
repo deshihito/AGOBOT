@@ -1,437 +1,131 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py",
+ "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 633,
- "converted": 563,
- "coverage_percent": 88.9,
- "full": 514,
- "partial": 49,
- "unsupported_count": 70,
+ "total": 202,
+ "full": 180,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:40:0",
+   "src": "core/game/gambling/gambling.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:42:0",
+   "src": "core/game/gambling/gambling.py:54:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): ItemError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/game/gambling/gambling.py:152:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:46:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "src": "core/game/gambling/gambling.py:170:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_user: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:47:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "src": "core/game/gambling/gambling.py:180:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_user` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:48:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "src": "core/game/gambling/gambling.py:194:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_session` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:50:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "src": "core/game/gambling/gambling.py:229:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_duel` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:52:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.store_flush` has no rule"
+   "src": "core/game/gambling/gambling.py:257:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:53:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "src": "core/game/gambling/gambling.py:261:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:54:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:149:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:150:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:152:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:153:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:182:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:185:16",
+   "src": "core/game/gambling/gambling.py:291:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:186:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:188:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:195:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:197:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:199:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:200:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:201:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:201:60",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:205:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:206:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:207:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:208:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:209:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:210:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:215:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:216:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:217:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:218:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:219:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:220:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:221:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:222:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:224:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:224:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:230:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:232:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:233:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:234:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:236:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:237:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:239:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:240:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:241:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:241:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:242:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:243:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:244:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:245:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:253:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:263:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:265:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:266:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:267:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:269:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:270:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:271:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:275:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:276:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:277:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:291:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:294:0",
+   "src": "core/game/gambling/gambling.py:294:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:56:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:284:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `data_path` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:287:14",
+   "src": "core/game/gambling/gambling.py:287:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stray_path` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/gambling/gambling.py:43:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:44:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:45:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:46:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:47:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:48:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/gambling.py:49:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -9,40 +9,37 @@
 //! （GamePanelView + MediaGallery）にした。方向ボタンは操作系なので従来
 //! どおりボタンで維持し、ロジック・記録は不変。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:13:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:14:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/game2048/cog.py:16:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:17:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/game2048/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:20:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached (core/game/game2048/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.game2048.game2048 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:21:0)
+// UNIMPLEMENTED: project import `core.game.game2048.game2048` has unresolved symbol(s): Game2048 (core/game/game2048/cog.py:21:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:22:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/game2048/cog.py:22:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/game2048/cog.py:23:0)
 
-const GAME_ID: &str = "game2048";
+pub const GAME_ID: &str = "game2048";
 
-fn board_png(game: Game2048) -> Vec<u8> {
-    let mut key = (
-        "2048",
-        tuple(game.board.iter().map(|row| tuple(*row)).collect()),
-    );
+pub fn board_png(game: Game2048) -> Vec<u8> {
+    let mut key = ("2048", tuple(game.board.into_iter().map(|row| tuple(row))));
     render_cached(key, || render_2048(game.board))
 }
 
-// UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:33:0)
+// UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/game2048/cog.py:33:0)
 
-// UNIMPLEMENTED: class Board2048View: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:37:0)
+// UNIMPLEMENTED: class Board2048View: inheritance from GamePanelView is not supported in v1 (core/game/game2048/cog.py:37:0)
 
-// UNIMPLEMENTED: class Game2048Cog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:112:0)
+// UNIMPLEMENTED: class Game2048Cog: inheritance from commands.Cog is not supported in v1 (core/game/game2048/cog.py:112:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/game2048/cog.py:123:0)
-}
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/game2048/cog.py:123:0)
+
+fn main() {}

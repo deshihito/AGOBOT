@@ -1,0 +1,262 @@
+//! Configuration for AGO CODE HARNESS.
+//!
+//! One JSON file (default: ./ago-harness.config.json, overridable with
+//! AGO_HARNESS_CONFIG or --config) shared by the CLI and the Web UI.
+//! Agents and subagents are configured as profiles: model, limits, allowed
+//! tools and an extra system prompt.
+
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
+// from __future__ import annotations (compile-time only)
+
+// import json (mapped)
+
+// import os (mapped)
+
+// import dataclasses (mapped)
+
+// import pathlib (mapped)
+
+pub const ALL_TOOLS: &[&str] = &[
+    "list_files",
+    "read_file",
+    "write_file",
+    "edit_file",
+    "search_code",
+    "run_command",
+    "web_search",
+    "web_fetch",
+    "push_changes",
+    "create_pull_request",
+];
+
+pub const READONLY_TOOLS: &[&str] = &[
+    "list_files",
+    "read_file",
+    "search_code",
+    "web_search",
+    "web_fetch",
+];
+
+pub const REVIEW_PROTOCOL: &str = "Structured review protocol:\n- The harness already measured the project map (file tree, sizes, entry points, test commands) — it is in the system prompt. Trust it. Do NOT spend steps re-listing the project; orientation is at most 1/3 of your step budget.\n- Then pick the highest-risk code — entry points, the largest files, state and data handling, anything touching money, auth or external input — and READ it properly, in ranges. Skimming everything shallowly is a failed review.\n- Your final message is findings only, in this shape:\n  1. Findings, most severe first. Each one: [critical|major|minor] path:line — what is wrong, the evidence you actually read, and the impact.\n  2. \"Checked, no issues found\": the areas you genuinely read and cleared.\n  3. \"Not checked\": everything you did not reach. Say so plainly.\n- Never narrate process (\"I looked at X\") without a finding attached. Never report step counts or your own tool usage. Never state facts about a file you did not actually read.\n- If you run out of steps, the same format applies to what you have: partial findings beat a tour of the project.";
+
+pub const _OLD_REVIEWER_EXTRA: &str =
+    "Review only. Do not edit files. Point out defects with file and line references.";
+
+pub struct AgentProfile {
+    pub name: String,
+    pub role: String,
+    pub model: String,
+    pub enabled: bool,
+    pub max_steps: i64,
+    pub system_prompt_extra: String,
+}
+impl AgentProfile {
+    pub fn new(
+        name: String,
+        role: String,
+        model: String,
+        enabled: bool,
+        max_steps: i64,
+        system_prompt_extra: String,
+    ) -> Self {
+        Self {
+            name,
+            role,
+            model,
+            enabled,
+            max_steps,
+            system_prompt_extra,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:43:4)
+    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:47:4)
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, d (code-harness/harness/config.py:47:4)
+}
+
+pub struct GlobalSettings {
+    pub parallelism: i64,
+    pub web_search_enabled: bool,
+    pub same_error_limit: i64,
+    pub bad_tool_call_limit: i64,
+    pub command_timeout: i64,
+}
+impl GlobalSettings {
+    pub fn new(
+        parallelism: i64,
+        web_search_enabled: bool,
+        same_error_limit: i64,
+        bad_tool_call_limit: i64,
+        command_timeout: i64,
+    ) -> Self {
+        Self {
+            parallelism,
+            web_search_enabled,
+            same_error_limit,
+            bad_tool_call_limit,
+            command_timeout,
+        }
+    }
+}
+
+pub struct HarnessConfig {}
+impl HarnessConfig {
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:63:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:65:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:66:4)
+    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:69:4)
+    // UNIMPLEMENTED: function `defaults` has unannotated parameter(s): cls (code-harness/harness/config.py:69:4)
+    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (code-harness/harness/config.py:88:4)
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, d (code-harness/harness/config.py:88:4)
+    // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (code-harness/harness/config.py:111:4)
+    pub fn profile(&self, name: String) -> Option<AgentProfile> {
+        if name == self.main.name {
+            return Some(self.main);
+        }
+        for s in self.subagents {
+            if s.name == name {
+                return Some(s);
+            }
+        }
+        None
+    }
+}
+
+pub fn config_path(explicit: Option<String>) -> Path {
+    if explicit.is_some() {
+        return std::path::PathBuf::from(explicit);
+    }
+    let mut env = os.environ.get("AGO_HARNESS_CONFIG");
+    if env {
+        return std::path::PathBuf::from(env);
+    }
+    __truediv((Path.cwd() as f64), ("ago-harness.config.json" as f64))
+}
+
+pub fn load_config(explicit: Option<String>) -> (HarnessConfig, Path) {
+    let mut path = config_path(explicit);
+    if path.exists() {
+        // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/config.py:137:8)
+    }
+    (HarnessConfig.defaults(), path)
+}
+
+pub fn save_config(cfg: HarnessConfig, explicit: Option<String>) -> Path {
+    let mut path = config_path(explicit);
+    path.write_text(serde_json::to_string(&cfg.to_dict()).unwrap());
+    path
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut REVIEWER_EXTRA =
+            format!("{}{}", "Review only. Do not edit files.\n", REVIEW_PROTOCOL);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
+}

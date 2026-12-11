@@ -1,496 +1,584 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py",
+ "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 364,
- "converted": 284,
- "coverage_percent": 78.0,
- "full": 231,
- "partial": 53,
- "unsupported_count": 80,
+ "total": 477,
+ "full": 382,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:3:0",
+   "src": "core/support/quest.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:5:0",
+   "src": "core/support/quest.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): _support_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:6:0",
+   "src": "core/support/quest.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `sns` has unresolved symbol(s): SnsError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `sns` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:46:0",
+   "src": "core/support/quest.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function quest_language_countries: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:56:4",
-   "node": "AnnAssign",
+   "src": "core/support/quest.py:56:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:57:4",
-   "node": "AnnAssign",
+   "src": "core/support/quest.py:57:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:58:4",
-   "node": "AnnAssign",
+   "src": "core/support/quest.py:58:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:60:4",
+   "src": "core/support/quest.py:60:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `countries` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `available_in` has unannotated parameter(s): countries"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:70:0",
+   "src": "core/support/quest.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_quest_country` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:79:4",
+   "src": "core/support/quest.py:79:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:80:47",
-   "node": "Constant",
-   "rule": null,
-   "reason": "literal of type bytes is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:80:29",
+   "src": "core/support/quest.py:83:11",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `removeprefix` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:85:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "core/support/quest.py:91:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:92:43",
+   "src": "core/support/quest.py:92:43",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:101:44",
+   "src": "core/support/quest.py:94:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:98:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:98:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:101:44",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:101:35",
+   "src": "core/support/quest.py:101:35",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:111:18",
+   "src": "core/support/quest.py:111:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:111:42",
+   "src": "core/support/quest.py:111:42",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:114:0",
+   "src": "core/support/quest.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_quest_http_url` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:120:0",
+   "src": "core/support/quest.py:120:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:126:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:127:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:128:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:129:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:130:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:131:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:132:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:133:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:136:4",
+   "src": "core/support/quest.py:136:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@property` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:137:20",
+   "src": "core/support/quest.py:137:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `search` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:137:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:140:0",
+   "src": "core/support/quest.py:140:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_quest_from_discord` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:184:29",
+   "src": "core/support/quest.py:184:29",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:184:11",
+   "src": "core/support/quest.py:184:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `removeprefix` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:185:7",
+   "src": "core/support/quest.py:185:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:185:21",
+   "src": "core/support/quest.py:185:21",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:185:29",
+   "src": "core/support/quest.py:185:29",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:185:35",
+   "src": "core/support/quest.py:185:35",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:186:8",
+   "src": "core/support/quest.py:186:8",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:198:12",
+   "src": "core/support/quest.py:198:12",
    "node": "For",
+   "rule": "py-for-else",
+   "reason": "`for ... else` is unsupported"
+  },
+  {
+   "src": "core/support/quest.py:213:27",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "for...else is not supported"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:206:12",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "core/support/quest.py:215:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:222:47",
+   "src": "core/support/quest.py:221:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:222:47",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:225:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:237:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:238:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:238:42",
+   "src": "core/support/quest.py:226:43",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:239:12",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "core/support/quest.py:227:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:242:4",
+   "src": "core/support/quest.py:227:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:227:69",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:227:106",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:228:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:229:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:229:64",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:230:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:230:74",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:231:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:231:60",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:232:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:233:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:237:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `next` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/quest.py:238:42",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:242:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:243:23",
-   "node": "Call",
+   "src": "core/support/quest.py:248:20",
+   "node": "Slice",
    "rule": null,
-   "reason": "unknown function `parse_rss_feed` (no rule; not defined in this module)"
+   "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:247:8",
-   "node": "Call",
+   "src": "core/support/quest.py:249:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "method `splitlines` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:256:0",
+   "src": "core/support/quest.py:249:52",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/quest.py:256:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `session` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:371:0",
+   "src": "core/support/quest.py:371:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `get_quest_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:392:0",
+   "src": "core/support/quest.py:392:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:428:0",
+   "src": "core/support/quest.py:428:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:448:0",
+   "src": "core/support/quest.py:448:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:477:0",
+   "src": "core/support/quest.py:477:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:504:0",
+   "src": "core/support/quest.py:504:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:522:0",
+   "src": "core/support/quest.py:522:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:531:0",
+   "src": "core/support/quest.py:531:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:570:0",
+   "src": "core/support/quest.py:570:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:659:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:661:4",
+   "src": "core/support/quest.py:661:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function quest_lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:669:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:704:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:716:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:739:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:771:4",
+   "src": "core/support/quest.py:669:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `quest_guild_language` has unannotated parameter(s): guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:785:4",
+   "src": "core/support/quest.py:704:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `quest_language_label` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "core/support/quest.py:716:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_quest_notify_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/quest.py:739:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_quest_manual` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/quest.py:771:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_quest_channel` has unannotated parameter(s): guild, settings"
+  },
+  {
+   "src": "core/support/quest.py:785:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:785:4",
+   "src": "core/support/quest.py:785:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _quest_mentions: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:793:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/quest.py:793:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `quest_send_manual` has unannotated parameter(s): guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:814:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/quest.py:814:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=QUEST_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:851:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/quest.py:818:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:856:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:860:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:19:11",
+   "src": "core/support/quest.py:835:14",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:27:0",
+   "src": "core/support/quest.py:837:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `QuestError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/quest.py:844:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/quest.py:851:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@quest_poll.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/support/quest.py:852:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait_until_ready` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:856:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@quest_poll.error` is unsupported by default"
+  },
+  {
+   "src": "core/support/quest.py:857:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/quest.py:857:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:860:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_quest_poll_guild` has unannotated parameter(s): guild, store, settings"
+  },
+  {
+   "src": "core/support/quest.py:19:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:27:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `QUEST_LANGUAGE_COUNTRIES` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/quest.py:41:17",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "src": "core/support/quest.py:41:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/quest.py:87:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/quest.py:88:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:209:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/quest.py:246:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/quest.py:843:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

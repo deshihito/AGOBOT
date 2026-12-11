@@ -1,215 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py",
+ "source": "core/general/garden/render.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 454,
- "converted": 421,
- "coverage_percent": 92.7,
- "full": 405,
- "partial": 16,
- "unsupported_count": 33,
+ "total": 215,
+ "full": 198,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.garden` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:47:0",
+   "src": "core/general/garden/render.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:56:0",
+   "src": "core/general/garden/render.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_centered` has unannotated parameter(s): draw, font, fill"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:61:0",
+   "src": "core/general/garden/render.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:83:0",
+   "src": "core/general/garden/render.py:83:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_seed` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:89:0",
+   "src": "core/general/garden/render.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_sprout` has unannotated parameter(s): draw, rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:97:0",
+   "src": "core/general/garden/render.py:97:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:115:0",
+   "src": "core/general/garden/render.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:151:26",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.sin` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:162:25",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.sin` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:167:0",
+   "src": "core/general/garden/render.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw, rng, plant"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:208:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant_status` has no rule"
+   "src": "core/general/garden/render.py:205:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_pot_label` has unannotated parameter(s): plant"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:219:4",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:221:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:222:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:223:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:223:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:231:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:233:18",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:234:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `plant_status` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:240:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:242:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:248:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:249:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:249:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:250:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:21:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `repo_root` has no rule"
+   "src": "core/general/garden/render.py:217:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `render_garden_png` has unannotated parameter(s): pots"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/garden/render.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/render.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/render.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/render.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

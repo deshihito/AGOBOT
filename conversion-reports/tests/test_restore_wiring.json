@@ -1,106 +1,122 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py",
+ "source": "tests/test_restore_wiring.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 52,
- "converted": 37,
- "coverage_percent": 71.2,
- "full": 27,
- "partial": 10,
- "unsupported_count": 15,
+ "total": 55,
+ "full": 35,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:20:0",
+   "src": "tests/test_restore_wiring.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ast` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ast` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:21:0",
+   "src": "tests/test_restore_wiring.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:22:0",
+   "src": "tests/test_restore_wiring.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `inspect` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `inspect` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:25:0",
+   "src": "tests/test_restore_wiring.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:41:0",
+   "src": "tests/test_restore_wiring.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:47:0",
+   "src": "tests/test_restore_wiring.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_main_tree` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:51:0",
+   "src": "tests/test_restore_wiring.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `dispatch_cog_names` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:64:0",
+   "src": "tests/test_restore_wiring.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `logged_game_cog_ids` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:77:0",
+   "src": "tests/test_restore_wiring.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `restore_capable_game_cogs` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:92:0",
+   "src": "tests/test_restore_wiring.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:30:4",
+   "src": "tests/test_restore_wiring.py:30:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:39:4",
+   "src": "tests/test_restore_wiring.py:39:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:144:4",
+   "src": "tests/test_restore_wiring.py:144:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_restore_wiring.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:33:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_restore_wiring.py:33:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

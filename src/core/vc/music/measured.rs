@@ -6,78 +6,254 @@
 //! None を返し、呼び出し側が従来の簡易モデルへフォールバックする
 //! （このモジュールは numpy 以外に依存しない）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:9:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __pypow_f64(__a: f64, __b: f64) -> f64 {
+    if __a == 0.0 && __b < 0.0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
+    }
+    __a.powf(__b)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:11:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:12:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:14:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:16:0)
+// import pathlib (mapped)
 
-const _SPEAKER_KEYS: (&str, &str, &str, &str) = ("studio", "theater", "pa", "small");
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): shared_asset_path (core/vc/music/measured.py:14:0)
 
-fn load_speakers() -> bool {
-    "{プリセット名: {\"fir\": FIR, \"directivity\": (3, 72)}} を返す。読めなければ None。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:28:4)
-    if _speaker_cache != () {
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/measured.py:16:0)
+
+pub const _SPEAKER_KEYS: (&str, &str, &str, &str) = ("studio", "theater", "pa", "small");
+
+pub fn load_speakers() -> bool {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/music/measured.py:28:4)
+    if _speaker_cache.is_some() {
         return _speaker_cache || ();
     }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:31:4)
-    let mut data = np.load(_ASSETS / "speakers.npz");
-    let mut result = unimplemented!();
-    let mut _speaker_cache = result;
-    logger.info("実測スピーカー特性を読み込みました");
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
     _speaker_cache || ()
 }
 
-fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
-    "ISO 9613-1 の式による空気吸収係数（dB/m）。20°C・湿度70%・1気圧。";
+pub fn _iso9613_alpha_db_per_m(freq_hz: f64) -> f64 {
     let mut T = 293.15;
     let mut T0 = 293.15;
     let mut pr = 1.0;
-    let mut psat = (10.0).pow(-6.8346 * (273.16 / T).pow(1.261 as u32) + 4.6151 as u32);
-    let mut h = 70.0 * psat / pr;
-    let mut fr_o = pr * 24.0 + 40400.0 * h * 0.02 + h / 0.391 + h;
-    let mut fr_n = pr * (T / T0).pow(-0.5 as u32) * 9.0
-        + 280.0 * h * math::exp(-4.17 * (T / T0).pow(-1.0 / 3.0 as u32) - 1.0);
+    let mut psat = __pypow_f64(
+        10.0,
+        -6.8346 * __pypow_f64(__truediv(273.16, T), 1.261) + 4.6151,
+    );
+    let mut h = __truediv(70.0 * psat, pr);
+    let mut fr_o = pr * (24.0 + __truediv(40400.0 * h * (0.02 + h), 0.391 + h));
+    let mut fr_n = pr
+        * __pypow_f64(__truediv(T, T0), -0.5)
+        * (9.0
+            + 280.0
+                * h
+                * (-4.17 * (__pypow_f64(__truediv(T, T0), __truediv(-1.0, 3.0)) - 1.0) as f64)
+                    .exp());
     let mut f = (freq_hz as f64);
-    let mut term = 1.84e-11 * 1.0 / pr * (T / T0).pow(0.5 as u32)
-        + (T / T0).pow(-2.5 as u32) * 0.01275 * math::exp(-2239.1 / T) / fr_o
-        + f * f / fr_o
-        + 0.1068 * math::exp(-3352.0 / T) / fr_n
-        + f * f / fr_n;
+    let mut term = 0.0000000000184 * __truediv(1.0, pr) * __pypow_f64(__truediv(T, T0), 0.5)
+        + __pypow_f64(__truediv(T, T0), -2.5)
+            * (__truediv(
+                0.01275 * (__truediv(-2239.1, T) as f64).exp(),
+                fr_o + __truediv(f * f, fr_o),
+            ) + __truediv(
+                0.1068 * (__truediv(-3352.0, T) as f64).exp(),
+                fr_n + __truediv(f * f, fr_n),
+            ));
     8.686 * f * f * term
 }
 
-const _BAND_CENTER_HZ: (f64, f64, f64) = (200.0, 1500.0, 9000.0);
+pub const _BAND_CENTER_HZ: (f64, f64, f64) = (200.0, 1500.0, 9000.0);
 
-fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
-    "距離に対する帯域別ゲイン（ISO 9613-1 の空気吸収）。";
-    let mut d = std::cmp::max(0.0, (distance_m as f64));
+pub fn air_absorption_gains(distance_m: f64) -> (f64, f64, f64) {
+    let mut d = (0.0).max((distance_m as f64));
     tuple(
         _BAND_ALPHA
-            .iter()
-            .map(|alpha| (10.0).pow(-*alpha * d / 20.0 as u32))
-            .collect(),
+            .into_iter()
+            .map(|alpha| __pypow_f64(10.0, (__truediv((-alpha * d as f64), 20.0) as f64))),
     )
 }
 
-fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
-    "任意の代表周波数に対する空気吸収ゲイン（帯域数が変わっても使える単体版）。";
+pub fn air_absorption_gain(distance_m: f64, freq_hz: f64) -> f64 {
     let mut alpha = _iso9613_alpha_db_per_m(freq_hz);
-    (10.0).pow(-alpha * std::cmp::max(0.0, (distance_m as f64)) / 20.0 as u32)
+    __pypow_f64(
+        10.0,
+        __truediv(-alpha * (0.0).max((distance_m as f64)), 20.0),
+    )
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_music");
-    let mut _ASSETS = shared_asset_path("spatial");
-    let mut _speaker_cache = ();
-    let mut _BAND_ALPHA = tuple(
-        _BAND_CENTER_HZ
-            .iter()
-            .map(|f| _iso9613_alpha_db_per_m(*f))
-            .collect(),
-    );
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
+        let mut _ASSETS = shared_asset_path("spatial");
+        let mut _speaker_cache = ();
+        let mut _BAND_ALPHA = tuple(
+            _BAND_CENTER_HZ
+                .into_iter()
+                .map(|f| _iso9613_alpha_db_per_m(f)),
+        );
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

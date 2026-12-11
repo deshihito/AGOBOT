@@ -1,196 +1,158 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py",
+ "source": "tests/test_voice_group.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 63,
- "converted": 33,
- "coverage_percent": 52.4,
- "full": 23,
- "partial": 10,
- "unsupported_count": 30,
+ "total": 66,
+ "full": 40,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:20:0",
+   "src": "tests/test_voice_group.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `inspect` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `inspect` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:23:0",
+   "src": "tests/test_voice_group.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:24:0",
+   "src": "tests/test_voice_group.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:26:0",
+   "src": "tests/test_voice_group.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:35:0",
+   "src": "tests/test_voice_group.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:36:0",
+   "src": "tests/test_voice_group.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:38:0",
+   "src": "tests/test_voice_group.py:50:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_music_group` has unresolved symbol(s): FakeCtx, FakeInteraction, choice"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:39:0",
+   "src": "tests/test_voice_group.py:51:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.karaoke` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:45:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:46:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.rec` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:47:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.transcription` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:48:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:49:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_all_commands` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:50:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_music_group` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:51:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:54:0",
+   "src": "tests/test_voice_group.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:120:0",
+   "src": "tests/test_voice_group.py:120:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:207:0",
+   "src": "tests/test_voice_group.py:207:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:238:0",
+   "src": "tests/test_voice_group.py:238:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:263:0",
+   "src": "tests/test_voice_group.py:263:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:312:0",
+   "src": "tests/test_voice_group.py:312:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:348:0",
+   "src": "tests/test_voice_group.py:348:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:30:4",
+   "src": "tests/test_voice_group.py:30:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:33:4",
+   "src": "tests/test_voice_group.py:33:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_group.py:376:4",
+   "src": "tests/test_voice_group.py:376:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_voice_group.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:32:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_voice_group.py:32:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

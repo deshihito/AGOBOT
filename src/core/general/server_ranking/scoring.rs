@@ -14,71 +14,172 @@
 //! - 活動人数: その日に発言または VC 参加した distinct ユーザー 1人 = 5pt
 //!   （上限 300人/日。「人数が集まる活動」に重みを置くための係数）
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:18:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:20:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:21:0)
-
-const PERIODS: (&str, &str, &str) = ("today", "week", "month");
-
-const PERIOD_DAYS: &[(&str, i64)] = &[("today", 1), ("week", 7), ("month", 30)];
-
-const PERIOD_LABELS: &[(&str, &str)] = &[("today", "今日"), ("week", "7日"), ("month", "30日")];
-
-const MESSAGE_WEIGHT: i64 = 1;
-
-const VC_MINUTE_WEIGHT: i64 = 1;
-
-const ACTIVE_WEIGHT: i64 = 5;
-
-const MESSAGE_CAP_PER_DAY: i64 = 10000;
-
-const VC_MINUTES_CAP_PER_DAY: i64 = 6000;
-
-const ACTIVE_CAP_PER_DAY: i64 = 300;
-
-const PAGE_SIZE: i64 = 10;
-
-fn _as_int(value: Any) -> i64 {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:42:4)
-    return (value as i64);
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
 }
 
-// UNIMPLEMENTED: function _day_activity: parameter `day` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:48:0)
+// from __future__ import annotations (compile-time only)
 
-fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
-    "1日分の pt（材料ごとにキャップを掛けてから重み付けする）。";
-    let mut vc_minutes = vc_seconds / 60;
+// import datetime (mapped)
+
+// UNIMPLEMENTED: import `typing` has runtime use (Mapping) and is not erased (core/general/server_ranking/scoring.py:21:0)
+
+pub const PERIODS: (&str, &str, &str) = ("today", "week", "month");
+
+pub const PERIOD_DAYS: &[(&str, i64)] = &[("today", 1), ("week", 7), ("month", 30)];
+
+pub const PERIOD_LABELS: &[(&str, &str)] = &[("today", "今日"), ("week", "7日"), ("month", "30日")];
+
+pub const MESSAGE_WEIGHT: i64 = 1;
+
+pub const VC_MINUTE_WEIGHT: i64 = 1;
+
+pub const ACTIVE_WEIGHT: i64 = 5;
+
+pub const MESSAGE_CAP_PER_DAY: i64 = 10000;
+
+pub const VC_MINUTES_CAP_PER_DAY: i64 = 6000;
+
+pub const ACTIVE_CAP_PER_DAY: i64 = 300;
+
+pub const PAGE_SIZE: i64 = 10;
+
+// UNIMPLEMENTED: function `_as_int` has unannotated parameter(s): value (core/general/server_ranking/scoring.py:41:0)
+
+// UNIMPLEMENTED: function `_day_activity` has unannotated parameter(s): day (core/general/server_ranking/scoring.py:48:0)
+
+pub fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
+    let mut vc_minutes = __floordiv(vc_seconds, 60);
     std::cmp::min(messages, MESSAGE_CAP_PER_DAY) * MESSAGE_WEIGHT
         + std::cmp::min(vc_minutes, VC_MINUTES_CAP_PER_DAY) * VC_MINUTE_WEIGHT
         + std::cmp::min(active_count, ACTIVE_CAP_PER_DAY) * ACTIVE_WEIGHT
 }
 
-// UNIMPLEMENTED: function aggregate_guild: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:73:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/server_ranking/scoring.py:73:0)
 
-// UNIMPLEMENTED: function build_rows: parameter `snapshots` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:112:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/server_ranking/scoring.py:112:0)
 
-// UNIMPLEMENTED: function paginate: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:145:0)
+// UNIMPLEMENTED: function `paginate` has unannotated parameter(s): rows (core/general/server_ranking/scoring.py:145:0)
 
-// UNIMPLEMENTED: function find_row: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:153:0)
+// UNIMPLEMENTED: function `find_row` has unannotated parameter(s): rows, guild_id (core/general/server_ranking/scoring.py:153:0)
 
-// UNIMPLEMENTED: function rival_info: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:165:0)
+// UNIMPLEMENTED: function `rival_info` has unannotated parameter(s): rows, guild_id (core/general/server_ranking/scoring.py:165:0)
 
-fn format_vc(seconds: i64) -> String {
-    "VC 延べ時間の表示（例: 8時間47分 / 45分 / 0分）。";
-    let mut total_minutes = std::cmp::max(0, _as_int(seconds)) / 60;
-    (hours, minutes) = divmod(total_minutes, 60);
+pub fn format_vc(seconds: i64) -> String {
+    let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
+    let (mut hours, mut minutes) = divmod(total_minutes, 60);
     if hours {
         return format!("{}時間{}分", hours, minutes);
     }
     format!("{}分", minutes)
 }
 
-fn format_vc_compact(seconds: i64) -> String {
-    "盤面の内訳行用の短い VC 表示（例: 89h / 45m / 0m）。\n\n    盤面の行幅では「178時間30分」まで書くと内訳が切れてしまうため、\n    盤面サブ表記だけ h/m 単位に畳む（embed や Web は format_vc の\n    日本語表記を使う）。\n    ";
-    let mut total_minutes = std::cmp::max(0, _as_int(seconds)) / 60;
-    (hours, minutes) = divmod(total_minutes, 60);
+pub fn format_vc_compact(seconds: i64) -> String {
+    let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
+    let (mut hours, mut minutes) = divmod(total_minutes, 60);
     if hours {
         return format!("{}h", hours);
     }

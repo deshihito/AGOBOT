@@ -1,76 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py",
+ "source": "tests/test_ai_auto_selection.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 20,
- "converted": 10,
- "coverage_percent": 50.0,
- "full": 6,
+ "total": 22,
+ "full": 10,
  "partial": 4,
- "unsupported_count": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:2:0",
+   "src": "tests/test_ai_auto_selection.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib.util` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:4:0",
+   "src": "tests/test_ai_auto_selection.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib.util` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:6:0",
+   "src": "tests/test_ai_auto_selection.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:7:0",
+   "src": "tests/test_ai_auto_selection.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:14:0",
+   "src": "tests/test_ai_auto_selection.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `load_cog` has unannotated parameter(s): name"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:26:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:29:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:33:0",
+   "src": "tests/test_ai_auto_selection.py:29:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_auto_selection.py:38:0",
+   "src": "tests/test_ai_auto_selection.py:33:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_ctx` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_ai_auto_selection.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_auto_selection.py:26:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `Typing`"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

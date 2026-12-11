@@ -1,130 +1,180 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:2:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/state.py:1:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:3:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/vc/music/state.py:2:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:4:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/state.py:3:0)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:5:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/state.py:4:0)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:6:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:7:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:8:0)
+// import types (types) (erased)
 
-// UNIMPLEMENTED: import string (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:9:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:10:0)
+// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/state.py:9:0)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:12:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:14:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:15:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import yt_dlp (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import struct (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:17:0)
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/state.py:14:0)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:18:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:19:0)
+// UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/state.py:16:0)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:20:0)
+// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/state.py:17:0)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:21:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:22:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/state.py:19:0)
 
-// UNIMPLEMENTED: import scipy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:23:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:24:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:26:0)
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/state.py:22:0)
 
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:27:0)
+// UNIMPLEMENTED: import `scipy` has no Rust mapping (core/vc/music/state.py:23:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:28:0)
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/state.py:24:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:29:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:30:0)
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/state.py:26:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:31:0)
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/state.py:27:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:32:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.music.music_activity (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager (core/vc/music/state.py:29:0)
 
-// UNIMPLEMENTED: import core.vc.music.common (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:35:0)
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/state.py:30:0)
 
-struct StateMixin {}
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/music/state.py:31:0)
 
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::SUCCESS;
+
+// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/state.py:33:0)
+
+// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/state.py:35:0)
+
+pub struct StateMixin {}
 impl StateMixin {
-    fn cog_unload(&self) {
+    pub fn cog_unload(&self) {
         self._snapshot_loop.cancel();
         for state in self.states.values() {
-            for task_name in ("playlist_load_task", "progress_task") {
+            for task_name in ("playlist_load_task", "progress_task").into_iter() {
                 let mut task = state.get(task_name);
-                if task && !task.done() {
+                if task && !(task.done()) {
                     task.cancel();
                 }
             }
         }
     }
-
-    // UNIMPLEMENTED: function get_state: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:50:4)
-
-    // UNIMPLEMENTED: function activity_snapshot: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:102:4)
-
-    fn _reset_playback(&self, guild_id: i64) {
-        "キューと再生中の曲を空にし、裏で動いているタスクを止める（退出時の後片付け）。";
+    // UNIMPLEMENTED: return type of `get_state` cannot be determined uniquely from its return statements (core/vc/music/state.py:50:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/state.py:102:4)
+    pub fn _reset_playback(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
-        for task_name in ("playlist_load_task", "progress_task") {
+        for task_name in ("playlist_load_task", "progress_task").into_iter() {
             let mut task = state.get(task_name);
-            if task && !task.done() {
+            if task && !(task.done()) {
                 task.cancel();
             }
         }
-        while !state["queue"].empty() {
+        while !(state["queue"].empty()) {
             state["queue"].get_nowait();
         }
-        state["queue_requesters"] = vec![];
-        state["current_queue_entry"] = ();
-        state["current_entry_meta"] = ();
-        state["current_requester_id"] = ();
-        state["current_auto"] = ();
-        state["current_history_key"] = ();
-        state["history_counted_entry"] = ();
-        state["current_track"] = ();
-        state["current_thumbnail_url"] = ();
-        state["current_yt_page_url"] = ();
-        state["elapsed_offset"] = 0;
-        state["is_paused"] = false;
-        state["is_processing_queue"] = false;
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:118:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:119:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:120:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:121:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:122:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:123:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:124:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:125:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:126:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:127:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:128:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:129:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:130:8)
         self._clear_music_snapshot(guild_id);
     }
-
-    // UNIMPLEMENTED: function _music_cleanup: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:134:4)
-
-    // UNIMPLEMENTED: function _busy_message: parameter `guild` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:140:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:148:4)
-
-    fn _start_progress_task(&self, guild_id: i64) {
+    // UNIMPLEMENTED: return type of `_music_cleanup` cannot be determined uniquely from its return statements (core/vc/music/state.py:134:4)
+    // UNIMPLEMENTED: function `_busy_message` has unannotated parameter(s): guild (core/vc/music/state.py:140:4)
+    // UNIMPLEMENTED: function `_acquire_music` has unannotated parameter(s): guild, channel, user, text_channel (core/vc/music/state.py:148:4)
+    pub fn _start_progress_task(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         let mut task = state.get("progress_task");
-        if task && !task.done() {
+        if task && !(task.done()) {
             return;
         }
-        state["progress_task"] = asyncio::create_task(self._progress_loop(guild_id));
+        // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/state.py:161:8)
     }
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/state.py:164:4)
+    pub async fn _progress_loop(&self, guild_id: i64) {
+        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/state.py:165:8)
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_music");
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
 }

@@ -11,96 +11,117 @@
 //! 氏名はメンションではなくプレーンテキスト（core/general/user_names.py の
 //! 方針）。描画は純関数で、render_cached の LRU で再描画を抑える。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:15:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:17:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/support/person_analysis/render.py:17:0)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:18:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:19:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:21:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/support/person_analysis/render.py:21:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:23:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/support/person_analysis/render.py:23:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:24:0)
+pub use crate::core::leaderboard_image::BG;
+pub use crate::core::leaderboard_image::BOARD_W;
+pub use crate::core::leaderboard_image::CARD_BORDER;
+pub use crate::core::leaderboard_image::DEFAULT_ACCENT;
+pub use crate::core::leaderboard_image::INK;
+pub use crate::core::leaderboard_image::MUTE;
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, circle_avatar, fit_text, fmt_int (core/support/person_analysis/render.py:24:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:36:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/support/person_analysis/render.py:36:0)
 
-const SENT_COLOR: (i64, i64, i64) = (227, 119, 36);
+pub const SENT_COLOR: (i64, i64, i64) = (227, 119, 36);
 
-const RECEIVED_COLOR: (i64, i64, i64) = (41, 128, 185);
+pub const RECEIVED_COLOR: (i64, i64, i64) = (41, 128, 185);
 
-const MARGIN: i64 = 28;
+pub const MARGIN: i64 = 28;
 
-const HEADER_H: i64 = 132;
+pub const HEADER_H: i64 = 132;
 
-const TILE_H: i64 = 116;
+pub const TILE_H: i64 = 116;
 
-const TILE_GAP: i64 = 16;
+pub const TILE_GAP: i64 = 16;
 
-const SECTION_TITLE_H: i64 = 46;
+pub const SECTION_TITLE_H: i64 = 46;
 
-const HISTOGRAM_H: i64 = 168;
+pub const HISTOGRAM_H: i64 = 168;
 
-const PARTNER_ROW_H: i64 = 76;
+pub const PARTNER_ROW_H: i64 = 76;
 
-struct PartnerRow {}
-
+pub struct PartnerRow {
+    pub name: String,
+    pub user_id: Option<i64>,
+    pub sent: i64,
+    pub received: i64,
+}
 impl PartnerRow {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:53:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:54:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:55:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:56:4)
+    pub fn new(name: String, user_id: Option<i64>, sent: i64, received: i64) -> Self {
+        Self {
+            name,
+            user_id,
+            sent,
+            received,
+        }
+    }
 }
 
-struct PersonCard {}
-
+pub struct PersonCard {
+    pub name: String,
+    pub username: String,
+    pub user_id: Option<i64>,
+    pub cluster_label: Option<String>,
+    pub cluster_size: i64,
+    pub received: i64,
+    pub sent: i64,
+    pub pagerank: f64,
+    pub betweenness: Option<f64>,
+}
 impl PersonCard {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:61:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:63:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:64:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:65:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:66:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:67:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:68:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:69:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:70:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:71:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:72:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:73:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:74:4)
+    pub fn new(
+        name: String,
+        username: String,
+        user_id: Option<i64>,
+        cluster_label: Option<String>,
+        cluster_size: i64,
+        received: i64,
+        sent: i64,
+        pagerank: f64,
+        betweenness: Option<f64>,
+    ) -> Self {
+        Self {
+            name,
+            username,
+            user_id,
+            cluster_label,
+            cluster_size,
+            received,
+            sent,
+            pagerank,
+            betweenness,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:72:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:73:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:74:4)
 }
 
-// UNIMPLEMENTED: function _version_of: parameter `avatars` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:77:0)
+// UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:77:0)
 
-// UNIMPLEMENTED: function render_person_card_png: parameter `avatars` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:92:0)
+// UNIMPLEMENTED: function `render_person_card_png` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:92:0)
 
-// UNIMPLEMENTED: function _draw_card: parameter `avatars` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:100:0)
+// UNIMPLEMENTED: function `_draw_card` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:100:0)
 
-// UNIMPLEMENTED: function _draw_header: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:121:0)
+// UNIMPLEMENTED: function `_draw_header` has unannotated parameter(s): draw, img, avatars (core/support/person_analysis/render.py:121:0)
 
-// UNIMPLEMENTED: function _draw_tiles: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:148:0)
+// UNIMPLEMENTED: function `_draw_tiles` has unannotated parameter(s): draw (core/support/person_analysis/render.py:148:0)
 
-// UNIMPLEMENTED: function _draw_hours: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:169:0)
+// UNIMPLEMENTED: function `_draw_hours` has unannotated parameter(s): draw (core/support/person_analysis/render.py:169:0)
 
-// UNIMPLEMENTED: function _draw_partners: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:212:0)
+// UNIMPLEMENTED: function `_draw_partners` has unannotated parameter(s): draw, img, avatars (core/support/person_analysis/render.py:212:0)
 
-fn main() {
+pub fn main() {
     let mut ACCENT = DEFAULT_ACCENT;
 }

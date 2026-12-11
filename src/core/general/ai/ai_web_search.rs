@@ -4,17 +4,18 @@
 //! ai_deepai_code.chat_completion（tools 対応）経由に変わり、
 //! reasoning_effort は DeepAI Code では送らない。
 
-use std::collections::HashMap;
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_web_search.py:7:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_web_search.py:10:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_web_search.py:12:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_web_search.py:13:0)
+// project import `core.general.ai` resolved via crate::
 
-fn main() {
-    let mut WEB_SEARCH_TOOL: HashMap<String, Any> = HashMap::from([("type", "function"), ("function", HashMap::from([("name", "web_search"), ("description", "最新情報、時事情報、変化する仕様、外部ページの内容が必要な場合にWeb検索する。検索結果のURLを最終回答の根拠として示す。"), ("parameters", HashMap::from([("type", "object"), ("properties", HashMap::from([("query", HashMap::from([("type", "string"), ("description", "検索エンジンに渡す具体的な検索語")])), ("max_results", HashMap::from([("type", "integer"), ("minimum", 1), ("maximum", 5), ("default", 3)]))])), ("required", vec!["query"]), ("additionalProperties", false)]))]))]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_web_search.py:43:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_web_search.py:43:0)
+
+pub fn main() {
+    // UNIMPLEMENTED: annotated assignment `WEB_SEARCH_TOOL` has an unsupported type annotation (core/general/ai/ai_web_search.py:14:0)
 }

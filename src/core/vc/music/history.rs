@@ -12,58 +12,234 @@
 //!   候補（その場にいるユーザーの履歴、関連曲、全体集計）を注入すれば
 //!   ネットワークも Discord も無しに単体テストできる。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:15:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:17:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:19:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/vc/music/history.py:17:0)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:21:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:22:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:23:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:25:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:27:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:28:0)
+// import time (mapped)
 
-const MAX_RECENT_PER_USER: i64 = 200;
+// import pathlib (mapped)
 
-const MAX_TRACKS_PER_USER: i64 = 200;
+// typing import (Any) (erased)
 
-const MAX_USERS: i64 = 10000;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const FLUSH_EVERY_EVENTS: i64 = 5;
+// project import `core.support` resolved via crate::
 
-const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
+pub const MAX_RECENT_PER_USER: i64 = 200;
 
-const HISTORY_TOP_PER_USER: i64 = 25;
+pub const MAX_TRACKS_PER_USER: i64 = 200;
 
-fn default_path() -> Path {
+pub const MAX_USERS: i64 = 10000;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 5;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
+
+pub const HISTORY_TOP_PER_USER: i64 = 25;
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("MUSIC_HISTORY_DATA_PATH") || _DEFAULT_PATH)
 }
 
-fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    "キュー要素（入力, b62_id, is_yt）から履歴キーを作る。\n\n    再生開始時点では YouTube はページ URL に解決済みのため、同じ曲は\n    同じキーに寄る。添付ファイルは失効する URL ではなく b62 ID をキーにする。\n    ";
-    if b62_id {
+pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
+    if b62_id.is_some() {
         return format!("att:{}", b62_id);
     }
-    let mut text = source_input || "".strip();
+    let mut text = source_input.is_some() || !"".is_empty().strip();
     if text {
         return format!("src:{}", text);
     }
     "src:".to_string()
 }
 
-fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    "入力からソース種別を大まかに判定する（履歴の表示・集計用）。";
-    if b62_id {
+pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
+    if b62_id.is_some() {
         return "file".to_string();
     }
-    let mut text = source_input || "".lower();
+    let mut text = source_input.is_some() || !"".is_empty().lower();
     if text.contains(&"soundcloud.com") {
         return "soundcloud".to_string();
     }
@@ -83,36 +259,41 @@ fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: bool
     if text.startswith(("http://", "https://")) {
         return "other".to_string();
     }
-    if is_yt {
-        "youtube".to_string()
-    } else {
-        "other".to_string()
-    }
-    .to_string()
+    if is_yt { "youtube" } else { "other" }.to_string()
 }
 
-// UNIMPLEMENTED: class MusicHistoryStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:82:0)
+// UNIMPLEMENTED: class MusicHistoryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/vc/music/history.py:82:0)
 
-fn get_store() -> MusicHistoryStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:283:4)
-    _store_lock;
-    if _store == () {
-        let mut _store = MusicHistoryStore::new();
-    }
-    return _store;
+pub fn get_store() -> MusicHistoryStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/vc/music/history.py:283:4)
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/music/history.py:284:4)
 }
 
-// UNIMPLEMENTED: function reset_store: parameter `path` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:290:0)
+// UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/vc/music/history.py:290:0)
 
-// UNIMPLEMENTED: function _weighted_pick: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:298:0)
+// UNIMPLEMENTED: function `_weighted_pick` has unannotated parameter(s): items, rng (core/vc/music/history.py:298:0)
 
-// UNIMPLEMENTED: function _as_candidate: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:309:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/history.py:309:0)
 
-// UNIMPLEMENTED: function select_autoplay_candidate: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/history.py:323:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/history.py:323:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_music");
-    let mut _DEFAULT_PATH = data_paths.data_path("music_history.json");
-    let mut _store: Option<MusicHistoryStore> = None;
-    let mut _store_lock = threading::Lock();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("music_history.json".to_string());
+        let mut _store: Option<MusicHistoryStore> = ();
+        let mut _store_lock = __XlateLock::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

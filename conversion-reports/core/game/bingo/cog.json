@@ -1,143 +1,119 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py",
+ "source": "core/game/bingo/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 52,
- "converted": 31,
- "coverage_percent": 59.6,
- "full": 31,
- "partial": 0,
- "unsupported_count": 21,
+ "total": 52,
+ "full": 35,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:15:0",
+   "src": "core/game/bingo/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:16:0",
+   "src": "core/game/bingo/cog.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:17:0",
+   "src": "core/game/bingo/cog.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.emojis` has unresolved symbol(s): POYOPOYO"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:19:0",
+   "src": "core/game/bingo/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:20:0",
+   "src": "core/game/bingo/cog.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_board, render_bingo_card, render_cached"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:22:0",
+   "src": "core/game/bingo/cog.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete, board_image_panel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.bingo.bingo` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:40:0",
+   "src": "core/game/bingo/cog.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `card_png` has unannotated parameter(s): card"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:50:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:50:26",
+   "src": "core/game/bingo/cog.py:50:26",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:51:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_bingo_board` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:51:11",
+   "src": "core/game/bingo/cog.py:51:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "src": "core/game/bingo/cog.py:51:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_bingo_board` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:58:0",
+   "src": "core/game/bingo/cog.py:54:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/bingo/cog.py:58:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:99:0",
+   "src": "core/game/bingo/cog.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:28:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:30:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:198:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/bingo/cog.py:198:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/bingo/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/bingo/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/bingo/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -22,33 +22,174 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:23:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:25:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:26:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:27:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:28:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (core/vc/voice_session.py:27:0)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:29:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:30:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:31:0)
+// UNIMPLEMENTED: import `typing` has runtime use (Any, Callable) and is not erased (core/vc/voice_session.py:30:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:32:0)
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/voice_session.py:31:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:33:0)
+pub use crate::core::support::emojis::FAILED;
 
-const AUTO_LEAVE_SECONDS: i64 = 180;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/voice_session.py:33:0)
 
-const DISCONNECT_GRACE_SECONDS: f64 = 5.0;
+pub const AUTO_LEAVE_SECONDS: i64 = 180;
 
-const RECONNECT_DELAY_SECONDS: f64 = 1.0;
+pub const DISCONNECT_GRACE_SECONDS: f64 = 5.0;
 
-fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
+pub const RECONNECT_DELAY_SECONDS: f64 = 1.0;
+
+pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -82,91 +223,137 @@ fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
     })
 }
 
-fn feature_label(feature: String) -> String {
+pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
+    static DATA: std::sync::OnceLock<HashMap<String, Option<String>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([("stop", ()), ("time_limit", ()), ("idle", "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected", "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover", "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave", "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
+}
+
+pub fn feature_label(feature: String) -> String {
     __data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or((feature, ""))[0]
+        .unwrap_or((feature, ""))[0 as usize]
 }
 
-fn stop_hint(feature: String) -> String {
+pub fn stop_hint(feature: String) -> String {
     __data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or(("", "/vc のパネルからVC退出"))[1]
+        .unwrap_or(("", "/vc のパネルからVC退出"))[1 as usize]
 }
 
-// UNIMPLEMENTED: function _display_name: parameter `user` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:85:0)
+// UNIMPLEMENTED: function `_display_name` has unannotated parameter(s): user (core/vc/voice_session.py:85:0)
 
-// UNIMPLEMENTED: function _is_admin: parameter `member` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:89:0)
+// UNIMPLEMENTED: function `_is_admin` has unannotated parameter(s): member (core/vc/voice_session.py:89:0)
 
-// UNIMPLEMENTED: function _has_humans: parameter `channel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:97:0)
+// UNIMPLEMENTED: function `_has_humans` has unannotated parameter(s): channel (core/vc/voice_session.py:97:0)
 
-struct VoiceLease {}
-
+pub struct VoiceLease {}
 impl VoiceLease {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:104:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:105:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:106:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:107:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:108:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:109:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:104:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:105:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:106:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:107:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:108:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:109:4)
 }
 
-struct VoiceSession {}
-
+pub struct VoiceSession {}
 impl VoiceSession {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:114:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:115:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:116:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:117:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:118:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:119:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:120:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:121:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:122:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:123:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:125:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:126:4)
-
-    // UNIMPLEMENTED: decorator @property (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:129:4)
-    fn guild_id(&self) -> i64 {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:114:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:115:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:116:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:117:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:118:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:119:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:120:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:121:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:122:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:123:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:125:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/voice_session.py:126:4)
+    // UNIMPLEMENTED: decorator `@property` is unsupported by default (core/vc/voice_session.py:129:4)
+    pub fn guild_id(&self) -> i64 {
         self.guild.id
     }
-
-    // UNIMPLEMENTED: decorator @property (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:133:4)
-    fn label(&self) -> String {
+    // UNIMPLEMENTED: decorator `@property` is unsupported by default (core/vc/voice_session.py:133:4)
+    pub fn label(&self) -> String {
         feature_label(self.feature)
     }
 }
 
-// UNIMPLEMENTED: class VoiceBusy: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:137:0)
+// UNIMPLEMENTED: class VoiceBusy: inheritance from Exception is not supported in v1 (core/vc/voice_session.py:137:0)
 
-// UNIMPLEMENTED: class VoiceSessionManager: field `bot` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:145:0)
+// UNIMPLEMENTED: class VoiceSessionManager: field `bot` has no usable type annotation (from the __init__ parameter) (core/vc/voice_session.py:145:0)
 
-// UNIMPLEMENTED: function get_manager: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:495:0)
+// UNIMPLEMENTED: function `get_manager` has unannotated parameter(s): bot (core/vc/voice_session.py:495:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:37:0)
-    // UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_session.py:38:4)
-    let mut SHARED_FEATURES = frozenset(unimplemented!());
-    let mut DEFAULT_NOTICES: HashMap<String, Option<String>> = HashMap::from([("stop", ()), ("time_limit", ()), ("idle", "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected", "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover", "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave", "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]);
-    let mut Cleanup = Callable[((vec![str], Any)) as usize];
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.vc.voice_session");
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // project import `core.vc` resolved via crate::
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut voice_restore = ();
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+        let mut SHARED_FEATURES = frozenset(todo!(
+            "UNIMPLEMENTED: expression Set is not supported in v1"
+        ));
+        let mut Cleanup = Callable[(vec![str], Any)];
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

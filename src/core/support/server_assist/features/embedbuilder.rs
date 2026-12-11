@@ -2,204 +2,133 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:4:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:6:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:7:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:9:0)
-
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:11:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:12:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:13:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:14:0)
-
-const KEY: &str = "embed";
-
-const CREATE_COOLDOWN: f64 = 3.0;
-
-const POST_COOLDOWN: f64 = 3.0;
-
-const MAX_TEMPLATES: i64 = 5;
-
-const MAX_FIELDS: i64 = 10;
-
-fn _clean_spec(raw: Any) -> Option<HashMap<String, Any>> {
-    if !isinstance(raw, dict) {
-        return None;
-    }
-    let mut title = (raw.get("title") || "".to_string())[unimplemented!()];
-    let mut description = (raw.get("description") || "".to_string())[unimplemented!()];
-    if !title && !description {
-        return None;
-    }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:48:4)
-    let mut color = parse_color(raw.get("color"));
-    let mut fields = vec![];
-    for item in if isinstance(raw.get("fields"), list) {
-        raw.get("fields")
-    } else {
-        vec![]
-    } {
-        if !isinstance(item, dict) {
-            continue;
-        }
-        let mut name = (item.get("name") || "".to_string())[unimplemented!()];
-        let mut value = (item.get("value") || "".to_string())[unimplemented!()];
-        if name && value {
-            fields.push(HashMap::from([
-                ("name", name),
-                ("value", value),
-                ("inline", bool(item.get("inline"))),
-            ]));
-        }
-        if (fields.len() as i64) >= MAX_FIELDS {
-            break;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    let mut image_url = (raw.get("image_url") || "".to_string())[unimplemented!()];
-    let mut thumbnail_url = (raw.get("thumbnail_url") || "".to_string())[unimplemented!()];
-    Some(HashMap::from([
-        ("title", title),
-        ("description", description),
-        ("color", color),
-        (
-            "footer",
-            (raw.get("footer") || "".to_string())[unimplemented!()],
-        ),
-        (
-            "image_url",
-            if _is_http_url(image_url) {
-                image_url
-            } else {
-                ""
-            },
-        ),
-        (
-            "thumbnail_url",
-            if _is_http_url(thumbnail_url) {
-                thumbnail_url
-            } else {
-                ""
-            },
-        ),
-        ("fields", fields),
-    ]))
-}
-
-fn _is_http_url(value: String) -> bool {
-    value.starts_with(("http://", "https://")) && (value.len() as i64) > 10
-}
-
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut channel_id = raw.get("channel_id");
-    let mut templates: HashMap<String, HashMap<String, Any>> = HashMap::new();
-    let mut raw_templates = raw.get("templates");
-    if isinstance(raw_templates, dict) {
-        for (name, spec) in list(raw_templates.items())[unimplemented!()] {
-            let mut cleaned = _clean_spec(spec);
-            if cleaned != () && (name.to_string()).trim().to_string() {
-                templates.insert((name.to_string())[unimplemented!()], cleaned);
-            }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
         }
     }
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        (
-            "channel_id",
-            if isinstance(channel_id, int) && !isinstance(channel_id, bool) {
-                channel_id
-            } else {
-                ()
-            },
-        ),
-        ("templates", templates),
-    ])
-}
-
-fn parse_extra_lines(text: String) -> HashMap<String, Any> {
-    "追加要素のミニ記法を解析する。\n\n    画像: <URL> / サムネ: <URL> / F: <見出し> | <内容> (| inline)\n    ";
-    let mut extra: HashMap<String, Any> =
-        HashMap::from([("image_url", ""), ("thumbnail_url", ""), ("fields", vec![])]);
-    for line in text || "".splitlines() {
-        line = line.strip();
-        if !line {
-            continue;
-        }
-        if line.startswith("画像:") || line.startswith("画像：") {
-            extra.insert("image_url", line[unimplemented!()].strip());
-        } else if line.startswith("サムネ:") || line.startswith("サムネ：") {
-            extra.insert("thumbnail_url", line[unimplemented!()].strip());
-        } else if line.startswith(("F:", "F：")) {
-            let mut parts = line[unimplemented!()]
-                .split("|")
-                .iter()
-                .map(|part| *part.strip())
-                .collect();
-            if (parts.len() as i64) >= 2 && parts[0] && parts[1] {
-                extra["fields"].push(HashMap::from([
-                    ("name", parts[0][unimplemented!()]),
-                    ("value", parts[1][unimplemented!()]),
-                    (
-                        "inline",
-                        (parts.len() as i64) >= 3
-                            && ("inline", "横並び").contains(&parts[2].lower()),
-                    ),
-                ]));
-            }
-        }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
     }
-    extra.insert("fields", extra["fields"][unimplemented!()]);
-    extra
-}
-
-// UNIMPLEMENTED: function build_embed_from_spec: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:126:0)
-
-fn parse_color(value: Any) -> Option<i64> {
-    "#RRGGBB / RRGGBB を色へ。空なら None、形式違いは ValueError。";
-    let mut text = (value || "".to_string()).trim().to_string();
-    if text.is_empty() {
-        return None;
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
     }
-    let mut r#match = COLOR_RE.r#match(text);
-    if r#match == () {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:158:8)
-        panic!("raise");
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
     }
-    Some(int(r#match.group(1), 16))
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: class EmbedCreateModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:162:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: class EmbedCreateButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:269:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: class EmbedTemplateSaveModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:282:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: class EmbedTemplateSaveButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:309:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: class EmbedTemplateSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:328:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: class EmbedTemplateDeleteButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:370:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/embedbuilder.py:9:0)
 
-// UNIMPLEMENTED: class EmbedSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:390:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings, has_manage_permission (core/support/server_assist/features/embedbuilder.py:11:0)
 
-fn build_view(cog: Any, guild_id: i64) -> EmbedSettingsView {
-    EmbedSettingsView::new(cog, guild_id)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/embedbuilder.py:12:0)
+
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/embedbuilder.py:13:0)
+
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+
+pub const KEY: &str = "embed";
+
+pub const CREATE_COOLDOWN: f64 = 3.0;
+
+pub const POST_COOLDOWN: f64 = 3.0;
+
+pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
+    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut COLOR_RE = re::compile("^#?([0-9a-fA-F]{6})$");
-    let mut _last_create: HashMap<(i64, i64), f64> = HashMap::new();
-    let mut _last_post: HashMap<(i64, i64), f64> = HashMap::new();
-    let mut FEATURE = Feature();
-    let mut _last_spec: HashMap<(i64, i64), HashMap<String, Any>> = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/embedbuilder.py:249:0)
+pub fn __data__last_post() -> &'static HashMap<(i64, i64), f64> {
+    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+pub const MAX_TEMPLATES: i64 = 5;
+
+pub const MAX_FIELDS: i64 = 10;
+
+// UNIMPLEMENTED: function `_clean_spec` has unannotated parameter(s): raw (core/support/server_assist/features/embedbuilder.py:41:0)
+
+pub fn _is_http_url(value: String) -> bool {
+    value.starts_with(&("http://", "https://")) && (value.chars().count() as i64) > 10
+}
+
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/embedbuilder.py:79:0)
+
+// UNIMPLEMENTED: function parse_extra_lines: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/embedbuilder.py:100:0)
+
+// UNIMPLEMENTED: function `build_embed_from_spec` has unannotated parameter(s): spec (core/support/server_assist/features/embedbuilder.py:126:0)
+
+// UNIMPLEMENTED: function `parse_color` has unannotated parameter(s): value (core/support/server_assist/features/embedbuilder.py:151:0)
+
+// UNIMPLEMENTED: class EmbedCreateModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/embedbuilder.py:162:0)
+
+// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/embedbuilder.py:249:0)
+
+// UNIMPLEMENTED: class EmbedCreateButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/embedbuilder.py:269:0)
+
+// UNIMPLEMENTED: class EmbedTemplateSaveModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/embedbuilder.py:282:0)
+
+// UNIMPLEMENTED: class EmbedTemplateSaveButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/embedbuilder.py:309:0)
+
+// UNIMPLEMENTED: class EmbedTemplateSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/embedbuilder.py:328:0)
+
+// UNIMPLEMENTED: class EmbedTemplateDeleteButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/embedbuilder.py:370:0)
+
+// UNIMPLEMENTED: class EmbedSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/embedbuilder.py:390:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/embedbuilder.py:423:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.embedbuilder");
+    let mut COLOR_RE = re.compile("^#?([0-9a-fA-F]{6})$");
+    let mut FEATURE = Feature::new();
+    // UNIMPLEMENTED: annotated assignment `_last_spec` has an unsupported type annotation (core/support/server_assist/features/embedbuilder.py:38:0)
 }

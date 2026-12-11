@@ -25,131 +25,128 @@
 //! （既定 data/mining.json、環境変数 MINING_DATA_PATH で変更可）に
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:29:0)
-
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:31:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:33:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:35:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:36:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:37:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:38:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:40:0)
-
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:42:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:43:0)
-
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:44:0)
-
-const COOLDOWN_SECONDS: i64 = 60;
-
-const MIN_DIG_INTERVAL_SECONDS: f64 = 3.0;
-
-const SESSION_MIN_DIGS: i64 = 1;
-
-const SESSION_MAX_DIGS: i64 = 20;
-
-const BASE_MIN_COINS: i64 = 10;
-
-const BASE_MAX_COINS: i64 = 500;
-
-const FAIL_RATE: f64 = 0.2;
-
-const JACKPOT_RATE: f64 = 0.1;
-
-const JACKPOT_POOL_MIN_RATE: f64 = 0.01;
-
-const JACKPOT_POOL_MAX_RATE: f64 = 0.1;
-
-const JACKPOT_CAP_COINS: i64 = 10000;
-
-const DIRECT_FAIL_RATE: f64 = 0.9;
-
-const DIRECT_JACKPOT_RATE: f64 = 0.15;
-
-const DIRECT_JACKPOT_MULTIPLIER: f64 = 1.5;
-
-const FLUSH_EVERY_EVENTS: i64 = 20;
-
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
-
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("users", HashMap::new())])
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut users = raw.get("users");
-    if isinstance(users, dict) {
-        for (uid, entry) in users.items() {
-            if !isinstance(entry, dict) {
-                continue;
-            }
-            let mut last = entry.get("last");
-            let mut left = entry.get("session_left");
-            let mut last_dig = entry.get("last_dig");
-            let mut ready_at = entry.get("ready_at");
-            let mut debt = entry.get("session_debt");
-            state["users"][(uid.to_string()) as usize] = HashMap::from([
-                ("last", if isinstance(last, str) { last } else { () }),
-                (
-                    "session_left",
-                    if isinstance(left, int) && left > 0 {
-                        (left as i64)
-                    } else {
-                        0
-                    },
-                ),
-                ("direct", bool(entry.get("direct"))),
-                (
-                    "last_dig",
-                    if isinstance(last_dig, str) {
-                        last_dig
-                    } else {
-                        ()
-                    },
-                ),
-                (
-                    "session_debt",
-                    if isinstance(debt, (int, float)) && !isinstance(debt, bool) && debt > 0 {
-                        (debt as f64)
-                    } else {
-                        0.0
-                    },
-                ),
-                (
-                    "ready_at",
-                    if isinstance(ready_at, str) {
-                        ready_at
-                    } else {
-                        ()
-                    },
-                ),
-            ]);
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    state
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn default_path() -> Path {
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/mining.py:31:0)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import random (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+// project import `core.support` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST, ItemError (core/game/mining.py:44:0)
+
+pub const COOLDOWN_SECONDS: i64 = 60;
+
+pub const MIN_DIG_INTERVAL_SECONDS: f64 = 3.0;
+
+pub const SESSION_MIN_DIGS: i64 = 1;
+
+pub const SESSION_MAX_DIGS: i64 = 20;
+
+pub const BASE_MIN_COINS: i64 = 10;
+
+pub const BASE_MAX_COINS: i64 = 500;
+
+pub const FAIL_RATE: f64 = 0.2;
+
+pub const JACKPOT_RATE: f64 = 0.1;
+
+pub const JACKPOT_POOL_MIN_RATE: f64 = 0.01;
+
+pub const JACKPOT_POOL_MAX_RATE: f64 = 0.1;
+
+pub const JACKPOT_CAP_COINS: i64 = 10000;
+
+pub const DIRECT_FAIL_RATE: f64 = 0.9;
+
+pub const DIRECT_JACKPOT_RATE: f64 = 0.15;
+
+pub const DIRECT_JACKPOT_MULTIPLIER: f64 = 1.5;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/mining.py:96:0)
+
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/mining.py:100:0)
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("MINING_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class MiningStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/mining.py:141:0)
+// UNIMPLEMENTED: class MiningStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/mining.py:141:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("mining.json");
-    let mut _STRAY_PATH = data_paths.stray_path(__file__, "mining.json");
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.mining");
+    let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("mining.json".to_string());
+    let mut _STRAY_PATH = data_paths.stray_path(std::path::PathBuf::from(file!()), "mining.json");
 }

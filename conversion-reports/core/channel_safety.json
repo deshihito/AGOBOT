@@ -1,31 +1,22 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py",
+ "source": "core/channel_safety.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 8,
- "converted": 5,
- "coverage_percent": 62.5,
- "full": 5,
+ "total": 8,
+ "full": 6,
  "partial": 0,
- "unsupported_count": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:21:0",
+   "src": "core/channel_safety.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_hidden_channel` has unannotated parameter(s): channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:29:0",
+   "src": "core/channel_safety.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
  "partial_notes": [],

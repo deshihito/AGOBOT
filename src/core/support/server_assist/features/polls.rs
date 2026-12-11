@@ -2,57 +2,206 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:2:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:5:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:6:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:7:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:9:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:11:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/polls.py:9:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:12:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings, has_manage_permission (core/support/server_assist/features/polls.py:11:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:13:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/polls.py:12:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:14:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/polls.py:13:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:15:0)
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-const KEY: &str = "polls";
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/polls.py:15:0)
 
-const MAX_OPTIONS: i64 = 10;
+pub const KEY: &str = "polls";
 
-const MAX_VOTERS_PER_OPTION: i64 = 2000;
+pub const MAX_OPTIONS: i64 = 10;
 
-const CREATE_COOLDOWN: f64 = 60.0;
+pub const MAX_VOTERS_PER_OPTION: i64 = 2000;
 
-const VOTE_COOLDOWN: f64 = 2.0;
+pub const CREATE_COOLDOWN: f64 = 60.0;
 
-const REFRESH_COOLDOWN: f64 = 2.0;
+pub const VOTE_COOLDOWN: f64 = 2.0;
 
-fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
+pub const REFRESH_COOLDOWN: f64 = 2.0;
+
+pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__last_vote() -> &'static HashMap<(i64, i64), f64> {
+pub fn __data__last_vote() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__last_refresh() -> &'static HashMap<i64, f64> {
+pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
     static DATA: std::sync::OnceLock<HashMap<i64, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:44:4)
+pub fn reset_cache() {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/polls.py:44:4)
     let mut _entries = ();
     let mut _cache = ();
     _locks.clear();
@@ -61,113 +210,88 @@ fn reset_cache() {
     __data__last_refresh().clear();
 }
 
-fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:54:4)
-    if _entries == () {
+pub fn _store() -> KVStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/polls.py:54:4)
+    if _entries.is_none() {
         let mut _entries = KVStore("server_assist_polls");
     }
     _entries
 }
 
-// UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:75:0)
+// UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:60:0)
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut channel_id = raw.get("channel_id");
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        (
-            "channel_id",
-            if isinstance(channel_id, int) && !isinstance(channel_id, bool) {
-                channel_id
-            } else {
-                ()
-            },
-        ),
-        ("multiple", bool(raw.get("multiple", false))),
-    ])
-}
+// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/polls.py:67:0)
 
-// UNIMPLEMENTED: function build_panel_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:93:0)
+// UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:75:0)
 
-fn _normalized_votes(entry: HashMap<String, Any>, count: i64) -> Vec<Vec<i64>> {
-    let mut raw = entry.get(&"votes").cloned();
-    let mut votes: Vec<Vec<i64>> = vec![];
-    for index in 0..count {
-        let mut users: Any = vec![];
-        if isinstance(raw, list)
-            && index < (raw.len() as i64)
-            && isinstance(raw[(index) as usize], list)
-        {
-            users = raw[(index) as usize];
-        }
-        votes.push(
-            users
-                .iter()
-                .filter(|user| isinstance(**user, int))
-                .map(|user| (*user as i64))
-                .collect(),
-        );
-    }
-    votes
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:79:0)
 
-fn _bar(count: i64, maximum: i64) -> String {
+// UNIMPLEMENTED: function build_panel_embed: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/polls.py:93:0)
+
+// UNIMPLEMENTED: function `_normalized_votes` has unannotated parameter(s): entry (core/support/server_assist/features/polls.py:104:0)
+
+pub fn _bar(count: i64, maximum: i64) -> String {
     if maximum <= 0 {
         return "".to_string();
     }
-    let mut filled = if count {
-        round(count / maximum * 10)
+    let mut filled = if (count != 0) {
+        round(__truediv((count as f64), (maximum as f64)) * 10.0)
     } else {
         0
     };
     filled = std::cmp::max(0, std::cmp::min(10, filled));
-    format!("{}{}", "█" * filled, "░" * 10 - filled)
+    format!("{}{}", "█" * filled, "░" * (10 - filled))
 }
 
-// UNIMPLEMENTED: function build_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:123:0)
+// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): entry (core/support/server_assist/features/polls.py:123:0)
 
-// UNIMPLEMENTED: class PollPanelView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:151:0)
+// UNIMPLEMENTED: class PollPanelView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/polls.py:151:0)
 
-// UNIMPLEMENTED: class PollVoteSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:162:0)
+// UNIMPLEMENTED: class PollVoteSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/polls.py:162:0)
 
-// UNIMPLEMENTED: class PollCloseButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:191:0)
+// UNIMPLEMENTED: class PollCloseButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/polls.py:191:0)
 
-// UNIMPLEMENTED: class PollRefreshButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:203:0)
+// UNIMPLEMENTED: class PollRefreshButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/polls.py:203:0)
 
-// UNIMPLEMENTED: class PollVoteView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:215:0)
+// UNIMPLEMENTED: class PollVoteView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/polls.py:215:0)
 
-fn register_views(cog: Any) {
-    register_persistent_views(
-        cog,
-        "投票の永続ビューを登録できませんでした",
-        PollPanelView,
-        PollVoteView,
-    );
-}
+// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/polls.py:224:0)
 
-// UNIMPLEMENTED: class PollCreateModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:228:0)
+// UNIMPLEMENTED: class PollCreateModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/polls.py:228:0)
 
-// UNIMPLEMENTED: class PollMultipleButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:438:0)
+// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/polls.py:303:0)
 
-// UNIMPLEMENTED: class PollPanelButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:459:0)
+// UNIMPLEMENTED: function `handle_vote` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/polls.py:312:0)
 
-// UNIMPLEMENTED: class PollSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:481:0)
+// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/polls.py:376:0)
 
-fn build_view(cog: Any, guild_id: i64) -> PollSettingsView {
-    PollSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/polls.py:413:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    let mut _entries: Option<KVStore> = None;
-    let mut _cache: Option<HashMap<String, HashMap<String, Any>>> = None;
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:37:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:60:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:67:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:303:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:312:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:376:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/polls.py:413:0)
+// UNIMPLEMENTED: class PollMultipleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/polls.py:438:0)
+
+// UNIMPLEMENTED: class PollPanelButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/polls.py:459:0)
+
+// UNIMPLEMENTED: class PollSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/polls.py:481:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/polls.py:509:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.server_assist.features.polls");
+        let mut FEATURE = Feature::new();
+        let mut _entries: Option<KVStore> = ();
+        // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/polls.py:36:0)
+        // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/polls.py:37:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

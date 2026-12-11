@@ -1,232 +1,217 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py",
+ "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 125,
- "converted": 88,
- "coverage_percent": 70.4,
- "full": 83,
- "partial": 5,
- "unsupported_count": 37,
+ "total": 130,
+ "full": 93,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:18:0",
+   "src": "core/general/bg_cutout.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `base64` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:20:0",
+   "src": "core/general/bg_cutout.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `base64` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:21:0",
+   "src": "core/general/bg_cutout.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hmac` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:22:0",
+   "src": "core/general/bg_cutout.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hmac` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:23:0",
+   "src": "core/general/bg_cutout.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:25:0",
+   "src": "core/general/bg_cutout.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:27:0",
+   "src": "core/general/bg_cutout.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:49:0",
+   "src": "core/general/bg_cutout.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_get_results_kv` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:55:0",
+   "src": "core/general/bg_cutout.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `factory` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:63:15",
+   "src": "core/general/bg_cutout.py:63:15",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:65:15",
+   "src": "core/general/bg_cutout.py:65:15",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:66:11",
+   "src": "core/general/bg_cutout.py:66:11",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:69:0",
+   "src": "core/general/bg_cutout.py:69:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `meta` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `bgcut_result_text` has unannotated parameter(s): meta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:90:11",
+   "src": "core/general/bg_cutout.py:90:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `base64.urlsafe_b64encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:90:48",
+   "src": "core/general/bg_cutout.py:90:48",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:90:11",
+   "src": "core/general/bg_cutout.py:90:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:90:11",
+   "src": "core/general/bg_cutout.py:90:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:94:11",
+   "src": "core/general/bg_cutout.py:94:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `base64.urlsafe_b64decode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:98:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:98:10",
+   "src": "core/general/bg_cutout.py:98:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:99:11",
+   "src": "core/general/bg_cutout.py:99:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:102:0",
+   "src": "core/general/bg_cutout.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:134:0",
+   "src": "core/general/bg_cutout.py:134:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:180:0",
+   "src": "core/general/bg_cutout.py:180:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `record` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_result_record_ok` has unannotated parameter(s): record"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:203:0",
+   "src": "core/general/bg_cutout.py:203:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:228:0",
+   "src": "core/general/bg_cutout.py:228:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:254:0",
+   "src": "core/general/bg_cutout.py:254:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:267:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/general/bg_cutout.py:269:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_bgcut_start` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:269:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/bg_cutout.py:292:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_bgcut_choose` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:292:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/bg_cutout.py:337:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=BG_CUTOUT_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:337:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/bg_cutout.py:338:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:344:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/bg_cutout.py:344:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@_bgcut_result_poll.before_loop` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:347:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:359:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:38:4",
+   "src": "core/general/bg_cutout.py:345:14",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `getenv` has no rule"
+   "reason": "method `wait_until_ready` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/bg_cutout.py:37:24",
+   "src": "core/general/bg_cutout.py:347:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_bgcut_result_channel` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/bg_cutout.py:359:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/general/bg_cutout.py:37:24",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
@@ -235,5 +220,7 @@
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -24,16 +24,66 @@
 //! 保存先は他の対局中ゲームと同じ core/game/hub/game_restore.py のストア
 //! （game_id="jinrou"）。保存はすべて best-effort で、失敗しても対局は止めない。
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:28:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:30:0)
+// import logging (mapped)
 
-const GAME_ID: &str = "jinrou";
+// project import `core.game.hub` resolved via crate::
 
-const BOUNDARIES: (&str, &str, &str, &str) =
+pub const GAME_ID: &str = "jinrou";
+
+pub const BOUNDARIES: (&str, &str, &str, &str) =
     ("roles_assigned", "night_start", "day_start", "vote_done");
 
-const _INT_KEY_DICTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
+pub const _INT_KEY_DICTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     "roles",
     "display_roles",
     "ura_reveal_triggers",
@@ -44,16 +94,16 @@ const _INT_KEY_DICTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     "yandere_targets",
 );
 
-// UNIMPLEMENTED: function _member_id: parameter `member` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:41:0)
+// UNIMPLEMENTED: function `_member_id` has unannotated parameter(s): member (core/game/jinrou/jinrou_snapshot.py:41:0)
 
-// UNIMPLEMENTED: function build_state: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:45:0)
+// UNIMPLEMENTED: function `build_state` has unannotated parameter(s): game (core/game/jinrou/jinrou_snapshot.py:45:0)
 
-// UNIMPLEMENTED: function save_boundary_safely: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:97:0)
+// UNIMPLEMENTED: function `save_boundary_safely` has unannotated parameter(s): game (core/game/jinrou/jinrou_snapshot.py:97:0)
 
-// UNIMPLEMENTED: function clear_safely: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:115:0)
+// UNIMPLEMENTED: function `clear_safely` has unannotated parameter(s): game (core/game/jinrou/jinrou_snapshot.py:115:0)
 
-// UNIMPLEMENTED: function apply_state: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:127:0)
+// UNIMPLEMENTED: function `apply_state` has unannotated parameter(s): game, state, resolve_member (core/game/jinrou/jinrou_snapshot.py:127:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.jinrou.jinrou_snapshot");
 }

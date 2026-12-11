@@ -1,136 +1,134 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py",
+ "source": "tests/test_bump_rta_record_ranks.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 30,
- "converted": 10,
- "coverage_percent": 33.3,
- "full": 9,
+ "total": 37,
+ "full": 17,
  "partial": 1,
- "unsupported_count": 20,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:17:0",
+   "src": "tests/test_bump_rta_record_ranks.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:18:0",
+   "src": "tests/test_bump_rta_record_ranks.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:19:0",
+   "src": "tests/test_bump_rta_record_ranks.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:20:0",
+   "src": "tests/test_bump_rta_record_ranks.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): BumpRta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:22:0",
+   "src": "tests/test_bump_rta_record_ranks.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _rank_line"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.helpers` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:28:0",
+   "src": "tests/test_bump_rta_record_ranks.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:33:0",
+   "src": "tests/test_bump_rta_record_ranks.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `filters` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:80:4",
+   "src": "tests/test_bump_rta_record_ranks.py:80:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "__init__ parameter `db` has no usable type annotation"
+   "reason": "function `__init__` has unannotated parameter(s): db, name, params"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:83:4",
+   "src": "tests/test_bump_rta_record_ranks.py:83:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `execute` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:87:0",
+   "src": "tests/test_bump_rta_record_ranks.py:87:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `combined_ranks` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:229:0",
+   "src": "tests/test_bump_rta_record_ranks.py:229:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `db` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_cog` has unannotated parameter(s): db"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:240:0",
+   "src": "tests/test_bump_rta_record_ranks.py:240:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `db` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:247:0",
+   "src": "tests/test_bump_rta_record_ranks.py:247:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `make_message` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:252:0",
+   "src": "tests/test_bump_rta_record_ranks.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `sent_embed` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:256:0",
+   "src": "tests/test_bump_rta_record_ranks.py:256:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:504:0",
+   "src": "tests/test_bump_rta_record_ranks.py:504:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:25:5",
+   "src": "tests/test_bump_rta_record_ranks.py:25:5",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:25:5",
+   "src": "tests/test_bump_rta_record_ranks.py:25:5",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:513:4",
+   "src": "tests/test_bump_rta_record_ranks.py:513:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

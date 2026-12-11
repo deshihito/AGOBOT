@@ -46,268 +46,146 @@
 //! kv・wallet・原資ストア・履歴記録は CirculationCog から差し込む
 //! （テストはフェイクで差し替える）。
 
-use std::collections::HashMap;
-
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:50:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:52:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:54:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:55:0)
-
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:56:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:57:0)
-
-const NAMESPACE: &str = "worldbox_economy";
-
-const METRICS_NAMESPACE: &str = "worldbox_metrics_econ";
-
-const APPLIED_NAMESPACE: &str = "worldbox_economy_applied";
-
-fn apply_metric(
-    record: Any,
-    op: HashMap<String, Any>,
-    applied: i64,
-    bankroll: Option<i64>,
-) -> HashMap<String, Any> {
-    "日次経済集計に1オプぶんを足す（純粋関数）。\n\n    earn は理由別に実適用額、spend も理由別。gamble はベットを\n    casino_bet、配当を casino_payout として分けて数える。\n    transfer / steal は内部移動なので数えない。\n    ";
-    let mut out: HashMap<String, Any> = HashMap::from([
-        ("earn", HashMap::new()),
-        ("spend", HashMap::new()),
-        ("bankroll", ()),
-    ]);
-    if isinstance(record, dict) {
-        if isinstance(record.get("bankroll"), (int, float)) {
-            out.insert("bankroll", (record["bankroll"] as i64));
-        }
-        if isinstance(record.get("earn"), dict) {
-            out.insert("earn", unimplemented!());
-        }
-        if isinstance(record.get("spend"), dict) {
-            out.insert("spend", unimplemented!());
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    let mut kind = op.get(&"kind").cloned();
-    let mut reason = (op.get(&"reason").cloned() || "unknown".to_string());
-    if kind == "earn" {
-        out["earn"][(reason) as usize] = out["earn"].get(reason, 0) + (applied as i64);
-    } else if kind == "spend" {
-        out["spend"][(reason) as usize] = out["spend"].get(reason, 0) + (applied as i64);
-    } else if kind == "gamble" {
-        out["spend"]["casino_bet"] =
-            out["spend"].get("casino_bet", 0) + (op.get(&"amount").cloned() || 0 as i64);
-        out["earn"]["casino_payout"] = out["earn"].get("casino_payout", 0) + (applied as i64);
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
     }
-    if bankroll != () {
-        out.insert("bankroll", (bankroll as i64));
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
     }
-    out
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-const WORLDBOX_ID: &str = "WORLD_BOX";
+// from __future__ import annotations (compile-time only)
 
-const AMOUNT_MIN: i64 = 1;
+// import asyncio (mapped)
 
-const AMOUNT_MAX: i64 = 1000000;
+// import json (mapped)
 
-const PAYOUT_MAX: i64 = 300000000;
+// import logging (mapped)
 
-const REASON_MAX: i64 = 40;
+// import time (mapped)
 
-const POLL_SECONDS: f64 = 1.0;
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/general/circulation/worldbox_economy.py:56:0)
 
-const FULL_SCAN_INTERVAL_MS: i64 = 600000;
+// typing import (Any, Awaitable, Callable, Optional) (erased)
 
-const PRUNE_KEEP_TERMINAL: i64 = 1000;
+pub const NAMESPACE: &str = "worldbox_economy";
 
-const METRIC_FLUSH_OPS: i64 = 20;
+pub const METRICS_NAMESPACE: &str = "worldbox_metrics_econ";
 
-const METRIC_FLUSH_SECONDS: f64 = 10.0;
+pub const APPLIED_NAMESPACE: &str = "worldbox_economy_applied";
 
-const POLL_BUSY_SECONDS: f64 = 0.4;
+// UNIMPLEMENTED: function `apply_metric` has unannotated parameter(s): record, op (core/general/circulation/worldbox_economy.py:70:0)
 
-const MAX_BATCH: i64 = 100;
+pub const WORLDBOX_ID: &str = "WORLD_BOX";
 
-const CLAIM_STALE_SECONDS: f64 = 90.0;
+pub const AMOUNT_MIN: i64 = 1;
 
-fn _now_ms() -> i64 {
-    (time::time() * 1000 as i64)
+pub const AMOUNT_MAX: i64 = 1000000;
+
+pub const PAYOUT_MAX: i64 = 300000000;
+
+pub const REASON_MAX: i64 = 40;
+
+pub const POLL_SECONDS: f64 = 1.0;
+
+pub const FULL_SCAN_INTERVAL_MS: i64 = 600000;
+
+pub const PRUNE_KEEP_TERMINAL: i64 = 1000;
+
+pub const METRIC_FLUSH_OPS: i64 = 20;
+
+pub const METRIC_FLUSH_SECONDS: f64 = 10.0;
+
+pub const POLL_BUSY_SECONDS: f64 = 0.4;
+
+pub const MAX_BATCH: i64 = 100;
+
+pub const CLAIM_STALE_SECONDS: f64 = 90.0;
+
+pub fn _now_ms() -> i64 {
+    (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0 as i64)
 }
 
-fn _is_discord_id(value: Any) -> bool {
-    isinstance(value, str)
-        && value.isdigit()
-        && 5 <= (value.len() as i64)
-        && (value.len() as i64) <= 25
-}
+// UNIMPLEMENTED: function `_is_discord_id` has unannotated parameter(s): value (core/general/circulation/worldbox_economy.py:146:0)
 
-fn parse_op(raw: Any) -> Option<HashMap<String, Any>> {
-    "保存値をオプとして解釈する。dict でも JSON 文字列でも受ける。\n\n    必須フィールドが壊れていれば None（呼び出し側で invalid_op として\n    終端化する）。適用に必要な値だけを正規化して返す。\n    ";
-    let mut value = raw;
-    if isinstance(value, str) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:162:8)
-        value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
-    }
-    if !value.is_object() {
-        return None;
-    }
-    let mut op_id = __get(&value, "id");
-    let mut kind = __get(&value, "kind");
-    let mut discord_id = __get(&value, "discordId");
-    let mut amount = __get(&value, "amount");
-    let mut reason = __get(&value, "reason");
-    let mut created_at = __get(&value, "createdAt");
-    if !op_id.is_string() || !__truthy(op_id) {
-        return None;
-    }
-    if !OP_KINDS.contains(&kind) {
-        return None;
-    }
-    if !_is_discord_id(discord_id) {
-        return None;
-    }
-    if amount.is_boolean() || !amount.is_number() {
-        return None;
-    }
-    if !AMOUNT_MIN <= amount && amount <= AMOUNT_MAX {
-        return None;
-    }
-    if !reason.is_string()
-        || !1 <= (reason.strip().len() as i64) && (reason.strip().len() as i64) <= REASON_MAX
-    {
-        return None;
-    }
-    if created_at.is_boolean() || !isinstance(created_at, (int, float)) {
-        return None;
-    }
-    let mut op: HashMap<String, Any> = HashMap::from([
-        ("id", op_id),
-        ("kind", kind),
-        (
-            "userKey",
-            if __get(&value, "userKey").is_string() {
-                __get(&value, "userKey")
-            } else {
-                ""
-            },
-        ),
-        ("discordId", discord_id),
-        ("amount", amount),
-        ("reason", reason.strip()),
-        ("status", __get(&value, "status")),
-        ("createdAt", (created_at as i64)),
-    ]);
-    if kind.as_str() == Some("transfer") {
-        let mut to_id = __get(&value, "toDiscordId");
-        if !_is_discord_id(to_id) || to_id == discord_id {
-            return None;
-        }
-        op.insert("toDiscordId", to_id);
-    }
-    if kind.as_str() == Some("steal") {
-        let mut from_id = __get(&value, "fromDiscordId");
-        if !_is_discord_id(from_id) || from_id == discord_id {
-            return None;
-        }
-        op.insert("fromDiscordId", from_id);
-    }
-    if kind.as_str() == Some("gamble") {
-        let mut payout = __get(&value, "payout");
-        if payout.is_boolean() || !payout.is_number() {
-            return None;
-        }
-        if !0 <= payout && payout <= PAYOUT_MAX {
-            return None;
-        }
-        op.insert("payout", payout);
-        if __get(&value, "prepaid").as_bool() == Some(true) {
-            op.insert("prepaid", true);
-        }
-    }
-    Some(op)
-}
+// UNIMPLEMENTED: function `parse_op` has unannotated parameter(s): raw (core/general/circulation/worldbox_economy.py:154:0)
 
-fn select_pending(records: HashMap<String, Any>, now_ms: i64, limit: i64) -> Vec<(String, Any)> {
-    "適用候補（pending で claim が無い/古いもの）を古い順に limit 件返す。\n\n    戻り値は (キー, 生の保存値)。解釈できない pending は呼び出し側で\n    invalid_op として終端化するために生のまま含める。\n    ";
-    let mut candidates: Vec<(String, Any, i64)> = vec![];
-    for (key, raw) in records.iter() {
-        let mut value = raw;
-        if isinstance(value, str) {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:230:12)
-            value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
-        }
-        if !value.is_object() {
-            candidates.push((key, raw, 0));
-            continue;
-        }
-        if __get(&value, "status").as_str() != Some("pending") {
-            continue;
-        }
-        let mut claim = __get(&value, "claim");
-        if claim.is_object() {
-            let mut claimed_at = __get(&claim, "at");
-            if isinstance(claimed_at, (int, float))
-                && now_ms - (claimed_at as i64) < CLAIM_STALE_SECONDS * 1000.0
-            {
-                continue;
-            }
-        }
-        let mut created = __get(&value, "createdAt");
-        let mut sort_key = if isinstance(created, (int, float)) && !created.is_boolean() {
-            (created as i64)
-        } else {
-            0
-        };
-        candidates.push((key, raw, sort_key));
-    }
-    candidates.sort();
-    candidates[unimplemented!()]
-        .iter()
-        .map(|(key, raw, _)| (key, raw))
-        .collect()
-}
+// UNIMPLEMENTED: function `select_pending` has unannotated parameter(s): records (core/general/circulation/worldbox_economy.py:220:0)
 
-// UNIMPLEMENTED: class _OpFailed: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:253:0)
+// UNIMPLEMENTED: class _OpFailed: inheritance from Exception is not supported in v1 (core/general/circulation/worldbox_economy.py:253:0)
 
-// UNIMPLEMENTED: class WorldBoxEconomyWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:261:0)
+// UNIMPLEMENTED: class WorldBoxEconomyWorker: field `_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:261:0)
 
-fn next_poll_delay(handled: i64, previous: f64) -> f64 {
-    "次のポーリングまでの間隔を決める（適応ポーリングの純粋関数）。\n\n    - バッチ上限まで処理した（pending がまだ残っている可能性が高い）\n      ときは間隔ゼロで即座に次バッチを回す。\n    - 1件以上処理したら、続けて積まれるオプ（カジノの精算オプ等）を\n      早く拾うため短間隔（POLL_BUSY_SECONDS）にする。\n    - 何も無ければ前回間隔を倍々にし、上限 POLL_SECONDS まで backoff\n      する（idle 時の読み取りコストは固定 5 秒時代と変わらない）。\n    ";
+pub fn next_poll_delay(handled: i64, previous: f64) -> f64 {
     if handled >= MAX_BATCH {
         return 0.0;
     }
     if handled > 0 {
         return POLL_BUSY_SECONDS;
     }
-    std::cmp::min(
-        POLL_SECONDS,
-        std::cmp::max(POLL_BUSY_SECONDS, previous * 2.0),
-    )
+    (POLL_SECONDS).min((POLL_BUSY_SECONDS).max(previous * 2.0))
 }
 
-// UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_worker` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_economy.py:876:0)
+// UNIMPLEMENTED: class AdaptiveEconomyLoop: field `_worker` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_economy.py:876:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut EARN_REASONS = frozenset(unimplemented!());
-    let mut GAMBLE_REASONS = frozenset(unimplemented!());
-    let mut OP_KINDS = frozenset(unimplemented!());
-    let mut RPC_FALLBACK_CODES = frozenset(unimplemented!());
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.circulation.worldbox_economy");
+    let mut EARN_REASONS = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
+    let mut GAMBLE_REASONS = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
+    let mut OP_KINDS = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
+    let mut RPC_FALLBACK_CODES = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
 }

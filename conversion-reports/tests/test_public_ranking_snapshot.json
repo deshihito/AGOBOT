@@ -1,119 +1,125 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py",
+ "source": "tests/test_public_ranking_snapshot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 45,
- "converted": 28,
- "coverage_percent": 62.2,
- "full": 24,
- "partial": 4,
- "unsupported_count": 17,
+ "total": 50,
+ "full": 30,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:5:0",
+   "src": "tests/test_public_ranking_snapshot.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:7:0",
+   "src": "tests/test_public_ranking_snapshot.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.public_ranking.snapshot` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:22:0",
+   "src": "tests/test_public_ranking_snapshot.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `exp_row` has unannotated parameter(s): user_id, value, level"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:26:0",
+   "src": "tests/test_public_ranking_snapshot.py:26:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:100:0",
+   "src": "tests/test_public_ranking_snapshot.py:100:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.public_ranking.snapshot` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.public_ranking.snapshot` has unresolved symbol(s): best_rta_rows, pool_rta_boards"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:105:0",
+   "src": "tests/test_public_ranking_snapshot.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `event` has unannotated parameter(s): user_id, elapsed_ms, completed_at"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:110:0",
+   "src": "tests/test_public_ranking_snapshot.py:110:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:136:0",
+   "src": "tests/test_public_ranking_snapshot.py:136:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:174:0",
+   "src": "tests/test_public_ranking_snapshot.py:174:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:39",
+   "src": "tests/test_public_ranking_snapshot.py:13:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:13:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:15:4",
+   "src": "tests/test_public_ranking_snapshot.py:15:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:19:6",
+   "src": "tests/test_public_ranking_snapshot.py:19:6",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:19:6",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `datetime.datetime` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:97:4",
+   "src": "tests/test_public_ranking_snapshot.py:97:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_public_ranking_snapshot.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_public_ranking_snapshot.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

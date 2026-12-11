@@ -9,14 +9,14 @@
 //! - v1簡略化: 失敗時の喪失ディスクは「相手が選ぶ」ではなくランダム（原典準拠の
 //!   選択式はUI往復が増えるため。判断は実装ログに明記）。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/hoshi/hoshi.py:13:0)
+// import random (mapped)
 
-const FLOWER: &str = "star";
+pub const FLOWER: &str = "star";
 
-const BOMB: &str = "bomb";
+pub const BOMB: &str = "bomb";
 
-const START_DISCS: i64 = 4;
+pub const START_DISCS: i64 = 4;
 
-// UNIMPLEMENTED: class HoshiGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/hoshi/hoshi.py:20:0)
+// UNIMPLEMENTED: class HoshiGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/hoshi/hoshi.py:20:0)
 
 fn main() {}

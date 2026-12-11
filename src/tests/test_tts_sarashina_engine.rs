@@ -6,30 +6,39 @@
 //!
 //! 実 API は叩かない（モックのみ）。
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:11:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:12:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:13:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:15:0)
+// import types (types) (erased)
 
-// UNIMPLEMENTED: import core.vc.tts (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:17:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_tts_sarashina_engine.py:13:0)
 
-// UNIMPLEMENTED: import core.vc.tts (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:18:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: function _cog: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:27:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_tts_sarashina_engine.py:15:0)
 
-// UNIMPLEMENTED: class SettingsPersistenceTests: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:38:0)
+// project import `core.vc.tts` resolved via crate::
 
-// UNIMPLEMENTED: class ResolveSarashinaVoiceTests: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:86:0)
+pub use crate::core::vc::tts::resolve_sarashina_voice;
+pub use crate::core::vc::tts::split_tts_text;
+pub use crate::core::vc::tts::TTSSettings;
+// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): TTSCog, TTSSettingsModal (tests/test_tts_sarashina_engine.py:18:0)
 
-// UNIMPLEMENTED: class ApplyConfigTests: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:102:0)
+// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_tts_sarashina_engine.py:27:0)
 
-// UNIMPLEMENTED: class SynthesizeDispatchTests: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:134:0)
+// UNIMPLEMENTED: class SettingsPersistenceTests: inheritance from unittest.TestCase is not supported in v1 (tests/test_tts_sarashina_engine.py:38:0)
 
-// UNIMPLEMENTED: class ModalTests: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_tts_sarashina_engine.py:183:0)
+// UNIMPLEMENTED: class ResolveSarashinaVoiceTests: inheritance from unittest.TestCase is not supported in v1 (tests/test_tts_sarashina_engine.py:86:0)
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: class ApplyConfigTests: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_tts_sarashina_engine.py:102:0)
+
+// UNIMPLEMENTED: class SynthesizeDispatchTests: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_tts_sarashina_engine.py:134:0)
+
+// UNIMPLEMENTED: class ModalTests: inheritance from unittest.TestCase is not supported in v1 (tests/test_tts_sarashina_engine.py:183:0)
+
+pub fn main() {
+    unittest.main();
 }

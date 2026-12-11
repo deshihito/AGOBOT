@@ -2,29 +2,174 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:2:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:5:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import decimal (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:6:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:7:0)
+// UNIMPLEMENTED: import `decimal` has no Rust mapping (core/general/ai/ai_provider_router.py:6:0)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:10:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:11:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:13:0)
+// import re (mapped)
 
-const AUTO_MODEL: &str = "ai/auto";
+// import time (mapped)
 
-const COOLDOWN_SECONDS: i64 = 60;
+// typing import (Any) (erased)
 
-const REQUEST_BUDGET_SECONDS: i64 = 90;
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/ai/ai_provider_router.py:13:0)
 
-const BASE_URLS: &[(&str, &str)] = &[
+pub const AUTO_MODEL: &str = "ai/auto";
+
+pub const COOLDOWN_SECONDS: i64 = 60;
+
+pub const REQUEST_BUDGET_SECONDS: i64 = 90;
+
+pub const BASE_URLS: &[(&str, &str)] = &[
     ("groq", "https://api.groq.com/openai/v1"),
     (
         "gemini",
@@ -43,60 +188,88 @@ const BASE_URLS: &[(&str, &str)] = &[
     ("numes", "https://api.numes.ai/api/v1"),
 ];
 
-struct Route {}
+pub fn __data__cooldown_until() -> &'static HashMap<String, f64> {
+    static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
 
+pub struct Route {}
 impl Route {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:44:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:45:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:46:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:47:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:44:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:45:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:46:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:47:4)
 }
 
-struct Answer {}
-
+pub struct Answer {}
 impl Answer {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:52:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:53:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:54:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:52:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:53:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/ai/ai_provider_router.py:54:4)
 }
 
-// UNIMPLEMENTED: class ProviderHTTPError: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:57:0)
+// UNIMPLEMENTED: class ProviderHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:57:0)
 
-// UNIMPLEMENTED: class ModelNotAllowedError: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:63:0)
+// UNIMPLEMENTED: class ModelNotAllowedError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:63:0)
 
-fn logical_model() -> String {
-    os::getenv("AI_ROUTED_MODEL", "").strip()
+pub fn logical_model() -> String {
+    std::env::var(&"AI_ROUTED_MODEL")
+        .unwrap_or_else(|_| "".to_string())
+        .trim()
+        .to_string()
 }
 
-fn routes() -> Vec<Route> {
-    "順番を明示した、キーとモデルが揃う経路だけを使用する。";
-    let mut order = os::getenv("AI_PROVIDER_ORDER", "");
-    let mut result = vec![];
+pub fn routes() -> Vec<Route> {
+    let mut order = std::env::var(&"AI_PROVIDER_ORDER").unwrap_or_else(|_| "".to_string());
+    let mut result: Vec<Route> = Vec::new();
     let mut seen = set();
-    for raw_name in order.split(",") {
-        let mut name = raw_name.strip().lower().replace("-", "_");
-        if !re::fullmatch("[a-z][a-z0-9_]*", name || "") || seen.contains(&name) {
+    for raw_name in order
+        .split(&",")
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>()
+    {
+        let mut name = raw_name
+            .trim()
+            .to_string()
+            .to_lowercase()
+            .replace(&"-", &"_");
+        if !(re.fullmatch("[a-z][a-z0-9_]*", !name.is_empty() || !"".is_empty()))
+            || seen.contains(&name)
+        {
             continue;
         }
-        if name == "logfare" {
+        if name.as_str() == "logfare" {
             continue;
         }
         seen.add(name);
-        let mut prefix = format!("AI_{}", name.upper());
-        let mut key = os::getenv(format!("{}_API_KEY", prefix), "").strip()
-            || os::getenv(format!("{}_API_KEY", name.upper()), "").strip();
-        let mut model = os::getenv(format!("{}_MODEL", prefix), "").strip() || logical_model();
-        let mut base_url = os::getenv(format!("{}_BASE_URL", prefix), "").strip()
-            || BASE_URLS
+        let mut prefix = format!("AI_{}", name.to_uppercase());
+        let mut key = !std::env::var(&format!("{}_API_KEY", prefix))
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string()
+            .is_empty()
+            || !std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
+                .unwrap_or_else(|_| "".to_string())
+                .trim()
+                .to_string()
+                .is_empty();
+        let mut model = !std::env::var(&format!("{}_MODEL", prefix))
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string()
+            .is_empty()
+            || !logical_model().is_empty();
+        let mut base_url = !std::env::var(&format!("{}_BASE_URL", prefix))
+            .unwrap_or_else(|_| "".to_string())
+            .trim()
+            .to_string()
+            .is_empty()
+            || !BASE_URLS
                 .iter()
-                .find(|(k, _)| *k == name)
-                .map(|(_, v)| *v)
-                .unwrap_or("");
+                .find(|(__k, _)| *__k == name.as_str())
+                .map(|(_, __v)| *__v)
+                .unwrap_or("")
+                .is_empty();
         if key && model && base_url {
             result.push(Route::new(name, model, base_url.rstrip("/"), key));
         }
@@ -104,11 +277,15 @@ fn routes() -> Vec<Route> {
     result
 }
 
-fn enabled() -> bool {
-    bool(routes())
+pub fn enabled() -> bool {
+    !routes().is_empty()
 }
 
-const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
+// UNIMPLEMENTED: function fetch_kiosapi_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:99:0)
+
+// UNIMPLEMENTED: function fetch_apinex_free_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:120:0)
+
+pub const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
     "prompt",
     "completion",
     "request",
@@ -118,30 +295,19 @@ const _NUMES_PRICE_FIELDS: (&str, &str, &str, &str, &str, &str, &str) = (
     "input_cache_write",
 );
 
-fn _numes_is_free(model: HashMap<String, Any>) -> bool {
-    "Numes 目録の `pricing` が全て 0 のモデルだけを free と判定する。\n\n    pricing は正確な10進文字列で返る（公式 OpenAPI スキーマで必須）。\n    prompt / completion が無い、または価格フィールドのどれか1つでも\n    0 でない・解釈できない場合は free とみなさない（フェイルクローズ）。\n    ";
-    let mut pricing = model.get(&"pricing").cloned();
-    if !isinstance(pricing, dict) {
-        return false;
+// UNIMPLEMENTED: function `_numes_is_free` has unannotated parameter(s): model (core/general/ai/ai_provider_router.py:146:0)
+
+// UNIMPLEMENTED: function fetch_numes_models: return type annotation has no Rust equivalent in v1 (core/general/ai/ai_provider_router.py:169:0)
+
+pub async fn _ensure_numes_free_model(model: String) {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_provider_router.py:201:4)
+    if !todo!("UNIMPLEMENTED: expression SetComp is not supported in v1").contains(&model) {
+        __xlate_raise("ModelNotAllowedError", format!("{}", format!("モデル `{}` は AGO では使えません。Numes は free ティア（価格が 0 のモデル）だけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
-    if !pricing.contains(&"prompt") || !pricing.contains(&"completion") {
-        return false;
-    }
-    for field in _NUMES_PRICE_FIELDS {
-        if !pricing.contains(&field) {
-            continue;
-        }
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:161:8)
-        if Decimal((pricing[(field) as usize].to_string())) != 0 {
-            return false;
-        }
-    }
-    true
 }
 
-fn supported_reasoning_efforts(provider: String, model: String) -> Vec<String> {
-    "APIとモデルで明示的に対応する場合だけ思考強度を返す。";
-    if provider.to_lowercase() != "apinex" {
+pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<String> {
+    if provider.to_lowercase().as_str() != "apinex" {
         return vec![];
     }
     let mut model_id = model.to_lowercase().removeprefix("free/");
@@ -164,75 +330,33 @@ fn supported_reasoning_efforts(provider: String, model: String) -> Vec<String> {
     vec![]
 }
 
-fn supports_images(
-    provider: String,
-    model: String,
-    metadata: Option<HashMap<String, Any>>,
-) -> bool {
-    "確認できる入力モダリティ、またはAPInex公式対応モデルだけを許可する。";
-    let mut name = provider.to_lowercase();
-    if name == "apinex" {
-        let mut model_id = model.to_lowercase().removeprefix("free/");
-        let mut documented = (
-            "gemini-3.8-flash",
-            "gemini-3.1-pro",
-            "claude-sonnet-5.5",
-            "claude-opus-5.5",
-            "gpt-5.6-luna",
-            "gpt-5.6-sol",
-            "gpt-6-luna",
-            "gpt-6-astra",
-        );
-        return documented.iter().any(|candidate| {
-            model_id == *candidate || model_id.startswith(format!("{}{}", *candidate, "-"))
-        });
-    }
-    if !isinstance(metadata, dict) {
-        return false;
-    }
-    let mut chat = metadata.get("chat_capabilities") || HashMap::new();
-    let mut upstream = metadata.get("upstream_metadata") || HashMap::new();
-    let mut modality_values = (
-        metadata.get("input_modalities"),
-        metadata.get("modalities"),
-        if isinstance(chat, dict) {
-            chat.get("input_modalities")
-        } else {
-            ()
-        },
-        if isinstance(upstream, dict) {
-            upstream.get("input_modalities")
-        } else {
-            ()
-        },
-    );
-    modality_values.iter().any(|values| {
-        isinstance(*values, (list, tuple, set))
-            && *values
-                .iter()
-                .any(|value| unimplemented!().contains(&(*value.to_string()).to_lowercase()))
-    })
-}
+// UNIMPLEMENTED: function `supports_images` has unannotated parameter(s): metadata (core/general/ai/ai_provider_router.py:228:0)
 
-fn _retry_after(value: Option<String>) -> f64 {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:284:4)
-    let mut seconds = if value != () {
-        (value as f64)
-    } else {
-        COOLDOWN_SECONDS
-    };
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:256:0)
+
+pub fn _retry_after(value: Option<String>) -> f64 {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_provider_router.py:284:4)
     std::cmp::max(1, std::cmp::min(seconds, 300))
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut TIMEOUT = aiohttp::ClientTimeout();
-    let mut _cooldown_until: HashMap<String, f64> = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:99:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:120:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:169:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:195:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:256:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:291:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_provider_router.py:324:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:291:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/ai_provider_router.py:324:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.ai.ai_provider_router");
+        let mut TIMEOUT = aiohttp.ClientTimeout();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

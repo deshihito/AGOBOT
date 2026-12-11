@@ -1,77 +1,132 @@
 //! /game のチェス（2人対戦、提供されたスプライトシートを使用）。
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:2:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:3:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:4:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:5:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:7:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:8:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, asset_path (core/game/chess/cog.py:7:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:10:0)
+pub use crate::core::support::emojis::LEFT;
+pub use crate::core::support::emojis::RIGHT;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:11:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/chess/cog.py:10:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:12:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/chess/cog.py:11:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:14:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/chess/cog.py:12:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:15:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:16:0)
+// project import `core.game.hub` resolved via crate::
 
-const GAME_ID: &str = "chess";
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel, safe_delete, paginate_labels (core/game/chess/cog.py:16:0)
 
-const COLOR: i64 = 7294519;
+pub const GAME_ID: &str = "chess";
 
-const RECRUIT_SECONDS: i64 = 30;
+// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): g, winner_side (core/game/chess/cog.py:24:0)
 
-const TURN_SECONDS: i64 = 90;
+// UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): g (core/game/chess/cog.py:44:0)
 
-const PAGE_NEXT_VALUE: &str = "__next_page__";
+pub const COLOR: i64 = 7294519;
 
-const PAGE_PREV_VALUE: &str = "__prev_page__";
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const BACK_RANK: &str = "RNBQKBNR";
+pub const TURN_SECONDS: i64 = 90;
 
-// UNIMPLEMENTED: function page_options: parameter `page_labels` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:79:0)
+pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 
-// UNIMPLEMENTED: function inside: parameter `r` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:90:0)
+pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
-// UNIMPLEMENTED: function color_of: parameter `piece` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:94:0)
+pub const BACK_RANK: &str = "RNBQKBNR";
 
-// UNIMPLEMENTED: function clone_board: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:98:0)
+// UNIMPLEMENTED: function `page_options` has unannotated parameter(s): page_labels, page, total_pages (core/game/chess/cog.py:79:0)
 
-// UNIMPLEMENTED: function pseudo_moves: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:102:0)
+// UNIMPLEMENTED: function `inside` has unannotated parameter(s): r, c (core/game/chess/cog.py:90:0)
 
-// UNIMPLEMENTED: function king_pos: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:152:0)
+// UNIMPLEMENTED: function `color_of` has unannotated parameter(s): piece (core/game/chess/cog.py:94:0)
 
-// UNIMPLEMENTED: function attacked: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:157:0)
+// UNIMPLEMENTED: function `clone_board` has unannotated parameter(s): board (core/game/chess/cog.py:98:0)
 
-// UNIMPLEMENTED: function in_check: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:172:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/chess/cog.py:102:0)
 
-const _ROOK_HOME: &[((i64, i64), &str)] =
+// UNIMPLEMENTED: function `king_pos` has unannotated parameter(s): board, side (core/game/chess/cog.py:152:0)
+
+// UNIMPLEMENTED: function `attacked` has unannotated parameter(s): board, square, by_side (core/game/chess/cog.py:157:0)
+
+// UNIMPLEMENTED: function `in_check` has unannotated parameter(s): board, side (core/game/chess/cog.py:172:0)
+
+pub const _ROOK_HOME: &[((i64, i64), &str)] =
     &[((7, 7), "K"), ((7, 0), "Q"), ((0, 7), "k"), ((0, 0), "q")];
 
-const _KING_RIGHTS: &[(&str, (&str, &str))] = &[("K", ("K", "Q")), ("k", ("k", "q"))];
+pub const _KING_RIGHTS: &[(&str, (&str, &str))] = &[("K", ("K", "Q")), ("k", ("k", "q"))];
 
-// UNIMPLEMENTED: function derive_castling: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:181:0)
+// UNIMPLEMENTED: function `derive_castling` has unannotated parameter(s): board (core/game/chess/cog.py:181:0)
 
-// UNIMPLEMENTED: function updated_castling: parameter `castling` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:197:0)
+// UNIMPLEMENTED: function `updated_castling` has unannotated parameter(s): castling, board, move (core/game/chess/cog.py:197:0)
 
-// UNIMPLEMENTED: function next_ep_square: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:213:0)
+// UNIMPLEMENTED: function `next_ep_square` has unannotated parameter(s): board, move (core/game/chess/cog.py:213:0)
 
-// UNIMPLEMENTED: function _castling_moves: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:222:0)
+// UNIMPLEMENTED: function `_castling_moves` has unannotated parameter(s): board, side, castling (core/game/chess/cog.py:222:0)
 
-// UNIMPLEMENTED: function legal_moves: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:248:0)
+// UNIMPLEMENTED: function `legal_moves` has unannotated parameter(s): board, side, castling, ep (core/game/chess/cog.py:248:0)
 
-const PIECE_VALUES: &[(&str, i64)] = &[
+pub const PIECE_VALUES: &[(&str, i64)] = &[
     ("P", 100),
     ("N", 320),
     ("B", 330),
@@ -80,63 +135,59 @@ const PIECE_VALUES: &[(&str, i64)] = &[
     ("K", 20000),
 ];
 
-// UNIMPLEMENTED: function apply_move: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:267:0)
+// UNIMPLEMENTED: function `apply_move` has unannotated parameter(s): board, move, ep (core/game/chess/cog.py:267:0)
 
-// UNIMPLEMENTED: function evaluate: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:292:0)
+// UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): board, side, castling, ep (core/game/chess/cog.py:292:0)
 
-// UNIMPLEMENTED: function _minimax: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:313:0)
+// UNIMPLEMENTED: function `_minimax` has unannotated parameter(s): board, side_to_move, ai_side, depth, alpha, beta, castling, ep (core/game/chess/cog.py:313:0)
 
-// UNIMPLEMENTED: function choose_ai_move: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:340:0)
+// UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board, side, difficulty, castling, ep (core/game/chess/cog.py:340:0)
 
-// UNIMPLEMENTED: function move_label: parameter `index` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:355:0)
+// UNIMPLEMENTED: function `move_label` has unannotated parameter(s): index (core/game/chess/cog.py:355:0)
 
-// UNIMPLEMENTED: function turn_description: parameter `g` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:359:0)
+// UNIMPLEMENTED: function `turn_description` has unannotated parameter(s): g (core/game/chess/cog.py:359:0)
 
-// UNIMPLEMENTED: function build_sprites: parameter `sheet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:367:0)
+// UNIMPLEMENTED: function `build_sprites` has unannotated parameter(s): sheet (core/game/chess/cog.py:367:0)
 
-// UNIMPLEMENTED: function render_board: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:380:0)
+// UNIMPLEMENTED: function `render_board` has unannotated parameter(s): board, labels, selected (core/game/chess/cog.py:380:0)
 
-// UNIMPLEMENTED: class ChessGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:409:0)
+// UNIMPLEMENTED: class ChessGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/chess/cog.py:409:0)
 
-// UNIMPLEMENTED: function _board_panel: parameter `timeout` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:437:0)
+// UNIMPLEMENTED: function `_board_panel` has unannotated parameter(s): timeout (core/game/chess/cog.py:437:0)
 
-// UNIMPLEMENTED: class ChessMoveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:442:0)
+// UNIMPLEMENTED: class ChessMoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/chess/cog.py:442:0)
 
-// UNIMPLEMENTED: class ChessMovePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:456:0)
+// UNIMPLEMENTED: class ChessMovePanel: inheritance from GamePanelView is not supported in v1 (core/game/chess/cog.py:456:0)
 
-// UNIMPLEMENTED: class Chess: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:471:0)
+// UNIMPLEMENTED: class Chess: inheritance from commands.Cog is not supported in v1 (core/game/chess/cog.py:471:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:24:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:44:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/chess/cog.py:730:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.chess.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ASSET = asset_path("chess", "IMG_4904.png");
     let mut MOVE_LABELS = tuple("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
     let mut START_BOARD = vec![
-        list(BACK_RANK.to_lowercase()),
-        list("pppppppp"),
-        (0..4).iter().map(|_| list("........")).collect(),
-        list("PPPPPPPP"),
-        list(BACK_RANK),
+        BACK_RANK
+            .to_lowercase()
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<Vec<_>>(),
+        "pppppppp"
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<Vec<_>>(),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        "PPPPPPPP"
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<Vec<_>>(),
+        BACK_RANK
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<Vec<_>>(),
     ];
-    let mut DIRECTIONS = HashMap::from([
-        ("B", ((1, 1), (1, -1), (-1, 1), (-1, -1))),
-        ("R", ((1, 0), (-1, 0), (0, 1), (0, -1))),
-        (
-            "Q",
-            (
-                (1, 1),
-                (1, -1),
-                (-1, 1),
-                (-1, -1),
-                (1, 0),
-                (-1, 0),
-                (0, 1),
-                (0, -1),
-            ),
-        ),
-    ]);
+    let mut DIRECTIONS = serde_json::json!({ "B": ((1, 1), (1, -1), (-1, 1), (-1, -1)), "R": ((1, 0), (-1, 0), (0, 1), (0, -1)), "Q": ((1, 1), (1, -1), (-1, 1), (-1, -1), (1, 0), (-1, 0), (0, 1), (0, -1)) });
     let mut ChessMoveView = ChessMovePanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/chess/cog.py:730:0)
 }

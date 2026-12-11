@@ -9,9 +9,9 @@
 //!
 //! テーマは全て自作。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:13:0)
+// import random (mapped)
 
-const THEMES: &[&str] = &[
+pub const THEMES: &[&str] = &[
     "強い武器",
     "弱い武器",
     "人気のある食べ物",
@@ -123,8 +123,8 @@ const THEMES: &[&str] = &[
     "遅い電車",
 ];
 
-const ROUNDS_DEFAULT: i64 = 3;
+pub const ROUNDS_DEFAULT: i64 = 3;
 
-// UNIMPLEMENTED: class ItoSession: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:39:0)
+// UNIMPLEMENTED: class ItoSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/ito/ito.py:39:0)
 
 fn main() {}

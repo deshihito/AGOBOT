@@ -7,32 +7,38 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:10:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:13:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:14:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:15:0)
+// import time (mapped)
 
-const CHUNK: i64 = 3840;
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_vc_effects_stability.py:14:0)
 
-// UNIMPLEMENTED: class FakeVC: field `_playing` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:28:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_vc_effects_stability.py:15:0)
 
-// UNIMPLEMENTED: class FakeBot: field `loop` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:50:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class EchoSinkTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:55:0)
+pub const CHUNK: i64 = 3840;
 
-// UNIMPLEMENTED: class ChangerSinkTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:104:0)
+// UNIMPLEMENTED: class FakeVC: field `_playing` has no usable type annotation (from the __init__ parameter) (tests/test_vc_effects_stability.py:28:0)
 
-// UNIMPLEMENTED: class ShifterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:165:0)
+// UNIMPLEMENTED: class FakeBot: field `loop` has no usable type annotation (from the __init__ parameter) (tests/test_vc_effects_stability.py:50:0)
 
-// UNIMPLEMENTED: class WaitSourceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:196:0)
+// UNIMPLEMENTED: class EchoSinkTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_vc_effects_stability.py:55:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class ChangerSinkTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_vc_effects_stability.py:104:0)
+
+// UNIMPLEMENTED: class ShifterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_effects_stability.py:165:0)
+
+// UNIMPLEMENTED: class WaitSourceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_effects_stability.py:196:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -44,5 +50,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

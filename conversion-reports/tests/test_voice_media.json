@@ -1,66 +1,63 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py",
+ "source": "tests/test_voice_media.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 10,
- "converted": 1,
- "coverage_percent": 10.0,
- "full": 1,
+ "total": 11,
+ "full": 2,
  "partial": 0,
- "unsupported_count": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:1:0",
+   "src": "tests/test_voice_media.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `array` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:2:0",
+   "src": "tests/test_voice_media.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:4:0",
+   "src": "tests/test_voice_media.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): SharedAudioSource, SharedReceiveSink, add_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:10:0",
+   "src": "tests/test_voice_media.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `frames` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:25:0",
+   "src": "tests/test_voice_media.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:40:0",
+   "src": "tests/test_voice_media.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `packets` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:55:0",
+   "src": "tests/test_voice_media.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `pcm` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:60:0",
+   "src": "tests/test_voice_media.py:60:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voice_media.py:137:4",
+   "src": "tests/test_voice_media.py:137:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

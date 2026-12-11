@@ -1,107 +1,71 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py",
+ "source": "core/support/earthquake/badge.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 129,
- "converted": 114,
- "coverage_percent": 88.4,
- "full": 102,
- "partial": 12,
- "unsupported_count": 15,
+ "total": 108,
+ "full": 99,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:9:0",
+   "src": "core/support/earthquake/badge.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:11:0",
+   "src": "core/support/earthquake/badge.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:25:0",
+   "src": "core/support/earthquake/badge.py:25:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:34:0",
+   "src": "core/support/earthquake/badge.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_centered` has unannotated parameter(s): draw, font, fill"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:44:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `scale_color` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:45:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `scale_label` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:50:12",
+   "src": "core/support/earthquake/badge.py:50:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `new` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:51:11",
+   "src": "core/support/earthquake/badge.py:51:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:57:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:58:4",
+   "src": "core/support/earthquake/badge.py:58:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:58:4",
+   "src": "core/support/earthquake/badge.py:58:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/badge.py:59:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/earthquake/badge.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

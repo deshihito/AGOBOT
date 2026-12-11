@@ -1,275 +1,161 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py",
+ "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 116,
- "converted": 73,
- "coverage_percent": 62.9,
- "full": 67,
- "partial": 6,
- "unsupported_count": 43,
+ "total": 56,
+ "full": 32,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:14:0",
+   "src": "core/vc/radio.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:16:0",
+   "src": "core/vc/radio.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:17:0",
+   "src": "core/vc/radio.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:18:0",
+   "src": "core/vc/radio.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:19:0",
+   "src": "core/vc/radio.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:45:4",
-   "node": "AnnAssign",
+   "src": "core/vc/radio.py:45:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:46:4",
-   "node": "AnnAssign",
+   "src": "core/vc/radio.py:46:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:47:4",
-   "node": "AnnAssign",
+   "src": "core/vc/radio.py:47:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:48:4",
-   "node": "AnnAssign",
+   "src": "core/vc/radio.py:48:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:72:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:73:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:76:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:77:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:77:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:82:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:82:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:83:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:83:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:88:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_store` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:88:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:88:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_store` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:88:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:95:0",
+   "src": "core/vc/radio.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `clean_radio_settings` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:106:4",
+   "src": "core/vc/radio.py:87:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function radio_settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/vc/radio.py:91:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/vc/radio.py:95:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function make_stream_source: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/vc/radio.py:107:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:107:4",
+   "src": "core/vc/radio.py:110:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:108:4",
+   "src": "core/vc/radio.py:111:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:109:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:110:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:111:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:114:0",
+   "src": "core/vc/radio.py:114:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:332:0",
+   "src": "core/vc/radio.py:332:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:30:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/vc/radio.py:447:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:52:0",
+   "src": "core/vc/radio.py:52:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `STATIONS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:66:36",
+   "src": "core/vc/radio.py:66:36",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:91:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/radio.py:447:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/radio.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/radio.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/radio.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

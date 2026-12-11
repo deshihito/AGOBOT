@@ -1,178 +1,158 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py",
+ "source": "tests/test_radio.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 41,
- "converted": 14,
- "coverage_percent": 34.1,
- "full": 11,
- "partial": 3,
- "unsupported_count": 27,
+ "total": 39,
+ "full": 13,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:7:0",
+   "src": "tests/test_radio.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:11:0",
+   "src": "tests/test_radio.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:12:0",
+   "src": "tests/test_radio.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:13:0",
+   "src": "tests/test_radio.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.radio` has unresolved symbol(s): STATIONS, STATION_BY_ID, RadioCog, RadioPanelView, clean_radio_settings, radio_settings, save_radio_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:14:0",
+   "src": "tests/test_radio.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceSessionManager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.radio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:28:0",
+   "src": "tests/test_radio.py:28:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `test` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `use_temp_settings` has unannotated parameter(s): test"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:37:0",
+   "src": "tests/test_radio.py:37:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:50:0",
+   "src": "tests/test_radio.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:74:0",
+   "src": "tests/test_radio.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:92:0",
+   "src": "tests/test_radio.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:105:0",
+   "src": "tests/test_radio.py:105:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:134:0",
+   "src": "tests/test_radio.py:134:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:145:4",
-   "node": "Assign",
+   "src": "tests/test_radio.py:145:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:146:4",
-   "node": "Assign",
+   "src": "tests/test_radio.py:146:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:147:4",
-   "node": "Assign",
+   "src": "tests/test_radio.py:147:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:150:0",
+   "src": "tests/test_radio.py:150:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:182:0",
+   "src": "tests/test_radio.py:182:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:217:0",
+   "src": "tests/test_radio.py:217:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:16:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:16:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:16:0",
+   "src": "tests/test_radio.py:16:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_radio.py:228:4",
+   "src": "tests/test_radio.py:228:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_radio.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_radio.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_radio.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_radio.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

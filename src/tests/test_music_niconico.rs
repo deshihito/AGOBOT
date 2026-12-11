@@ -4,18 +4,30 @@
 //! watch pages without login (title/duration/audio formats for sm9), so only
 //! URL routing was missing.
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:7:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:11:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import cogs.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: class NiconicoUrlKindTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:20:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_music_niconico.py:11:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): niconico_url_kind (tests/test_music_niconico.py:17:0)
+
+// UNIMPLEMENTED: class NiconicoUrlKindTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_niconico.py:20:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

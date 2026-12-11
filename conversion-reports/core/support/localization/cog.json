@@ -1,137 +1,119 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py",
+ "source": "core/support/localization/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 89,
- "converted": 69,
- "coverage_percent": 77.5,
- "full": 68,
- "partial": 1,
- "unsupported_count": 20,
+ "total": 89,
+ "full": 72,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:2:0",
+   "src": "core/support/localization/cog.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:3:0",
+   "src": "core/support/localization/cog.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:4:0",
+   "src": "core/support/localization/cog.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:13:0",
+   "src": "core/support/localization/cog.py:13:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_get_store` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:21:4",
+   "src": "core/support/localization/cog.py:21:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:27:4",
+   "src": "core/support/localization/cog.py:27:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:28:4",
+   "src": "core/support/localization/cog.py:28:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.abc` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.abc` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:40:19",
+   "src": "core/support/localization/cog.py:40:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:41:31",
+   "src": "core/support/localization/cog.py:41:31",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:43:8",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/localization/cog.py:43:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:61:8",
+   "src": "core/support/localization/cog.py:61:8",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `setattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:63:0",
+   "src": "core/support/localization/cog.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:81:0",
+   "src": "core/support/localization/cog.py:81:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:92:0",
+   "src": "core/support/localization/cog.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:10:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:153:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/localization/cog.py:153:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/localization/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/localization/cog.py:39:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

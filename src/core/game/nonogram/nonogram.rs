@@ -4,11 +4,11 @@
 //! 絵柄から自動計算する。プレイヤーの盤面は 未定0 / 塗り1 / バツ2 で持つ。
 //! クリア判定は「塗りマスの集合が絵柄と一致すること」（バツは不問）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/nonogram.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/nonogram.py:10:0)
+// import random (mapped)
 
-const PATTERNS: &[(&str, &[(&str, &[&str])])] = &[
+pub const PATTERNS: &[(&str, &[(&str, &[&str])])] = &[
     (
         "5x5",
         &[
@@ -69,12 +69,12 @@ const PATTERNS: &[(&str, &[(&str, &[&str])])] = &[
     ),
 ];
 
-const SIZES: (&str, &str) = ("5x5", "8x8");
+pub const SIZES: (&str, &str) = ("5x5", "8x8");
 
-// UNIMPLEMENTED: function clues_for: parameter `line` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/nonogram.py:39:0)
+// UNIMPLEMENTED: function `clues_for` has unannotated parameter(s): line (core/game/nonogram/nonogram.py:39:0)
 
-// UNIMPLEMENTED: class NonogramPuzzle: field `solution` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/nonogram.py:53:0)
+// UNIMPLEMENTED: class NonogramPuzzle: field `solution` has no usable type annotation (from the __init__ parameter) (core/game/nonogram/nonogram.py:53:0)
 
-// UNIMPLEMENTED: class NonogramBoard: field `n` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/nonogram.py:70:0)
+// UNIMPLEMENTED: class NonogramBoard: field `n` has no usable type annotation (from the __init__ parameter) (core/game/nonogram/nonogram.py:70:0)
 
 fn main() {}

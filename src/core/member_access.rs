@@ -14,34 +14,76 @@
 //! - メッセージキャッシュは 500 件に絞る（編集・削除検知は直近分で足りる）。
 //! - typing intent は on_typing を使う機能が無いため切る（受信量の削減）。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:18:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:20:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:21:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:23:0)
-
-const MAX_MESSAGES: i64 = 500;
-
-const MAX_RATELIMIT_TIMEOUT_SECONDS: f64 = 30.0;
-
-// UNIMPLEMENTED: function build_intents: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:39:0)
-
-fn bot_client_kwargs() -> HashMap<String, Any> {
-    "commands.Bot(...) へ渡すメモリ方針込みのキーワード引数。";
-    HashMap::from([
-        ("intents", build_intents()),
-        ("chunk_guilds_at_startup", false),
-        ("max_messages", MAX_MESSAGES),
-        ("max_ratelimit_timeout", MAX_RATELIMIT_TIMEOUT_SECONDS),
-    ])
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:57:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/member_access.py:79:0)
+// from __future__ import annotations (compile-time only)
+
+// import logging (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/member_access.py:23:0)
+
+pub const MAX_MESSAGES: i64 = 500;
+
+pub const MAX_RATELIMIT_TIMEOUT_SECONDS: f64 = 30.0;
+
+// UNIMPLEMENTED: function build_intents: return type annotation has no Rust equivalent in v1 (core/member_access.py:39:0)
+
+// UNIMPLEMENTED: function bot_client_kwargs: return type annotation has no Rust equivalent in v1 (core/member_access.py:47:0)
+
+// UNIMPLEMENTED: function `list_all_members` has unannotated parameter(s): guild (core/member_access.py:57:0)
+
+// UNIMPLEMENTED: function `get_or_fetch_member` has unannotated parameter(s): guild (core/member_access.py:79:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.member_access");
 }

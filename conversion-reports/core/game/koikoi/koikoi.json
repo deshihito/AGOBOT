@@ -1,70 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py",
+ "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 302,
- "converted": 293,
- "coverage_percent": 97.0,
- "full": 292,
+ "total": 302,
+ "full": 294,
  "partial": 1,
- "unsupported_count": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:55:0",
+   "src": "core/game/koikoi/koikoi.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cards` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `evaluate` has unannotated parameter(s): cards"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:114:0",
+   "src": "core/game/koikoi/koikoi.py:114:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:307:0",
+   "src": "core/game/koikoi/koikoi.py:307:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `player` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_capture_gain` has unannotated parameter(s): player, take_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:315:0",
+   "src": "core/game/koikoi/koikoi.py:315:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `player` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `cpu_choose_play` has unannotated parameter(s): player"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:334:0",
+   "src": "core/game/koikoi/koikoi.py:334:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `player` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `cpu_choose_capture` has unannotated parameter(s): player, candidates"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:338:0",
+   "src": "core/game/koikoi/koikoi.py:338:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `player` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `cpu_decide` has unannotated parameter(s): player"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:42:8",
+   "src": "core/game/koikoi/koikoi.py:42:8",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/koikoi/koikoi.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

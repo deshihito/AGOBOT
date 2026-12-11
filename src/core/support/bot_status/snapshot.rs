@@ -10,73 +10,448 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:12:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:14:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:15:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:16:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:17:0)
-
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:19:0)
-
-const NAMESPACE: &str = "bot_status";
-
-const SNAPSHOT_KEY: &str = "snapshot";
-
-const HISTORY_KEY: &str = "history";
-
-const HISTORY_DAYS: i64 = 30;
-
-const CMD_HOURS_KEEP: i64 = 48;
-
-fn _as_count(value: Any) -> i64 {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:35:4)
-    return std::cmp::max(0, (value as i64));
-}
-
-// UNIMPLEMENTED: function build_snapshot: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:41:0)
-
-fn _process_rss_mb() -> Option<i64> {
-    "自プロセスの RSS（MiB）。取得できない環境では None。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:77:4)
-    // UNIMPLEMENTED: import psutil (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:78:8)
-    return Some(round(psutil.Process().memory_info().rss / 1024 * 1024));
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:83:4)
-    // UNIMPLEMENTED: import resource (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:84:8)
-    return Some(round(
-        resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
-    ));
-}
-
-// UNIMPLEMENTED: function collect_snapshot: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:92:0)
-
-fn _clean_day_entry(value: Any) -> HashMap<String, i64> {
-    if !isinstance(value, dict) {
-        return HashMap::from([("samples", 0), ("guilds", 0), ("users", 0)]);
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
     }
-    HashMap::from([
-        ("samples", _as_count(value.get("samples"))),
-        ("guilds", _as_count(value.get("guilds"))),
-        ("users", _as_count(value.get("users"))),
-    ])
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
 }
 
-// UNIMPLEMENTED: function build_history: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:146:0)
+// from __future__ import annotations (compile-time only)
 
-fn collect_cmd_hours() -> HashMap<String, i64> {
-    "usage_stats の時間別カウンタを「コマンド+アクション」の合計に直す。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:185:4)
-    // UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:186:8)
-    let mut hourly = usage_stats.get_store().snapshot().get("hourly") || HashMap::new();
-    return unimplemented!();
+// import datetime (mapped)
+
+// import logging (mapped)
+
+// import math (mapped)
+
+// typing import (Any, Optional) (erased)
+
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/bot_status/snapshot.py:19:0)
+
+pub const NAMESPACE: &str = "bot_status";
+
+pub const SNAPSHOT_KEY: &str = "snapshot";
+
+pub const HISTORY_KEY: &str = "history";
+
+pub const HISTORY_DAYS: i64 = 30;
+
+pub const CMD_HOURS_KEEP: i64 = 48;
+
+// UNIMPLEMENTED: function `_as_count` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:34:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:41:0)
+
+pub fn _process_rss_mb() -> Option<i64> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<i64>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                // UNIMPLEMENTED: import `psutil` has no Rust mapping (core/support/bot_status/snapshot.py:78:8)
+                return Some(Some(round(__truediv(
+                    (psutil.Process().memory_info().rss as f64),
+                    (1024 * 1024 as f64),
+                ))));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> { None },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<i64>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                // UNIMPLEMENTED: import `resource` has no Rust mapping (core/support/bot_status/snapshot.py:84:8)
+                return Some(Some(round(__truediv(
+                    (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss as f64),
+                    1024.0,
+                ))));
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> {
+                                return Some(None);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut JST = datetime::timezone(datetime::timedelta());
-    let mut SAMPLES_PER_DAY = 24 * 12;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:198:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:92:0)
+
+// UNIMPLEMENTED: function `_clean_day_entry` has unannotated parameter(s): value (core/support/bot_status/snapshot.py:136:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:146:0)
+
+pub fn collect_cmd_hours() -> HashMap<String, i64> {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<HashMap<String, i64>> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<HashMap<String, i64>> {
+                // project import `core.support.usage_stats` resolved via crate::
+                let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
+                    .snapshot()
+                    .get("hourly")
+                    || __truthy(&serde_json::json!({}));
+                return Some(todo!(
+                    "UNIMPLEMENTED: expression DictComp is not supported in v1"
+                ));
+                None
+            },
+        ));
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<HashMap<String, i64>> {
+                                return Some(HashMap::new());
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_status/snapshot.py:198:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.bot_status.snapshot");
+        let mut JST = datetime.timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
+        let mut SAMPLES_PER_DAY = 24 * 12;
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

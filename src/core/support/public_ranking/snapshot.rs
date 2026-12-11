@@ -16,48 +16,98 @@
 //!   オプトアウトできる（オプトアウトしたサーバーは載せない）。サーバー
 //!   ID はここでも含めない。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:20:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:22:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:23:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:24:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:26:0)
+// typing import (Any, Iterable, Mapping, Optional) (erased)
 
-const NAMESPACE: &str = "public_ranking";
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/public_ranking/snapshot.py:26:0)
 
-const SNAPSHOT_KEY: &str = "snapshot";
+pub const NAMESPACE: &str = "public_ranking";
 
-const TOP_N: i64 = 50;
+pub const SNAPSHOT_KEY: &str = "snapshot";
 
-const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = (
+pub const TOP_N: i64 = 50;
+
+pub const RTA_SERVICE_TYPES: (&str, &str, &str, &str, &str, &str, &str, &str, &str) = (
     "bump", "up", "vote", "takasumi", "dicoall", "dcafe", "sharkbot", "dsio", "discom",
 );
 
-fn _as_int(value: Any) -> i64 {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:44:4)
-    return (value as i64);
-}
+// UNIMPLEMENTED: function `_as_int` has unannotated parameter(s): value (core/support/public_ranking/snapshot.py:43:0)
 
-// UNIMPLEMENTED: function _rta_entries: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:50:0)
+// UNIMPLEMENTED: function `_rta_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:50:0)
 
-// UNIMPLEMENTED: function best_rta_rows: parameter `event_rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:67:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:67:0)
 
-// UNIMPLEMENTED: function pool_rta_boards: parameter `boards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:94:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:94:0)
 
-// UNIMPLEMENTED: function _rta_board_entries: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:129:0)
+// UNIMPLEMENTED: function `_rta_board_entries` has unannotated parameter(s): rows, names (core/support/public_ranking/snapshot.py:129:0)
 
-const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
+pub const SERVER_PERIODS: (&str, &str, &str) = ("today", "week", "month");
 
-// UNIMPLEMENTED: function _server_board_entries: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:150:0)
+// UNIMPLEMENTED: function `_server_board_entries` has unannotated parameter(s): rows, guild_info (core/support/public_ranking/snapshot.py:150:0)
 
-// UNIMPLEMENTED: function build_snapshot: parameter `exp_rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:177:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/public_ranking/snapshot.py:177:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:270:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:353:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/public_ranking/snapshot.py:412:0)
+// UNIMPLEMENTED: function `collect_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:270:0)
+
+// UNIMPLEMENTED: function `_collect_server_boards` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:353:0)
+
+// UNIMPLEMENTED: function `write_snapshot` has unannotated parameter(s): bot (core/support/public_ranking/snapshot.py:412:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.public_ranking.snapshot");
 }

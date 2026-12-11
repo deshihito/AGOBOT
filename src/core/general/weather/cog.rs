@@ -11,61 +11,112 @@
 //! - 取得に失敗したときは、その旨を表示して古い予報を最新と偽らない
 //!   （カードには発表時刻と取得時刻を必ず明記する）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:15:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:17:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:18:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:19:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:21:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:23:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/weather/cog.py:23:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:26:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/weather/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:27:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:28:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:29:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/general/weather/cog.py:28:0)
 
-// UNIMPLEMENTED: import areas (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:31:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/weather/cog.py:29:0)
 
-// UNIMPLEMENTED: import forecast (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:32:0)
+// project import `` resolved via crate::
 
-// UNIMPLEMENTED: import render (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:33:0)
+// UNIMPLEMENTED: project import `forecast` has unresolved symbol(s): WeatherFetchError, fetch_forecast (core/general/weather/cog.py:32:0)
 
-// UNIMPLEMENTED: import store (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:34:0)
+// UNIMPLEMENTED: project import `render` has unresolved symbol(s): render_forecast_png, render_national_png (core/general/weather/cog.py:33:0)
 
-const CARD_FILENAME: &str = "weather.png";
+// UNIMPLEMENTED: project import `store` has unresolved symbol(s): WeatherUserStore (core/general/weather/cog.py:34:0)
 
-const NATIONAL_FILENAME: &str = "weather_national.png";
+pub const CARD_FILENAME: &str = "weather.png";
 
-const CACHE_TTL_SECONDS: i64 = 600;
+pub const NATIONAL_FILENAME: &str = "weather_national.png";
 
-// UNIMPLEMENTED: class WeatherCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:43:0)
+pub const CACHE_TTL_SECONDS: i64 = 600;
 
-// UNIMPLEMENTED: class WeatherView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:181:0)
+// UNIMPLEMENTED: class WeatherCog: inheritance from commands.Cog is not supported in v1 (core/general/weather/cog.py:43:0)
 
-// UNIMPLEMENTED: class _BlockSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:322:0)
+// UNIMPLEMENTED: class WeatherView: inheritance from discord.ui.View is not supported in v1 (core/general/weather/cog.py:181:0)
 
-// UNIMPLEMENTED: class _AreaSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:338:0)
+// UNIMPLEMENTED: class _BlockSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/weather/cog.py:322:0)
 
-// UNIMPLEMENTED: class WeatherScheduleView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:363:0)
+// UNIMPLEMENTED: class _AreaSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/weather/cog.py:338:0)
 
-// UNIMPLEMENTED: class _ScheduleChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:460:0)
+// UNIMPLEMENTED: class WeatherScheduleView: inheritance from discord.ui.View is not supported in v1 (core/general/weather/cog.py:363:0)
 
-// UNIMPLEMENTED: class _HourSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:474:0)
+// UNIMPLEMENTED: class _ScheduleChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/general/weather/cog.py:460:0)
 
-// UNIMPLEMENTED: class _MinuteSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:492:0)
+// UNIMPLEMENTED: class _HourSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/weather/cog.py:474:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.weather");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/cog.py:510:0)
+// UNIMPLEMENTED: class _MinuteSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/weather/cog.py:492:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/weather/cog.py:510:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.weather"));
 }

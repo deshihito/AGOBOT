@@ -1,286 +1,260 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py",
+ "source": "core/general/weather/forecast.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 104,
- "converted": 59,
- "coverage_percent": 56.7,
- "full": 49,
- "partial": 10,
- "unsupported_count": 45,
+ "total": 88,
+ "full": 47,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:13:0",
+   "src": "core/general/weather/forecast.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:32:0",
+   "src": "core/general/weather/forecast.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:38:4",
-   "node": "Expr",
+   "src": "core/general/weather/forecast.py:40:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:40:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:41:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:41:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:42:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:42:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:43:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:43:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:44:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:44:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:45:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:45:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:52:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:50:4",
-   "node": "Expr",
+   "src": "core/general/weather/forecast.py:53:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:52:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:54:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:53:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:55:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:54:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:56:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:55:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:57:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:56:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:64:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:57:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:65:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:62:4",
-   "node": "Expr",
+   "src": "core/general/weather/forecast.py:66:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:64:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:67:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:65:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:68:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:66:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:69:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:67:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:70:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:68:4",
-   "node": "AnnAssign",
+   "src": "core/general/weather/forecast.py:71:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:69:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/general/weather/forecast.py:87:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_to_int` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:70:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:71:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:88:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:97:20",
+   "src": "core/general/weather/forecast.py:97:20",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:100:0",
+   "src": "core/general/weather/forecast.py:100:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `_parse_dt` has unannotated parameter(s): iso"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:107:0",
+   "src": "core/general/weather/forecast.py:107:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `report` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_series_with` has unannotated parameter(s): report"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:115:0",
+   "src": "core/general/weather/forecast.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `series` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_area_by_code` has unannotated parameter(s): series"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:124:0",
+   "src": "core/general/weather/forecast.py:124:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `series` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_daily_temps` has unannotated parameter(s): series"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:162:0",
+   "src": "core/general/weather/forecast.py:162:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `series` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_daily_pops` has unannotated parameter(s): series"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:177:0",
+   "src": "core/general/weather/forecast.py:177:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `fetched_at` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_forecast` has unannotated parameter(s): payload, fetched_at"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:254:0",
+   "src": "core/general/weather/forecast.py:254:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `report` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_parse_weekly` has unannotated parameter(s): report"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/weather/forecast.py:285:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:25:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:25:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:25:6",
+   "src": "core/general/weather/forecast.py:25:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:29:10",
+   "src": "core/general/weather/forecast.py:25:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `aiohttp.ClientTimeout` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:285:0",
-   "node": "AsyncFunctionDef",
+   "src": "core/general/weather/forecast.py:25:15",
+   "node": "Call",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/weather/forecast.py:29:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/weather/forecast.py:29:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `aiohttp.ClientTimeout` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/weather/forecast.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/weather/forecast.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/weather/forecast.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/weather/forecast.py:83:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -1,70 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py",
+ "source": "tests/test_music_niconico.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 30,
- "converted": 21,
- "coverage_percent": 70.0,
- "full": 18,
- "partial": 3,
- "unsupported_count": 9,
+ "total": 29,
+ "full": 19,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:7:0",
+   "src": "tests/test_music_niconico.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:11:0",
+   "src": "tests/test_music_niconico.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.vc` has unresolved symbol(s): niconico_url_kind"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:20:0",
+   "src": "tests/test_music_niconico.py:20:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:13:39",
+   "src": "tests/test_music_niconico.py:13:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:13:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:13:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:15:4",
+   "src": "tests/test_music_niconico.py:15:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_music_niconico.py:49:4",
+   "src": "tests/test_music_niconico.py:49:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_music_niconico.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_music_niconico.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

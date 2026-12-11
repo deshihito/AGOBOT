@@ -41,63 +41,161 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:43:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import importlib (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:45:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:46:0)
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (cogs/support.py:45:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:48:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:59:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (cogs/support.py:48:0)
 
-// UNIMPLEMENTED: import core.support.guild_settings (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:60:0)
+pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
+    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
 
-// UNIMPLEMENTED: import core.support.auth.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:63:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.clear.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:80:0)
+pub use crate::core::support::guild_settings::get_store;
 
-// UNIMPLEMENTED: import core.support.terminal.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:83:0)
+pub use crate::core::support::auth::cog::sanitize_webhook_name;
+pub use crate::core::support::auth::cog::INTRO_CHANNEL_ID;
+pub use crate::core::support::auth::cog::PANEL_SETTINGS_ID;
+pub use crate::core::support::auth::cog::WEBHOOK_NAME;
+// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, QuestionModal, VerifyView, VerificationCog, sync_category_perms (cogs/support.py:63:0)
 
-const RECOVERY_WAIT_SECONDS: f64 = 1.5;
+pub use crate::core::support::clear::cog::MAX_CLEAR;
+// UNIMPLEMENTED: project import `core.support.clear.cog` has unresolved symbol(s): ClearCog (cogs/support.py:80:0)
 
-// UNIMPLEMENTED: import core.support.entry (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:109:0)
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalModal, TerminalView, TerminalCog, guild_list_messages (cogs/support.py:83:0)
 
-// UNIMPLEMENTED: import core.support.daily_report.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:114:0)
+pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 
-// UNIMPLEMENTED: import core.support.earthquake.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:119:0)
+// UNIMPLEMENTED: project import `core.support.entry` has unresolved symbol(s): * (cogs/support.py:109:0)
 
-// UNIMPLEMENTED: import core.support.errorhandler.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:124:0)
+// UNIMPLEMENTED: project import `core.support.daily_report.cog` has unresolved symbol(s): DailyReportCog (cogs/support.py:114:0)
 
-// UNIMPLEMENTED: import core.support.globalchat.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:141:0)
+// UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (cogs/support.py:119:0)
 
-// UNIMPLEMENTED: import core.support.localization.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:146:0)
+pub use crate::core::support::errorhandler::cog::_with_usage;
+pub use crate::core::support::errorhandler::cog::new_error_id;
+pub use crate::core::support::errorhandler::cog::unexpected_message;
+// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): permission_label, _permissions_text, prefix_usage, classify, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
 
-// UNIMPLEMENTED: import core.support.log_viewer.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:158:0)
+// UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): CROCK, GlobalChatCog (cogs/support.py:141:0)
 
-// UNIMPLEMENTED: import core.support.muted.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:167:0)
+pub use crate::core::support::localization::cog::install_discord_localization;
+pub use crate::core::support::localization::cog::_PATCHED;
+// UNIMPLEMENTED: project import `core.support.localization.cog` has unresolved symbol(s): LanguageSelect, LanguageView, LocalizationCog (cogs/support.py:146:0)
 
-// UNIMPLEMENTED: import core.support.ngword.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:172:0)
+// UNIMPLEMENTED: project import `core.support.log_viewer.cog` has unresolved symbol(s): VALID_LEVELS, is_log_allowed, LogViewer (cogs/support.py:158:0)
 
-// UNIMPLEMENTED: import core.support.panel_recovery.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:197:0)
+pub use crate::core::support::muted::cog::NAMESPACE;
+// UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): parse_guild, Muted (cogs/support.py:167:0)
 
-// UNIMPLEMENTED: import core.support.person_analysis.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:208:0)
+pub use crate::core::support::ngword::cog::contains_ng;
+pub use crate::core::support::ngword::cog::contains_ng_char;
+pub use crate::core::support::ngword::cog::normalize_kana;
+pub use crate::core::support::ngword::cog::COLOR;
+pub use crate::core::support::ngword::cog::DEFAULT_MINUTES;
+pub use crate::core::support::ngword::cog::GAME_SECONDS;
+pub use crate::core::support::ngword::cog::MAX_PLAYERS;
+pub use crate::core::support::ngword::cog::MIN_PLAYERS;
+pub use crate::core::support::ngword::cog::MODES;
+pub use crate::core::support::ngword::cog::NG_WORDS;
+pub use crate::core::support::ngword::cog::RECRUIT_SECONDS;
+pub use crate::core::support::ngword::cog::TIME_CHOICES;
+// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, NGGame, PlayPanel, PlayView, NGWord (cogs/support.py:172:0)
 
-// UNIMPLEMENTED: import core.support.server_analytics.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:217:0)
+pub use crate::core::support::panel_recovery::cog::CUSTOM_ID_PREFIX;
+pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
+// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): KNOWN_ROOTS, build_panel, PanelRecoveryCog (cogs/support.py:197:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:225:0)
+// UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets (cogs/support.py:208:0)
 
-// UNIMPLEMENTED: import core.support.server_setup.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_analytics.cog` has unresolved symbol(s): ServerAnalyticsCog, ServerAnalyticsView (cogs/support.py:217:0)
 
-// UNIMPLEMENTED: import core.support.stat.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:260:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): discover_features, has_manage_permission, ServerAssistCog (cogs/support.py:225:0)
 
-// UNIMPLEMENTED: import core.support.status_updater.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:265:0)
+pub use crate::core::support::server_setup::cog::EMBED_COLOR;
+pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
+pub use crate::core::support::server_setup::cog::SITE_URL;
+pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
+pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, welcome_stats, WelcomeView, build_welcome_view, _missing, check_permissions, format_permission_report, check_onboarding_permissions, has_missing_permissions, format_onboarding_report, ServerSetup (cogs/support.py:234:0)
 
-// UNIMPLEMENTED: import core.support.ticket.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:280:0)
+// UNIMPLEMENTED: project import `core.support.stat.cog` has unresolved symbol(s): SystemInfoCog (cogs/support.py:260:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats.cog (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:315:0)
+pub use crate::core::support::status_updater::cog::_ensure_log_output;
+pub use crate::core::support::status_updater::cog::truncate_text;
+pub use crate::core::support::status_updater::cog::STATUS_MODE;
+pub use crate::core::support::status_updater::cog::STATUS_SOURCE;
+pub use crate::core::support::status_updater::cog::TEXT_TEMPLATE;
+pub use crate::core::support::status_updater::cog::UPDATE_MINUTES;
+// UNIMPLEMENTED: project import `core.support.status_updater.cog` has unresolved symbol(s): TARGET_GUILD_ID, _ACTIVITY_TYPES, StatusUpdater (cogs/support.py:265:0)
 
-const _FEATURE_MODULES: (
+pub use crate::core::support::ticket::cog::MAX_TICKET_TYPES;
+pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
+pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
+pub use crate::core::support::ticket::cog::TICKET_SECTION;
+pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketRoomView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
+
+pub use crate::core::support::usage_stats::cog::_action_label;
+pub use crate::core::support::usage_stats::cog::_started_date;
+// UNIMPLEMENTED: project import `core.support.usage_stats.cog` has unresolved symbol(s): UsageStatsCog (cogs/support.py:315:0)
+
+pub const _FEATURE_MODULES: (
     (&str, &str),
     (&str, &str),
     (&str, &str),
@@ -151,11 +249,13 @@ const _FEATURE_MODULES: (
     ("worldbox", "core.support.worldbox.cog"),
 );
 
-// UNIMPLEMENTED: function __getattr__: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:374:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (cogs/support.py:356:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.support");
-    let mut FAILED_FEATURES: HashMap<String, String> = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/cogs/support.py:356:0)
-    let mut _ALLSTATS_NAMES = frozenset(unimplemented!());
+// UNIMPLEMENTED: return type of `__getattr__` cannot be determined uniquely from its return statements (cogs/support.py:374:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
+    let mut _ALLSTATS_NAMES = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
 }

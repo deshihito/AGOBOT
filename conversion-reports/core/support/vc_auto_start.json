@@ -1,73 +1,52 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py",
+ "source": "core/support/vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 2,
- "coverage_percent": 16.7,
- "full": 1,
- "partial": 1,
- "unsupported_count": 10,
+ "total": 11,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:3:0",
+   "src": "core/support/vc_auto_start.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:5:0",
+   "src": "core/support/vc_auto_start.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): AUTO_START_FEATURES, get_vc_auto_start_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.auto_start` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:14:0",
+   "src": "core/support/vc_auto_start.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:33:0",
+   "src": "core/support/vc_auto_start.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:53:0",
+   "src": "core/support/vc_auto_start.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:62:0",
+   "src": "core/support/vc_auto_start.py:62:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:142:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/vc_auto_start.py:144:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/vc_auto_start.py:144:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_vc_auto_start_settings` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [],

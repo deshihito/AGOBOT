@@ -1,100 +1,122 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py",
+ "source": "tests/test_sokunuke_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 50,
- "converted": 36,
- "coverage_percent": 72.0,
- "full": 26,
- "partial": 10,
- "unsupported_count": 14,
+ "total": 52,
+ "full": 32,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:11:0",
+   "src": "tests/test_sokunuke_global_ranking.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:12:0",
+   "src": "tests/test_sokunuke_global_ranking.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:14:0",
+   "src": "tests/test_sokunuke_global_ranking.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:15:0",
+   "src": "tests/test_sokunuke_global_ranking.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:24:0",
+   "src": "tests/test_sokunuke_global_ranking.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, _global_best_records"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:25:0",
+   "src": "tests/test_sokunuke_global_ranking.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.guild_settings` has unresolved symbol(s): GuildSettings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:31:0",
+   "src": "tests/test_sokunuke_global_ranking.py:31:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:64:0",
+   "src": "tests/test_sokunuke_global_ranking.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:82:0",
+   "src": "tests/test_sokunuke_global_ranking.py:82:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_by_guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:96:0",
+   "src": "tests/test_sokunuke_global_ranking.py:96:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:19:4",
+   "src": "tests/test_sokunuke_global_ranking.py:19:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:22:4",
+   "src": "tests/test_sokunuke_global_ranking.py:22:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_global_ranking.py:134:4",
+   "src": "tests/test_sokunuke_global_ranking.py:134:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_sokunuke_global_ranking.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_global_ranking.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_global_ranking.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_global_ranking.py:21:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_sokunuke_global_ranking.py:21:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -1,95 +1,130 @@
 //! Automatically add configured reactions to messages in a channel.
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:5:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:8:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:10:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:12:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:13:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/autoreact.py:10:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:14:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, update_settings, has_manage_permission (core/support/server_assist/features/autoreact.py:12:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:15:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/autoreact.py:13:0)
 
-const KEY: &str = "autoreact";
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autoreact.py:14:0)
 
-const MAX_EMOJIS: i64 = 10;
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-const SEEN_LIMIT: i64 = 1000;
+pub const KEY: &str = "autoreact";
 
-const MAX_TASKS: i64 = 100;
+pub const MAX_EMOJIS: i64 = 10;
 
-fn reset_state() {
+pub const SEEN_LIMIT: i64 = 1000;
+
+pub const MAX_TASKS: i64 = 100;
+
+pub fn reset_state() {
     _seen.clear();
 }
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut emojis = raw.get("emojis");
-    let mut cleaned = vec![];
-    if isinstance(emojis, list) {
-        for emoji in emojis {
-            if isinstance(emoji, str) && emoji.strip() && !cleaned.contains(&emoji) {
-                cleaned.push(emoji.strip());
-            }
-        }
-    }
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("channel_id", as_int(raw.get("channel_id"))),
-        ("emojis", cleaned[unimplemented!()]),
-    ])
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autoreact.py:41:0)
 
-fn parse_emojis(value: Any) -> Vec<String> {
-    let mut result: Vec<String> = vec![];
-    for token in _SPLIT.split((value || "".to_string())) {
-        token = token.strip();
-        if token && !result.contains(&token) {
-            result.push(token[unimplemented!()]);
-        }
-    }
-    result[unimplemented!()]
-}
+// UNIMPLEMENTED: function `parse_emojis` has unannotated parameter(s): value (core/support/server_assist/features/autoreact.py:56:0)
 
-fn _remember(message_id: i64) -> bool {
+pub fn _remember(message_id: i64) -> bool {
     if _seen.contains(&message_id) {
         return false;
     }
-    _seen[(message_id) as usize] = ();
+    // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autoreact.py:68:4)
     while (_seen.len() as i64) > SEEN_LIMIT {
         _seen.popitem();
     }
     true
 }
 
-// UNIMPLEMENTED: class AutoReactEmojiModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:138:0)
-
-// UNIMPLEMENTED: class AutoReactEmojiButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:167:0)
-
-// UNIMPLEMENTED: class AutoReactSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:180:0)
-
-fn build_view(cog: Any, guild_id: i64) -> AutoReactSettingsView {
-    AutoReactSettingsView::new(cog, guild_id)
+pub async fn drain() {
+    if _tasks {
+        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _SPLIT = re::compile("[,、\\n]+");
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:33:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:34:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:74:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:80:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:89:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autoreact.py:100:0)
+// UNIMPLEMENTED: function `shutdown` has unannotated parameter(s): cog (core/support/server_assist/features/autoreact.py:80:0)
+
+// UNIMPLEMENTED: function `_add_reactions` has unannotated parameter(s): message (core/support/server_assist/features/autoreact.py:89:0)
+
+// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/autoreact.py:100:0)
+
+// UNIMPLEMENTED: class AutoReactEmojiModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/autoreact.py:138:0)
+
+// UNIMPLEMENTED: class AutoReactEmojiButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/autoreact.py:167:0)
+
+// UNIMPLEMENTED: class AutoReactSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/autoreact.py:180:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autoreact.py:208:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.autoreact");
+    let mut _SPLIT = re.compile("[,、\\n]+");
+    let mut FEATURE = Feature::new();
+    // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:33:0)
+    // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:34:0)
 }

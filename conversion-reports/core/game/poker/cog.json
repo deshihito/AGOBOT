@@ -1,275 +1,257 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py",
+ "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 126,
- "converted": 83,
- "coverage_percent": 65.9,
- "full": 70,
- "partial": 13,
- "unsupported_count": 43,
+ "total": 126,
+ "full": 83,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:26:0",
+   "src": "core/game/poker/cog.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:27:0",
+   "src": "core/game/poker/cog.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:29:0",
+   "src": "core/game/poker/cog.py:38:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, NEW_USER_BALANCE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:31:0",
+   "src": "core/game/poker/cog.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card_hand, render_card_rows"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:35:0",
+   "src": "core/game/poker/cog.py:43:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:72:0",
+   "src": "core/game/poker/cog.py:72:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `deck` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:76:0",
+   "src": "core/game/poker/cog.py:76:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `card_value` has unannotated parameter(s): card"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:80:0",
+   "src": "core/game/poker/cog.py:80:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `hand` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `evaluate` has unannotated parameter(s): hand"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:110:0",
+   "src": "core/game/poker/cog.py:110:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `label_card` has unannotated parameter(s): card"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:118:0",
+   "src": "core/game/poker/cog.py:118:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `card_spec_of` has unannotated parameter(s): card"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:124:0",
+   "src": "core/game/poker/cog.py:124:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `hand` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `hand_specs` has unannotated parameter(s): hand"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:128:0",
+   "src": "core/game/poker/cog.py:128:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `hand` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `hand_image` has unannotated parameter(s): hand"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:135:0",
+   "src": "core/game/poker/cog.py:135:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `hand` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `hand_file` has unannotated parameter(s): hand, filename"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:139:0",
+   "src": "core/game/poker/cog.py:139:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `showdown_png` has unannotated parameter(s): rows"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:150:0",
+   "src": "core/game/poker/cog.py:150:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `order` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:226:0",
+   "src": "core/game/poker/cog.py:226:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `contributions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `distribute_pot` has unannotated parameter(s): contributions, folded, scores"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:265:0",
+   "src": "core/game/poker/cog.py:265:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `stacks` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:283:16",
+   "src": "core/game/poker/cog.py:283:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:286:0",
+   "src": "core/game/poker/cog.py:286:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:339:0",
+   "src": "core/game/poker/cog.py:339:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:356:0",
+   "src": "core/game/poker/cog.py:356:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `label` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_panel_button` has unannotated parameter(s): label, style, callback"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:362:0",
+   "src": "core/game/poker/cog.py:362:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:377:0",
+   "src": "core/game/poker/cog.py:377:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:401:0",
+   "src": "core/game/poker/cog.py:401:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:452:0",
+   "src": "core/game/poker/cog.py:452:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `action` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `action_label` has unannotated parameter(s): action, round_"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:456:0",
+   "src": "core/game/poker/cog.py:456:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:480:0",
+   "src": "core/game/poker/cog.py:480:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:514:0",
+   "src": "core/game/poker/cog.py:514:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:558:0",
+   "src": "core/game/poker/cog.py:558:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `r` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_round_signature` has unannotated parameter(s): r"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:563:0",
+   "src": "core/game/poker/cog.py:563:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:45:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/poker/cog.py:890:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:49:15",
+   "src": "core/game/poker/cog.py:49:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `random.SystemRandom` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:54:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/poker/cog.py:890:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/poker/cog.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/poker/cog.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

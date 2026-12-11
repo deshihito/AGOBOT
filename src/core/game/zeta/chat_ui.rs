@@ -1,43 +1,103 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:2:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/zeta/chat_ui.py:1:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:5:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:6:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:8:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:9:0)
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/game/zeta/chat_ui.py:6:0)
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:12:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:13:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/zeta/chat_ui.py:8:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:14:0)
+// typing import (Dict, List, Optional) (erased)
 
-// UNIMPLEMENTED: import core.game.zeta.common (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:16:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import core.game.zeta.common (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:17:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.game.zeta.custom_ui (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:18:0)
+// project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: class ResponseModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:23:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/zeta/chat_ui.py:13:0)
 
-// UNIMPLEMENTED: class ChatButtonView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:52:0)
+pub use crate::core::support::emojis::BACK;
+pub use crate::core::support::emojis::BOOK;
 
-// UNIMPLEMENTED: class DeleteThreadConfirmView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:120:0)
+// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): * (core/game/zeta/chat_ui.py:16:0)
 
-// UNIMPLEMENTED: class ModeButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:173:0)
+pub use crate::core::game::zeta::common::_clip;
+// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): PRESETS (core/game/zeta/chat_ui.py:17:0)
 
-// UNIMPLEMENTED: class ModeBackButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:187:0)
+// UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): ZetaInfoView (core/game/zeta/chat_ui.py:18:0)
 
-// UNIMPLEMENTED: class CharacterSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:201:0)
+// UNIMPLEMENTED: class ResponseModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/zeta/chat_ui.py:23:0)
 
-// UNIMPLEMENTED: class CharacterSelectView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/chat_ui.py:359:0)
+// UNIMPLEMENTED: class ChatButtonView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/chat_ui.py:52:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.zetamodoki");
+// UNIMPLEMENTED: class DeleteThreadConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/chat_ui.py:120:0)
+
+// UNIMPLEMENTED: class ModeButton: inheritance from discord.ui.Button is not supported in v1 (core/game/zeta/chat_ui.py:173:0)
+
+// UNIMPLEMENTED: class ModeBackButton: inheritance from discord.ui.Button is not supported in v1 (core/game/zeta/chat_ui.py:187:0)
+
+// UNIMPLEMENTED: class CharacterSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/zeta/chat_ui.py:201:0)
+
+// UNIMPLEMENTED: class CharacterSelectView: inheritance from discord.ui.View is not supported in v1 (core/game/zeta/chat_ui.py:359:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
 }

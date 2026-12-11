@@ -1,185 +1,173 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py",
+ "source": "tests/test_safety_gambling.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 42,
- "converted": 14,
- "coverage_percent": 33.3,
- "full": 6,
+ "total": 44,
+ "full": 16,
  "partial": 8,
- "unsupported_count": 28,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:14:0",
+   "src": "tests/test_safety_gambling.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:16:0",
+   "src": "tests/test_safety_gambling.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:18:0",
+   "src": "tests/test_safety_gambling.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): ItemError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:20:0",
+   "src": "tests/test_safety_gambling.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:35:0",
+   "src": "tests/test_safety_gambling.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:51:0",
+   "src": "tests/test_safety_gambling.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cards` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:64:0",
+   "src": "tests/test_safety_gambling.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:80:0",
+   "src": "tests/test_safety_gambling.py:80:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from _FakeWallet is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:92:0",
+   "src": "tests/test_safety_gambling.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:100:0",
+   "src": "tests/test_safety_gambling.py:100:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_cog` has unannotated parameter(s): wallet, rng, cards"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:114:0",
+   "src": "tests/test_safety_gambling.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_playing_duel` has unannotated parameter(s): wallet"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:126:0",
+   "src": "tests/test_safety_gambling.py:126:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:143:0",
+   "src": "tests/test_safety_gambling.py:143:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:185:0",
+   "src": "tests/test_safety_gambling.py:185:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:258:0",
+   "src": "tests/test_safety_gambling.py:258:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:286:0",
+   "src": "tests/test_safety_gambling.py:286:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:290:0",
+   "src": "tests/test_safety_gambling.py:290:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:328:0",
+   "src": "tests/test_safety_gambling.py:328:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:25:0",
+   "src": "tests/test_safety_gambling.py:25:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:363:4",
+   "src": "tests/test_safety_gambling.py:363:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_safety_gambling.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_gambling.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

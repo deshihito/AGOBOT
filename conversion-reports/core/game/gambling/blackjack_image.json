@@ -1,131 +1,107 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py",
+ "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 251,
- "converted": 232,
- "coverage_percent": 92.4,
- "full": 219,
- "partial": 13,
- "unsupported_count": 19,
+ "total": 254,
+ "full": 239,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:21:0",
+   "src": "core/game/gambling/blackjack_image.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:23:0",
+   "src": "core/game/gambling/blackjack_image.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, circle_avatar"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling.gambling` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:100:39",
+   "src": "core/game/gambling/blackjack_image.py:100:39",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:100:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:100:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `calc_total` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:103:0",
+   "src": "core/game/gambling/blackjack_image.py:103:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:112:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:112:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `calc_total` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:120:11",
+   "src": "core/game/gambling/blackjack_image.py:120:11",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:127:0",
+   "src": "core/game/gambling/blackjack_image.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_suit` has unannotated parameter(s): draw, color"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:171:0",
+   "src": "core/game/gambling/blackjack_image.py:171:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_card_face` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:186:0",
+   "src": "core/game/gambling/blackjack_image.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _card_back_tile: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:213:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:241:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:266:0",
+   "src": "core/game/gambling/blackjack_image.py:213:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/gambling/blackjack_image.py:60:13",
+   "src": "core/game/gambling/blackjack_image.py:241:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _felt_background: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:266:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:60:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/gambling/blackjack_image.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:238:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:68:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

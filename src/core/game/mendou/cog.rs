@@ -10,50 +10,198 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:12:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:13:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:14:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:16:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:17:0)
-
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:19:0)
-
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:20:0)
-
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:21:0)
-
-// UNIMPLEMENTED: import core.game.mendou.mendou (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:22:0)
-
-const GAME_ID: &str = "mendou";
-
-const RECRUIT_SECONDS: i64 = 60;
-
-const MIN_PLAYERS: i64 = 2;
-
-const MAX_PLAYERS: i64 = 6;
-
-fn labels(game: MendouGame) -> HashMap<i64, String> {
-    unimplemented!()
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn status_text(game: MendouGame) -> String {
+// import asyncio (mapped)
+
+// import io (mapped)
+
+// import logging (mapped)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/mendou/cog.py:16:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/mendou/cog.py:17:0)
+
+// project import `core.game.hub` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_mendou_rows (core/game/mendou/cog.py:20:0)
+
+pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
+pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/mendou/cog.py:21:0)
+
+pub use crate::core::game::mendou::mendou::KINDS;
+// UNIMPLEMENTED: project import `core.game.mendou.mendou` has unresolved symbol(s): MendouGame (core/game/mendou/cog.py:22:0)
+
+pub const GAME_ID: &str = "mendou";
+
+pub const RECRUIT_SECONDS: i64 = 60;
+
+pub const MIN_PLAYERS: i64 = 2;
+
+pub const MAX_PLAYERS: i64 = 6;
+
+pub fn labels(game: MendouGame) -> HashMap<i64, String> {
+    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
+}
+
+pub fn status_text(game: MendouGame) -> String {
     let mut names = labels(game);
-    let mut lines = vec![];
+    let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
-        let mut front_total = sum(game.fronts[(uid) as usize].values());
+        let mut front_total = game.fronts[uid].values().into_iter().sum::<i64>();
         lines.push(format!(
             "{} <@{}>: 手札{}枚／場{}枚",
-            names[(uid) as usize],
+            names
+                .get(&uid)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                .clone(),
             uid,
             game.hand_size(uid),
             front_total
         ));
     }
-    if game.last_result != () {
+    if game.last_result.is_some() {
         let mut r = game.last_result;
         let mut truth_text = if r["truth"] { "本当" } else { "嘘" };
         let mut guess_text = if r["guessed_right"] {
@@ -62,83 +210,113 @@ fn status_text(game: MendouGame) -> String {
             "騙されました…"
         };
         lines.push(format!(
-            "
-直近の判定: カードは『{}』、宣言は{}でした。{}{} <@{}> が引き取りました。",
+            "\n直近の判定: カードは『{}』、宣言は{}でした。{}{} <@{}> が引き取りました。",
             r["card"],
             truth_text,
             guess_text,
-            names[(r["taker"]) as usize],
+            names
+                .get(&r["taker"])
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", r["taker"])))
+                .clone(),
             r["taker"]
         ));
     }
     if game.chain_active {
         lines.push(format!(
-            "
-{} <@{}> が {} <@{}> に「これは『{}』だ」と言ってカードを渡しました。",
-            names[(game.passer) as usize],
+            "\n{} <@{}> が {} <@{}> に「これは『{}』だ」と言ってカードを渡しました。",
+            names
+                .get(&game.passer)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.passer)))
+                .clone(),
             game.passer,
-            names[(game.holder) as usize],
+            names
+                .get(&game.holder)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.holder)))
+                .clone(),
             game.holder,
             game.declaration
         ));
-    } else if !game.finished {
+    } else if !(game.finished) {
         lines.push(format!(
-            "
-次にカードを渡すのは {} <@{}> です。",
-            names[(game.starter) as usize],
+            "\n次にカードを渡すのは {} <@{}> です。",
+            names
+                .get(&game.starter)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", game.starter)))
+                .clone(),
             game.starter
         ));
     }
     lines.join("\n")
 }
 
-// UNIMPLEMENTED: class PassView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:59:0)
+// UNIMPLEMENTED: class PassView: inheritance from discord.ui.View is not supported in v1 (core/game/mendou/cog.py:59:0)
 
-fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
-    "各プレイヤーの場のカード（公開情報のみ）のタイル画像。場が空なら None。";
+pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
     let mut names = labels(game);
     let mut rows = vec![];
     for uid in game.players {
-        let mut kinds = game.fronts[(uid) as usize]
+        let mut kinds = game.fronts[uid]
             .items()
-            .iter()
-            .filter(|(k, n)| n > 0)
-            .map(|(k, n)| (k, n))
+            .into_iter()
+            .filter(|k, n| n > 0)
+            .map(|k, n| (k, n))
             .collect();
         if kinds {
-            rows.push((format!("{} の場", names[(uid) as usize]), kinds));
+            rows.push((
+                format!(
+                    "{} の場",
+                    names
+                        .get(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .clone()
+                ),
+                kinds,
+            ));
         }
     }
-    if rows.is_empty() {
+    if !(!rows.is_empty()) {
         return None;
     }
     let mut key = (
         "mendou-fronts",
         tuple(
             rows.iter()
-                .map(|(label, kinds)| (label, tuple(kinds)))
-                .collect(),
+                .cloned()
+                .map(|label, kinds| (label, tuple(kinds))),
         ),
     );
     Some(render_cached(key, || render_mendou_rows(rows)))
 }
 
-fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
-    "自分の手札のタイル画像（ephemeral 専用）。";
-    let mut kinds = game.hands[(uid) as usize]
+pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
+    let mut kinds = game.hands[uid as usize]
         .items()
-        .iter()
-        .filter(|(k, n)| n > 0)
-        .map(|(k, n)| (k, n))
+        .into_iter()
+        .filter(|k, n| n > 0)
+        .map(|k, n| (k, n))
         .collect();
     let mut key = ("mendou-hand", tuple(kinds));
     render_cached(key, || render_mendou_rows(vec![("あなたの手札", kinds)]))
 }
 
-// UNIMPLEMENTED: class Mendou: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:144:0)
+// UNIMPLEMENTED: class Mendou: inheritance from commands.Cog is not supported in v1 (core/game/mendou/cog.py:144:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register("mendou");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/cog.py:332:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/mendou/cog.py:332:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.mendou.cog");
+        crate::core::game::hub::party_ranking::register("mendou".to_string());
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

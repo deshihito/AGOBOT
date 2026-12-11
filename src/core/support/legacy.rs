@@ -6,26 +6,74 @@
 //! 旧コマンド（/play・!rec など）から新しいコマンドへ案内する ``legacy`` デコレーターは、
 //! 旧コマンドを削除したときに一緒に消した。モジュール名は import している場所が多いのでそのまま残している。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:9:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:11:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:12:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:13:0)
-
-// UNIMPLEMENTED: function is_interaction: parameter `source` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:18:0)
-
-const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
-
-fn schedule_message_delete(message: Any, delay: f64) {
-    "``delay`` 秒後にメッセージを消すタスクを予約する。\n\n    discord.py の ``Webhook.send``（interaction.followup）は ``delete_after``\n    引数に対応していないため、followup 経由の自動削除はこちらで行う。\n    ";
-    asyncio::ensure_future(_delete_message_later(message, delay));
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: class Responder: field `source` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:45:0)
+// from __future__ import annotations (compile-time only)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/legacy.py:27:0)
+// import asyncio (mapped)
+
+// import logging (mapped)
+
+// typing import (Any, Optional) (erased)
+
+// UNIMPLEMENTED: function `is_interaction` has unannotated parameter(s): source (core/support/legacy.py:18:0)
+
+pub const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
+
+// UNIMPLEMENTED: function `_delete_message_later` has unannotated parameter(s): message (core/support/legacy.py:27:0)
+
+// UNIMPLEMENTED: function `schedule_message_delete` has unannotated parameter(s): message (core/support/legacy.py:36:0)
+
+// UNIMPLEMENTED: class Responder: field `source` has no usable type annotation (from the __init__ parameter) (core/support/legacy.py:45:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.legacy");
 }

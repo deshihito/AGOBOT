@@ -1,672 +1,545 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py",
+ "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 667,
- "converted": 559,
- "coverage_percent": 83.8,
- "full": 528,
- "partial": 31,
- "unsupported_count": 108,
+ "total": 666,
+ "full": 578,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:13:0",
+   "src": "core/support/server_analytics/render.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:15:0",
+   "src": "core/support/server_analytics/render.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:16:0",
+   "src": "core/support/server_analytics/render.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:17:0",
+   "src": "core/support/server_analytics/render.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:19:0",
+   "src": "core/support/server_analytics/render.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, fit_text, fmt_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:21:0",
+   "src": "core/support/server_analytics/render.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_analytics.metrics` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:48:4",
+   "src": "core/support/server_analytics/render.py:48:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:51:8",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:53:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `repo_root` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:54:11",
+   "src": "core/support/server_analytics/render.py:54:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_file` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:55:12",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:56:36",
+   "src": "core/support/server_analytics/render.py:56:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `truetype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:63:0",
+   "src": "core/support/server_analytics/render.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_emoji_key` has unannotated parameter(s): img, draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:91:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:93:4",
+   "src": "core/support/server_analytics/render.py:97:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:94:4",
+   "src": "core/support/server_analytics/render.py:98:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:95:4",
+   "src": "core/support/server_analytics/render.py:99:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:96:4",
+   "src": "core/support/server_analytics/render.py:108:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:97:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:98:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:99:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:104:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:105:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:106:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:107:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:108:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:111:0",
+   "src": "core/support/server_analytics/render.py:111:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `start` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_period_text` has unannotated parameter(s): start, end"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:118:38",
+   "src": "core/support/server_analytics/render.py:118:38",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:121:0",
+   "src": "core/support/server_analytics/render.py:121:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_header` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:138:11",
+   "src": "core/support/server_analytics/render.py:138:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:143:8",
+   "src": "core/support/server_analytics/render.py:143:8",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `hashlib.sha1` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:147:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:148:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:148:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:148:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:149:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:150:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:150:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:150:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:151:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:151:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:151:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:152:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:152:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:152:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:144:13",
+   "src": "core/support/server_analytics/render.py:144:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `repr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:144:13",
+   "src": "core/support/server_analytics/render.py:147:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:148:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:149:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:150:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:150:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:151:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:151:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:152:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:152:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:144:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:144:4",
+   "src": "core/support/server_analytics/render.py:144:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:154:11",
+   "src": "core/support/server_analytics/render.py:154:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:154:25",
+   "src": "core/support/server_analytics/render.py:154:25",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:160:10",
+   "src": "core/support/server_analytics/render.py:160:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `new` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:161:11",
+   "src": "core/support/server_analytics/render.py:161:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:165:40",
+   "src": "core/support/server_analytics/render.py:165:40",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `fmt_int` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:170:8",
+   "src": "core/support/server_analytics/render.py:170:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:170:8",
+   "src": "core/support/server_analytics/render.py:170:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:173:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:174:8",
+   "src": "core/support/server_analytics/render.py:174:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:175:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:181:8",
+   "src": "core/support/server_analytics/render.py:181:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:181:8",
+   "src": "core/support/server_analytics/render.py:181:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:184:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:185:4",
+   "src": "core/support/server_analytics/render.py:185:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:186:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:189:0",
+   "src": "core/support/server_analytics/render.py:189:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_snapshot` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:211:0",
+   "src": "core/support/server_analytics/render.py:211:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_trend` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:252:0",
+   "src": "core/support/server_analytics/render.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:286:0",
+   "src": "core/support/server_analytics/render.py:286:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `pairs` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_named_rows` has unannotated parameter(s): pairs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:296:0",
+   "src": "core/support/server_analytics/render.py:296:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_lists` has unannotated parameter(s): draw, img"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:321:11",
+   "src": "core/support/server_analytics/render.py:321:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:325:8",
+   "src": "core/support/server_analytics/render.py:325:8",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `hashlib.sha1` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:328:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:328:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `tuple` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:326:13",
+   "src": "core/support/server_analytics/render.py:326:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `repr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:326:13",
+   "src": "core/support/server_analytics/render.py:328:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:328:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `tuple` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:326:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:326:4",
+   "src": "core/support/server_analytics/render.py:326:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:330:11",
+   "src": "core/support/server_analytics/render.py:330:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:330:25",
+   "src": "core/support/server_analytics/render.py:330:25",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:333:0",
+   "src": "core/support/server_analytics/render.py:333:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_heat_color` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:349:10",
+   "src": "core/support/server_analytics/render.py:349:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `new` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:350:11",
+   "src": "core/support/server_analytics/render.py:350:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Draw` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:358:16",
+   "src": "core/support/server_analytics/render.py:358:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:358:11",
+   "src": "core/support/server_analytics/render.py:358:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:360:16",
+   "src": "core/support/server_analytics/render.py:360:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_font` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:364:23",
+   "src": "core/support/server_analytics/render.py:364:23",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_text_w` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:364:8",
+   "src": "core/support/server_analytics/render.py:364:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:364:8",
+   "src": "core/support/server_analytics/render.py:364:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:366:19",
+   "src": "core/support/server_analytics/render.py:366:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_font` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:370:8",
+   "src": "core/support/server_analytics/render.py:370:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:370:8",
+   "src": "core/support/server_analytics/render.py:370:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:377:12",
+   "src": "core/support/server_analytics/render.py:377:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:377:12",
+   "src": "core/support/server_analytics/render.py:377:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rounded_rectangle` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:382:18",
+   "src": "core/support/server_analytics/render.py:382:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_font` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:383:4",
+   "src": "core/support/server_analytics/render.py:383:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:383:4",
+   "src": "core/support/server_analytics/render.py:383:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:384:18",
+   "src": "core/support/server_analytics/render.py:384:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_text_w` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:386:8",
+   "src": "core/support/server_analytics/render.py:386:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:386:8",
+   "src": "core/support/server_analytics/render.py:386:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rounded_rectangle` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:390:4",
+   "src": "core/support/server_analytics/render.py:390:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:390:4",
+   "src": "core/support/server_analytics/render.py:390:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:392:8",
+   "src": "core/support/server_analytics/render.py:392:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:392:8",
+   "src": "core/support/server_analytics/render.py:392:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:395:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:396:4",
+   "src": "core/support/server_analytics/render.py:396:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:397:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/render.py:46:0",
+   "src": "core/support/server_analytics/render.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:46:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as bool from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_emoji_font` inferred as `bool`"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:357:28",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:385:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

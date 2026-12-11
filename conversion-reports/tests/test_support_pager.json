@@ -1,106 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py",
+ "source": "tests/test_support_pager.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 2,
- "coverage_percent": 11.8,
- "full": 2,
- "partial": 0,
- "unsupported_count": 15,
+ "total": 18,
+ "full": 4,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:10:0",
+   "src": "tests/test_support_pager.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:11:0",
+   "src": "tests/test_support_pager.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:12:0",
+   "src": "tests/test_support_pager.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:13:0",
+   "src": "tests/test_support_pager.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:15:0",
+   "src": "tests/test_support_pager.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:20:0",
+   "src": "tests/test_support_pager.py:20:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `edits` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:34:0",
+   "src": "tests/test_support_pager.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `walk` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:47:0",
+   "src": "tests/test_support_pager.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `find_by_custom_id` has unannotated parameter(s): view, custom_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:54:0",
+   "src": "tests/test_support_pager.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_interaction` has unannotated parameter(s): user_id, guild_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:62:0",
+   "src": "tests/test_support_pager.py:62:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:141:0",
+   "src": "tests/test_support_pager.py:141:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:162:0",
+   "src": "tests/test_support_pager.py:162:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_pager.py:207:4",
+   "src": "tests/test_support_pager.py:207:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_support_pager.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -11,85 +11,144 @@
 //!   預かりは都度 data/janken_escrow.json の台帳にも記録し、精算前に Bot が
 //!   再起動したら起動時に台帳から全額返金する（ポーカーのチップ台帳と同じ考え方）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:15:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:17:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:19:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:22:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:24:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:25:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:26:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:27:0)
+pub use crate::core::support::emojis::CROCK;
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:28:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/janken/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:29:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/janken/cog.py:25:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:30:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:31:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:33:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/janken/cog.py:28:0)
 
-const GAME_ID: &str = "janken";
+// project import `core.support` resolved via crate::
 
-const COLOR: i64 = 16777215;
+pub use crate::core::support::messages::recruit_join_prompt;
 
-const RECRUIT_SECONDS: i64 = 30;
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/janken/cog.py:31:0)
 
-const HAND_SECONDS: i64 = 20;
+// project import `core.game.hub` resolved via crate::
 
-const MAX_PLAYERS: i64 = 10;
+pub const GAME_ID: &str = "janken";
 
-const MAX_ROUNDS: i64 = 20;
+pub const COLOR: i64 = 16777215;
 
-const BOT_ID: i64 = 0;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const HANDS: (&str, &str, &str) = ("rock", "scissors", "paper");
+pub const HAND_SECONDS: i64 = 20;
 
-const HAND_LABELS: &[(&str, &str)] = &[
+pub const MAX_PLAYERS: i64 = 10;
+
+pub const MAX_ROUNDS: i64 = 20;
+
+pub const BOT_ID: i64 = 0;
+
+pub const HANDS: (&str, &str, &str) = ("rock", "scissors", "paper");
+
+pub const HAND_LABELS: &[(&str, &str)] = &[
     ("rock", "✊ グー"),
     ("scissors", "✌ チョキ"),
     ("paper", "✋ パー"),
 ];
 
-const BEATS: &[(&str, &str)] = &[
+pub const BEATS: &[(&str, &str)] = &[
     ("rock", "scissors"),
     ("scissors", "paper"),
     ("paper", "rock"),
 ];
 
-// UNIMPLEMENTED: function judge: parameter `choices` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:52:0)
+// UNIMPLEMENTED: function `judge` has unannotated parameter(s): choices (core/game/janken/cog.py:52:0)
 
-// UNIMPLEMENTED: function auto_hand: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:62:0)
+// UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 
-fn escrow_path() -> Path {
+pub fn escrow_path() -> Path {
     std::path::PathBuf::from(
-        os.environ.get("JANKEN_ESCROW_PATH") || data_paths.data_path("janken_escrow.json"),
+        os.environ.get("JANKEN_ESCROW_PATH")
+            || crate::core::support::data_paths::data_path("janken_escrow.json".to_string()),
     )
 }
 
-// UNIMPLEMENTED: class EscrowLedger: field `path` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:74:0)
+// UNIMPLEMENTED: class EscrowLedger: field `path` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:74:0)
 
-// UNIMPLEMENTED: class JankenGame: field `phase` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:148:0)
+// UNIMPLEMENTED: class JankenGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:148:0)
 
-// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:169:0)
+// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/janken/cog.py:169:0)
 
-// UNIMPLEMENTED: function _janken_join_hook: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:192:0)
+// UNIMPLEMENTED: return type of `_janken_join_hook` cannot be determined uniquely from its return statements (core/game/janken/cog.py:192:0)
 
-// UNIMPLEMENTED: class HandPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:201:0)
+// UNIMPLEMENTED: class HandPanel: inheritance from GamePanelView is not supported in v1 (core/game/janken/cog.py:201:0)
 
-// UNIMPLEMENTED: class Janken: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:236:0)
+// UNIMPLEMENTED: class Janken: inheritance from commands.Cog is not supported in v1 (core/game/janken/cog.py:236:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/janken/cog.py:446:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.janken.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut HandView = HandPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:446:0)
 }

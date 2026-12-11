@@ -1,85 +1,76 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py",
+ "source": "core/game/connect4/connect4.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 45,
- "converted": 33,
- "coverage_percent": 73.3,
- "full": 32,
- "partial": 1,
- "unsupported_count": 12,
+ "total": 38,
+ "full": 27,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:14:0",
+   "src": "core/game/connect4/connect4.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `new_board` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:22:0",
+   "src": "core/game/connect4/connect4.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `drop_row` has unannotated parameter(s): board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:30:0",
+   "src": "core/game/connect4/connect4.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `legal_moves` has unannotated parameter(s): board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:34:0",
+   "src": "core/game/connect4/connect4.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `drop` has unannotated parameter(s): board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:42:0",
+   "src": "core/game/connect4/connect4.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_win_at` has unannotated parameter(s): board, player, r, c"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:56:0",
+   "src": "core/game/connect4/connect4.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `winner` has unannotated parameter(s): board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:65:0",
+   "src": "core/game/connect4/connect4.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_full` has unannotated parameter(s): board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:69:0",
+   "src": "core/game/connect4/connect4.py:69:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `window` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_window_score` has unannotated parameter(s): window, player, foe"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:86:0",
+   "src": "core/game/connect4/connect4.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_evaluate` has unannotated parameter(s): board, player"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:108:0",
+   "src": "core/game/connect4/connect4.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_minimax` has unannotated parameter(s): board, turn, ai, depth, alpha, beta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/connect4/connect4.py:140:0",
+   "src": "core/game/connect4/connect4.py:140:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `choose_ai_move` has unannotated parameter(s): board"
   }
  ],
  "partial_notes": [],

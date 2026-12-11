@@ -1,190 +1,134 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py",
+ "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 46,
- "converted": 17,
- "coverage_percent": 37.0,
- "full": 10,
- "partial": 7,
- "unsupported_count": 29,
+ "total": 48,
+ "full": 26,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:7:0",
+   "src": "tests/test_economy_image.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:9:0",
+   "src": "tests/test_economy_image.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:10:0",
+   "src": "tests/test_economy_image.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:12:0",
+   "src": "tests/test_economy_image.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.economy_image` has unresolved symbol(s): render_market_chart_png, render_panel_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.economy_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.money_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.role_shop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:37:0",
+   "src": "tests/test_economy_image.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _open: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:43:0",
+   "src": "tests/test_economy_image.py:43:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:95:0",
+   "src": "tests/test_economy_image.py:95:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _status: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:112:0",
+   "src": "tests/test_economy_image.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:154:0",
+   "src": "tests/test_economy_image.py:154:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:186:0",
+   "src": "tests/test_economy_image.py:186:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:228:0",
+   "src": "tests/test_economy_image.py:228:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:268:0",
+   "src": "tests/test_economy_image.py:268:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:20:0",
+   "src": "tests/test_economy_image.py:20:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_economy_image.py:304:4",
+   "src": "tests/test_economy_image.py:304:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_economy_image.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

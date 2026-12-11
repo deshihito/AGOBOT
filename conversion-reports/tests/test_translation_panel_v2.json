@@ -1,114 +1,111 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py",
+ "source": "tests/test_translation_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 21,
- "converted": 4,
- "coverage_percent": 19.0,
- "full": 4,
+ "total": 23,
+ "full": 6,
  "partial": 0,
- "unsupported_count": 17,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:19:0",
+   "src": "tests/test_translation_panel_v2.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:20:0",
+   "src": "tests/test_translation_panel_v2.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:21:0",
+   "src": "tests/test_translation_panel_v2.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:23:0",
+   "src": "tests/test_translation_panel_v2.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:24:0",
+   "src": "tests/test_translation_panel_v2.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.utils` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.utils` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:25:0",
+   "src": "tests/test_translation_panel_v2.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.webhook.async_` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.webhook.async_` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:27:0",
+   "src": "tests/test_translation_panel_v2.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:28:0",
+   "src": "tests/test_translation_panel_v2.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.translation` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:38:0",
+   "src": "tests/test_translation_panel_v2.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:54:0",
+   "src": "tests/test_translation_panel_v2.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_interaction` has unannotated parameter(s): user_id, guild_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:69:0",
+   "src": "tests/test_translation_panel_v2.py:69:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `walk` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:82:0",
+   "src": "tests/test_translation_panel_v2.py:82:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `kwargs` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `payload_data` has unannotated parameter(s): kwargs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:95:0",
+   "src": "tests/test_translation_panel_v2.py:95:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wrapper` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `rendered_text` has unannotated parameter(s): wrapper"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:102:0",
+   "src": "tests/test_translation_panel_v2.py:102:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:35:10",
+   "src": "tests/test_translation_panel_v2.py:35:10",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:35:10",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `discord.MessageFlags` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:179:4",
+   "src": "tests/test_translation_panel_v2.py:179:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

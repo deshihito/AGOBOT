@@ -7,16 +7,16 @@
 //! 注: test_voice_group.Base.voice() は hub.voice_group（現行コードに存在しない）
 //! 前提でベースラインから壊れているため、ここでは voice_studio を直接呼ぶ。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:10:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_sweep2_vc_echo_status.py:10:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:11:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_sweep2_vc_echo_status.py:11:0)
 
-// UNIMPLEMENTED: import test_voice_group (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:13:0)
+// UNIMPLEMENTED: import `test_voice_group` has no Rust mapping (tests/test_sweep2_vc_echo_status.py:13:0)
 
-// UNIMPLEMENTED: import tests.test_music_group (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:14:0)
+// UNIMPLEMENTED: project import `tests.test_music_group` has unresolved symbol(s): choice (tests/test_sweep2_vc_echo_status.py:14:0)
 
-// UNIMPLEMENTED: class EchoStatusDispatchTest: inheritance from Base is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:17:0)
+// UNIMPLEMENTED: class EchoStatusDispatchTest: inheritance from Base is not supported in v1 (tests/test_sweep2_vc_echo_status.py:17:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

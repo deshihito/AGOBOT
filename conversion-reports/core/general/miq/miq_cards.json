@@ -1,106 +1,97 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py",
+ "source": "core/general/miq/miq_cards.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 194,
- "converted": 178,
- "coverage_percent": 91.8,
- "full": 178,
+ "total": 194,
+ "full": 179,
  "partial": 0,
- "unsupported_count": 16,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:3:0",
+   "src": "core/general/miq/miq_cards.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:5:0",
+   "src": "core/general/miq/miq_cards.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap_units"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:6:0",
+   "src": "core/general/miq/miq_cards.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `miq` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `miq_styles` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:39:0",
+   "src": "core/general/miq/miq_cards.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_pick_card_rarity` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:45:0",
+   "src": "core/general/miq/miq_cards.py:45:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:154:0",
+   "src": "core/general/miq/miq_cards.py:154:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:199:0",
+   "src": "core/general/miq/miq_cards.py:199:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:240:0",
+   "src": "core/general/miq/miq_cards.py:240:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:290:0",
+   "src": "core/general/miq/miq_cards.py:290:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:366:0",
+   "src": "core/general/miq/miq_cards.py:366:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_pick_ticket_palette` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:372:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:451:0",
+   "src": "core/general/miq/miq_cards.py:372:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:515:0",
+   "src": "core/general/miq/miq_cards.py:451:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:537:0",
+   "src": "core/general/miq/miq_cards.py:515:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `img` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_miq_glass_wrap` has unannotated parameter(s): draw, text, chain, emoji_path"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:557:0",
+   "src": "core/general/miq/miq_cards.py:537:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_miq_glass_draw_line` has unannotated parameter(s): img, draw, line, chain, emoji_path, fill"
+  },
+  {
+   "src": "core/general/miq/miq_cards.py:557:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"

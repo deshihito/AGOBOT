@@ -1,88 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py",
+ "source": "tests/test_quick_palette.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 14,
- "converted": 2,
- "coverage_percent": 14.3,
- "full": 2,
- "partial": 0,
- "unsupported_count": 12,
+ "total": 17,
+ "full": 7,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:6:0",
+   "src": "tests/test_quick_palette.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:7:0",
+   "src": "tests/test_quick_palette.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:8:0",
+   "src": "tests/test_quick_palette.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:14:0",
+   "src": "tests/test_quick_palette.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `fake_interaction` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:18:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:34:0",
+   "src": "tests/test_quick_palette.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:38:0",
+   "src": "tests/test_quick_palette.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:78:0",
+   "src": "tests/test_quick_palette.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:130:0",
+   "src": "tests/test_quick_palette.py:130:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:195:4",
+   "src": "tests/test_quick_palette.py:195:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_quick_palette.py:14:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `registry` inferred as `ActionRegistry`"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

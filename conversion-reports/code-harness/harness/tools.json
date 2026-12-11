@@ -1,281 +1,288 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py",
+ "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 164,
- "converted": 120,
- "coverage_percent": 73.2,
- "full": 107,
- "partial": 13,
- "unsupported_count": 44,
+ "total": 182,
+ "full": 135,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:12:0",
+   "src": "code-harness/harness/tools.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `html` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:14:0",
+   "src": "code-harness/harness/tools.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `html` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ipaddress` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:15:0",
+   "src": "code-harness/harness/tools.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ipaddress` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:19:0",
+   "src": "code-harness/harness/tools.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:20:0",
+   "src": "code-harness/harness/tools.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.request` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:21:0",
+   "src": "code-harness/harness/tools.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.parse` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `html.parser` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.request` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `html.parser` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:44:15",
+   "src": "code-harness/harness/tools.py:44:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `search` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:50:16",
+   "src": "code-harness/harness/tools.py:50:16",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:53:0",
+   "src": "code-harness/harness/tools.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:57:0",
+   "src": "code-harness/harness/tools.py:57:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `root` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:301:0",
+   "src": "code-harness/harness/tools.py:301:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from HTMLParser is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:332:0",
+   "src": "code-harness/harness/tools.py:332:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from HTMLParser is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:383:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:384:34",
+   "src": "code-harness/harness/tools.py:384:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `urlparse` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:384:12",
+   "src": "code-harness/harness/tools.py:384:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_qs` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:385:13",
+   "src": "code-harness/harness/tools.py:385:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:386:11",
+   "src": "code-harness/harness/tools.py:386:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:387:12",
+   "src": "code-harness/harness/tools.py:387:12",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `base64` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `base64` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:388:45",
+   "src": "code-harness/harness/tools.py:388:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `base64.urlsafe_b64decode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:388:45",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:388:65",
+   "src": "code-harness/harness/tools.py:388:43",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+  },
+  {
+   "src": "code-harness/harness/tools.py:388:65",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:388:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `urlsafe_b64decode` has no rule"
+   "src": "code-harness/harness/tools.py:388:63",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:389:19",
+   "src": "code-harness/harness/tools.py:389:19",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:389:19",
+   "src": "code-harness/harness/tools.py:389:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:390:15",
+   "src": "code-harness/harness/tools.py:390:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:397:0",
+   "src": "code-harness/harness/tools.py:397:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_bing: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:409:0",
+   "src": "code-harness/harness/tools.py:409:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_ddg: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:421:0",
+   "src": "code-harness/harness/tools.py:421:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from HTMLParser is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:444:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:445:8",
+   "src": "code-harness/harness/tools.py:445:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `feed` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:449:37",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:449:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:454:0",
+   "src": "code-harness/harness/tools.py:454:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `properties` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fn` has unannotated parameter(s): properties"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:503:0",
+   "src": "code-harness/harness/tools.py:503:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function schemas_for: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:510:0",
+   "src": "code-harness/harness/tools.py:510:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `args` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `execute_tool` has unannotated parameter(s): args"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:27:4",
+   "src": "code-harness/harness/tools.py:27:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:28:4",
+   "src": "code-harness/harness/tools.py:28:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:29:4",
+   "src": "code-harness/harness/tools.py:29:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:30:4",
+   "src": "code-harness/harness/tools.py:30:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:31:4",
+   "src": "code-harness/harness/tools.py:31:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:33:17",
+   "src": "code-harness/harness/tools.py:33:17",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:36:12",
+   "src": "code-harness/harness/tools.py:36:12",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/tools.py:461:0",
+   "src": "code-harness/harness/tools.py:461:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `TOOL_SCHEMAS` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/tools.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/tools.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

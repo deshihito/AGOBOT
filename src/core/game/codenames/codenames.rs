@@ -5,11 +5,11 @@
 //! 自チームの単語を全部当てるか、相手チームが当て切ると勝利。暗殺者を選んだ
 //! チームは即負け。単語バンクは一般名詞のみの自作リスト。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:11:0)
+// import random (mapped)
 
-const WORD_BANK: &[&str] = &[
+pub const WORD_BANK: &[&str] = &[
     "りんご",
     "みかん",
     "バナナ",
@@ -262,21 +262,21 @@ const WORD_BANK: &[&str] = &[
     "独楽",
 ];
 
-const TEAMS: (&str, &str) = ("red", "blue");
+pub const TEAMS: (&str, &str) = ("red", "blue");
 
-const TEAM_LABEL: &[(&str, &str)] = &[("red", "🔴 赤チーム"), ("blue", "🔵 青チーム")];
+pub const TEAM_LABEL: &[(&str, &str)] = &[("red", "🔴 赤チーム"), ("blue", "🔵 青チーム")];
 
-const BOARD_SIZE: i64 = 25;
+pub const BOARD_SIZE: i64 = 25;
 
-fn other_team(team: String) -> String {
-    if team == "red" {
-        "blue".to_string()
+pub fn other_team(team: String) -> String {
+    if team.as_str() == "red" {
+        "blue"
     } else {
-        "red".to_string()
+        "red"
     }
     .to_string()
 }
 
-// UNIMPLEMENTED: class CodenamesGame: field `rng` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/codenames.py:50:0)
+// UNIMPLEMENTED: class CodenamesGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/codenames/codenames.py:50:0)
 
 fn main() {}

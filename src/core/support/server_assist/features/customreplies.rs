@@ -2,229 +2,445 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:2:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+struct __XlateMt19937 {
+    mt: [u32; 624],
+    index: usize,
+}
+impl __XlateMt19937 {
+    fn from_seed_words(key: &[u32]) -> Self {
+        let mut mt = [0u32; 624];
+        mt[0] = 19650218u32;
+        for i in 1..624 {
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
+        }
+        let mut i: usize = 1;
+        let mut j: usize = 0;
+        let k = if 624 > key.len() { 624 } else { key.len() };
+        for _ in 0..k {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
+        }
+        for _ in 0..623 {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
+                .wrapping_sub(i as u32);
+            i += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+        }
+        mt[0] = 0x80000000u32;
+        Self { mt, index: 624 }
+    }
+    fn from_i64(seed: i64) -> Self {
+        let mut v: u128 = seed.unsigned_abs() as u128;
+        let mut key = Vec::new();
+        while v > 0 {
+            key.push((v & 0xffffffff) as u32);
+            v >>= 32;
+        }
+        if key.is_empty() {
+            key.push(0);
+        }
+        Self::from_seed_words(&key)
+    }
+    fn genrand_u32(&mut self) -> u32 {
+        const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
+        if self.index >= 624 {
+            for kk in 0..227 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk + 397] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            for kk in 227..623 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk - 227] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            let y = (self.mt[623] & 0x80000000u32) | (self.mt[0] & 0x7fffffffu32);
+            self.mt[623] = self.mt[396] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            self.index = 0;
+        }
+        let mut y = self.mt[self.index];
+        self.index += 1;
+        y ^= y >> 11;
+        y ^= (y << 7) & 0x9d2c5680u32;
+        y ^= (y << 15) & 0xefc60000u32;
+        y ^= y >> 18;
+        y
+    }
+    fn genrand_res53(&mut self) -> f64 {
+        let a = (self.genrand_u32() >> 5) as f64;
+        let b = (self.genrand_u32() >> 6) as f64;
+        (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
+    }
+    fn getrandbits_u64(&mut self, mut k: u32) -> u64 {
+        if k == 0 {
+            return 0;
+        }
+        if k <= 32 {
+            return (self.genrand_u32() >> (32 - k)) as u64;
+        }
+        let lo = self.genrand_u32() as u64;
+        k -= 32;
+        let hi = (self.genrand_u32() >> (32 - k)) as u64;
+        lo | (hi << 32)
+    }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        if n <= 1 {
+            return 0;
+        }
+        let k = 64 - n.leading_zeros();
+        loop {
+            let r = self.getrandbits_u64(k);
+            if r < n {
+                return r;
+            }
+        }
+    }
+}
+fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
+    static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
+    RNG.get_or_init(|| {
+        let ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as i64)
+            .unwrap_or(0);
+        std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
+    })
+}
+fn __xlate_rand_seed(seed: i64) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
+}
+fn __xlate_rand_random() -> f64 {
+    __xlate_rng().lock().unwrap().genrand_res53()
+}
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
+    a + (b - a) * __xlate_rand_random()
+}
+fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
+    if a > b {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    }
+    let span = (b as i128 - a as i128 + 1) as u64;
+    a + __xlate_rng().lock().unwrap().randbelow(span) as i64
+}
+fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
+    if step == 0 {
+        __xlate_raise("ValueError", "zero step for randrange()".to_string());
+    }
+    let width = stop as i128 - start as i128;
+    let n = if step > 0 && width > 0 {
+        (width + step as i128 - 1) / step as i128
+    } else if step < 0 && width < 0 {
+        (width + step as i128 + 1) / step as i128
+    } else {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    };
+    start + step * (__xlate_rng().lock().unwrap().randbelow(n as u64) as i64)
+}
+fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
+    if xs.is_empty() {
+        __xlate_raise(
+            "IndexError",
+            "Cannot choose from an empty sequence".to_string(),
+        );
+    }
+    let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
+    xs[idx].clone()
+}
+fn __xlate_rand_shuffle<T>(xs: &mut [T]) {
+    let mut rng = __xlate_rng().lock().unwrap();
+    for i in (1..xs.len()).rev() {
+        let j = rng.randbelow((i + 1) as u64) as usize;
+        xs.swap(i, j);
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:5:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:6:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:7:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:8:0)
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/customreplies.py:7:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:10:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:12:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/customreplies.py:10:0)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:13:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/server_assist/features/customreplies.py:12:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:14:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): format_template, get_settings, update_settings (core/support/server_assist/features/customreplies.py:13:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:15:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/customreplies.py:14:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:16:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/customreplies.py:15:0)
 
-const KEY: &str = "customreplies";
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-const MAX_REPLIES: i64 = 25;
+pub const KEY: &str = "customreplies";
 
-const COOLDOWN_SECONDS: i64 = 3;
+pub const MAX_REPLIES: i64 = 25;
 
-fn __data__last_sent() -> &'static HashMap<String, f64> {
+pub const COOLDOWN_SECONDS: i64 = 3;
+
+pub fn __data__last_sent() -> &'static HashMap<String, f64> {
     static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn reset_cache() {
+pub fn reset_cache() {
     __data__last_sent().clear();
 }
 
-fn _normalize(raw: Any) -> Option<HashMap<String, Any>> {
-    if !isinstance(raw, dict) {
-        return None;
-    }
-    let mut trigger = (raw.get("trigger") || "".to_string()).trim().to_string();
-    let mut response = (raw.get("response") || "".to_string()).trim().to_string();
-    if trigger.is_empty() || response.is_empty() {
-        return None;
-    }
-    let mut role_id = raw.get("role_id");
-    let mut reaction = (raw.get("reaction") || "".to_string()).trim().to_string();
-    Some(HashMap::from([
-        (
-            "id",
-            (raw.get("id") || uuid::uuid4().hex[unimplemented!()].to_string()),
-        ),
-        ("trigger", trigger[unimplemented!()]),
-        ("response", response[unimplemented!()]),
-        (
-            "role_id",
-            if isinstance(role_id, int) && !isinstance(role_id, bool) {
-                role_id
-            } else {
-                ()
-            },
-        ),
-        (
-            "match",
-            if raw.get("match") == "contains" {
-                "contains"
-            } else {
-                "exact"
-            },
-        ),
-        ("reaction", reaction[unimplemented!()] || ()),
-    ]))
+// UNIMPLEMENTED: function `_normalize` has unannotated parameter(s): raw (core/support/server_assist/features/customreplies.py:39:0)
+
+pub fn _trigger_key(value: String) -> String {
+    (if !value.is_empty() || !"".is_empty() {
+        "True"
+    } else {
+        "False"
+    })
+    .to_string()
+    .split_whitespace()
+    .map(|__s| __s.to_string())
+    .collect::<Vec<String>>()
+    .join(" ")
+    .casefold()
 }
 
-fn _trigger_key(value: String) -> String {
-    (value || "".to_string())
-        .split_whitespace()
-        .map(|__s| __s.to_string())
-        .collect::<Vec<String>>()
-        .join(" ")
-        .casefold()
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/customreplies.py:64:0)
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut replies = vec![];
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:67:4)
-    for item in raw.get("replies") || vec![] {
-        let mut normalized = _normalize(item);
-        if normalized == () {
-            continue;
-        }
-        let mut trigger_key = _trigger_key(normalized["trigger"]);
-        let mut dedupe_key = (trigger_key, normalized["match"]);
-        if seen_triggers.contains(&dedupe_key) {
-            continue;
-        }
-        seen_triggers.add(dedupe_key);
-        replies.push(normalized);
-    }
-    let mut min_role_id = raw.get("min_role_id");
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("replies", replies[unimplemented!()]),
-        (
-            "min_role_id",
-            if isinstance(min_role_id, int) && !isinstance(min_role_id, bool) {
-                min_role_id
-            } else {
-                ()
-            },
-        ),
-    ])
-}
+// UNIMPLEMENTED: function `_save` has unannotated parameter(s): replies (core/support/server_assist/features/customreplies.py:94:0)
 
-const MIN_CONTAINS_TRIGGER_LENGTH: i64 = 2;
+pub const MIN_CONTAINS_TRIGGER_LENGTH: i64 = 2;
 
-fn match_reply(
-    replies: Vec<HashMap<String, Any>>,
-    content: String,
-) -> Option<HashMap<String, Any>> {
-    let mut text = _trigger_key(content);
-    if text.is_empty() {
-        return None;
-    }
-    let mut exact = next(
-        replies
-            .iter()
-            .filter(|reply| {
-                **reply.get(&"match").cloned().unwrap_or("exact") == "exact"
-                    && _trigger_key(**reply["trigger"]) == text
-            })
-            .map(|reply| *reply)
-            .collect(),
-        (),
-    );
-    if exact != () {
-        return Some(exact);
-    }
-    let mut contains = replies
-        .iter()
-        .filter(|reply| {
-            **reply.get(&"match").cloned() == "contains"
-                && (_trigger_key(**reply["trigger"]).len() as i64) >= MIN_CONTAINS_TRIGGER_LENGTH
-                && text.contains(_trigger_key(**reply["trigger"]))
-        })
-        .map(|reply| *reply)
-        .collect();
-    if !contains {
-        return None;
-    }
-    Some(max(contains))
-}
+// UNIMPLEMENTED: function `match_reply` has unannotated parameter(s): replies (core/support/server_assist/features/customreplies.py:103:0)
 
-fn choose_response(response: String) -> String {
-    "選択記法がある返信から、送信する候補を1つ選ぶ。\n\n    返信内容に ``:`` で始まる行がある場合だけ、各行を候補として扱う。\n    ``:`` のない通常行も候補に含め、候補行の先頭の ``:`` は取り除く。\n    記法がない既存の複数行返信は、従来どおり全文を返す。\n    ";
+pub fn choose_response(response: String) -> String {
     let mut lines = response.splitlines();
-    if !lines.iter().any(|line| *line.startswith(":")) {
+    if !(lines.into_iter().any(|line| *line.startswith(":"))) {
         return response;
     }
     let mut candidates = lines
-        .iter()
-        .filter(|line| **line.startswith(":") || **line.strip())
+        .into_iter()
+        .filter(|line| line.startswith(":") || line.strip())
         .map(|line| {
-            if *line.startswith(":") {
-                *line[unimplemented!()]
+            if line.startswith(":") {
+                line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
             } else {
-                *line
+                line
             }
         })
         .collect();
     if candidates {
-        random::choice(candidates)
+        __xlate_rand_choice(&candidates)
     } else {
         response
     }
 }
 
-fn _has_min_role(author: Any, min_role_id: i64) -> bool {
-    let mut permissions = getattr(author, "guild_permissions", ());
-    if getattr(permissions, "administrator", false) || getattr(permissions, "manage_guild", false) {
-        return true;
+// UNIMPLEMENTED: function `_has_min_role` has unannotated parameter(s): author (core/support/server_assist/features/customreplies.py:149:0)
+
+// UNIMPLEMENTED: function `_grant_role` has unannotated parameter(s): guild, author, role_id (core/support/server_assist/features/customreplies.py:156:0)
+
+// UNIMPLEMENTED: function `_add_reaction` has unannotated parameter(s): message, reaction (core/support/server_assist/features/customreplies.py:183:0)
+
+// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/customreplies.py:199:0)
+
+// UNIMPLEMENTED: class CustomReplySelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/customreplies.py:240:0)
+
+// UNIMPLEMENTED: class CustomReplyRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (core/support/server_assist/features/customreplies.py:263:0)
+
+// UNIMPLEMENTED: class CustomReplyMinRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (core/support/server_assist/features/customreplies.py:308:0)
+
+// UNIMPLEMENTED: class CustomReplyAddButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/customreplies.py:343:0)
+
+// UNIMPLEMENTED: class CustomReplyEditButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/customreplies.py:360:0)
+
+// UNIMPLEMENTED: class CustomReplyDeleteButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/customreplies.py:376:0)
+
+// UNIMPLEMENTED: class CustomReplyMatchButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/customreplies.py:397:0)
+
+// UNIMPLEMENTED: class CustomReplyReactionButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/customreplies.py:427:0)
+
+// UNIMPLEMENTED: class CustomReplyReactionModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/customreplies.py:445:0)
+
+// UNIMPLEMENTED: class CustomReplyModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/customreplies.py:481:0)
+
+// UNIMPLEMENTED: class CustomReplySettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/customreplies.py:557:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/customreplies.py:614:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.server_assist.features.customreplies");
+        let mut FEATURE = Feature::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    getattr(author, "roles", vec![])
-        || vec![]
-            .iter()
-            .any(|role| getattr(*role, "id", ()) == min_role_id)
-}
-
-// UNIMPLEMENTED: class CustomReplySelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:240:0)
-
-// UNIMPLEMENTED: class CustomReplyRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:263:0)
-
-// UNIMPLEMENTED: class CustomReplyMinRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:308:0)
-
-// UNIMPLEMENTED: class CustomReplyAddButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:343:0)
-
-// UNIMPLEMENTED: class CustomReplyEditButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:360:0)
-
-// UNIMPLEMENTED: class CustomReplyDeleteButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:376:0)
-
-// UNIMPLEMENTED: class CustomReplyMatchButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:397:0)
-
-// UNIMPLEMENTED: class CustomReplyReactionButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:427:0)
-
-// UNIMPLEMENTED: class CustomReplyReactionModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:445:0)
-
-// UNIMPLEMENTED: class CustomReplyModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:481:0)
-
-// UNIMPLEMENTED: class CustomReplySettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:557:0)
-
-fn build_view(cog: Any, guild_id: i64) -> CustomReplySettingsView {
-    CustomReplySettingsView::new(cog, guild_id)
-}
-
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:94:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:156:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:183:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/customreplies.py:199:0)
 }

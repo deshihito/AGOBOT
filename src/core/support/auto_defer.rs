@@ -30,19 +30,69 @@
 //! 経路）で ACK する。スラッシュコマンド本体は View ディスパッチを通らない
 //! ため対象外（入口側は従来どおり個別に defer する）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:34:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:36:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:37:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:39:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ui.modal (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:40:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/auto_defer.py:39:0)
 
-// UNIMPLEMENTED: import discord.ui.view (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:41:0)
+// UNIMPLEMENTED: import `discord.ui.modal` has no Rust mapping (core/support/auto_defer.py:40:0)
 
-const __all__: &[&str] = &[
+// UNIMPLEMENTED: import `discord.ui.view` has no Rust mapping (core/support/auto_defer.py:41:0)
+
+pub const __all__: &[&str] = &[
     "AUTO_DEFER_DELAY_SECONDS",
     "auto_defer_exempt",
     "defer_if_not_done",
@@ -50,17 +100,26 @@ const __all__: &[&str] = &[
     "install_auto_defer",
 ];
 
-const AUTO_DEFER_DELAY_SECONDS: f64 = 1.25;
+pub const AUTO_DEFER_DELAY_SECONDS: f64 = 1.25;
 
-const _installed: bool = false;
+pub const _installed: bool = false;
 
-// UNIMPLEMENTED: function auto_defer_exempt: parameter `func` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:62:0)
+// UNIMPLEMENTED: function `auto_defer_exempt` has unannotated parameter(s): func (core/support/auto_defer.py:62:0)
 
-// UNIMPLEMENTED: function _is_exempt: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:100:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/auto_defer.py:68:0)
 
-fn install_auto_defer() -> bool {
-    "全 View のディスパッチへ自動 defer ウォッチドッグを差し込む。\n\n    二重に呼んでも安全（2回目以降は何もしない）。戻り値は今回差し込んだか。\n    ";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:157:4)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/auto_defer.py:88:0)
+
+// UNIMPLEMENTED: function `_is_exempt` has unannotated parameter(s): view, item (core/support/auto_defer.py:100:0)
+
+// UNIMPLEMENTED: function `_watchdog` has unannotated parameter(s): view, item, interaction (core/support/auto_defer.py:111:0)
+
+// UNIMPLEMENTED: function `_scheduled_task_with_auto_defer` has unannotated parameter(s): self, item, interaction (core/support/auto_defer.py:126:0)
+
+// UNIMPLEMENTED: function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace (core/support/auto_defer.py:138:0)
+
+pub fn install_auto_defer() -> bool {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/auto_defer.py:157:4)
     if _installed {
         return false;
     }
@@ -74,13 +133,8 @@ fn install_auto_defer() -> bool {
     true
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.auto_defer");
     let mut _original_scheduled_task = BaseView._scheduled_task;
     let mut _original_modal_scheduled_task = Modal._scheduled_task;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:68:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:88:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:111:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:126:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:138:0)
 }

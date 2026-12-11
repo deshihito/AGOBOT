@@ -1,264 +1,287 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py",
+ "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 252,
- "converted": 215,
- "coverage_percent": 85.3,
- "full": 192,
- "partial": 23,
- "unsupported_count": 37,
+ "total": 250,
+ "full": 205,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:104:0",
+   "src": "core/support/earthquake/feed.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_parse_jst` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:118:4",
-   "node": "Expr",
+   "src": "core/support/earthquake/feed.py:120:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:120:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:121:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:121:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:122:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:122:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:123:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:123:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:130:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:128:4",
-   "node": "Expr",
+   "src": "core/support/earthquake/feed.py:131:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:130:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:132:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:131:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:133:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:132:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:134:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:133:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:135:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:134:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:136:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:135:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:137:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:136:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:138:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:137:4",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:139:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:138:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:139:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:142:4",
+   "src": "core/support/earthquake/feed.py:142:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@property` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:146:0",
+   "src": "core/support/earthquake/feed.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_as_number` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:152:0",
+   "src": "core/support/earthquake/feed.py:152:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `item` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_report` has unannotated parameter(s): item"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:202:0",
+   "src": "core/support/earthquake/feed.py:202:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_history` has unannotated parameter(s): payload"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:225:36",
+   "src": "core/support/earthquake/feed.py:218:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:225:36",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:225:36",
+   "src": "core/support/earthquake/feed.py:225:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:226:43",
+   "src": "core/support/earthquake/feed.py:226:43",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:226:43",
+   "src": "core/support/earthquake/feed.py:226:43",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:231:0",
+   "src": "core/support/earthquake/feed.py:231:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:281:0",
+   "src": "core/support/earthquake/feed.py:281:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:301:0",
+   "src": "core/support/earthquake/feed.py:301:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `points` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:336:11",
+   "src": "core/support/earthquake/feed.py:336:11",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:18:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:18:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:18:6",
+   "src": "core/support/earthquake/feed.py:18:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:43:0",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:18:15",
+   "node": "Call",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:61:0",
-   "node": "AnnAssign",
+   "src": "core/support/earthquake/feed.py:18:15",
+   "node": "Call",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:43:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `SCALE_CHOICES` has an unsupported type annotation"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:61:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `SCALE_DARK_TEXT` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:30:0",
+   "src": "core/support/earthquake/feed.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:30:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `SCALE_LABELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:48:0",
+   "src": "core/support/earthquake/feed.py:30:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:48:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `SCALE_COLORS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:65:0",
+   "src": "core/support/earthquake/feed.py:48:48",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:65:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `TSUNAMI_TEXTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/feed.py:76:0",
+   "src": "core/support/earthquake/feed.py:65:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:76:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `REPORT_LEVELS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:76:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:216:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/earthquake/feed.py:217:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

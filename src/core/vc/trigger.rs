@@ -1,132 +1,346 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:1:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:7:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:8:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:9:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:10:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:11:0)
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/trigger.py:7:0)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:13:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:14:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:15:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:16:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:17:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:18:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/trigger.py:13:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:19:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/trigger.py:14:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/trigger.py:15:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:21:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/trigger.py:16:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:22:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt (core/vc/trigger.py:17:0)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:23:0)
+pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:24:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:26:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-const VOICE_TRIGGER_MAX_SECONDS: f64 = 5.0;
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/trigger.py:21:0)
 
-const VOICE_TRIGGER_MAX_PER_GUILD: i64 = 10;
+pub use crate::core::vc::voice_session::feature_label;
+pub use crate::core::vc::voice_session::stop_hint;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/trigger.py:22:0)
 
-const VOICE_TRIGGER_SAMPLE_RATE: i64 = 24000;
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/trigger.py:23:0)
 
-const VOICE_TRIGGER_BANDWIDTH: f64 = 6.0;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/vc/trigger.py:24:0)
 
-// UNIMPLEMENTED: class VoiceTriggerError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:49:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/trigger.py:26:0)
 
-// UNIMPLEMENTED: function _get_encodec_model: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:53:0)
+pub const VOICE_TRIGGER_MAX_SECONDS: f64 = 5.0;
 
-fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
+pub const VOICE_TRIGGER_MAX_PER_GUILD: i64 = 10;
+
+pub const VOICE_TRIGGER_SAMPLE_RATE: i64 = 24000;
+
+pub const VOICE_TRIGGER_BANDWIDTH: f64 = 6.0;
+
+// UNIMPLEMENTED: class VoiceTriggerError: inheritance from Exception is not supported in v1 (core/vc/trigger.py:49:0)
+
+// UNIMPLEMENTED: return type of `_get_encodec_model` cannot be determined uniquely from its return statements (core/vc/trigger.py:53:0)
+
+pub fn _trim_to_wav(src_path: String, dst_path: String, max_seconds: f64) {
     let mut cmd = vec![
-        "ffmpeg",
-        "-y",
-        "-i",
+        "ffmpeg".to_string(),
+        "-y".to_string(),
+        "-i".to_string(),
         src_path,
-        "-t",
-        (max_seconds.to_string()),
-        "-ar",
-        (VOICE_TRIGGER_SAMPLE_RATE.to_string()),
-        "-ac",
-        "1",
-        "-f",
-        "wav",
+        "-t".to_string(),
+        __xlate_fmt_f64(max_seconds),
+        "-ar".to_string(),
+        format!("{}", VOICE_TRIGGER_SAMPLE_RATE),
+        "-ac".to_string(),
+        "1".to_string(),
+        "-f".to_string(),
+        "wav".to_string(),
         dst_path,
     ];
-    let mut result = subprocess::run(cmd);
+    let mut result = subprocess.run(cmd);
     if result.returncode != 0 {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:74:8)
-        panic!("raise");
+        __xlate_raise(
+            "VoiceTriggerError",
+            format!(
+                "{}",
+                "音声の変換に失敗しました。対応形式か確認してください。"
+            ),
+        );
     }
 }
 
-fn _encodec_compress(wav_path: String, ecdc_path: String) {
-    if !VOICE_TRIGGER_AVAILABLE {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:79:8)
-        panic!("raise");
+pub fn _encodec_compress(wav_path: String, ecdc_path: String) {
+    if !(VOICE_TRIGGER_AVAILABLE) {
+        __xlate_raise(
+            "VoiceTriggerError",
+            format!("{}", "EnCodec が利用できません。"),
+        );
     }
     let mut model = _get_encodec_model();
-    (data, sr) = sf.read(wav_path);
+    let (mut data, mut sr) = sf.read(wav_path);
     if sr != VOICE_TRIGGER_SAMPLE_RATE {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:83:8)
-        panic!("raise");
+        __xlate_raise(
+            "VoiceTriggerError",
+            format!("{}", "サンプルレートが不正です。"),
+        );
     }
     let mut wav = torch.from_numpy(data.T).unsqueeze(0);
-    torch.no_grad();
-    let mut frames = model.encode(wav);
-    let mut fh = open(ecdc_path, "wb");
-    torch.save(frames, fh);
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:85:4)
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:87:4)
 }
 
-fn _encodec_decompress(ecdc_path: String, wav_path: String) {
-    if !VOICE_TRIGGER_AVAILABLE {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:93:8)
-        panic!("raise");
+pub fn _encodec_decompress(ecdc_path: String, wav_path: String) {
+    if !(VOICE_TRIGGER_AVAILABLE) {
+        __xlate_raise(
+            "VoiceTriggerError",
+            format!("{}", "EnCodec が利用できません。"),
+        );
     }
     let mut model = _get_encodec_model();
-    let mut fh = open(ecdc_path, "rb");
-    let mut frames = torch.load(fh);
-    torch.no_grad();
-    let mut wav = model.decode(frames);
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:95:4)
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/trigger.py:97:4)
     let mut audio = wav.squeeze(0).cpu().numpy().T;
     sf.write(wav_path, audio, VOICE_TRIGGER_SAMPLE_RATE);
 }
 
-// UNIMPLEMENTED: class VoiceTriggerCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:103:0)
+// UNIMPLEMENTED: class VoiceTriggerCog: inheritance from commands.Cog is not supported in v1 (core/vc/trigger.py:103:0)
 
-const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
+pub const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     ".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac", ".opus", ".webm",
 );
 
-// UNIMPLEMENTED: class VoiceTriggerPickAudioSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:296:0)
+// UNIMPLEMENTED: function `_scan_recent_audios` has unannotated parameter(s): bot, channel (core/vc/trigger.py:275:0)
 
-// UNIMPLEMENTED: class VoiceTriggerWordModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:339:0)
+// UNIMPLEMENTED: class VoiceTriggerPickAudioSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/trigger.py:296:0)
 
-// UNIMPLEMENTED: class VoiceTriggerRegisterView: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:358:0)
+// UNIMPLEMENTED: class VoiceTriggerWordModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/trigger.py:339:0)
 
-// UNIMPLEMENTED: class VoiceTriggerDeleteSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:404:0)
+// UNIMPLEMENTED: class VoiceTriggerRegisterView: inheritance from discord.ui.LayoutView is not supported in v1 (core/vc/trigger.py:358:0)
 
-// UNIMPLEMENTED: class VoiceTriggerManageView: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:440:0)
+// UNIMPLEMENTED: class VoiceTriggerDeleteSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/trigger.py:404:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_voice");
-    let mut VOICE_TRIGGER_DIR =
-        std::path::PathBuf::from(os::getenv("VOICE_TRIGGER_DIR", "data/voice_triggers"));
-    let mut _ENCODEC_MODEL = ();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/trigger.py:275:0)
+// UNIMPLEMENTED: class VoiceTriggerManageView: inheritance from discord.ui.LayoutView is not supported in v1 (core/vc/trigger.py:440:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
+        let mut VOICE_TRIGGER_DIR = std::path::PathBuf::from(
+            std::env::var(&"VOICE_TRIGGER_DIR")
+                .unwrap_or_else(|_| "data/voice_triggers".to_string()),
+        );
+        let mut _ENCODEC_MODEL = ();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

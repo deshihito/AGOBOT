@@ -7,105 +7,242 @@
 //! カード文字列の形式は core/game/uno/cog.py の UnoGame と同じ:
 //!     "赤の5" / "青のSkip" / "黄のReverse" / "緑の+2" / "Wild" / "Wild+4"
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:11:0)
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import functools (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:14:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:16:0)
+// UNIMPLEMENTED: import `functools` has no Rust mapping (core/game/uno/board.py:14:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:18:0)
+// import pathlib (mapped)
 
-const _SS: i64 = 2;
+pub use crate::core::paths::font_path;
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT (core/game/uno/board.py:16:0)
 
-const BG: (i64, i64, i64) = (24, 26, 32);
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/uno/board.py:18:0)
 
-const FG: (i64, i64, i64) = (245, 245, 245);
+pub const _SS: i64 = 2;
 
-const MUTE: (i64, i64, i64) = (168, 175, 188);
+pub const BG: (i64, i64, i64) = (24, 26, 32);
 
-const TABLE: (i64, i64, i64) = (17, 84, 57);
+pub const FG: (i64, i64, i64) = (245, 245, 245);
 
-const TABLE_EDGE: (i64, i64, i64) = (11, 58, 40);
+pub const MUTE: (i64, i64, i64) = (168, 175, 188);
 
-const ACCENT: (i64, i64, i64) = (250, 204, 21);
+pub const TABLE: (i64, i64, i64) = (17, 84, 57);
 
-const DANGER: (i64, i64, i64) = (220, 38, 38);
+pub const TABLE_EDGE: (i64, i64, i64) = (11, 58, 40);
 
-const CARD_COLORS: &[(&str, (i64, i64, i64))] = &[
+pub const ACCENT: (i64, i64, i64) = (250, 204, 21);
+
+pub const DANGER: (i64, i64, i64) = (220, 38, 38);
+
+pub const CARD_COLORS: &[(&str, (i64, i64, i64))] = &[
     ("赤", (214, 40, 49)),
     ("青", (30, 100, 200)),
     ("黄", (238, 178, 17)),
     ("緑", (24, 158, 76)),
 ];
 
-const WILD_BASE: (i64, i64, i64) = (28, 28, 32);
+pub const WILD_BASE: (i64, i64, i64) = (28, 28, 32);
 
-const BOARD_FILENAME: &str = "uno_board.png";
+pub const BOARD_FILENAME: &str = "uno_board.png";
 
-const HAND_FILENAME: &str = "uno_hand.png";
+pub const HAND_FILENAME: &str = "uno_hand.png";
 
-// UNIMPLEMENTED: decorator @lru_cache(maxsize=64) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:48:0)
-// UNIMPLEMENTED: function _font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:48:0)
+// UNIMPLEMENTED: decorator `@lru_cache(maxsize=64)` is unsupported by default (core/game/uno/board.py:48:0)
+// UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/uno/board.py:48:0)
 
-fn _s(v: f64) -> i64 {
-    "デザイン座標 (最終サイズ基準) を内部解像度へ変換する。";
+pub fn _s(v: f64) -> i64 {
     (round(v * (_SS as f64)) as i64)
 }
 
-fn _safe_name(name: String) -> String {
-    "フォントで描けない文字 (絵文字・記号) を落とす。";
+pub fn _safe_name(name: String) -> String {
     let mut out = vec![];
-    for ch in (name || "".to_string()) {
+    for ch in (if !name.is_empty() || !"".is_empty() {
+        "True"
+    } else {
+        "False"
+    })
+    .to_string()
+    .chars()
+    .map(|__c| __c.to_string())
+    {
         let mut o = ord(ch);
-        if o >= 126976 || 8592 <= o && o <= 11263 || (8205, 65039, 65038).contains(&o) || o < 32 {
+        if o >= 126976
+            || {
+                let __cmp_0 = o;
+                (8592 <= __cmp_0) && (__cmp_0 <= 11263)
+            }
+            || (8205, 65039, 65038).contains(&o)
+            || o < 32
+        {
             continue;
         }
         out.push(ch);
     }
-    out.join("").trim().to_string() || "プレイヤー"
+    !out.join("").trim().to_string().is_empty() || !"プレイヤー".is_empty()
 }
 
-// UNIMPLEMENTED: function _fit_text: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:77:0)
+// UNIMPLEMENTED: function `_fit_text` has unannotated parameter(s): draw, font (core/game/uno/board.py:77:0)
 
-// UNIMPLEMENTED: function _centered: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:85:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/game/uno/board.py:85:0)
 
-fn parse_card(card: String) -> (Option<String>, String) {
-    "カード文字列 → (色, 値)。ワイルド系は色 None。";
+pub fn parse_card(card: String) -> (Option<String>, String) {
     if ("Wild", "Wild+4").contains(&card) {
-        return (None, card);
+        return ((), card);
     }
-    if (card.to_string()).contains("の") {
-        (color, value) = (card.to_string()).split("の", 1);
-        return (Some(color), value);
+    if format!("{}", card).contains("の") {
+        let (mut color, mut value) = format!("{}", card)
+            .split(&"の")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>();
+        return (color, value);
     }
-    (None, (card.to_string()))
+    ((), format!("{}", card))
 }
 
-// UNIMPLEMENTED: function _draw_glyph: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:107:0)
+// UNIMPLEMENTED: function `_draw_glyph` has unannotated parameter(s): draw (core/game/uno/board.py:107:0)
 
-// UNIMPLEMENTED: function _oval_layer: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:135:0)
+// UNIMPLEMENTED: function _oval_layer: return type annotation has no Rust equivalent in v1 (core/game/uno/board.py:135:0)
 
-// UNIMPLEMENTED: function draw_card: parameter `img` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:162:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/uno/board.py:162:0)
 
-fn board_height(player_count: i64) -> i64 {
-    "プレイヤー帯 (最大6人/行) を含めた盤面の高さ。";
-    let mut rows = std::cmp::max(1, std::cmp::max(1, player_count) + 5 / 6);
-    484 + rows * 100 + rows - 1 * 10 + 16
+pub fn board_height(player_count: i64) -> i64 {
+    let mut rows = std::cmp::max(1, __floordiv(std::cmp::max(1, player_count) + 5, 6));
+    484 + rows * 100 + (rows - 1) * 10 + 16
 }
 
-// UNIMPLEMENTED: function render_board: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:235:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/uno/board.py:235:0)
 
-// UNIMPLEMENTED: function _draw_direction: parameter `d` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:311:0)
+// UNIMPLEMENTED: function `_draw_direction` has unannotated parameter(s): d (core/game/uno/board.py:311:0)
 
-// UNIMPLEMENTED: function _draw_players: parameter `d` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:327:0)
+// UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img, players (core/game/uno/board.py:327:0)
 
-// UNIMPLEMENTED: function render_hand: parameter `playable` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/uno/board.py:372:0)
+// UNIMPLEMENTED: function `render_hand` has unannotated parameter(s): playable (core/game/uno/board.py:372:0)
 
-fn main() {
-    let mut _ROOT = REPO_ROOT;
-    let mut _FONT_PATH = DEFAULT_FONT_PATH;
-    let mut _DISPLAY_FONT_PATH = font_path("DelaGothicOne-Regular.ttf");
-    (BOARD_W, BOARD_H) = (1000, 600);
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _ROOT = REPO_ROOT;
+        let mut _FONT_PATH = DEFAULT_FONT_PATH;
+        let mut _DISPLAY_FONT_PATH = font_path("DelaGothicOne-Regular.ttf".to_string());
+        let (mut BOARD_W, mut BOARD_H) = (1000, 600);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

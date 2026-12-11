@@ -1,41 +1,53 @@
 //! Tests for level role rewards.
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:6:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:7:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:8:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:9:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_server_assist_leveling.py:7:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:15:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_server_assist_leveling.py:8:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:17:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_server_assist_leveling.py:9:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:18:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_server_assist_leveling.py:15:0)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:19:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.server_assist.features (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:20:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_leveling.py:18:0)
 
-// UNIMPLEMENTED: import tests.fake_kv_supabase (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:21:0)
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): discover_features (tests/test_server_assist_leveling.py:19:0)
 
-// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:24:0)
+// project import `core.support.server_assist.features` resolved via crate::
 
-// UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:36:0)
+// UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_server_assist_leveling.py:21:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:46:0)
+// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:24:0)
 
-// UNIMPLEMENTED: class LevelingRewardsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:60:0)
+// UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:36:0)
 
-// UNIMPLEMENTED: class LevelingGeneralIntegrationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_leveling.py:174:0)
+// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:46:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class LevelingRewardsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_leveling.py:60:0)
+
+// UNIMPLEMENTED: class LevelingGeneralIntegrationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_leveling.py:174:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

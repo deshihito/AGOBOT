@@ -1,21 +1,33 @@
 //! bump_rta_settings キャッシュ TTL（Web 書き込みを Bot が拾うための失効）のテスト。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:6:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:7:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.game.rta.settings (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:13:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: class _Bare: inheritance from SettingsMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:16:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_rta_settings_cache.py:7:0)
 
-// UNIMPLEMENTED: class SettingsCacheTtlTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_settings_cache.py:22:0)
+pub use crate::core::game::rta::settings::SettingsMixin;
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class _Bare: inheritance from SettingsMixin is not supported in v1 (tests/test_rta_settings_cache.py:16:0)
+
+// UNIMPLEMENTED: class SettingsCacheTtlTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_rta_settings_cache.py:22:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

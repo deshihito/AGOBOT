@@ -1,107 +1,107 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py",
+ "source": "tests/test_emoji_component_guard.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 42,
- "converted": 27,
- "coverage_percent": 64.3,
- "full": 17,
- "partial": 10,
- "unsupported_count": 15,
+ "total": 38,
+ "full": 21,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:15:0",
+   "src": "tests/test_emoji_component_guard.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ast` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ast` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:17:0",
+   "src": "tests/test_emoji_component_guard.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:18:0",
+   "src": "tests/test_emoji_component_guard.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:33:0",
+   "src": "tests/test_emoji_component_guard.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `tree` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_emoji_names` has unannotated parameter(s): tree"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:52:0",
+   "src": "tests/test_emoji_component_guard.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `node` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_value_uses_emoji` has unannotated parameter(s): node, emoji_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:63:0",
+   "src": "tests/test_emoji_component_guard.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `path` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_violations` has unannotated parameter(s): path"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:103:0",
+   "src": "tests/test_emoji_component_guard.py:103:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:111:0",
+   "src": "tests/test_emoji_component_guard.py:111:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:124:0",
+   "src": "tests/test_emoji_component_guard.py:124:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:139:0",
+   "src": "tests/test_emoji_component_guard.py:139:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:24:4",
+   "src": "tests/test_emoji_component_guard.py:24:4",
    "node": "Starred",
-   "rule": null,
-   "reason": "starred expressions are not supported in v1"
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:24:12",
-   "node": "MethodCall",
-   "rule": "py-path",
-   "reason": "Path method `glob` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:24:5",
+   "src": "tests/test_emoji_component_guard.py:30:16",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:30:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:176:4",
+   "src": "tests/test_emoji_component_guard.py:176:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_emoji_component_guard.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_emoji_component_guard.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\""
+ ]
 }

@@ -11,89 +11,96 @@
 //!   市場パネルのプール額非表示
 //! - 経済系パネルのコンポーネントV2 化（PanelLayoutView で包めること）
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:17:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:19:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:20:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:21:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_fine_fixes.py:20:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:24:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:28:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:29:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_fine_fixes.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:30:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:31:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:32:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.common (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:33:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:34:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:35:0)
+pub use crate::core::general::common::GENERAL_ACTIONS;
+// UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES (tests/test_fine_fixes.py:33:0)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:36:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2 (tests/test_fine_fixes.py:34:0)
 
-// UNIMPLEMENTED: import cogs.game (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:38:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:39:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): BuyLotteryView, CirculationCog, MiningView, StealView (tests/test_fine_fixes.py:36:0)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:40:0)
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog, SlotView (tests/test_fine_fixes.py:38:0)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:41:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_fine_fixes.py:39:0)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:42:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog, MarketView, _market_embed, _render_chart (tests/test_fine_fixes.py:40:0)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:43:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): status_embed (tests/test_fine_fixes.py:41:0)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:44:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): BuyMachineView, CraftView, WorkshopCog (tests/test_fine_fixes.py:42:0)
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:45:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:49:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:60:0)
+// project import `core.general.workshop` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:76:0)
+// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_fine_fixes.py:49:0)
 
-// UNIMPLEMENTED: function _circulation: parameter `wallet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:84:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_fine_fixes.py:60:0)
 
-// UNIMPLEMENTED: class PanelComponentsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:104:0)
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_fine_fixes.py:76:0)
 
-// UNIMPLEMENTED: class PrisonStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:142:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_fine_fixes.py:84:0)
 
-// UNIMPLEMENTED: class StealItemsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:184:0)
+// UNIMPLEMENTED: class PanelComponentsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:104:0)
 
-// UNIMPLEMENTED: class PrisonBlockTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:302:0)
+// UNIMPLEMENTED: class PrisonStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:142:0)
 
-// UNIMPLEMENTED: class SellUnificationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:411:0)
+// UNIMPLEMENTED: class StealItemsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:184:0)
 
-// UNIMPLEMENTED: class MarketChartTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:455:0)
+// UNIMPLEMENTED: class PrisonBlockTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:302:0)
 
-// UNIMPLEMENTED: class PanelV2Test: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:507:0)
+// UNIMPLEMENTED: class SellUnificationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:411:0)
 
-fn main() {
+// UNIMPLEMENTED: class MarketChartTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:455:0)
+
+// UNIMPLEMENTED: class PanelV2Test: inheritance from unittest.TestCase is not supported in v1 (tests/test_fine_fixes.py:507:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
     let mut T0 = datetime(2026, 1, 1, 9, 0);
-    unittest::main();
+    unittest.main();
 }

@@ -25,163 +25,249 @@
 
 use std::collections::HashMap;
 
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
     }
 }
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:27:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:29:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:30:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:31:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:33:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:34:0)
-
-const COMMAND_CONTROL_SECTION: &str = "command_control";
-
-const SELF_ACTION_ID: &str = "support:bot_fixer";
-
-const OMIKUJI_ACTION_ID: &str = "general:omikuji";
-
-const IMAKITA_ACTION_ID: &str = "general:imakita";
-
-const COMMENTGACHA_ACTION_ID: &str = "general:commentgacha";
-
-const MODE_OFF: &str = "off";
-
-const MODE_DENY: &str = "deny";
-
-const MODE_ALLOW: &str = "allow";
-
-const RESTRICTED_MESSAGE: &str = "このサーバーでは管理者がこの機能の利用を制限しています。";
-
-const RATE_MAX_COUNT: i64 = 1000;
-
-fn normalize_settings(raw: Any) -> HashMap<String, Any> {
-    "保存済みの生 dict を検証済み設定に整える（壊れた値は既定に倒す）。";
-    if !isinstance(raw, dict) {
-        raw = HashMap::new();
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
     }
-    let mut mode = __get(&raw, "mode");
-    if !MODES.contains(&mode) {
-        mode = MODE_OFF;
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
     }
-    let mut actions: Vec<String> = vec![];
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:81:4)
-    for item in __truthy(__get(&raw, "actions")) || vec![] {
-        if isinstance(item, str)
-            && item
-            && !SELF_ACTION_IDS.contains(&item)
-            && !seen.contains(&item)
-        {
-            seen.add(item);
-            actions.push(item);
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    let mut rates: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    let mut raw_rates = __get(&raw, "rates");
-    if raw_rates.is_object() {
-        for (action_id, rule) in raw_rates.as_object().unwrap().iter() {
-            if !isinstance(action_id, str) || SELF_ACTION_IDS.contains(&action_id) {
-                continue;
-            }
-            if !rule.is_object() {
-                continue;
-            }
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:94:12)
-            let mut count = (__get(&rule, "count") as i64);
-            let mut window = (__get(&rule, "window_seconds") as i64);
-            if 1 <= count
-                && count <= RATE_MAX_COUNT
-                && 1 <= window
-                && window <= RATE_MAX_WINDOW_SECONDS
-            {
-                rates.insert(
-                    action_id,
-                    HashMap::from([("count", count), ("window_seconds", window)]),
-                );
-            }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
         }
     }
-    HashMap::from([("mode", mode), ("actions", actions), ("rates", rates)])
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: function get_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:104:0)
+// from __future__ import annotations (compile-time only)
 
-fn is_manager(user: Any) -> bool {
-    "ギルド管理者（administrator / manage_guild）なら True。";
-    let mut perms = getattr(user, "guild_permissions", ());
-    bool(getattr(perms, "administrator", false) || getattr(perms, "manage_guild", false))
-}
+// import logging (mapped)
 
-fn mode_blocks(settings: HashMap<String, Any>, action_id: String) -> bool {
-    "モード判定のみ（レートは見ない）。制限されるなら True。";
-    if SELF_ACTION_IDS.contains(&action_id) {
-        return false;
-    }
-    let mut mode = settings.get(&"mode").cloned().unwrap_or(MODE_OFF);
-    let mut listed = settings.get(&"actions").cloned() || vec![].contains(&action_id);
-    if mode == MODE_DENY {
-        return listed;
-    }
-    if mode == MODE_ALLOW {
-        return !listed;
-    }
-    false
-}
+// import math (mapped)
 
-// UNIMPLEMENTED: class RateCounter: field `_clock` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:130:0)
+// import time (mapped)
 
-struct Verdict {}
+// import collections (mapped)
 
+// import dataclasses (mapped)
+
+// typing import (Any, Optional) (erased)
+
+pub const COMMAND_CONTROL_SECTION: &str = "command_control";
+
+pub const SELF_ACTION_ID: &str = "support:bot_fixer";
+
+pub const OMIKUJI_ACTION_ID: &str = "general:omikuji";
+
+pub const IMAKITA_ACTION_ID: &str = "general:imakita";
+
+pub const COMMENTGACHA_ACTION_ID: &str = "general:commentgacha";
+
+pub const MODE_OFF: &str = "off";
+
+pub const MODE_DENY: &str = "deny";
+
+pub const MODE_ALLOW: &str = "allow";
+
+pub const RESTRICTED_MESSAGE: &str = "このサーバーでは管理者がこの機能の利用を制限しています。";
+
+pub const RATE_MAX_COUNT: i64 = 1000;
+
+// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/support/command_control.py:73:0)
+
+// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/command_control.py:104:0)
+
+// UNIMPLEMENTED: function `is_manager` has unannotated parameter(s): user (core/support/command_control.py:109:0)
+
+// UNIMPLEMENTED: function `mode_blocks` has unannotated parameter(s): settings (core/support/command_control.py:117:0)
+
+// UNIMPLEMENTED: class RateCounter: field `_clock` has no usable type annotation (from the __init__ parameter) (core/support/command_control.py:130:0)
+
+pub struct Verdict {}
 impl Verdict {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:168:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:169:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:170:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:168:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:169:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/command_control.py:170:4)
 }
 
-// UNIMPLEMENTED: function check: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:173:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/command_control.py:173:0)
 
-fn format_retry_after(seconds: f64) -> String {
-    let mut total = std::cmp::max(1, math::ceil(seconds));
+pub fn format_retry_after(seconds: f64) -> String {
+    let mut total = std::cmp::max(1, ((seconds as f64).ceil() as i64));
     if total >= 60 {
-        return format!("約{}分", math::ceil(total / 60));
+        return format!(
+            "約{}分",
+            ((__truediv((total as f64), 60.0) as f64).ceil() as i64)
+        );
     }
     format!("約{}秒", total)
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut SELF_ACTION_IDS = frozenset(unimplemented!());
-    let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
-        (IMAKITA_ACTION_ID, "今北産業"),
-        (COMMENTGACHA_ACTION_ID, "コメントガチャ"),
-    ]);
-    let mut MODES = (MODE_OFF, MODE_DENY, MODE_ALLOW);
-    let mut MODE_LABELS = HashMap::from([
-        (MODE_OFF, "制限なし"),
-        (MODE_DENY, "禁止リスト"),
-        (MODE_ALLOW, "許可リストのみ"),
-    ]);
-    let mut RATE_MAX_WINDOW_SECONDS = 7 * 24 * 60 * 60;
-    let mut _DEFAULT_COUNTER = RateCounter::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:198:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/command_control.py:238:0)
+// UNIMPLEMENTED: function `guard` has unannotated parameter(s): interaction (core/support/command_control.py:198:0)
+
+// UNIMPLEMENTED: function `guard_message` has unannotated parameter(s): message (core/support/command_control.py:238:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.command_control");
+        let mut SELF_ACTION_IDS = frozenset(todo!(
+            "UNIMPLEMENTED: expression Set is not supported in v1"
+        ));
+        let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
+            (IMAKITA_ACTION_ID, "今北産業"),
+            (COMMENTGACHA_ACTION_ID, "コメントガチャ"),
+        ]);
+        let mut MODES = (MODE_OFF, MODE_DENY, MODE_ALLOW);
+        let mut MODE_LABELS = HashMap::from([
+            (MODE_OFF, "制限なし"),
+            (MODE_DENY, "禁止リスト"),
+            (MODE_ALLOW, "許可リストのみ"),
+        ]);
+        let mut RATE_MAX_WINDOW_SECONDS = 7 * 24 * 60 * 60;
+        let mut _DEFAULT_COUNTER = RateCounter::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

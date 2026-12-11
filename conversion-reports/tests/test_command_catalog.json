@@ -1,131 +1,137 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py",
+ "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 57,
- "converted": 38,
- "coverage_percent": 66.7,
- "full": 30,
+ "total": 59,
+ "full": 37,
  "partial": 8,
- "unsupported_count": 19,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:10:0",
+   "src": "tests/test_command_catalog.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `contextlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:11:0",
+   "src": "tests/test_command_catalog.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `contextlib` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:12:0",
+   "src": "tests/test_command_catalog.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:15:0",
+   "src": "tests/test_command_catalog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:16:0",
+   "src": "tests/test_command_catalog.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:17:0",
+   "src": "tests/test_command_catalog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:19:0",
+   "src": "tests/test_command_catalog.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, registered_commands, validate_catalog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.help.help` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.help.help.command_catalog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:37:0",
+   "src": "tests/test_command_catalog.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `test` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `assert_embed_ok` has unannotated parameter(s): test, embed, label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:48:0",
+   "src": "tests/test_command_catalog.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `test` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `assert_view_ok` has unannotated parameter(s): test, view, label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:59:0",
+   "src": "tests/test_command_catalog.py:59:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:73:0",
+   "src": "tests/test_command_catalog.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fake_interaction` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:77:0",
+   "src": "tests/test_command_catalog.py:77:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:23:4",
+   "src": "tests/test_command_catalog.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_command_catalog.py:441:4",
+   "src": "tests/test_command_catalog.py:441:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_command_catalog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_command_catalog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

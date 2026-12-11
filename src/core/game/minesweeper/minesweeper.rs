@@ -11,15 +11,15 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/minesweeper.py:13:0)
+// import random (mapped)
 
-const COLS: i64 = 5;
+pub const COLS: i64 = 5;
 
-const ROWS: i64 = 4;
+pub const ROWS: i64 = 4;
 
-// UNIMPLEMENTED: class MinesweeperBoard: field `rng` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/minesweeper.py:28:0)
+// UNIMPLEMENTED: class MinesweeperBoard: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/minesweeper/minesweeper.py:28:0)
 
-fn main() {
+pub fn main() {
     let mut DIFFICULTIES = HashMap::from([
         ("easy", ("かんたん", 4, ROWS, COLS)),
         ("normal", ("ふつう", 6, ROWS, COLS)),

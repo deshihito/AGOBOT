@@ -6,175 +6,239 @@
 //! 個体ごとの見た目のばらつきは planted_at を種にした決定的な乱数で出す
 //! （同じ植物は開くたびに同じ姿になる）。
 
-use std::collections::HashMap;
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:12:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:13:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:14:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:16:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:18:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.general.garden (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:19:0)
+// project import `core.support` resolved via crate::
 
-const WIDTH: i64 = 1080;
+// project import `core.general.garden` resolved via crate::
 
-const HEIGHT: i64 = 470;
+pub const WIDTH: i64 = 1080;
 
-const GROUND_Y: i64 = 412;
+pub const HEIGHT: i64 = 470;
 
-const SOIL_Y: i64 = 330;
+pub const GROUND_Y: i64 = 412;
 
-const _BG: (i64, i64, i64) = (247, 243, 232);
+pub const SOIL_Y: i64 = 330;
 
-const _GROUND: (i64, i64, i64) = (222, 210, 182);
+pub const _BG: (i64, i64, i64) = (247, 243, 232);
 
-const _POT_BODY: (i64, i64, i64) = (198, 106, 66);
+pub const _GROUND: (i64, i64, i64) = (222, 210, 182);
 
-const _POT_RIM: (i64, i64, i64) = (168, 82, 47);
+pub const _POT_BODY: (i64, i64, i64) = (198, 106, 66);
 
-const _POT_DARK: (i64, i64, i64) = (146, 68, 38);
+pub const _POT_RIM: (i64, i64, i64) = (168, 82, 47);
 
-const _SOIL: (i64, i64, i64) = (96, 66, 44);
+pub const _POT_DARK: (i64, i64, i64) = (146, 68, 38);
 
-const _TRUNK: (i64, i64, i64) = (110, 76, 48);
+pub const _SOIL: (i64, i64, i64) = (96, 66, 44);
 
-const _TRUNK_DARK: (i64, i64, i64) = (88, 58, 36);
+pub const _TRUNK: (i64, i64, i64) = (110, 76, 48);
 
-const _LEAF: (i64, i64, i64) = (84, 166, 84);
+pub const _TRUNK_DARK: (i64, i64, i64) = (88, 58, 36);
 
-const _LEAF_DARK: (i64, i64, i64) = (58, 138, 66);
+pub const _LEAF: (i64, i64, i64) = (84, 166, 84);
 
-const _LEAF_LIGHT: (i64, i64, i64) = (122, 190, 110);
+pub const _LEAF_DARK: (i64, i64, i64) = (58, 138, 66);
 
-const _GRASS: (i64, i64, i64) = (74, 160, 80);
+pub const _LEAF_LIGHT: (i64, i64, i64) = (122, 190, 110);
 
-const _FRUIT: (i64, i64, i64) = (226, 72, 61);
+pub const _GRASS: (i64, i64, i64) = (74, 160, 80);
 
-const _FLOWER: (i64, i64, i64) = (245, 197, 66);
+pub const _FRUIT: (i64, i64, i64) = (226, 72, 61);
 
-const _TEXT: (i64, i64, i64) = (62, 54, 44);
+pub const _FLOWER: (i64, i64, i64) = (245, 197, 66);
 
-const _TEXT_SUB: (i64, i64, i64) = (122, 110, 94);
+pub const _TEXT: (i64, i64, i64) = (62, 54, 44);
 
-// UNIMPLEMENTED: function _font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:47:0)
+pub const _TEXT_SUB: (i64, i64, i64) = (122, 110, 94);
 
-// UNIMPLEMENTED: function _centered: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:56:0)
+// UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/general/garden/render.py:47:0)
 
-// UNIMPLEMENTED: function _draw_pot: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:61:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/general/garden/render.py:56:0)
 
-// UNIMPLEMENTED: function _draw_seed: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:83:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:61:0)
 
-// UNIMPLEMENTED: function _draw_sprout: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:89:0)
+// UNIMPLEMENTED: function `_draw_seed` has unannotated parameter(s): draw (core/general/garden/render.py:83:0)
 
-// UNIMPLEMENTED: function _draw_grass: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:97:0)
+// UNIMPLEMENTED: function `_draw_sprout` has unannotated parameter(s): draw, rng (core/general/garden/render.py:89:0)
 
-// UNIMPLEMENTED: function _draw_tree: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:115:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:97:0)
 
-fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) -> Vec<(f64, f64)> {
-    "樹形ごとの幹の中心線（根元→梢）を返す。";
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/garden/render.py:115:0)
+
+pub fn _bonsai_trunk_points(r#trait: String, cx: f64, base_y: f64, height: f64) -> Vec<(f64, f64)> {
     let mut steps = 24;
     let mut points = vec![];
     for i in 0..steps + 1 {
-        let mut t = i / steps;
-        let mut y = base_y - height * (t as f64);
-        if r#trait == "斜幹" {
-            let mut x = cx + (34 * t as f64);
-        } else if r#trait == "曲幹" {
-            x = cx + (26 * math::sin((t * math.pi as f64) * 1.6) as f64);
-        } else if r#trait == "懸崖" {
+        let mut t = __truediv((i as f64), (steps as f64));
+        let mut y = base_y - height * t;
+        if r#trait.as_str() == "斜幹" {
+            let mut x = cx + (34.0 * t as f64);
+        } else if r#trait.as_str() == "曲幹" {
+            let mut x = cx + (26.0 * (t * std::f64::consts::PI * 1.6 as f64).sin() as f64);
+        } else if r#trait.as_str() == "懸崖" {
             if t < 0.3 {
-                x = cx + (20 * (t as f64) / 0.3 as f64);
-                y = base_y - height * 0.34 * ((t as f64) / 0.3 as f64);
+                let mut x = cx + (20.0 * __truediv(t, 0.3) as f64);
+                y = base_y - height * 0.34 * __truediv(t, 0.3);
             } else {
-                let mut s = ((t as f64) - 0.3 as f64) / 0.7;
-                x = cx + 20.0 + (44 * s as f64);
-                y = base_y - height * 0.34 + height * 0.95 * (s as f64) * (s as f64);
+                let mut s = __truediv(t - 0.3, 0.7);
+                let mut x = cx + 20.0 + (44.0 * s as f64);
+                y = base_y - height * 0.34 + height * 0.95 * s * s;
             }
         } else {
-            x = cx + (3 * math::sin((t as f64) * 5.0) as f64);
+            let mut x = cx + (3.0 * (t * 5.0 as f64).sin() as f64);
         }
         points.push((x, y));
     }
     points
 }
 
-// UNIMPLEMENTED: function _draw_bonsai: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:167:0)
+// UNIMPLEMENTED: function `_draw_bonsai` has unannotated parameter(s): draw, rng, plant (core/general/garden/render.py:167:0)
 
-fn _pot_label(plant: Option<HashMap<String, Any>>, now: i64) -> String {
-    if plant == () {
-        return "空き".to_string();
-    }
-    let mut status = core.plant_status(plant, now);
-    if plant["species"] == "bonsai" && status.stage == core.STAGE_MATURE {
-        return format!("盆栽（{}）・{}", status.r#trait, status.form_band);
-    }
-    let mut label = format!("{}・{}", status.species_name, status.stage_label);
-    if status.fruit_ready {
-        label += "・実がなっている";
-    }
-    label
-}
+// UNIMPLEMENTED: function `_pot_label` has unannotated parameter(s): plant (core/general/garden/render.py:205:0)
 
-fn render_garden_png(pots: Vec<Option<HashMap<String, Any>>>, now: i64) -> Vec<u8> {
-    "3鉢ぶんの庭を1枚の PNG にして返す。";
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/garden/render.py:219:4)
-    let mut image = Image.new("RGB", (WIDTH, HEIGHT), _BG);
-    let mut draw = ImageDraw.Draw(image);
-    draw.rectangle((0, GROUND_Y + 8, WIDTH, HEIGHT));
-    let mut title_font = _font(24);
-    let mut label_font = _font(25);
-    for index in 0..core.POT_COUNT {
-        let mut cx = CELL * index + CELL / 2;
-        let mut plant = if index < (pots.len() as i64) {
-            pots[(index) as usize]
-        } else {
-            ()
-        };
-        _centered(
-            draw,
-            cx,
-            18.0,
-            format!("鉢{}", index + 1),
-            title_font,
-            _TEXT_SUB,
+// UNIMPLEMENTED: function `render_garden_png` has unannotated parameter(s): pots (core/general/garden/render.py:217:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _FONT_PATH = __truediv(
+            (crate::core::support::data_paths::repo_root() as f64),
+            ("font.ttf" as f64),
         );
-        _draw_pot(draw, cx);
-        if plant != () {
-            let mut rng = random::Random((plant["planted_at"] as i64) * 31 + index);
-            let mut status = core.plant_status(plant, now);
-            if status.stage == core.STAGE_SEED {
-                _draw_seed(draw, cx);
-            } else if status.stage == core.STAGE_SPROUT {
-                _draw_sprout(draw, cx, rng);
-            } else if plant["species"] == "grass" {
-                _draw_grass(draw, cx, rng);
-            } else if plant["species"] == "tree" {
-                _draw_tree(draw, cx, rng);
+        let mut CELL = __floordiv(WIDTH, crate::core::general::garden::garden::POT_COUNT);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
             } else {
-                _draw_bonsai(draw, cx, rng, plant, now);
+                eprintln!("{}: {}", __e.kind, __e.msg);
             }
+            std::process::exit(1);
         }
-        _centered(
-            draw,
-            cx,
-            (HEIGHT - 42 as f64),
-            _pot_label(plant, now),
-            label_font,
-            _TEXT,
-        );
+        std::panic::resume_unwind(__payload);
     }
-    let mut buffer = io::BytesIO();
-    image.save(buffer);
-    buffer.getvalue()
-}
-
-fn main() {
-    let mut _FONT_PATH = data_paths.repo_root() / "font.ttf";
-    let mut CELL = WIDTH / core.POT_COUNT;
 }

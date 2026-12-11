@@ -1,40 +1,105 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:2:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/zeta/entry.py:1:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:5:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:6:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:8:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:9:0)
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/game/zeta/entry.py:6:0)
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:12:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:13:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/zeta/entry.py:8:0)
 
-// UNIMPLEMENTED: import core.game.zeta.chat_ui (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:14:0)
+// typing import (Dict, List, Optional) (erased)
 
-// UNIMPLEMENTED: import core.game.zeta.common (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:15:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import core.game.zeta.custom_ui (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.game.zeta.store (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:17:0)
+// project import `core.general.ai` resolved via crate::
 
-const DEEPAI_DEFAULT_MODEL: &str = "muse-ember";
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/zeta/entry.py:13:0)
 
-const DEEPAI_MIN_COMPLETION_TOKENS: i64 = 6000;
+// UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeButton, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
 
-const DEEPAI_TIMEOUT_SECONDS: f64 = 120.0;
+pub use crate::core::game::zeta::common::_clip;
+pub use crate::core::game::zeta::common::BotPersona;
+pub use crate::core::game::zeta::common::_FORBIDDEN_NAME_WORDS;
+pub use crate::core::game::zeta::common::DEFAULT_ICON_URL;
+pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;
+// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): logger, PRESETS, CUSTOM_FILE, validate_custom_fields (core/game/zeta/entry.py:15:0)
 
-const REPLY_MAX_TOKENS: i64 = 2400;
+// UNIMPLEMENTED: project import `core.game.zeta.custom_ui` has unresolved symbol(s): logger, CustomPersonaModal, CustomEntrySelect, CustomManageView, CustomDeleteConfirmView, ZetaInfoView (core/game/zeta/entry.py:16:0)
 
-// UNIMPLEMENTED: class ZetaModoki: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:35:0)
+pub use crate::core::game::zeta::store::CustomSituationStore;
+// UNIMPLEMENTED: project import `core.game.zeta.store` has unresolved symbol(s): logger (core/game/zeta/entry.py:17:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.zetamodoki");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/entry.py:322:0)
+pub const DEEPAI_DEFAULT_MODEL: &str = "muse-ember";
+
+pub const DEEPAI_MIN_COMPLETION_TOKENS: i64 = 6000;
+
+pub const DEEPAI_TIMEOUT_SECONDS: f64 = 120.0;
+
+pub const REPLY_MAX_TOKENS: i64 = 2400;
+
+// UNIMPLEMENTED: class ZetaModoki: inheritance from commands.Cog is not supported in v1 (core/game/zeta/entry.py:35:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/zeta/entry.py:322:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
 }

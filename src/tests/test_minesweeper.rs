@@ -1,19 +1,21 @@
 //! マインスイーパー（core/game/minesweeper/minesweeper.py + game_records の sweeper）のテスト。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:3:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:4:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_minesweeper.py:4:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:6:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.minesweeper.minesweeper (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:7:0)
+pub use crate::core::game::minesweeper::minesweeper::COLS;
+pub use crate::core::game::minesweeper::minesweeper::ROWS;
+// UNIMPLEMENTED: project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard (tests/test_minesweeper.py:7:0)
 
-// UNIMPLEMENTED: class BoardTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:10:0)
+// UNIMPLEMENTED: class BoardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_minesweeper.py:10:0)
 
-// UNIMPLEMENTED: class BigBoardTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:55:0)
+// UNIMPLEMENTED: class BigBoardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_minesweeper.py:55:0)
 
-// UNIMPLEMENTED: class SweeperRecordTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_minesweeper.py:86:0)
+// UNIMPLEMENTED: class SweeperRecordTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_minesweeper.py:86:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

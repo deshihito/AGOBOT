@@ -1,8 +1,7 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
+//! 植物栽培（/general の純粋育成枠）。経済とは連携しない。
+
 pub mod cog;
-#[path = "garden.rs"]
 pub mod garden;
-#[path = "render.rs"]
 pub mod render;
+
+fn main() {}

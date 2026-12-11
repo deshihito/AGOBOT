@@ -15,43 +15,201 @@
 //! - お題の判定: 答えのあと、ほかの生存者が「OK」「NG」ボタンで投票（10秒）。
 //!   NG が OK より多いときだけ脱落。同数・無投票はセーフ。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:19:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:21:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:22:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/shiritori/cog.py:22:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/shiritori/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:25:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:26:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/shiritori/cog.py:26:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:27:0)
+pub use crate::core::support::messages::recruit_join_prompt;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:28:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/shiritori/cog.py:28:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:30:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:31:0)
+pub use crate::core::support::emojis::CROCK;
+pub use crate::core::support::emojis::FAILED;
 
-const COLOR: i64 = 16777215;
+pub const COLOR: i64 = 16777215;
 
-const RECRUIT_SECONDS: i64 = 60;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-const TURN_SECONDS: i64 = 20;
+pub const TURN_SECONDS: i64 = 20;
 
-const VOTE_SECONDS: i64 = 10;
+pub const VOTE_SECONDS: i64 = 10;
 
-const MIN_PLAYERS: i64 = 3;
+pub const MIN_PLAYERS: i64 = 3;
 
-const MAX_PLAYERS: i64 = 8;
+pub const MAX_PLAYERS: i64 = 8;
 
-const TOPICS: &[(&str, &[&str])] = &[
+pub const TOPICS: &[(&str, &[&str])] = &[
     ("食べ物", &["りんご", "すし"]),
     ("動物", &["ねこ", "いぬ"]),
     ("国・都市", &["いたりあ", "ぱり"]),
@@ -64,34 +222,35 @@ const TOPICS: &[(&str, &[&str])] = &[
     ("色", &["あか", "みどり"]),
 ];
 
-fn to_hiragana(text: String) -> String {
-    text.iter()
+pub fn to_hiragana(text: String) -> String {
+    text.chars()
+        .map(|__c| __c.to_string())
         .map(|c| {
-            if "ァ" <= *c && *c <= "ヶ" {
-                chr(ord(*c) - 96)
+            if {
+                let __cmp_0 = c;
+                ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ")
+            } {
+                chr(ord(c) - 96)
             } else {
-                *c
+                c
             }
         })
-        .collect()
         .join("")
 }
 
-fn is_kana_word(text: String) -> bool {
-    "ひらがな・カタカナ（と「ー」）だけでできた 2 文字以上の言葉か。";
-    let mut t = to_hiragana(text || "".strip());
-    (t.len() as i64) >= 2 && t.iter().all(|c| "ぁ" <= *c && *c <= "ゖ" || *c == "ー")
+pub fn is_kana_word(text: String) -> bool {
+    let mut t = to_hiragana(!text.is_empty() || !"".is_empty().strip());
+    (t.chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| { let __cmp_1 = *c; ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || *c.as_str() == "ー")
 }
 
-fn normalize(text: String) -> String {
-    "カタカナ→ひらがな、小書き→大きい文字、「ー」→直前の母音。";
+pub fn normalize(text: String) -> String {
     let mut out = vec![];
-    for c in to_hiragana(text || "".strip()).translate(SMALL) {
+    for c in to_hiragana(!text.is_empty() || !"".is_empty().strip()).translate(SMALL) {
         if c == "ー" {
-            if !out.is_empty() && VOWELS.contains(&out[(-1) as usize]) {
-                out.push(VOWELS[(out[(-1) as usize]) as usize]);
+            if !out.is_empty() && VOWELS.contains(&__xlate_index(&out, -1 as i64)) {
+                out.push(VOWELS[__xlate_index(&out, -1 as i64)]);
             } else if !out.is_empty() {
-                out.push(out[(-1) as usize]);
+                out.push(__xlate_index(&out, -1 as i64));
             }
             continue;
         }
@@ -100,56 +259,76 @@ fn normalize(text: String) -> String {
     out.join("")
 }
 
-fn loose(c: String) -> String {
-    "濁点・半濁点を外す（が→か、ぱ→は）。";
-    unicodedata::normalize(
+pub fn loose(c: String) -> String {
+    unicodedata.normalize(
         "NFC",
-        unicodedata::normalize("NFD", c)
-            .iter()
-            .filter(|ch| !("゙", "゚").contains(&**ch))
-            .map(|ch| *ch)
-            .collect()
+        unicodedata
+            .normalize("NFD", c)
+            .into_iter()
+            .filter(|ch| !("゙", "゚").contains(&ch))
+            .map(|ch| ch)
             .join(""),
     )
 }
 
-fn first_kana(word: String) -> String {
-    loose(normalize(word)[unimplemented!()])
+pub fn first_kana(word: String) -> String {
+    loose(__xlate_str_index(
+        &normalize(word),
+        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+    ))
 }
 
-fn last_kana(word: String) -> String {
-    loose(normalize(word)[unimplemented!()])
+pub fn last_kana(word: String) -> String {
+    loose(__xlate_str_index(
+        &normalize(word),
+        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+    ))
 }
 
-// UNIMPLEMENTED: function check_answer: parameter `prev` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:102:0)
+// UNIMPLEMENTED: function `check_answer` has unannotated parameter(s): prev, used (core/game/shiritori/cog.py:102:0)
 
-// UNIMPLEMENTED: class ShiritoriGame: field `phase` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:119:0)
+// UNIMPLEMENTED: class ShiritoriGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/shiritori/cog.py:119:0)
 
-fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
-    "お題に合っているか。NG が OK より多いときだけ False（同数・無投票はセーフ）。";
+pub fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
     ng_votes <= ok_votes
 }
 
-// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:171:0)
+// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/shiritori/cog.py:171:0)
 
-// UNIMPLEMENTED: class VoteView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:191:0)
+// UNIMPLEMENTED: class VoteView: inheritance from GamePanelView is not supported in v1 (core/game/shiritori/cog.py:191:0)
 
-// UNIMPLEMENTED: class OdaiShiritori: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:225:0)
+// UNIMPLEMENTED: class OdaiShiritori: inheritance from commands.Cog is not supported in v1 (core/game/shiritori/cog.py:225:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut SMALL = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ");
-    let mut VOWELS = HashMap::new();
-    for (_vowel, _row) in (
-        ("あ", "あかさたなはまやらわがざだばぱ"),
-        ("い", "いきしちにひみりぎじぢびぴ"),
-        ("う", "うくすつぬふむゆるぐずづぶぷゔ"),
-        ("え", "えけせてねへめれげぜでべぺ"),
-        ("お", "おこそとのほもよろをごぞどぼぽ"),
-    ) {
-        for _c in _row {
-            VOWELS[_c] = _vowel;
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/shiritori/cog.py:445:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.shiritori.cog");
+        let mut SMALL = str.maketrans("ぁぃぅぇぉっゃゅょゎゕゖ", "あいうえおつやゆよわかけ");
+        let mut VOWELS = serde_json::json!({});
+        for (_vowel, _row) in (
+            ("あ", "あかさたなはまやらわがざだばぱ"),
+            ("い", "いきしちにひみりぎじぢびぴ"),
+            ("う", "うくすつぬふむゆるぐずづぶぷゔ"),
+            ("え", "えけせてねへめれげぜでべぺ"),
+            ("お", "おこそとのほもよろをごぞどぼぽ"),
+        )
+            .into_iter()
+        {
+            for _c in _row {
+                VOWELS[_c] = serde_json::json!(_vowel);
+            }
         }
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shiritori/cog.py:445:0)
 }

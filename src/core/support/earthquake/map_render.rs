@@ -9,14 +9,13 @@
 //! 足す場合はこの関数の戻り値（PNG バイト列）だけ差し替えれば投稿側
 //! （render.build_post_view）がそのまま添付できるようにしてある。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/map_render.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import core.support.earthquake.feed (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/map_render.py:15:0)
+pub use crate::core::support::earthquake::feed::QuakeEvent;
 
-const MAP_FILENAME: &str = "earthquake_map.png";
+pub const MAP_FILENAME: &str = "earthquake_map.png";
 
-fn render_map_png(event: QuakeEvent) -> Option<Vec<u8>> {
-    "震度分布マップの PNG を返す。v1 では常に None（マップなし）。";
+pub fn render_map_png(event: QuakeEvent) -> Option<Vec<u8>> {
     None
 }
 

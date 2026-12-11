@@ -1,7 +1,125 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
+//! ProBot-compatible server assist features, grouped under /support.
+//!
+//! Each feature lives in ``core.support.server_assist.features`` and exports a
+//! ``FEATURE`` object plus optional event hooks.  The small registry below lets
+//! us add a feature without adding another top-level slash command.
+
 pub mod cog;
-#[path = "ui.rs"]
-pub mod ui;
 pub mod features;
+pub mod ui;
+
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (core/support/server_assist/__init__.py:9:0)
+
+// import logging (mapped)
+
+// UNIMPLEMENTED: import `pkgutil` has no Rust mapping (core/support/server_assist/__init__.py:11:0)
+
+// import dataclasses (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel (core/support/server_assist/__init__.py:15:0)
+
+// project import `core.support` resolved via crate::
+
+pub const SECTION_PREFIX: &str = "assist_";
+
+pub const FEATURE_PACKAGE: &str = "core.support.server_assist.features";
+
+pub struct Feature {}
+impl Feature {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:28:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:29:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:30:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:31:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/server_assist/__init__.py:32:4)
+    // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/__init__.py:34:4)
+}
+
+pub fn section(key: String) -> String {
+    format!("{}{}", SECTION_PREFIX, key)
+}
+
+// UNIMPLEMENTED: function get_settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/__init__.py:46:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:50:0)
+
+// UNIMPLEMENTED: function `has_manage_permission` has unannotated parameter(s): interaction (core/support/server_assist/__init__.py:56:0)
+
+// UNIMPLEMENTED: function `as_int` has unannotated parameter(s): value (core/support/server_assist/__init__.py:64:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:68:0)
+
+// UNIMPLEMENTED: function `usable_text_channels` has unannotated parameter(s): guild (core/support/server_assist/__init__.py:80:0)
+
+// UNIMPLEMENTED: function `can_assign_roles` has unannotated parameter(s): interaction, guild (core/support/server_assist/__init__.py:100:0)
+
+// UNIMPLEMENTED: function `format_template` has unannotated parameter(s): member, guild (core/support/server_assist/__init__.py:122:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/__init__.py:145:0)
+
+pub fn find_feature(key: String) -> Option<Feature> {
+    for feature in discover_features() {
+        if feature.key == key {
+            return Some(feature);
+        }
+    }
+    None
+}
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist");
+    let mut _features: Option<Vec<Feature>> = ();
+}

@@ -1,66 +1,63 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py",
+ "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 11,
- "converted": 2,
- "coverage_percent": 18.2,
- "full": 2,
+ "total": 12,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:3:0",
+   "src": "tests/test_game_v2.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:5:0",
+   "src": "tests/test_game_v2.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:7:0",
+   "src": "tests/test_game_v2.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_gauge, render_tiles"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:8:0",
+   "src": "tests/test_game_v2.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:9:0",
+   "src": "tests/test_game_v2.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, assert_within_limits, count_buttons"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:12:0",
+   "src": "tests/test_game_v2.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:33:0",
+   "src": "tests/test_game_v2.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:44:0",
+   "src": "tests/test_game_v2.py:44:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_v2.py:80:4",
+   "src": "tests/test_game_v2.py:80:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

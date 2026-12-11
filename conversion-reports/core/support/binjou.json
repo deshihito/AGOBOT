@@ -1,103 +1,88 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py",
+ "source": "core/support/binjou.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 53,
- "converted": 38,
- "coverage_percent": 71.7,
- "full": 31,
- "partial": 7,
- "unsupported_count": 15,
+ "total": 53,
+ "full": 40,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:3:0",
+   "src": "core/support/binjou.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:9:0",
+   "src": "core/support/binjou.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `get_binjou_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:29:0",
+   "src": "core/support/binjou.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `normalize_binjou_emoji` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:45:7",
+   "src": "core/support/binjou.py:45:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdecimal` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:47:13",
+   "src": "core/support/binjou.py:47:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `from_str` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:53:0",
+   "src": "core/support/binjou.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:136:0",
+   "src": "core/support/binjou.py:136:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:148:0",
+   "src": "core/support/binjou.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:160:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:163:4",
+   "src": "core/support/binjou.py:163:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:163:4",
+   "src": "core/support/binjou.py:163:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `binjou_embed` has unannotated parameter(s): settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:179:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/binjou.py:179:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_missing` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/binjou.py:187:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/binjou.py:187:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
+  },
+  {
+   "src": "core/support/binjou.py:187:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_raw_reaction_add` has unannotated parameter(s): payload"
   }
  ],
  "partial_notes": [],

@@ -1,13 +1,19 @@
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:4:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:5:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:6:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:8:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: class OmniRushCliTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:9:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_ai_omnirush.py:5:0)
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_ai_omnirush.py:6:0)
+
+// project import `core.general.ai` resolved via crate::
+
+// UNIMPLEMENTED: class OmniRushCliTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ai_omnirush.py:9:0)
+
+pub fn main() {
+    unittest.main();
 }

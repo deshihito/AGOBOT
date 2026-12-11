@@ -5,129 +5,174 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:6:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:8:0)
-
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:10:0)
-
-fn __data_THEMES() -> &'static HashMap<String, HashMap<String, Any>> {
-    static DATA: std::sync::OnceLock<HashMap<String, HashMap<String, Any>>> =
-        std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            (
-                "default",
-                HashMap::from([
-                    ("label", "デフォルト"),
-                    ("bg", (255, 255, 255)),
-                    ("ink", (44, 52, 74)),
-                    ("mute", (150, 156, 170)),
-                    ("line", (228, 232, 240)),
-                    ("accent", (59, 91, 255)),
-                    ("ring", (127, 178, 201)),
-                ]),
-            ),
-            (
-                "ocean",
-                HashMap::from([
-                    ("label", "オーシャン"),
-                    ("bg", (233, 240, 255)),
-                    ("ink", (35, 48, 84)),
-                    ("mute", (120, 134, 168)),
-                    ("line", (203, 219, 250)),
-                    ("accent", (37, 99, 235)),
-                    ("ring", (96, 165, 250)),
-                ]),
-            ),
-            (
-                "sakura",
-                HashMap::from([
-                    ("label", "サクラ"),
-                    ("bg", (255, 241, 246)),
-                    ("ink", (84, 40, 62)),
-                    ("mute", (178, 130, 152)),
-                    ("line", (251, 207, 232)),
-                    ("accent", (236, 72, 153)),
-                    ("ring", (249, 168, 212)),
-                ]),
-            ),
-            (
-                "forest",
-                HashMap::from([
-                    ("label", "フォレスト"),
-                    ("bg", (238, 250, 242)),
-                    ("ink", (36, 64, 48)),
-                    ("mute", (128, 160, 140)),
-                    ("line", (204, 238, 216)),
-                    ("accent", (22, 163, 74)),
-                    ("ring", (134, 239, 172)),
-                ]),
-            ),
-            (
-                "sunset",
-                HashMap::from([
-                    ("label", "サンセット"),
-                    ("bg", (255, 246, 232)),
-                    ("ink", (84, 52, 32)),
-                    ("mute", (176, 142, 110)),
-                    ("line", (250, 224, 186)),
-                    ("accent", (234, 88, 12)),
-                    ("ring", (253, 186, 116)),
-                ]),
-            ),
-            (
-                "midnight",
-                HashMap::from([
-                    ("label", "ミッドナイト"),
-                    ("bg", (32, 36, 48)),
-                    ("ink", (238, 241, 248)),
-                    ("mute", (150, 158, 176)),
-                    ("line", (62, 70, 90)),
-                    ("accent", (129, 160, 255)),
-                    ("ring", (96, 118, 178)),
-                ]),
-            ),
-        ])
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
     })
 }
 
-const DEFAULT_THEME: &str = "default";
+// from __future__ import annotations (compile-time only)
 
-fn palette(theme: Option<String>) -> HashMap<String, Any> {
-    __data_THEMES().get(&theme || "").cloned() || __data_THEMES()[(DEFAULT_THEME) as usize]
-}
+// typing import (Any) (erased)
 
-fn theme_label(theme: Option<String>) -> String {
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/exp/levelup_card.py:10:0)
+
+pub const DEFAULT_THEME: &str = "default";
+
+// UNIMPLEMENTED: function palette: return type annotation has no Rust equivalent in v1 (core/general/exp/levelup_card.py:50:0)
+
+pub fn theme_label(theme: Option<String>) -> String {
     palette(theme)["label"]
 }
 
-fn next_theme(current: Option<String>) -> String {
-    let mut keys = list(__data_THEMES());
+pub fn next_theme(current: Option<String>) -> String {
+    let mut keys = THEMES.into_iter().collect::<Vec<_>>();
     if !keys.contains(&current) {
         return if (keys.len() as i64) > 1 {
-            keys[1]
+            keys[1 as usize]
         } else {
-            DEFAULT_THEME.to_string()
+            DEFAULT_THEME
         };
     }
-    keys[(keys.index(current) + 1 % (keys.len() as i64)) as usize]
+    keys[__pymod(keys.index(current) + 1, (keys.len() as i64))]
 }
 
-fn get_theme(user_id: i64) -> String {
-    let mut value = _store.load_local().get((user_id.to_string()));
-    if isinstance(value, dict) {
+pub fn get_theme(user_id: i64) -> String {
+    let mut value = _store.load_local().get(format!("{}", user_id));
+    if value.is_object() {
         let mut theme = value.get("theme");
-        if __data_THEMES().contains_key(&theme) {
+        if THEMES.contains(&theme) {
             return theme;
         }
     }
     DEFAULT_THEME.to_string()
 }
 
-// UNIMPLEMENTED: function set_store_for_tests: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:84:0)
+pub async fn set_theme(user_id: i64, theme: String) -> String {
+    if !THEMES.contains(&theme) {
+        theme = DEFAULT_THEME;
+    }
+    if theme.as_str() == DEFAULT_THEME {
+        (_store.delete(format!("{}", user_id))).await;
+    } else {
+        (_store.set(format!("{}", user_id), HashMap::from([("theme", theme)]))).await;
+    }
+    theme
+}
 
-fn main() {
-    let mut _store = KVStore("levelup_card_prefs");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup_card.py:74:0)
+// UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/exp/levelup_card.py:84:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _store = KVStore("levelup_card_prefs");
+        // UNIMPLEMENTED: annotated assignment `THEMES` has an unsupported type annotation (core/general/exp/levelup_card.py:15:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

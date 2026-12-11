@@ -1,28 +1,25 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/emojis.py",
+ "source": "core/support/emojis.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 106,
- "converted": 103,
- "coverage_percent": 97.2,
+ "total": 106,
  "full": 103,
  "partial": 0,
- "unsupported_count": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/emojis.py:47:11",
+   "src": "core/support/emojis.py:47:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `removeprefix` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/emojis.py:47:11",
+   "src": "core/support/emojis.py:47:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/emojis.py:47:11",
+   "src": "core/support/emojis.py:47:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"

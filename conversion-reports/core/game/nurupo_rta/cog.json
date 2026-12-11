@@ -1,197 +1,179 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py",
+ "source": "core/game/nurupo_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 56,
- "converted": 26,
- "coverage_percent": 46.4,
- "full": 25,
- "partial": 1,
- "unsupported_count": 30,
+ "total": 56,
+ "full": 29,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:14:0",
+   "src": "core/game/nurupo_rta/cog.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:16:0",
+   "src": "core/game/nurupo_rta/cog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:18:0",
+   "src": "core/game/nurupo_rta/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:19:0",
+   "src": "core/game/nurupo_rta/cog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.localization.localization` has unresolved symbol(s): guild_locale"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:20:0",
+   "src": "core/game/nurupo_rta/cog.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:21:0",
+   "src": "core/game/nurupo_rta/cog.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:23:0",
+   "src": "core/game/nurupo_rta/cog.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization.localization` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:47:0",
+   "src": "core/game/nurupo_rta/cog.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `content` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_normalize` has unannotated parameter(s): content"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:52:0",
+   "src": "core/game/nurupo_rta/cog.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `content` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_nurupo` has unannotated parameter(s): content"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:58:0",
+   "src": "core/game/nurupo_rta/cog.py:58:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `content` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_ga` has unannotated parameter(s): content"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:64:0",
+   "src": "core/game/nurupo_rta/cog.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `elapsed_ms` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fmt_time` has unannotated parameter(s): elapsed_ms"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:73:0",
+   "src": "core/game/nurupo_rta/cog.py:73:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `window` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:112:0",
+   "src": "core/game/nurupo_rta/cog.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:117:0",
+   "src": "core/game/nurupo_rta/cog.py:117:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_elapsed_ms_or_none` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:126:0",
+   "src": "core/game/nurupo_rta/cog.py:126:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_pair_of` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:137:0",
+   "src": "core/game/nurupo_rta/cog.py:137:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:160:0",
+   "src": "core/game/nurupo_rta/cog.py:160:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `all_settings` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:169:0",
+   "src": "core/game/nurupo_rta/cog.py:169:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_pair_best_ms` has unannotated parameter(s): records"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:181:0",
+   "src": "core/game/nurupo_rta/cog.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:192:0",
+   "src": "core/game/nurupo_rta/cog.py:192:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:406:0",
+   "src": "core/game/nurupo_rta/cog.py:406:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:38:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:488:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/nurupo_rta/cog.py:488:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/nurupo_rta/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

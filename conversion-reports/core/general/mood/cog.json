@@ -1,52 +1,56 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py",
+ "source": "core/general/mood/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 7,
- "converted": 1,
- "coverage_percent": 14.3,
+ "total": 7,
  "full": 0,
- "partial": 1,
- "unsupported_count": 6,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:1:0",
+   "src": "core/general/mood/cog.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:2:0",
+   "src": "core/general/mood/cog.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:3:0",
+   "src": "core/general/mood/cog.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `groq` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `groq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:7:0",
+   "src": "core/general/mood/cog.py:7:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/mood/cog.py:58:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/mood/cog.py:58:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/mood/cog.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/mood/cog.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

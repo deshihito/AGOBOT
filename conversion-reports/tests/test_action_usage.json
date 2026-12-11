@@ -1,60 +1,51 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py",
+ "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 14,
- "converted": 6,
- "coverage_percent": 42.9,
- "full": 6,
+ "total": 15,
+ "full": 8,
  "partial": 0,
- "unsupported_count": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:6:0",
+   "src": "tests/test_action_usage.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:7:0",
+   "src": "tests/test_action_usage.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:12:0",
+   "src": "tests/test_action_usage.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:30:0",
+   "src": "tests/test_action_usage.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:92:0",
+   "src": "tests/test_action_usage.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:125:0",
+   "src": "tests/test_action_usage.py:125:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_usage.py:167:4",
+   "src": "tests/test_action_usage.py:167:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

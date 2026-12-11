@@ -25,131 +25,309 @@
 //! パネル内ボタンなど dispatch を通らない実行も漏れないように）。
 //! 表示専用（残高・ランキング・パネルを開くこと）は逮捕中でも可能。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:29:0)
-
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:31:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:33:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:35:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:36:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:37:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:38:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:40:0)
-
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:42:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:43:0)
-
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:44:0)
-
-const BATON_PRISON_MINUTES: i64 = 30;
-
-const DAI_BATON_PRISON_MINUTES: i64 = 60;
-
-const MUD_HAT_PRISON_MINUTES: i64 = 30;
-
-const DAI_MUD_HAT_PRISON_MINUTES: i64 = 60;
-
-const MAX_PRISON_MINUTES: i64 = 60;
-
-const JAILBREAK_INTERVAL_MINUTES: i64 = 10;
-
-const JAILBREAK_SUCCESS_RATE: f64 = 0.3;
-
-const JAILBREAK_FAIL_EXTRA_MINUTES: i64 = 10;
-
-const FLUSH_EVERY_EVENTS: i64 = 20;
-
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
-
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("users", HashMap::new())])
-}
-
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
-    let mut users = raw.get("users");
-    if isinstance(users, dict) {
-        for (uid, entry) in users.items() {
-            if isinstance(entry, dict) && isinstance(entry.get("until"), str) {
-                let mut cleaned = HashMap::from([
-                    ("until", entry["until"]),
-                    ("reason", (entry.get("reason") || "".to_string())),
-                ]);
-                for key in ("since", "cap", "jb_next") {
-                    if isinstance(entry.get(key), str) {
-                        cleaned[key] = entry[(key) as usize];
-                    }
-                }
-                let mut attempts = entry.get("jb_attempts");
-                if isinstance(attempts, int) && attempts > 0 {
-                    cleaned["jb_attempts"] = attempts;
-                }
-                state["users"][(uid.to_string()) as usize] = cleaned;
+    a / b
+}
+fn __pymod_f64(__a: f64, __b: f64) -> f64 {
+    if __b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+    }
+    let __r = __a % __b;
+    if __r != 0.0 && ((__r < 0.0) != (__b < 0.0)) {
+        __r + __b
+    } else {
+        __r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
             }
         }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
     }
-    state
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
 }
 
-fn default_path() -> Path {
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/prison.py:31:0)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import random (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+// project import `core.support` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/hub/prison.py:44:0)
+
+pub const BATON_PRISON_MINUTES: i64 = 30;
+
+pub const DAI_BATON_PRISON_MINUTES: i64 = 60;
+
+pub const MUD_HAT_PRISON_MINUTES: i64 = 30;
+
+pub const DAI_MUD_HAT_PRISON_MINUTES: i64 = 60;
+
+pub const MAX_PRISON_MINUTES: i64 = 60;
+
+pub const JAILBREAK_INTERVAL_MINUTES: i64 = 10;
+
+pub const JAILBREAK_SUCCESS_RATE: f64 = 0.3;
+
+pub const JAILBREAK_FAIL_EXTRA_MINUTES: i64 = 10;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/hub/prison.py:85:0)
+
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/hub/prison.py:89:0)
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("PRISON_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class PrisonStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:122:0)
+// UNIMPLEMENTED: class PrisonStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/prison.py:122:0)
 
-fn shared_store() -> PrisonStore {
-    "プロセス共有の単一インスタンス（複数 cog が同じ状態を触るため）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:334:4)
-    if _shared_store == () {
-        _shared_lock;
-        if _shared_store == () {
-            let mut _shared_store = PrisonStore::new();
-        }
+pub fn shared_store() -> PrisonStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/prison.py:334:4)
+    if _shared_store.is_none() {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/prison.py:336:8)
     }
     _shared_store
 }
 
-fn format_remaining(seconds: f64) -> String {
-    "残り時間の表示（分未満は「1分未満」、時間超は小数1桁の時間）。";
-    seconds = std::cmp::max(0.0, (seconds as f64));
+pub fn format_remaining(seconds: f64) -> String {
+    seconds = (0.0).max((seconds as f64));
     if seconds < 60.0 {
         return "1分未満".to_string();
     }
-    let mut minutes = (seconds / 60.0 as i64) + if seconds % 60.0 { 1 } else { 0 };
+    let mut minutes = (__truediv(seconds, 60.0).floor() as i64)
+        + (if (__pymod_f64(seconds, 60.0) != 0.0) {
+            1
+        } else {
+            0
+        });
     if minutes >= 60 {
-        return unimplemented!();
+        return todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1");
     }
     format!("約{}分", minutes)
 }
 
-// UNIMPLEMENTED: function block_message: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:353:0)
+// UNIMPLEMENTED: function `block_message` has unannotated parameter(s): now (core/game/hub/prison.py:353:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("prison.json");
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .join("prison.py"),
-        "prison.json",
-    );
-    let mut _shared_store: Option<PrisonStore> = None;
-    let mut _shared_lock = threading::Lock();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.hub.prison");
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("prison.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("prison.py"),
+            "prison.json",
+        );
+        let mut _shared_store: Option<PrisonStore> = ();
+        let mut _shared_lock = __XlateLock::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

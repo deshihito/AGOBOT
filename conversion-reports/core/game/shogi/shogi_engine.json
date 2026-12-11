@@ -1,184 +1,242 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py",
+ "source": "core/game/shogi/shogi_engine.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 314,
- "converted": 286,
- "coverage_percent": 91.1,
- "full": 274,
- "partial": 12,
- "unsupported_count": 28,
+ "total": 253,
+ "full": 215,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:5:0",
+   "src": "core/game/shogi/shogi_engine.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:6:0",
+   "src": "core/game/shogi/shogi_engine.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `enum` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `enum` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:10:0",
+   "src": "core/game/shogi/shogi_engine.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from enum.Enum is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:14:0",
+   "src": "core/game/shogi/shogi_engine.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from enum.Enum is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:40:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:41:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:42:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:44:4",
+   "src": "core/game/shogi/shogi_engine.py:44:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `__str__` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:72:21",
-   "node": "Call",
+   "src": "core/game/shogi/shogi_engine.py:54:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:55:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:59:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:60:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:61:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+   "reason": "method `_setup_initial` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:94:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+   "src": "core/game/shogi/shogi_engine.py:73:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:105:4",
+   "src": "core/game/shogi/shogi_engine.py:82:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:83:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:87:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:95:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:98:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:99:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:103:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:105:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _generate_moves: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:170:15",
+   "src": "core/game/shogi/shogi_engine.py:170:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_promotable` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:184:4",
+   "src": "core/game/shogi/shogi_engine.py:184:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function get_drop_squares: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:209:4",
+   "src": "core/game/shogi/shogi_engine.py:209:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `from_pos` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_apply_move_unchecked` has unannotated parameter(s): from_pos, to_pos, promote, drop_type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:242:4",
+   "src": "core/game/shogi/shogi_engine.py:242:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `from_pos` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_move_is_legal` has unannotated parameter(s): from_pos, to_pos, promote, drop_type, validate_uchifuzume"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:279:4",
+   "src": "core/game/shogi/shogi_engine.py:279:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `from_pos` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_move` has unannotated parameter(s): from_pos, to_pos"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:286:4",
+   "src": "core/game/shogi/shogi_engine.py:286:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `position` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_square_attacked` has unannotated parameter(s): position"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:297:12",
-   "node": "GeneratorExp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:296:15",
+   "src": "core/game/shogi/shogi_engine.py:296:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:302:36",
+   "src": "core/game/shogi/shogi_engine.py:297:12",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:302:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_square_attacked` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:304:4",
+   "src": "core/game/shogi/shogi_engine.py:304:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `validate_uchifuzume` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `has_legal_move` has unannotated parameter(s): validate_uchifuzume"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:329:4",
+   "src": "core/game/shogi/shogi_engine.py:329:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `validate_uchifuzume` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_checkmate` has unannotated parameter(s): validate_uchifuzume"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:333:4",
+   "src": "core/game/shogi/shogi_engine.py:333:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function legal_destinations: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:355:4",
+   "src": "core/game/shogi/shogi_engine.py:355:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function get_selectable_pieces: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:365:4",
+   "src": "core/game/shogi/shogi_engine.py:365:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function get_legal_selectable_pieces: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:379:4",
+   "src": "core/game/shogi/shogi_engine.py:379:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function get_hand_pieces: return type annotation has no Rust equivalent in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/shogi/shogi_engine.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:72:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:94:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shogi/shogi_engine.py:24:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

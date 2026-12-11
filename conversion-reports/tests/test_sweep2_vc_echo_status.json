@@ -1,48 +1,45 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py",
+ "source": "tests/test_sweep2_vc_echo_status.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 8,
- "converted": 2,
- "coverage_percent": 25.0,
- "full": 2,
+ "total": 9,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:10:0",
+   "src": "tests/test_sweep2_vc_echo_status.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:11:0",
+   "src": "tests/test_sweep2_vc_echo_status.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:13:0",
+   "src": "tests/test_sweep2_vc_echo_status.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `test_voice_group` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `test_voice_group` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:14:0",
+   "src": "tests/test_sweep2_vc_echo_status.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_music_group` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_music_group` has unresolved symbol(s): choice"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:17:0",
+   "src": "tests/test_sweep2_vc_echo_status.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_vc_echo_status.py:31:4",
+   "src": "tests/test_sweep2_vc_echo_status.py:31:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

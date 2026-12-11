@@ -12,45 +12,43 @@
 //! pooled した統合ボードで、同じユーザーの別サービスのエントリも
 //! それぞれ順位に数える。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:17:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_bump_rta_record_ranks.py:17:0)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:18:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:19:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_bump_rta_record_ranks.py:19:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:20:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_bump_rta_record_ranks.py:20:0)
 
-// UNIMPLEMENTED: import cogs.game (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:22:0)
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BumpRta (tests/test_bump_rta_record_ranks.py:22:0)
 
-// UNIMPLEMENTED: import core.game.rta.helpers (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:23:0)
+// UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _rank_line (tests/test_bump_rta_record_ranks.py:23:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `data` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:28:0)
+// UNIMPLEMENTED: class FakeResponse: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:28:0)
 
-// UNIMPLEMENTED: class FakeQuery: field `filters` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:33:0)
+// UNIMPLEMENTED: class FakeQuery: field `filters` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:33:0)
 
-struct FakeRpcCall {}
-
+pub struct FakeRpcCall {}
 impl FakeRpcCall {
-    // UNIMPLEMENTED: __init__ parameter `db` has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:80:4)
-
-    // UNIMPLEMENTED: function execute: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:83:4)
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): db, name, params (tests/test_bump_rta_record_ranks.py:80:4)
+    // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)
 }
 
-// UNIMPLEMENTED: class FakeDb: field `combined_ranks` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:87:0)
+// UNIMPLEMENTED: class FakeDb: field `combined_ranks` has no usable type annotation (from the __init__ parameter) (tests/test_bump_rta_record_ranks.py:87:0)
 
-// UNIMPLEMENTED: function make_cog: parameter `db` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:229:0)
+// UNIMPLEMENTED: function `make_cog` has unannotated parameter(s): db (tests/test_bump_rta_record_ranks.py:229:0)
 
-// UNIMPLEMENTED: function seed_pending: parameter `db` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:240:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_bump_rta_record_ranks.py:240:0)
 
-// UNIMPLEMENTED: function make_message: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:247:0)
+// UNIMPLEMENTED: return type of `make_message` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:247:0)
 
-// UNIMPLEMENTED: function sent_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:252:0)
+// UNIMPLEMENTED: function `sent_embed` has unannotated parameter(s): cog (tests/test_bump_rta_record_ranks.py:252:0)
 
-// UNIMPLEMENTED: class RecordRanksTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:256:0)
+// UNIMPLEMENTED: class RecordRanksTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_bump_rta_record_ranks.py:256:0)
 
-// UNIMPLEMENTED: class RankLineTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bump_rta_record_ranks.py:504:0)
+// UNIMPLEMENTED: class RankLineTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_bump_rta_record_ranks.py:504:0)
 
-fn main() {
+pub fn main() {
     let mut T0 = datetime(2026, 11, 1, 0, 0, 0);
-    unittest::main();
+    unittest.main();
 }

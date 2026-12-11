@@ -1,425 +1,348 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py",
+ "source": "core/general/entry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 111,
- "converted": 43,
- "coverage_percent": 38.7,
- "full": 30,
- "partial": 13,
- "unsupported_count": 68,
+ "total": 111,
+ "full": 56,
+ "partial": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:10:0",
+   "src": "core/general/entry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:12:0",
+   "src": "core/general/entry.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:13:0",
+   "src": "core/general/entry.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:14:0",
+   "src": "core/general/entry.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:16:0",
+   "src": "core/general/entry.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2, track_panel_message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:17:0",
+   "src": "core/general/entry.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:19:0",
+   "src": "core/general/entry.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:21:0",
+   "src": "core/general/entry.py:37:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:22:0",
+   "src": "core/general/entry.py:38:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:25:0",
+   "src": "core/general/entry.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.optout_ui` has unresolved symbol(s): OptOutSettingsView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:26:0",
+   "src": "core/general/entry.py:45:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:27:0",
+   "src": "core/general/entry.py:49:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:28:0",
+   "src": "core/general/entry.py:50:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:29:0",
+   "src": "core/general/entry.py:51:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.levelup` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:30:0",
+   "src": "core/general/entry.py:52:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:31:0",
+   "src": "core/general/entry.py:53:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:32:0",
+   "src": "core/general/entry.py:54:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_cards` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:33:0",
+   "src": "core/general/entry.py:55:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.usage_stats` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:34:0",
+   "src": "core/general/entry.py:56:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.meme` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:35:0",
+   "src": "core/general/entry.py:57:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.fast_html` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:36:0",
+   "src": "core/general/entry.py:58:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.views` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.story54` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:37:0",
+   "src": "core/general/entry.py:59:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_ui` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:38:0",
+   "src": "core/general/entry.py:64:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.nurupo_rta.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:39:0",
+   "src": "core/general/entry.py:65:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:40:0",
+   "src": "core/general/entry.py:66:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.translation` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:41:0",
+   "src": "core/general/entry.py:67:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.optout_ui` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:42:0",
+   "src": "core/general/entry.py:68:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.server_ranking.ui` has unresolved symbol(s): ServerRankingView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:43:0",
+   "src": "core/general/entry.py:69:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.ai_ui` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:44:0",
+   "src": "core/general/entry.py:70:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): _EXP_DATA, _EXP_LOCK, _as_float, _as_int, _exp_ensure, _exp_load, _exp_lock, _exp_root, _grant_chat_exp, _grant_vc_exp, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file, _store_fetch, _user_general_level"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:45:0",
+   "src": "core/general/entry.py:71:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.libretranslate` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _LEVELUP_DISPLAY_PICK, _LEVELUP_FONT_PICK, _levelup_display_font, _levelup_draw_tracked, _levelup_font"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:49:0",
+   "src": "core/general/entry.py:72:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fallback_fonts, _miq_fit, _miq_font_cmap, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:50:0",
+   "src": "core/general/entry.py:73:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.exp` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5, _miq_vertical_columns"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:51:0",
+   "src": "core/general/entry.py:74:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.levelup` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_cards` has unresolved symbol(s): _miq_pick_card_rarity, _miq_pick_ticket_palette"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:52:0",
+   "src": "core/general/entry.py:75:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_CACHE, _MIQ_AGO_DIR, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATED_FORMATS, _MIQ_FORMAT_RENDERERS, _MIQ_UNICODE_EMOJI_SUPPORTED, _miq_ago_images, _miq_line_atom_width, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_fit_media, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str, _miq_line_wrap_atoms"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:53:0",
+   "src": "core/general/entry.py:76:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_styles` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.meme` has unresolved symbol(s): _meme_fit, _meme_image_attachment"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:54:0",
+   "src": "core/general/entry.py:77:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_cards` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): _MessageFollowup"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:55:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_line` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:56:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.meme` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:57:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.fast_html` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:58:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.story54` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:59:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:64:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.shortcuts` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:65:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:66:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.translation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:67:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.exp_ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:68:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.server_ranking.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:69:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai_ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:70:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:71:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.levelup` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:72:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:73:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_styles` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:74:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_cards` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:75:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_line` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:76:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.meme` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:77:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.shortcuts` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:78:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp.levelup` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:79:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:80:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq_line` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:81:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.meme` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:82:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.fast_html` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:83:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.bg_cutout` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:84:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.translation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:85:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.shortcuts` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:106:0",
+   "src": "core/general/entry.py:106:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:150:0",
+   "src": "core/general/entry.py:150:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from MiqMixin, MiqLineMixin, MemeMixin, FastHtmlMixin, BgCutoutMixin, Story54Mixin, LevelUpMixin, TranslationMixin, ShortcutsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:47:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/entry.py:821:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:62:17",
+   "src": "core/general/entry.py:62:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_shortcut_roots` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:821:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/entry.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/entry.py:97:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/entry.py:98:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/entry.py:99:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/entry.py:100:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -22,95 +22,109 @@
 //! チャンネルへ行う。再投稿の本文は、メンションが飛ばないよう
 //! allowed_mentions=none に加えてトークン自体も無力化する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:25:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:27:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:28:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:29:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:31:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:32:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:34:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:35:0)
-
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:37:0)
-
-// UNIMPLEMENTED: import core.general.commentgacha (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:38:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:39:0)
-
-const TRIGGER_PHRASE: &str = "コメントガチャ";
-
-const WEBHOOK_NAME: &str = "AGOBOT-CommentGacha";
-
-const DRAW_WINDOW: i64 = 50;
-
-const DRAW_ATTEMPTS: i64 = 3;
-
-// UNIMPLEMENTED: function _eligible: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:54:0)
-
-const _ZERO_WIDTH: &str = "​";
-
-fn _neutralize_mentions(content: String, source: Any) -> String {
-    "再投稿でメンションが飛ばないよう、通知が飛ぶトークンを無力化する。\n\n    allowed_mentions=none と二重に対策する。本文の見た目はできるだけ保ち、\n    ユーザー/ロールは名前が引ければ @名前 のプレーンテキストに、\n    引けなければゼロ幅スペースを挟んで生テキスト化する。\n    チャンネルメンション（<#id>）は通知が飛ばないのでそのまま残す。\n    ";
-    if content.is_empty() {
-        return content;
-    }
-    let mut users = unimplemented!();
-    let mut roles = unimplemented!();
-    // UNIMPLEMENTED: function user_sub: parameter `match` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:159:4)
-    // UNIMPLEMENTED: function role_sub: parameter `match` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:165:4)
-    content = _USER_MENTION_RE.sub(user_sub, content);
-    content = _ROLE_MENTION_RE.sub(role_sub, content);
-    content
-        .replace("@everyone", format!("@{}everyone", _ZERO_WIDTH))
-        .replace("@here", format!("@{}here", _ZERO_WIDTH))
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _resolve_source_channel(message: Any) -> Option<Any> {
-    "「コメントガチャ#チャンネル名」の掘り返し先チャンネルを解決する。\n\n    指定が無ければ発言チャンネル。指定があるのに解決できなければ None\n    （掘り返し先が分からないので何もしない）。チャンネルメンション\n    （<#id>）がトリガー語より後ろにあればそれを、無ければ末尾の\n    #名前 をギルド内のチャンネル名と照合する。\n    ";
-    let mut content = getattr(message, "content", "") || "";
-    let mut trigger_at = content.find(TRIGGER_PHRASE);
-    let mut tail = if trigger_at >= 0 {
-        content[unimplemented!()]
-    } else {
-        ""
-    };
-    for mentioned in getattr(message, "channel_mentions", ()) || vec![] {
-        if tail.contains(&format!("<#{}>", mentioned.id)) {
-            return Some(mentioned);
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    let mut r#match = _TRAILING_CHANNEL_RE.search(tail);
-    if r#match == () {
-        return Some(message.channel);
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
     }
-    let mut guild = getattr(message, "guild", ());
-    let mut name = r#match.group(1);
-    let mut candidates = list(getattr(guild, "text_channels", ()) || vec![])
-        + list(getattr(guild, "threads", ()) || vec![]);
-    for candidate in candidates {
-        if getattr(candidate, "name", ()) == name {
-            return Some(candidate);
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
         }
     }
-    None
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: class CommentGachaCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:206:0)
+// from __future__ import annotations (compile-time only)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.commentgacha");
-    let mut COOLDOWN_SECONDS = gacha_settings.DEFAULT_COOLDOWN_SECONDS;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:80:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:93:0)
-    let mut _USER_MENTION_RE = re::compile("<@!?(\\d+)>");
-    let mut _ROLE_MENTION_RE = re::compile("<@&(\\d+)>");
-    let mut _TRAILING_CHANNEL_RE = re::compile("#([^\\s#]+)\\s*$");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/cog.py:334:0)
+// import asyncio (mapped)
+
+// import logging (mapped)
+
+// import random (mapped)
+
+// import re (mapped)
+
+// import time (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/commentgacha/cog.py:34:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/commentgacha/cog.py:35:0)
+
+// project import `core.general` resolved via crate::
+
+// project import `core.general.commentgacha` resolved via crate::
+
+// project import `core.support` resolved via crate::
+
+pub const TRIGGER_PHRASE: &str = "コメントガチャ";
+
+pub const WEBHOOK_NAME: &str = "AGOBOT-CommentGacha";
+
+pub const DRAW_WINDOW: i64 = 50;
+
+pub const DRAW_ATTEMPTS: i64 = 3;
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:54:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:80:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/commentgacha/cog.py:93:0)
+
+pub const _ZERO_WIDTH: &str = "​";
+
+// UNIMPLEMENTED: function `_neutralize_mentions` has unannotated parameter(s): source (core/general/commentgacha/cog.py:146:0)
+
+// UNIMPLEMENTED: function `_resolve_source_channel` has unannotated parameter(s): message (core/general/commentgacha/cog.py:178:0)
+
+// UNIMPLEMENTED: class CommentGachaCog: inheritance from commands.Cog is not supported in v1 (core/general/commentgacha/cog.py:206:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/commentgacha/cog.py:334:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.commentgacha"));
+    let mut COOLDOWN_SECONDS =
+        crate::core::general::commentgacha::settings::DEFAULT_COOLDOWN_SECONDS;
+    let mut _USER_MENTION_RE = re.compile("<@!?(\\d+)>");
+    let mut _ROLE_MENTION_RE = re.compile("<@&(\\d+)>");
+    let mut _TRAILING_CHANNEL_RE = re.compile("#([^\\s#]+)\\s*$");
 }

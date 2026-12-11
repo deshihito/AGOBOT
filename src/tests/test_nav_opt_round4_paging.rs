@@ -7,23 +7,24 @@
 //! ページング機構そのものは合成ジャンルで固定し、実ジャンル側は
 //! 「全ジャンル25件以下・1ページ」を固定する。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:11:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_nav_opt_round4_paging.py:11:0)
 
-// UNIMPLEMENTED: import core.general.common (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:13:0)
+pub use crate::core::general::common::GENERAL_ACTIONS;
+pub use crate::core::general::common::GENERAL_GENRES;
 
-// UNIMPLEMENTED: import core.general.panel (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:14:0)
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralActionSelect, GeneralPanel, general_action_pages (tests/test_nav_opt_round4_paging.py:14:0)
 
-// UNIMPLEMENTED: function _action_select: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:21:0)
+// UNIMPLEMENTED: function `_action_select` has unannotated parameter(s): panel (tests/test_nav_opt_round4_paging.py:21:0)
 
-// UNIMPLEMENTED: function _buttons: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:25:0)
+// UNIMPLEMENTED: function `_buttons` has unannotated parameter(s): panel (tests/test_nav_opt_round4_paging.py:25:0)
 
-const _ECONOMY_GENRES: (&str, &str, &str) = ("money", "trade_craft", "play");
+pub const _ECONOMY_GENRES: (&str, &str, &str) = ("money", "trade_craft", "play");
 
-// UNIMPLEMENTED: class EconomyGenreSplitTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:43:0)
+// UNIMPLEMENTED: class EconomyGenreSplitTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nav_opt_round4_paging.py:43:0)
 
-// UNIMPLEMENTED: class PagingMachineryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_round4_paging.py:102:0)
+// UNIMPLEMENTED: class PagingMachineryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nav_opt_round4_paging.py:102:0)
 
-fn main() {
-    let mut _OLD_MONEY_VALUES = unimplemented!();
-    unittest::main();
+pub fn main() {
+    let mut _OLD_MONEY_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    unittest.main();
 }

@@ -1,222 +1,149 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py",
+ "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 116,
- "converted": 83,
- "coverage_percent": 71.6,
- "full": 73,
- "partial": 10,
- "unsupported_count": 33,
+ "total": 43,
+ "full": 21,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:2:0",
+   "src": "core/support/server_assist/features/invites.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:4:0",
+   "src": "core/support/server_assist/features/invites.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:5:0",
+   "src": "core/support/server_assist/features/invites.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:6:0",
+   "src": "core/support/server_assist/features/invites.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:32:4",
+   "src": "core/support/server_assist/features/invites.py:32:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:33:4",
+   "src": "core/support/server_assist/features/invites.py:33:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:41:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:43:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:43:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:44:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:44:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:44:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:50:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:51:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:54:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:69:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `prime` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:69:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.create_task` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:70:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:84:0",
+   "src": "core/support/server_assist/features/invites.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:148:0",
+   "src": "core/support/server_assist/features/invites.py:48:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_remember` has unannotated parameter(s): invites"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:57:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `prime` has unannotated parameter(s): cog"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:68:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_tasks` has unannotated parameter(s): cog"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:73:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_invite_create` has unannotated parameter(s): cog, invite"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:77:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_invite_delete` has unannotated parameter(s): cog, invite"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:84:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_embed` has unannotated parameter(s): member, invite"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:111:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_join` has unannotated parameter(s): cog, member"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:15:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/server_assist/features/invites.py:173:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:19:10",
+   "src": "core/support/server_assist/features/invites.py:19:10",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:19:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Feature` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:28:0",
+   "src": "core/support/server_assist/features/invites.py:28:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:57:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:73:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:77:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:111:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_primed` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:27:0",
+   "src": "core/support/server_assist/features/invites.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:27:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_invites` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/invites.py:27:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

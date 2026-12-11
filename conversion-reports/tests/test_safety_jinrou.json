@@ -1,149 +1,149 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py",
+ "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 50,
- "converted": 28,
- "coverage_percent": 56.0,
- "full": 19,
- "partial": 9,
- "unsupported_count": 22,
+ "total": 52,
+ "full": 28,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:12:0",
+   "src": "tests/test_safety_jinrou.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:13:0",
+   "src": "tests/test_safety_jinrou.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:14:0",
+   "src": "tests/test_safety_jinrou.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:16:0",
+   "src": "tests/test_safety_jinrou.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:23:0",
+   "src": "tests/test_safety_jinrou.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:24:0",
+   "src": "tests/test_safety_jinrou.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:26:0",
+   "src": "tests/test_safety_jinrou.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:27:0",
+   "src": "tests/test_safety_jinrou.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.entry` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): surrender_winner_is_wolf"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:28:0",
+   "src": "tests/test_safety_jinrou.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): MAX_PLAYERS, ActionSelectView, AdvancedSetupView, RecruitView, SetupView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.ratings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.views` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:37:0",
+   "src": "tests/test_safety_jinrou.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_member` has unannotated parameter(s): uid, guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:44:0",
+   "src": "tests/test_safety_jinrou.py:44:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:94:0",
+   "src": "tests/test_safety_jinrou.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:129:0",
+   "src": "tests/test_safety_jinrou.py:129:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:167:0",
+   "src": "tests/test_safety_jinrou.py:167:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:238:0",
+   "src": "tests/test_safety_jinrou.py:238:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:311:0",
+   "src": "tests/test_safety_jinrou.py:311:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:21:8",
+   "src": "tests/test_safety_jinrou.py:21:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_jinrou.py:334:4",
+   "src": "tests/test_safety_jinrou.py:334:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_safety_jinrou.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:19:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

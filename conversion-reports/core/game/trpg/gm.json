@@ -1,89 +1,114 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py",
+ "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 21,
- "converted": 9,
- "coverage_percent": 42.9,
- "full": 7,
- "partial": 2,
- "unsupported_count": 12,
+ "total": 51,
+ "full": 35,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:11:0",
+   "src": "core/game/trpg/gm.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.trpg.packs` has unresolved symbol(s): get_pack"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/game/trpg/gm.py:27:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:17:0",
-   "node": "Import",
+   "src": "core/game/trpg/gm.py:34:53",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.trpg.packs` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:54:0",
+   "src": "core/game/trpg/gm.py:34:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/trpg/gm.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:74:0",
+   "src": "core/game/trpg/gm.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `pack` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function parse_gm_json: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:113:0",
+   "src": "core/game/trpg/gm.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `session` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:165:0",
+   "src": "core/game/trpg/gm.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `session` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `generate_scenario` has unannotated parameter(s): pack"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:19:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/trpg/gm.py:113:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_resolve_messages` has unannotated parameter(s): session, declarations, check_results"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:25:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/trpg/gm.py:165:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fallback_resolution` has unannotated parameter(s): session, declarations"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:41:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:91:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/gm.py:182:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/trpg/gm.py:182:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `resolve_turn` has unannotated parameter(s): session, declarations, check_results"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/trpg/gm.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/gm.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/gm.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/gm.py:34:10",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/trpg/gm.py:35:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

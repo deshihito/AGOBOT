@@ -11,60 +11,228 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:12:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:14:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:16:0)
-
-// UNIMPLEMENTED: import collections.abc (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:17:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:18:0)
-
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:20:0)
-
-const DEFAULT_BASE_URL: &str = "https://api.sarashina.ai/v1";
-
-const TTS_MAX_CHARS: i64 = 1000;
-
-fn _base_url() -> String {
-    os::getenv("SARASHINA_BASE_URL", DEFAULT_BASE_URL)
-        .strip()
-        .rstrip("/")
-        || DEFAULT_BASE_URL
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: class SarashinaHTTPError: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:49:0)
+// from __future__ import annotations (compile-time only)
 
-const DEFAULT_KEY_COOLDOWN_SECONDS: f64 = 3600.0;
+// import logging (mapped)
 
-const MAX_KEY_COOLDOWN_SECONDS: f64 = 86400.0;
+// import os (mapped)
 
-fn __data__key_cooldown_until() -> &'static HashMap<String, f64> {
+// import time (mapped)
+
+// UNIMPLEMENTED: import `collections.abc` has no Rust mapping (core/general/ai/sarashina.py:17:0)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/ai/sarashina.py:20:0)
+
+pub const DEFAULT_BASE_URL: &str = "https://api.sarashina.ai/v1";
+
+pub const TTS_MAX_CHARS: i64 = 1000;
+
+pub fn _base_url() -> String {
+    !std::env::var(&"SARASHINA_BASE_URL")
+        .unwrap_or_else(|_| DEFAULT_BASE_URL.to_string())
+        .trim()
+        .to_string()
+        .rstrip("/")
+        .is_empty()
+        || !DEFAULT_BASE_URL.is_empty()
+}
+
+// UNIMPLEMENTED: class SarashinaHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/sarashina.py:49:0)
+
+pub const DEFAULT_KEY_COOLDOWN_SECONDS: f64 = 3600.0;
+
+pub const MAX_KEY_COOLDOWN_SECONDS: f64 = 86400.0;
+
+pub fn __data__key_cooldown_until() -> &'static HashMap<String, f64> {
     static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn api_keys() -> Vec<String> {
-    "利用可能な API キーを優先順に返す。\n\n    主キー ``SARASHINA_API_KEY``、番号付き予備 ``SARASHINA_API_KEY_2`` 〜\n    ``SARASHINA_API_KEY_10``、追加分 ``SARASHINA_API_KEYS``（カンマ区切り）の順。\n    空白除去・空欄除外・重複除去する。\n    ";
-    let mut candidates: Vec<Option<String>> = vec![Some(os::getenv("SARASHINA_API_KEY"))];
+pub fn api_keys() -> Vec<String> {
+    let mut candidates: Vec<Option<String>> = vec![std::env::var(&"SARASHINA_API_KEY").ok()];
     candidates.extend(
         (2..11)
-            .iter()
-            .map(|i| os::getenv(format!("SARASHINA_API_KEY_{}", *i)))
-            .collect()
-            .iter()
-            .cloned(),
+            .collect::<Vec<i64>>()
+            .into_iter()
+            .map(|i| std::env::var(&format!("SARASHINA_API_KEY_{}", i)).ok()),
     );
     candidates.extend(
-        os::getenv("SARASHINA_API_KEYS", "")
-            .split(",")
-            .iter()
-            .cloned(),
+        std::env::var(&"SARASHINA_API_KEYS")
+            .unwrap_or_else(|_| "".to_string())
+            .split(&",")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>(),
     );
     let mut keys: Vec<String> = vec![];
     for candidate in candidates {
-        if candidate == () {
+        if candidate.is_none() {
             continue;
         }
         let mut key = candidate.strip();
@@ -75,37 +243,39 @@ fn api_keys() -> Vec<String> {
     keys
 }
 
-fn api_key() -> Option<String> {
-    "互換用: 先頭のキーを返す（未設定なら None）。設定有無チェックは従来通り動く。";
+pub fn api_key() -> Option<String> {
     let mut keys = api_keys();
-    Some(if !keys.is_empty() { keys[0] } else { () })
+    Some(if !keys.is_empty() {
+        __xlate_index(&keys, 0 as i64)
+    } else {
+        ()
+    })
 }
 
-fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
-    if retry_after {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:91:8)
-        let mut value = ((retry_after.to_string()).trim().to_string() as f64);
+pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
+    if retry_after.is_some() {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/general/ai/sarashina.py:91:8)
         return std::cmp::min(std::cmp::max(value, 0.0), MAX_KEY_COOLDOWN_SECONDS);
     }
     DEFAULT_KEY_COOLDOWN_SECONDS
 }
 
-fn _mark_key_cooldown(key: String, retry_after: Option<String>) {
-    __data__key_cooldown_until().insert(key, time::monotonic() + _retry_after_seconds(retry_after));
+pub fn _mark_key_cooldown(key: String, retry_after: Option<String>) {
+    __data__key_cooldown_until()
+        .insert(key, __xlate_monotonic() + _retry_after_seconds(retry_after));
 }
 
-fn _key_attempt_order() -> Vec<(i64, String)> {
-    "試行順の (キー番号, キー) 一覧。クールダウン中のキーは飛ばす。\n\n    全キーがクールダウン中なら、終了が一番早いキーだけを試す。\n    キー番号は api_keys() の 1 始まりの順序で、ログでの識別にだけ使う。\n    ";
+pub fn _key_attempt_order() -> Vec<(i64, String)> {
     let mut keys = api_keys();
-    if keys.is_empty() {
+    if !(!keys.is_empty()) {
         return vec![];
     }
-    let mut now = time::monotonic();
-    let mut indexed = list(enumerate(keys));
+    let mut now = __xlate_monotonic();
+    let mut indexed = enumerate(keys).into_iter().collect::<Vec<_>>();
     let mut available = indexed
-        .iter()
-        .filter(|(i, k)| __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now)
-        .map(|(i, k)| (i, k))
+        .into_iter()
+        .filter(|i, k| __data__key_cooldown_until().get(&k).cloned().unwrap_or(0.0) <= now)
+        .map(|i, k| (i, k))
         .collect();
     if available {
         return available;
@@ -113,20 +283,19 @@ fn _key_attempt_order() -> Vec<(i64, String)> {
     vec![min(indexed)]
 }
 
-fn _note_key_429(
+pub fn _note_key_429(
     order: Vec<(i64, String)>,
     pos: i64,
     index: i64,
     key: String,
     retry_after: Option<String>,
 ) {
-    "429 を返したキーをクールダウンに入れ、切替をキー番号だけで記録する（キー値は出さない）。";
     _mark_key_cooldown(key, retry_after);
     if pos + 1 < (order.len() as i64) {
         logger.warning(
             "Sarashina APIキー #%d が HTTP 429 のため、キー #%d へ切り替えます",
             index,
-            order[(pos + 1) as usize][0],
+            __xlate_index(&order, pos + 1 as i64)[0 as usize],
         );
     } else {
         logger.warning(
@@ -136,17 +305,41 @@ fn _note_key_429(
     }
 }
 
-// UNIMPLEMENTED: function _transcription_form: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:152:0)
+// UNIMPLEMENTED: function `_with_key_failover` has unannotated parameter(s): attempt (core/general/ai/sarashina.py:131:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut TRANSCRIPTION_MODEL =
-        os::getenv("SARASHINA_ASR_MODEL", "sarashina3.2-asr").strip() || "sarashina3.2-asr";
-    let mut TTS_MODEL =
-        os::getenv("SARASHINA_TTS_MODEL", "sarashina3.2-tts").strip() || "sarashina3.2-tts";
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:30:0)
-    let mut DEFAULT_VOICE = VOICES[0];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:131:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:160:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:192:0)
+// UNIMPLEMENTED: function _transcription_form: return type annotation has no Rust equivalent in v1 (core/general/ai/sarashina.py:152:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/sarashina.py:160:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/ai/sarashina.py:192:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.ai.sarashina");
+        let mut TRANSCRIPTION_MODEL = !std::env::var(&"SARASHINA_ASR_MODEL")
+            .unwrap_or_else(|_| "sarashina3.2-asr".to_string())
+            .trim()
+            .to_string()
+            .is_empty()
+            || !"sarashina3.2-asr".is_empty();
+        let mut TTS_MODEL = !std::env::var(&"SARASHINA_TTS_MODEL")
+            .unwrap_or_else(|_| "sarashina3.2-tts".to_string())
+            .trim()
+            .to_string()
+            .is_empty()
+            || !"sarashina3.2-tts".is_empty();
+        // UNIMPLEMENTED: annotated assignment `VOICES` has an unsupported type annotation (core/general/ai/sarashina.py:30:0)
+        let mut DEFAULT_VOICE = VOICES[0 as usize];
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

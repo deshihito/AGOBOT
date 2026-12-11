@@ -1,112 +1,110 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py",
+ "source": "tests/test_guess_clear.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 38,
- "converted": 22,
- "coverage_percent": 57.9,
- "full": 15,
- "partial": 7,
- "unsupported_count": 16,
+ "total": 40,
+ "full": 22,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:6:0",
+   "src": "tests/test_guess_clear.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:8:0",
+   "src": "tests/test_guess_clear.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:10:0",
+   "src": "tests/test_guess_clear.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:16:0",
+   "src": "tests/test_guess_clear.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_all_commands` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:18:0",
+   "src": "tests/test_guess_clear.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:19:0",
+   "src": "tests/test_guess_clear.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): MAX_CLEAR, ClearCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.guess.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:26:0",
+   "src": "tests/test_guess_clear.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `coro` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `run` has unannotated parameter(s): coro"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:30:0",
+   "src": "tests/test_guess_clear.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `sent_text` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:42:0",
+   "src": "tests/test_guess_clear.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_interaction` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:60:0",
+   "src": "tests/test_guess_clear.py:60:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:163:0",
+   "src": "tests/test_guess_clear.py:163:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:14:4",
+   "src": "tests/test_guess_clear.py:14:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:222:4",
+   "src": "tests/test_guess_clear.py:222:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_guess_clear.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guess_clear.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

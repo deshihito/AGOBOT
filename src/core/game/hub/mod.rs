@@ -1,24 +1,13 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "autoplay.rs"]
 pub mod autoplay;
-#[path = "board_image.rs"]
 pub mod board_image;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "elo.rs"]
 pub mod elo;
-#[path = "game_guides.rs"]
 pub mod game_guides;
-#[path = "game_panels.rs"]
 pub mod game_panels;
-#[path = "game_records.rs"]
 pub mod game_records;
-#[path = "game_restore.rs"]
 pub mod game_restore;
-#[path = "game_v2.rs"]
 pub mod game_v2;
-#[path = "party_ranking.rs"]
 pub mod party_ranking;
-#[path = "prison.rs"]
 pub mod prison;
+
+fn main() {}

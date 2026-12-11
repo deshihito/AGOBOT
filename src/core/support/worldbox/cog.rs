@@ -10,24 +10,30 @@
 //! スラッシュコマンドは増やさない（既存の管理者向けテキストコマンド
 //! !all_stats / !logs と同じ許可リストでゲートする）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:17:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:19:0)
+// typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/worldbox/cog.py:19:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:22:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/worldbox/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.support.terminal.cog (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/cog.py:22:0)
 
-// UNIMPLEMENTED: import core.support.worldbox.state (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:25:0)
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/worldbox/cog.py:23:0)
 
-// UNIMPLEMENTED: class WorldBoxStateView: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:34:0)
+pub use crate::core::support::worldbox::state::NATIONS_NS;
+pub use crate::core::support::worldbox::state::PRESENCE_NS;
+pub use crate::core::support::worldbox::state::PROFILES_NS;
+pub use crate::core::support::worldbox::state::SAVE_NS;
+// UNIMPLEMENTED: project import `core.support.worldbox.state` has unresolved symbol(s): build_state_lines, _as_dict (core/support/worldbox/cog.py:25:0)
 
-// UNIMPLEMENTED: class WorldBoxStateCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:42:0)
+// UNIMPLEMENTED: class WorldBoxStateView: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/worldbox/cog.py:34:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/cog.py:95:0)
-}
+// UNIMPLEMENTED: class WorldBoxStateCog: inheritance from commands.Cog is not supported in v1 (core/support/worldbox/cog.py:42:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/worldbox/cog.py:95:0)
+
+fn main() {}

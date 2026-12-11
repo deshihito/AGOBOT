@@ -27,20 +27,17 @@
 //! - 委託加工（core/general/workshop/workshop.py）は同じテーブルを rare 重み倍率つきで
 //!   引く。rare=True の結果行が「レア結果」で、倍率の対象になる。
 
-use std::collections::HashMap;
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:31:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:33:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:34:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:35:0)
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemError, ItemStore (core/general/workshop/craft.py:37:0)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:37:0)
-
-fn recipe_key(item_a: String, item_b: String) -> (String, String) {
-    "入力ペアの正規化キー（順序なし）。";
+pub fn recipe_key(item_a: String, item_b: String) -> (String, String) {
     if item_a <= item_b {
         (item_a, item_b)
     } else {
@@ -48,38 +45,27 @@ fn recipe_key(item_a: String, item_b: String) -> (String, String) {
     }
 }
 
-fn find_recipe(item_a: String, item_b: String) -> Option<HashMap<String, Any>> {
-    "素材2種からレシピを引く。無ければ None（隠しレシピも対象）。";
-    Some(_RECIPES_BY_KEY.get(recipe_key(item_a, item_b)))
-}
+// UNIMPLEMENTED: function find_recipe: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:150:0)
 
-// UNIMPLEMENTED: function public_recipes: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:155:0)
+// UNIMPLEMENTED: function public_recipes: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:155:0)
 
-// UNIMPLEMENTED: function hidden_recipes: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:164:0)
+// UNIMPLEMENTED: function hidden_recipes: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:164:0)
 
-// UNIMPLEMENTED: function craftable_item_ids: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:168:0)
+// UNIMPLEMENTED: function craftable_item_ids: return type annotation has no Rust equivalent in v1 (core/general/workshop/craft.py:168:0)
 
-const RARE_BOOST_CAP: f64 = 3.0;
+pub const RARE_BOOST_CAP: f64 = 3.0;
 
-// UNIMPLEMENTED: function combine_rare_boost: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:181:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/craft.py:181:0)
 
-fn outcome_weights(recipe: HashMap<String, Any>, rare_boost: f64) -> Vec<f64> {
-    "結果テーブルの実効重み。rare_boost はレア結果の重み倍率（委託加工用）。";
-    recipe["outcomes"]
-        .iter()
-        .map(|(_item_id, _count, weight, rare)| {
-            (weight as f64) * if rare { rare_boost } else { 1.0 }
-        })
-        .collect()
-}
+// UNIMPLEMENTED: function `outcome_weights` has unannotated parameter(s): recipe (core/general/workshop/craft.py:189:0)
 
-// UNIMPLEMENTED: function roll_outcome: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:197:0)
+// UNIMPLEMENTED: function `roll_outcome` has unannotated parameter(s): recipe, rng (core/general/workshop/craft.py:197:0)
 
-// UNIMPLEMENTED: function consume_inputs: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:212:0)
+// UNIMPLEMENTED: function `consume_inputs` has unannotated parameter(s): now (core/general/workshop/craft.py:212:0)
 
-// UNIMPLEMENTED: function execute_craft: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:234:0)
+// UNIMPLEMENTED: function `execute_craft` has unannotated parameter(s): rng, now (core/general/workshop/craft.py:234:0)
 
-fn main() {
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:47:0)
-    let mut _RECIPES_BY_KEY: HashMap<(String, String), HashMap<String, Any>> = unimplemented!();
+pub fn main() {
+    // UNIMPLEMENTED: annotated assignment `RECIPES` has an unsupported type annotation (core/general/workshop/craft.py:47:0)
+    // UNIMPLEMENTED: annotated assignment `_RECIPES_BY_KEY` has an unsupported type annotation (core/general/workshop/craft.py:145:0)
 }

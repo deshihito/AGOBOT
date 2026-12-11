@@ -1,190 +1,116 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py",
+ "source": "core/game/hub/autoplay.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 148,
- "converted": 119,
- "coverage_percent": 80.4,
- "full": 106,
- "partial": 13,
- "unsupported_count": 29,
+ "total": 54,
+ "full": 35,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:26:0",
+   "src": "core/game/hub/autoplay.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:50:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:55:4",
+   "src": "core/game/hub/autoplay.py:55:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:56:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:57:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:61:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:64:0",
+   "src": "core/game/hub/autoplay.py:60:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_label` has unannotated parameter(s): action"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:77:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:87:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:89:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:94:0",
+   "src": "core/game/hub/autoplay.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `legal_actions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_build_payload` has unannotated parameter(s): state, legal_actions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:122:0",
+   "src": "core/game/hub/autoplay.py:75:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `legal_actions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_extract_answer` has unannotated parameter(s): data"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:38:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/hub/autoplay.py:94:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_match` has unannotated parameter(s): answer, legal_actions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:43:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
+   "src": "core/game/hub/autoplay.py:113:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_ask_d1` has unannotated parameter(s): payload"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:113:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/hub/autoplay.py:122:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_fallback` has unannotated parameter(s): legal_actions, fallback"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:135:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/hub/autoplay.py:135:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `choose_action_detailed` has unannotated parameter(s): game, state, legal_actions, fallback"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:161:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/hub/autoplay.py:161:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `choose_action` has unannotated parameter(s): game, state, legal_actions, fallback"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:175:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/hub/autoplay.py:175:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/autoplay.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/autoplay.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

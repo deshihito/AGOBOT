@@ -6,63 +6,159 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:8:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:11:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:13:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_worldbox_economy.py:11:0)
 
-const ME: &str = "611111111111111111";
+// project import `core.general.circulation` resolved via crate::
 
-const OTHER: &str = "622222222222222222";
+pub const ME: &str = "611111111111111111";
 
-const NEW_USER_BALANCE: i64 = 10000;
+pub const OTHER: &str = "622222222222222222";
 
-// UNIMPLEMENTED: class FakeKV: field `fail_load` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:20:0)
+pub const NEW_USER_BALANCE: i64 = 10000;
 
-// UNIMPLEMENTED: class FakeRPCError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:47:0)
+// UNIMPLEMENTED: class FakeKV: field `fail_load` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:20:0)
 
-// UNIMPLEMENTED: class FakeWallet: field `none_on_positive` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:53:0)
+// UNIMPLEMENTED: class FakeRPCError: inheritance from Exception is not supported in v1 (tests/test_worldbox_economy.py:47:0)
 
-// UNIMPLEMENTED: class FakeEconomyStore: field `pay_calls` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:96:0)
+// UNIMPLEMENTED: class FakeWallet: field `none_on_positive` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:53:0)
 
-// UNIMPLEMENTED: class WorkerCase: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:121:0)
+// UNIMPLEMENTED: class FakeEconomyStore: field `pay_calls` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:96:0)
 
-// UNIMPLEMENTED: class TestParseOp: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:170:0)
+// UNIMPLEMENTED: class WorkerCase: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_economy.py:121:0)
 
-// UNIMPLEMENTED: class TestSpend: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:206:0)
+// UNIMPLEMENTED: class TestParseOp: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_economy.py:170:0)
 
-// UNIMPLEMENTED: class TestEarn: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:238:0)
+// UNIMPLEMENTED: class TestSpend: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:206:0)
 
-// UNIMPLEMENTED: class TestTransfer: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:374:0)
+// UNIMPLEMENTED: class TestEarn: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:238:0)
 
-// UNIMPLEMENTED: class TestSteal: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:423:0)
+// UNIMPLEMENTED: class TestTransfer: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:374:0)
 
-// UNIMPLEMENTED: class TestGamble: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:470:0)
+// UNIMPLEMENTED: class TestSteal: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:423:0)
 
-// UNIMPLEMENTED: class TestGamblePrepaid: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:555:0)
+// UNIMPLEMENTED: class TestGamble: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:470:0)
 
-// UNIMPLEMENTED: class TestQueueBehavior: inheritance from WorkerCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:621:0)
+// UNIMPLEMENTED: class TestGamblePrepaid: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:555:0)
 
-// UNIMPLEMENTED: class TestAppliedLedger: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:691:0)
+// UNIMPLEMENTED: class TestQueueBehavior: inheritance from WorkerCase is not supported in v1 (tests/test_worldbox_economy.py:621:0)
 
-// UNIMPLEMENTED: class TestParseApplied: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:896:0)
+// UNIMPLEMENTED: class TestAppliedLedger: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_economy.py:691:0)
 
-// UNIMPLEMENTED: class TestNextPollDelay: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:914:0)
+// UNIMPLEMENTED: class TestParseApplied: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_economy.py:896:0)
 
-// UNIMPLEMENTED: class TestAdaptiveEconomyLoop: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:935:0)
+// UNIMPLEMENTED: class TestNextPollDelay: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_economy.py:914:0)
 
-fn test_apply_metric_aggregates_by_reason() {
-    // UNIMPLEMENTED: import core.general.circulation.worldbox_economy (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:992:4)
+// UNIMPLEMENTED: class TestAdaptiveEconomyLoop: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_economy.py:935:0)
+
+pub fn test_apply_metric_aggregates_by_reason() {
+    // UNIMPLEMENTED: project import `core.general.circulation.worldbox_economy` has unresolved symbol(s): apply_metric (tests/test_worldbox_economy.py:992:4)
     let mut rec = apply_metric(
         (),
         HashMap::from([("kind", "earn"), ("reason", "shop_sale")]),
         120,
         5000,
     );
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:995:4)
+    if !(rec
+        == serde_json::json!({ "earn": HashMap::from([("shop_sale", 120)]), "spend": serde_json::json!({  }), "bankroll": 5000 }))
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
     rec = apply_metric(
         rec,
         HashMap::from([("kind", "earn"), ("reason", "shop_sale")]),
@@ -77,11 +173,7 @@ fn test_apply_metric_aggregates_by_reason() {
     );
     rec = apply_metric(
         rec,
-        HashMap::from([
-            ("kind", "gamble"),
-            ("reason", "casino_slot"),
-            ("amount", 200),
-        ]),
+        serde_json::json!({ "kind": "gamble", "reason": "casino_slot", "amount": 200 }),
         450,
         (),
     );
@@ -91,33 +183,70 @@ fn test_apply_metric_aggregates_by_reason() {
         999,
         (),
     );
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1000:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1001:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1002:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1003:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1004:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1005:4)
+    if !(rec["earn"]["shop_sale"] == 150) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(rec["spend"]["arena_entry"] == 50) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(rec["spend"]["casino_bet"] == 200) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(rec["earn"]["casino_payout"] == 450) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(!rec["earn"].contains(&"gift") && !rec["spend"].contains(&"gift")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(rec["bankroll"] == 4800) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_wbstate_lines_format() {
-    // UNIMPLEMENTED: import core.support.worldbox.state (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1009:4)
+pub fn test_wbstate_lines_format() {
+    // UNIMPLEMENTED: project import `core.support.worldbox.state` has unresolved symbol(s): build_state_lines (tests/test_worldbox_economy.py:1009:4)
     let mut lines = build_state_lines();
     let mut text = lines.join("\n");
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1025:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1026:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1027:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1028:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1029:4)
+    if !(text.contains("1,500")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(text.contains("HP 80") && text.contains("剣士") && text.contains("ランク 3")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(text.contains("計 9 個")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(text.contains("world")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(text.contains("テスト国")) {
+        __xlate_raise("AssertionError", String::new());
+    }
     let mut empty = build_state_lines();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1034:4)
+    if !(empty.join("\n").contains("未プレイ")) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-// UNIMPLEMENTED: class MatchingKV: inheritance from FakeKV is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1037:0)
+// UNIMPLEMENTED: class MatchingKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_economy.py:1037:0)
 
-// UNIMPLEMENTED: class CountingMetricsKV: inheritance from FakeKV is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1062:0)
+// UNIMPLEMENTED: class CountingMetricsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_economy.py:1062:0)
 
-// UNIMPLEMENTED: class TestPendingFastPath: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_economy.py:1074:0)
+// UNIMPLEMENTED: class TestPendingFastPath: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_economy.py:1074:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

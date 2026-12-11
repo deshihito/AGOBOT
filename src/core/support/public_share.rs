@@ -4,15 +4,14 @@
 //! 押したときだけ同じ内容をチャンネルへ公開する選択式（C）の導線。
 //! 操作は実行した本人だけに限定する（§4.2-10 の interaction_check）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:10:0)
+// UNIMPLEMENTED: import `typing` has runtime use (Callable, Union) and is not erased (core/support/public_share.py:10:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:12:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/public_share.py:12:0)
 
-// UNIMPLEMENTED: class PublicShareView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:17:0)
+// UNIMPLEMENTED: class PublicShareView: inheritance from discord.ui.View is not supported in v1 (core/support/public_share.py:17:0)
 
-fn main() {
-    let mut EmbedSource =
-        Union[((discord.Embed, Callable[((vec![], discord.Embed)) as usize])) as usize];
+pub fn main() {
+    let mut EmbedSource = Union[(discord.Embed, Callable[(vec![], discord.Embed)])];
 }

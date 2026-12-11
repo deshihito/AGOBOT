@@ -6,32 +6,36 @@
 //!   claim の不一致では適用しない / 古い processing は中断として failed
 //! - MarketStore.apply_convert の保存則（プール＋保有＝総量）
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:14:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:15:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:22:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_worldbox_market_bridge.py:15:0)
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:23:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class ParseMarketOpTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:26:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:65:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: function make_bridge: parameter `kv` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:79:0)
+// UNIMPLEMENTED: class ParseMarketOpTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_market_bridge.py:26:0)
 
-// UNIMPLEMENTED: class PollOnceTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:99:0)
+// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_market_bridge.py:65:0)
 
-// UNIMPLEMENTED: class SnapshotAndConvertTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_market_bridge.py:156:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_market_bridge.py:79:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class PollOnceTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_market_bridge.py:99:0)
+
+// UNIMPLEMENTED: class SnapshotAndConvertTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_worldbox_market_bridge.py:156:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    unittest::main();
+    unittest.main();
 }

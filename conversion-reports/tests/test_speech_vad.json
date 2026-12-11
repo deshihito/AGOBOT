@@ -1,42 +1,39 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py",
+ "source": "tests/test_speech_vad.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 6,
- "converted": 1,
- "coverage_percent": 16.7,
- "full": 1,
+ "total": 7,
+ "full": 2,
  "partial": 0,
- "unsupported_count": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py:1:0",
+   "src": "tests/test_speech_vad.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py:3:0",
+   "src": "tests/test_speech_vad.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py:5:0",
+   "src": "tests/test_speech_vad.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.transcription.speech_vad` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.transcription.speech_vad` has unresolved symbol(s): FRAME_BYTES, SpeechDetector"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py:8:0",
+   "src": "tests/test_speech_vad.py:8:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_speech_vad.py:65:4",
+   "src": "tests/test_speech_vad.py:65:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

@@ -11,71 +11,126 @@
 //! （general:workshop / general:machine_buy / general:workshop_claim /
 //! general:craft）だけ。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:15:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:18:0)
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:19:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:20:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:21:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:23:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/workshop/cog.py:23:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:26:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/workshop/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:27:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.economy_image (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:28:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.clan (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:29:0)
+pub use crate::core::economy_image::PanelRow;
+// UNIMPLEMENTED: project import `core.economy_image` has unresolved symbol(s): render_panel_png (core/general/workshop/cog.py:28:0)
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:30:0)
+// project import `core.game.clan` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:31:0)
+// project import `core.general.workshop` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:32:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:33:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:34:0)
+// project import `core.general.workshop` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:41:0)
+pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
+pub use crate::core::support::messages::PURCHASE_FAILED_RETRY;
+pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): craft_action_failed, workshop_action_failed (core/general/workshop/cog.py:34:0)
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:42:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_view, wrap_panel_view (core/general/workshop/cog.py:41:0)
 
-const WORKSHOP_COLOR: i64 = 9807270;
+// project import `cogs` resolved via crate::
 
-const WORKSHOP_ACCENT: (i64, i64, i64) = (96, 125, 139);
+pub const WORKSHOP_COLOR: i64 = 9807270;
 
-const WORKSHOP_FILENAME: &str = "workshop_panel.png";
+pub const WORKSHOP_ACCENT: (i64, i64, i64) = (96, 125, 139);
 
-const CRAFT_FILENAME: &str = "craft_panel.png";
+pub const WORKSHOP_FILENAME: &str = "workshop_panel.png";
 
-const _CRAFT_FOOTER: &str = "組み合わせは試して見つけてください。";
+pub const CRAFT_FILENAME: &str = "craft_panel.png";
 
-const WORKSHOP_ID: &str = "WORKSHOP";
+pub const _CRAFT_FOOTER: &str = "組み合わせは試して見つけてください。";
 
-fn _tier_rows() -> Vec<PanelRow> {
-    "加工機（購入）の一覧行（画像・テキスト共通の真実）。";
-    let mut rows = vec![];
-    for (tier_id, tier) in workshop_core.MACHINE_TIERS.items() {
+pub const WORKSHOP_ID: &str = "WORKSHOP";
+
+pub fn _tier_rows() -> Vec<PanelRow> {
+    let mut rows: Vec<PanelRow> = Vec::new();
+    for (tier_id, tier) in workshop_core.MACHINE_TIERS.iter() {
         let mut materials = tier["production"]
-            .iter()
-            .map(|(item_id, _w)| items_core.ITEM_DEFS[(item_id) as usize]["name"])
-            .collect()
+            .into_iter()
+            .map(|item_id, _w| items_core.ITEM_DEFS[item_id]["name"])
             .join("・");
-        rows.push(PanelRow(tier["name"], unimplemented!()));
+        rows.push(PanelRow::new(
+            tier["name"],
+            todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1"),
+        ));
     }
     rows
 }
 
-fn _tier_lines() -> Vec<String> {
+pub fn _tier_lines() -> Vec<String> {
     _tier_rows()
         .iter()
         .map(|row| {
@@ -89,28 +144,29 @@ fn _tier_lines() -> Vec<String> {
         .collect()
 }
 
-// UNIMPLEMENTED: function workshop_panel_content: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:86:0)
+// UNIMPLEMENTED: function `workshop_panel_content` has unannotated parameter(s): cog (core/general/workshop/cog.py:86:0)
 
-// UNIMPLEMENTED: function workshop_panel_png: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:136:0)
+// UNIMPLEMENTED: function `workshop_panel_png` has unannotated parameter(s): cog (core/general/workshop/cog.py:136:0)
 
-// UNIMPLEMENTED: function craft_panel_rows: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:144:0)
+// UNIMPLEMENTED: function `craft_panel_rows` has unannotated parameter(s): cog (core/general/workshop/cog.py:144:0)
 
-// UNIMPLEMENTED: function craft_panel_png: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:155:0)
+// UNIMPLEMENTED: function `craft_panel_png` has unannotated parameter(s): cog (core/general/workshop/cog.py:155:0)
 
-// UNIMPLEMENTED: function _workshop_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:164:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/cog.py:164:0)
 
-// UNIMPLEMENTED: function _craft_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:197:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/workshop/cog.py:197:0)
 
-// UNIMPLEMENTED: class BuyMachineView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:219:0)
+// UNIMPLEMENTED: class BuyMachineView: inheritance from discord.ui.View is not supported in v1 (core/general/workshop/cog.py:219:0)
 
-// UNIMPLEMENTED: class WorkshopView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:250:0)
+// UNIMPLEMENTED: class WorkshopView: inheritance from discord.ui.View is not supported in v1 (core/general/workshop/cog.py:250:0)
 
-// UNIMPLEMENTED: class CraftView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:318:0)
+// UNIMPLEMENTED: class CraftView: inheritance from discord.ui.View is not supported in v1 (core/general/workshop/cog.py:318:0)
 
-// UNIMPLEMENTED: class WorkshopCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:420:0)
+// UNIMPLEMENTED: class WorkshopCog: inheritance from commands.Cog is not supported in v1 (core/general/workshop/cog.py:420:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.workshop");
-    let mut _item_name = economy_helpers.item_name;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:678:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/workshop/cog.py:678:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.workshop"));
+    let mut _item_name = crate::core::general::economy_helpers::item_name;
 }

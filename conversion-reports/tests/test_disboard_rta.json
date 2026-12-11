@@ -1,100 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py",
+ "source": "tests/test_disboard_rta.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 31,
- "converted": 17,
- "coverage_percent": 54.8,
- "full": 16,
- "partial": 1,
- "unsupported_count": 14,
+ "total": 38,
+ "full": 24,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:1:0",
+   "src": "tests/test_disboard_rta.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:2:0",
+   "src": "tests/test_disboard_rta.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:3:0",
+   "src": "tests/test_disboard_rta.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:4:0",
+   "src": "tests/test_disboard_rta.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:5:0",
+   "src": "tests/test_disboard_rta.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): COOLDOWN, BumpRta, DISBOARD_BOT_ID, DISOKU_BOT_ID, detect_event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:7:0",
+   "src": "tests/test_disboard_rta.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:21:0",
+   "src": "tests/test_disboard_rta.py:21:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:118:0",
+   "src": "tests/test_disboard_rta.py:118:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:17:13",
+   "src": "tests/test_disboard_rta.py:17:13",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:17:13",
+   "src": "tests/test_disboard_rta.py:17:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:18:18",
+   "src": "tests/test_disboard_rta.py:18:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `timestamp` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta.py:204:4",
+   "src": "tests/test_disboard_rta.py:204:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_disboard_rta.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -1,34 +1,32 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py",
+ "source": "core/game/ruins/ruins.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 36,
- "converted": 33,
- "coverage_percent": 91.7,
+ "total": 36,
  "full": 33,
- "partial": 0,
- "unsupported_count": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:27:0",
+   "src": "core/game/ruins/ruins.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `build_deck` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:36:0",
+   "src": "core/game/ruins/ruins.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/ruins/ruins.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

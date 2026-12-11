@@ -1,305 +1,378 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py",
+ "source": "core/vc/music/restore.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 74,
- "converted": 26,
- "coverage_percent": 35.1,
- "full": 20,
- "partial": 6,
- "unsupported_count": 48,
+ "total": 138,
+ "full": 78,
+ "partial": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:1:0",
+   "src": "core/vc/music/restore.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:2:0",
+   "src": "core/vc/music/restore.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:3:0",
+   "src": "core/vc/music/restore.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:4:0",
+   "src": "core/vc/music/restore.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:5:0",
+   "src": "core/vc/music/restore.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:6:0",
+   "src": "core/vc/music/restore.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `string` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:7:0",
+   "src": "core/vc/music/restore.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shlex` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:8:0",
+   "src": "core/vc/music/restore.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `yt_dlp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:9:0",
+   "src": "core/vc/music/restore.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `string` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:10:0",
+   "src": "core/vc/music/restore.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:12:0",
+   "src": "core/vc/music/restore.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:14:0",
+   "src": "core/vc/music/restore.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shlex` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:15:0",
+   "src": "core/vc/music/restore.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:16:0",
+   "src": "core/vc/music/restore.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `yt_dlp` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:17:0",
+   "src": "core/vc/music/restore.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:18:0",
+   "src": "core/vc/music/restore.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:19:0",
+   "src": "core/vc/music/restore.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:20:0",
+   "src": "core/vc/music/restore.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:21:0",
+   "src": "core/vc/music/restore.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:22:0",
+   "src": "core/vc/music/restore.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.music_activity` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:42:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:48:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:62:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:135:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:136:20",
+   "src": "core/vc/music/restore.py:43:15",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get_store` has no rule"
+   "reason": "method `is_running` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:137:52",
+   "src": "core/vc/music/restore.py:44:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:48:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=SNAPSHOT_INTERVAL_SECONDS)` is unsupported by default"
+  },
+  {
+   "src": "core/vc/music/restore.py:55:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_save_music_snapshot` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:57:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:59:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/restore.py:59:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:62:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _serialize_music_state: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/vc/music/restore.py:137:52",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_serialize_music_state` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:137:12",
+   "src": "core/vc/music/restore.py:137:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:138:12",
+   "src": "core/vc/music/restore.py:138:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:144:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:145:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:146:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:152:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:182:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:262:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:38:9",
+   "src": "core/vc/music/restore.py:140:12",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/restore.py:140:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:146:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_entry` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:147:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:149:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/restore.py:149:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:159:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (snapshots) escape into enclosing scope"
+  },
+  {
+   "src": "core/vc/music/restore.py:165:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/vc/music/restore.py:169:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/vc/music/restore.py:175:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_clear_music_snapshot` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:177:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:179:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/restore.py:179:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/music/restore.py:182:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_guild_music` has unannotated parameter(s): snapshot"
+  },
+  {
+   "src": "core/vc/music/restore.py:262:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/music/restore.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/restore.py:54:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/music/restore.py:164:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

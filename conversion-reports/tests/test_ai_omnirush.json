@@ -1,53 +1,65 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py",
+ "source": "tests/test_ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 10,
- "converted": 4,
- "coverage_percent": 40.0,
- "full": 1,
- "partial": 3,
- "unsupported_count": 6,
+ "total": 11,
+ "full": 3,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:4:0",
+   "src": "tests/test_ai_omnirush.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:5:0",
+   "src": "tests/test_ai_omnirush.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:9:0",
+   "src": "tests/test_ai_omnirush.py:9:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_omnirush.py:75:4",
+   "src": "tests/test_ai_omnirush.py:75:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_ai_omnirush.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_omnirush.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_omnirush.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_omnirush.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -15,64 +15,97 @@
 //!     await store.set("123", {"a": 1})
 //!     await store.delete("123")
 
-use std::collections::HashMap;
-
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:18:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:20:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:21:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:23:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:25:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:26:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import weakref (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:27:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:28:0)
+// import threading (mapped)
 
-const TABLE: &str = "bot_kv";
+// UNIMPLEMENTED: import `weakref` has no Rust mapping (core/support/storage.py:27:0)
 
-const DEFAULT_PATH: &str = "bot_kv.json";
+// typing import (Any, Callable) (erased)
 
-const REMOTE_TIMEOUT: f64 = 10.0;
+pub const TABLE: &str = "bot_kv";
 
-const PAGE_SIZE: i64 = 1000;
+pub const DEFAULT_PATH: &str = "bot_kv.json";
 
-const RETRY_DELAY: f64 = 5.0;
+pub const REMOTE_TIMEOUT: f64 = 10.0;
 
-const MAX_RETRY_DELAY: f64 = 60.0;
+pub const PAGE_SIZE: i64 = 1000;
 
-const FLUSH_TIMEOUT: f64 = 5.0;
+pub const RETRY_DELAY: f64 = 5.0;
 
-const PENDING_SECTION: &str = "__pending__";
+pub const MAX_RETRY_DELAY: f64 = 60.0;
 
-// UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:46:0)
+pub const FLUSH_TIMEOUT: f64 = 5.0;
 
-fn _value_matches(value: Any, r#match: HashMap<String, Any>) -> bool {
-    "保存値（dict か JSON 文字列）が match の全キー・値を含むか。";
-    if isinstance(value, str) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:53:8)
-        value = serde_json::from_str::<serde_json::Value>(&value).unwrap();
-    }
-    if !value.is_object() {
-        return false;
-    }
-    r#match
-        .iter()
-        .iter()
-        .all(|(key, expected)| __get(&value, key) == expected)
-}
+pub const PENDING_SECTION: &str = "__pending__";
 
-fn is_missing_table(error: Exception) -> bool {
-    "テーブルが無いことを表すエラーか（旧REST API の PGRST205 / Postgres の 42P01 など）。";
+// UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/storage.py:46:0)
+
+// UNIMPLEMENTED: function `_value_matches` has unannotated parameter(s): value, match (core/support/storage.py:50:0)
+
+pub fn is_missing_table(error: Exception) -> bool {
     let mut text = format!(
         "{} {} {}",
         getattr(error, "code", ""),
@@ -87,16 +120,30 @@ fn is_missing_table(error: Exception) -> bool {
         "does not exist",
         "Could not find the table",
     )
-        .iter()
-        .any(|s| text.contains(*s))
+        .into_iter()
+        .any(|s| text.contains(&*s))
 }
 
-// UNIMPLEMENTED: class KVStore: field `client` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:71:0)
+// UNIMPLEMENTED: class KVStore: field `client` has no usable type annotation (from the __init__ parameter) (core/support/storage.py:71:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub async fn flush_all(timeout: f64) -> bool {
+    let mut stores = _instances
+        .into_iter()
+        .collect::<Vec<_>>()
+        .into_iter()
+        .filter(|store| store._pending)
+        .map(|store| store)
+        .collect();
+    if !(stores) {
+        return true;
+    }
+    let mut results = (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    results.into_iter().all(|result| *result == true)
+}
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.storage");
     let mut _MISSING = object();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:42:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:43:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/storage.py:600:0)
+    // UNIMPLEMENTED: annotated assignment `_file_locks` has an unsupported type annotation (core/support/storage.py:42:0)
+    // UNIMPLEMENTED: annotated assignment `_instances` has an unsupported type annotation (core/support/storage.py:43:0)
 }

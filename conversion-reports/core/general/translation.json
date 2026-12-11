@@ -1,67 +1,58 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py",
+ "source": "core/general/translation.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 11,
- "converted": 2,
- "coverage_percent": 18.2,
- "full": 1,
- "partial": 1,
- "unsupported_count": 9,
+ "total": 11,
+ "full": 3,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:3:0",
+   "src": "core/general/translation.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:7:0",
+   "src": "core/general/translation.py:7:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:42:0",
+   "src": "core/general/translation.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:68:0",
+   "src": "core/general/translation.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/general/translation.py:68:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:105:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/general/translation.py:107:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_translation_webhook` has unannotated parameter(s): channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:107:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/translation.py:122:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener(\"on_message\")` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:122:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/translation.py:59:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/translation.py:122:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message_translation` has unannotated parameter(s): message"
   }
  ],
  "partial_notes": [],

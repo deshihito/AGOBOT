@@ -1,8 +1,10 @@
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_emojis_catalog.py:2:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_emojis_catalog.py:4:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_emojis_catalog.py:2:0)
 
-const PORTAL: &[(&str, &str)] = &[
+// project import `core.support` resolved via crate::
+
+pub const PORTAL: &[(&str, &str)] = &[
     ("game", "1564624331663745034"),
     ("book", "1564624329889681418"),
     ("skip_left", "1564624328224538756"),
@@ -47,14 +49,14 @@ const PORTAL: &[(&str, &str)] = &[
     ("PANYA", "1490254577558093944"),
 ];
 
-const PORTAL_ANIMATED: &[(&str, &str)] = &[
+pub const PORTAL_ANIMATED: &[(&str, &str)] = &[
     ("POYOPOYO", "1490724627805110392"),
     ("BAKUHATU", "1490259644717993995"),
     ("AGOMUNIMUNI", "1490255555632037909"),
 ];
 
-// UNIMPLEMENTED: class EmojisCatalogTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_emojis_catalog.py:36:0)
+// UNIMPLEMENTED: class EmojisCatalogTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emojis_catalog.py:36:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

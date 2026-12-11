@@ -14,208 +14,235 @@
 //!     store.get(guild_id, "auth")                 # -> {"role_id": ..., ...}
 //!     await store.update(guild_id, "auth", role_id=123)
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:17:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:19:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:20:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/guild_settings.py:20:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:21:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:22:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:23:0)
+// typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:25:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/guild_settings.py:25:0)
 
-const NAMESPACE: &str = "guild_settings";
+pub const NAMESPACE: &str = "guild_settings";
 
-const RELOAD_INTERVAL: f64 = 60.0;
+pub const RELOAD_INTERVAL: f64 = 60.0;
 
-// UNIMPLEMENTED: class GuildSettings: field `kv` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:35:0)
+// UNIMPLEMENTED: class GuildSettings: field `kv` has no usable type annotation (from the __init__ parameter) (core/support/guild_settings.py:35:0)
 
-fn get_store() -> GuildSettings {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:147:4)
-    if _store == () {
-        let mut _store = GuildSettings::new();
+pub fn get_store() -> GuildSettings {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_settings.py:147:4)
+    if _store.is_none() {
+        let mut _store = GuildSettings::new(());
     }
     _store
 }
 
-fn set_store(store: Option<GuildSettings>) {
-    "テスト用: 保存先を差し替える（None で既定に戻す）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:155:4)
+pub fn set_store(store: Option<GuildSettings>) {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_settings.py:155:4)
     let mut _store = store;
 }
 
-const AUTOPLAY_SECTION: &str = "autoplay";
+pub const AUTOPLAY_SECTION: &str = "autoplay";
 
-const AUTOPLAY_DEFAULTS: &[(&str, bool)] = &[("enabled", true)];
+pub const AUTOPLAY_DEFAULTS: &[(&str, bool)] = &[("enabled", true)];
 
-fn autoplay_enabled(guild_id: Option<i64>) -> bool {
-    "このサーバーで放置したプレイヤーの番を代わりに進めるか（既定はオン）。\n\n    切り替え: ``await get_store().update(guild_id, AUTOPLAY_SECTION, enabled=False)``\n    ";
-    if guild_id == () {
+pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
+    if guild_id.is_none() {
         return AUTOPLAY_DEFAULTS
             .iter()
-            .find(|(k, _)| *k == "enabled")
-            .map(|(_, v)| *v)
-            .unwrap();
+            .find(|(__k, _)| *__k == "enabled")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")));
     }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:171:4)
-    let mut raw = get_store().get(guild_id, AUTOPLAY_SECTION);
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/guild_settings.py:171:4)
     let mut value = raw.get("enabled");
-    if isinstance(value, bool) {
+    if value.is_boolean() {
         value
     } else {
         AUTOPLAY_DEFAULTS
             .iter()
-            .find(|(k, _)| *k == "enabled")
-            .map(|(_, v)| *v)
-            .unwrap()
+            .find(|(__k, _)| *__k == "enabled")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")))
     }
 }
 
-const WEATHER_SECTION: &str = "weather";
+pub const WEATHER_SECTION: &str = "weather";
 
-fn __data_WEATHER_DEFAULTS() -> &'static HashMap<String, Any> {
-    static DATA: std::sync::OnceLock<HashMap<String, Any>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            ("default_area", ()),
-            ("post_enabled", false),
-            ("post_channel_id", ()),
-            ("post_time", ()),
-            ("posted_date", ()),
-        ])
-    })
-}
+// UNIMPLEMENTED: function weather_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:190:0)
 
-fn weather_settings(guild_id: i64) -> HashMap<String, Any> {
-    "このサーバーの天気設定を、既定値で補って返す。";
-    let mut raw = get_store().get(guild_id, WEATHER_SECTION);
-    let mut result = dict(__data_WEATHER_DEFAULTS());
-    if isinstance(raw.get("default_area"), str) && raw["default_area"] {
-        result["default_area"] = raw["default_area"];
-    }
-    if isinstance(raw.get("post_enabled"), bool) {
-        result["post_enabled"] = raw["post_enabled"];
-    }
-    if isinstance(raw.get("post_channel_id"), int) {
-        result["post_channel_id"] = raw["post_channel_id"];
-    }
-    if isinstance(raw.get("post_time"), str) && raw["post_time"] {
-        result["post_time"] = raw["post_time"];
-    }
-    if isinstance(raw.get("posted_date"), str) && raw["posted_date"] {
-        result["posted_date"] = raw["posted_date"];
-    }
-    result
-}
+// UNIMPLEMENTED: function `weather_post_due` has unannotated parameter(s): now (core/support/guild_settings.py:207:0)
 
-// UNIMPLEMENTED: function weather_post_due: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/guild_settings.py:207:0)
+pub const NEWS_SECTION: &str = "news";
 
-const NEWS_SECTION: &str = "news";
+pub const NEWS_SEEN_LIMIT: i64 = 60;
 
-fn __data_NEWS_DEFAULTS() -> &'static HashMap<String, Any> {
-    static DATA: std::sync::OnceLock<HashMap<String, Any>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        HashMap::from([
-            ("enabled", false),
-            ("channel_id", ()),
-            ("feeds", vec!["top"]),
-            ("seen", vec![]),
-            ("custom_feeds", vec![]),
-            ("custom_seen", vec![]),
-            ("custom_seeded", vec![]),
-        ])
-    })
-}
+pub const MAX_CUSTOM_FEEDS: i64 = 3;
 
-const NEWS_SEEN_LIMIT: i64 = 60;
+// UNIMPLEMENTED: function news_settings: return type annotation has no Rust equivalent in v1 (core/support/guild_settings.py:246:0)
 
-const MAX_CUSTOM_FEEDS: i64 = 3;
-
-fn news_settings(guild_id: i64) -> HashMap<String, Any> {
-    "このサーバーのニュース通知設定を、既定値で補って返す。";
-    let mut raw = get_store().get(guild_id, NEWS_SECTION);
-    let mut result = dict(__data_NEWS_DEFAULTS());
-    result["feeds"] = list(__data_NEWS_DEFAULTS()["feeds"]);
-    result["seen"] = vec![];
-    result["custom_feeds"] = vec![];
-    result["custom_seen"] = vec![];
-    result["custom_seeded"] = vec![];
-    if isinstance(raw.get("enabled"), bool) {
-        result["enabled"] = raw["enabled"];
-    }
-    if isinstance(raw.get("channel_id"), int) {
-        result["channel_id"] = raw["channel_id"];
-    }
-    let mut feeds = raw.get("feeds");
-    if isinstance(feeds, list) {
-        let mut cleaned = feeds
-            .iter()
-            .filter(|key| isinstance(**key, str) && **key)
-            .map(|key| *key)
-            .collect();
-        if cleaned {
-            result["feeds"] = cleaned;
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.guild_settings");
+        let mut _store: Option<GuildSettings> = ();
+        // UNIMPLEMENTED: annotated assignment `WEATHER_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:181:0)
+        // UNIMPLEMENTED: annotated assignment `NEWS_DEFAULTS` has an unsupported type annotation (core/support/guild_settings.py:233:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
         }
+        std::panic::resume_unwind(__payload);
     }
-    let mut seen = raw.get("seen");
-    if isinstance(seen, list) {
-        result["seen"] = seen
-            .iter()
-            .filter(|link| isinstance(**link, str) && **link)
-            .map(|link| *link)
-            .collect()[unimplemented!()];
-    }
-    let mut raw_feeds = raw.get("custom_feeds");
-    if isinstance(raw_feeds, list) {
-        let mut cleaned_feeds = vec![];
-        for entry in raw_feeds {
-            if !isinstance(entry, dict) {
-                continue;
-            }
-            let mut name = entry.get("name");
-            let mut url = entry.get("url");
-            if isinstance(name, str)
-                && name.strip()
-                && isinstance(url, str)
-                && url.startswith(("https://", "http://"))
-            {
-                cleaned_feeds.push(HashMap::from([
-                    ("name", name.strip()[unimplemented!()]),
-                    ("url", url.strip()[unimplemented!()]),
-                ]));
-            }
-            if (cleaned_feeds.len() as i64) >= MAX_CUSTOM_FEEDS {
-                break;
-            }
-        }
-        result["custom_feeds"] = cleaned_feeds;
-    }
-    let mut custom_seen = raw.get("custom_seen");
-    if isinstance(custom_seen, list) {
-        result["custom_seen"] = custom_seen
-            .iter()
-            .filter(|link| isinstance(**link, str) && **link)
-            .map(|link| *link)
-            .collect()[unimplemented!()];
-    }
-    let mut custom_seeded = raw.get("custom_seeded");
-    if isinstance(custom_seeded, list) {
-        result["custom_seeded"] = custom_seeded
-            .iter()
-            .filter(|u| isinstance(**u, str) && **u)
-            .map(|u| *u)
-            .collect()[unimplemented!()];
-    }
-    result
-}
-
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _store: Option<GuildSettings> = None;
 }

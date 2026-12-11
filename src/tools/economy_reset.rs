@@ -22,23 +22,119 @@
 //! ~/BOT-backups/economy-reset-<日時>/ に users.json（全行）/
 //! economy_pool.json / gambling.json / meta.json を保存する。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:26:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:28:0)
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/economy_reset.py:28:0)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:31:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:33:0)
+// import sys (mapped)
 
-const RESET_BALANCE: i64 = 10000;
+// import datetime (mapped)
 
-const RESET_POOL: i64 = 100000;
+// import pathlib (mapped)
 
-const PAGE_SIZE: i64 = 1000;
+// UNIMPLEMENTED: import `typing` has runtime use (Protocol) and is not erased (tools/economy_reset.py:33:0)
 
-const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
+pub const RESET_BALANCE: i64 = 10000;
+
+pub const RESET_POOL: i64 = 100000;
+
+pub const PAGE_SIZE: i64 = 1000;
+
+pub const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
     "treasury",
     "total_recycled",
     "total_paid",
@@ -48,256 +144,54 @@ const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
     "total_house_paid",
 );
 
-fn reset_pool_state(today: String) -> HashMap<String, Any> {
-    "リセット後の economy_pool.json の中身（全キーを明示する）。";
-    let mut state: HashMap<String, Any> = HashMap::from([("pool", RESET_POOL)]);
-    for key in _POOL_RESET_KEYS {
-        state.insert(key, 0);
-    }
-    state.insert("last_release_date", today);
-    state
-}
+// UNIMPLEMENTED: function reset_pool_state: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:57:0)
 
-fn clear_gambling_sessions(raw: Any) -> HashMap<String, Any> {
-    "gambling.json から sessions と duels だけを空にする（他は保持）。";
-    let mut state = if isinstance(raw, dict) {
-        dict(raw)
-    } else {
-        HashMap::new()
-    };
-    state["sessions"] = HashMap::new();
-    state["duels"] = HashMap::new();
-    state
-}
+// UNIMPLEMENTED: function `clear_gambling_sessions` has unannotated parameter(s): raw (tools/economy_reset.py:66:0)
 
-fn summarize_users(rows: Vec<HashMap<String, Any>>) -> HashMap<String, i64> {
-    "users の行リストから件数と総残高を集計する。";
-    HashMap::from([
-        ("users", (rows.len() as i64)),
-        (
-            "total_balance",
-            rows.iter()
-                .map(|row| (*row.get(&"balance").cloned() || 0 as i64))
-                .sum::<i64>(),
-        ),
-        (
-            "total_debt",
-            rows.iter()
-                .map(|row| (*row.get(&"debt").cloned() || 0 as i64))
-                .sum::<i64>(),
-        ),
-    ])
-}
+// UNIMPLEMENTED: function `summarize_users` has unannotated parameter(s): rows (tools/economy_reset.py:74:0)
 
-fn is_reset_state(rows: Vec<HashMap<String, Any>>, pool_raw: Any) -> bool {
-    "既にリセット後の状態かどうか（二重実行ガード）。";
-    if !isinstance(pool_raw, dict) {
-        return false;
-    }
-    if (pool_raw.get("pool") || 0 as i64) != RESET_POOL {
-        return false;
-    }
-    if _POOL_RESET_KEYS
-        .iter()
-        .any(|key| (pool_raw.get(*key) || 0 as i64) != 0)
-    {
-        return false;
-    }
-    rows.iter().all(|row| {
-        (*row.get(&"balance").cloned() || 0 as i64) == RESET_BALANCE
-            && (*row.get(&"debt").cloned() || 0 as i64) == 0
-    })
-}
+// UNIMPLEMENTED: function `is_reset_state` has unannotated parameter(s): rows, pool_raw (tools/economy_reset.py:83:0)
 
-// UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:101:0)
+// UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
-struct DbApiUsersIO {
-    _db: Any,
-}
+// UNIMPLEMENTED: class DbApiUsersIO: field `_db` has no usable type annotation (from the __init__ parameter) (tools/economy_reset.py:113:0)
 
-impl DbApiUsersIO {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:114:4)
-
-    fn new(db: Any) -> Self {
-        Self { _db }
-    }
-
-    fn fetch_all(&self) -> Vec<HashMap<String, Any>> {
-        let mut rows: Vec<HashMap<String, Any>> = vec![];
-        let mut offset = 0;
-        while true {
-            let mut response = self
-                ._db
-                .table("users")
-                .select("user_id, balance, debt")
-                .range(offset, offset + PAGE_SIZE - 1)
-                .execute();
-            let mut page = response.data || vec![];
-            for row in page {
-                rows.push(HashMap::from([
-                    ("user_id", (row.get("user_id").to_string())),
-                    ("balance", (row.get("balance") || 0 as i64)),
-                    ("debt", (row.get("debt") || 0 as i64)),
-                ]));
-            }
-            if (page.len() as i64) < PAGE_SIZE {
-                return rows;
-            }
-            offset += PAGE_SIZE;
-        }
-    }
-
-    fn set_balance(&self, user_id: String, balance: i64, debt: i64) {
-        self._db
-            .table("users")
-            .update(HashMap::from([
-                ("balance", (balance as i64)),
-                ("debt", (debt as i64)),
-            ]))
-            .eq("user_id", user_id)
-            .execute();
-    }
-}
-
-fn build_users_io() -> UsersIO {
-    // UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:144:4)
+pub fn build_users_io() -> UsersIO {
+    // project import `config` resolved via crate::
     DbApiUsersIO::new(config.db_api)
 }
 
-fn _read_json(path: Path) -> Any {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:154:4)
-    return serde_json::from_str::<serde_json::Value>(&path.read_text()).unwrap();
-}
+// UNIMPLEMENTED: function _read_json: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:153:0)
 
-fn _write_json(path: Path, payload: Any) {
-    path.parent.mkdir();
-    let mut tmp = path.with_suffix(format!("{}{}", path.suffix, ".tmp"));
-    tmp.write_text(serde_json::to_string(&payload).unwrap());
-    tmp.replace(path);
-}
+// UNIMPLEMENTED: function `_write_json` has unannotated parameter(s): payload (tools/economy_reset.py:160:0)
 
-fn describe_current(users_io: UsersIO, data_dir: Path) -> HashMap<String, Any> {
-    "現在の状態の要約（読み取りのみ）。";
-    let mut rows = users_io.fetch_all();
-    let mut pool_raw = _read_json(data_dir / "economy_pool.json");
-    let mut summary: HashMap<String, Any> = HashMap::from([("rows", rows)]);
-    summary.insert(
-        "pool",
-        if isinstance(pool_raw, dict) {
-            (pool_raw.get("pool") || 0 as i64)
-        } else {
-            ()
-        },
-    );
-    summary.insert(
-        "treasury",
-        if isinstance(pool_raw, dict) {
-            (pool_raw.get("treasury") || 0 as i64)
-        } else {
-            ()
-        },
-    );
-    summary.insert("already_reset", is_reset_state(rows, pool_raw));
-    summary
-}
+// UNIMPLEMENTED: function describe_current: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:171:0)
 
-// UNIMPLEMENTED: function apply_reset: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:184:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/economy_reset.py:184:0)
 
-fn restore_backup(users_io: UsersIO, data_dir: Path, backup_dir: Path) -> HashMap<String, Any> {
-    "バックアップから users と JSON 群を復元し、復元後サマリを返す。";
-    let mut rows = _read_json(backup_dir / "users.json");
-    if !isinstance(rows, list) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:232:8)
-        panic!("raise");
-    }
-    for row in rows {
-        users_io.set_balance(
-            (row["user_id"].to_string()),
-            (row.get("balance") || 0 as i64),
-            (row.get("debt") || 0 as i64),
-        );
-    }
-    for name in ("economy_pool.json", "gambling.json") {
-        let mut source = backup_dir / name;
-        if source.exists() {
-            let mut target = data_dir / name;
-            target.parent.mkdir();
-            target.write_bytes(source.read_bytes());
+// UNIMPLEMENTED: function restore_backup: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:227:0)
+
+// UNIMPLEMENTED: function `_print_summary` has unannotated parameter(s): summary (tools/economy_reset.py:250:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/economy_reset.py:260:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
         }
+        __xlate_raise("SystemExit", format!("{}", __py_main()));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    let mut after = users_io.fetch_all();
-    let mut pool_raw = _read_json(data_dir / "economy_pool.json");
-    HashMap::from([(
-        "pool",
-        if isinstance(pool_raw, dict) {
-            (pool_raw.get("pool") || 0 as i64)
-        } else {
-            ()
-        },
-    )])
-}
-
-fn _print_summary(title: String, summary: HashMap<String, Any>) {
-    println!("=== {} ===", title);
-    println!("{}", unimplemented!());
-    println!("{}", unimplemented!());
-    if summary.get(&"pool").cloned() != () {
-        println!("{}", unimplemented!());
-    }
-}
-
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
-    }
-    let mut parser = argparse::ArgumentParser();
-    parser.add_argument("--apply");
-    parser.add_argument("--restore");
-    parser.add_argument("--backup-dir");
-    parser.add_argument("--data-dir");
-    let mut args = parser.parse_args(argv);
-    if args.apply && args.restore != () {
-        parser.error("--apply と --restore は同時に指定できません");
-    }
-    let mut io = users_io || build_users_io();
-    let mut data = data_dir || args.data_dir || ROOT / "data";
-    if args.restore != () {
-        let mut summary = restore_backup(io, data, args.restore);
-        _print_summary("復元後の状態".to_string(), summary);
-        return 0;
-    }
-    let mut current = describe_current(io, data);
-    _print_summary("現在の状態".to_string(), current);
-    if !args.apply {
-        println!();
-        println!("{}", unimplemented!());
-        return 0;
-    }
-    if current["already_reset"] {
-        println!(
-            "{}",
-            "既にリセット後の状態です（冪等ガード）。何も書きませんでした。"
-        );
-        return 0;
-    }
-    let mut backup_dir = args.backup_dir
-        || Path.home()
-            / "BOT-backups"
-            / format!(
-                "economy-reset-{}",
-                datetime::now().strftime("%Y%m%d-%H%M%S")
-            );
-    let mut result = apply_reset(io, data, backup_dir);
-    println!();
-    println!("バックアップ: {}", result["backup_dir"]);
-    _print_summary("リセット後の状態".to_string(), result);
-    let mut expected = result["users"] * RESET_BALANCE;
-    if result["total_balance"] != expected {
-        println!("{}", unimplemented!());
-        return 1;
-    }
-    return 0;
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/tools/economy_reset.py:315:4)
-    panic!("raise");
 }

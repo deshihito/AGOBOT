@@ -1,58 +1,43 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py",
+ "source": "core/support/autoreact.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 9,
- "converted": 1,
- "coverage_percent": 11.1,
- "full": 1,
+ "total": 9,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:3:0",
+   "src": "core/support/autoreact.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:5:0",
+   "src": "core/support/autoreact.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:6:0",
+   "src": "core/support/autoreact.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auto_defer` has no rule"
+   "rule": "project-import",
+   "reason": "project import `binjou` has unresolved symbol(s): normalize_binjou_emoji"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `binjou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:11:0",
+   "src": "core/support/autoreact.py:11:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:28:0",
+   "src": "core/support/autoreact.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/autoreact.py:45:0",
+   "src": "core/support/autoreact.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"

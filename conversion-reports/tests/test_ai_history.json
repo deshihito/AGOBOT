@@ -1,94 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py",
+ "source": "tests/test_ai_history.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 2,
- "coverage_percent": 13.3,
- "full": 2,
- "partial": 0,
- "unsupported_count": 13,
+ "total": 16,
+ "full": 6,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:2:0",
+   "src": "tests/test_ai_history.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:4:0",
+   "src": "tests/test_ai_history.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:12:0",
+   "src": "tests/test_ai_history.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:29:0",
+   "src": "tests/test_ai_history.py:29:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:80:0",
+   "src": "tests/test_ai_history.py:80:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:113:0",
+   "src": "tests/test_ai_history.py:113:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_message` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:123:0",
+   "src": "tests/test_ai_history.py:123:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_messages` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:136:0",
+   "src": "tests/test_ai_history.py:136:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ai_history.py:159:4",
+   "src": "tests/test_ai_history.py:159:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_ai_history.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

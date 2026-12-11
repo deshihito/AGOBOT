@@ -1,113 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py",
+ "source": "core/game/hub/game_v2.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 113,
- "converted": 97,
- "coverage_percent": 85.8,
- "full": 89,
- "partial": 8,
- "unsupported_count": 16,
+ "total": 112,
+ "full": 98,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:15:0",
+   "src": "core/game/hub/game_v2.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:42:0",
+   "src": "core/game/hub/game_v2.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `window` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:69:0",
+   "src": "core/game/hub/game_v2.py:69:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `count_buttons` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:78:0",
+   "src": "core/game/hub/game_v2.py:78:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `assert_within_limits` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:91:0",
+   "src": "core/game/hub/game_v2.py:91:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:184:0",
+   "src": "core/game/hub/game_v2.py:184:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:205:11",
+   "src": "core/game/hub/game_v2.py:205:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:284:0",
+   "src": "core/game/hub/game_v2.py:212:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `safe_delete` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:229:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `original_response_or_none` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:245:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh_panel` has unannotated parameter(s): interaction, view"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:284:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:451:0",
+   "src": "core/game/hub/game_v2.py:451:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `labels` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:29:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:212:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:229:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_v2.py:245:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "function `paginate_labels` has unannotated parameter(s): labels, page"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/game_v2.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

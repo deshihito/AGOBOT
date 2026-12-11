@@ -1,221 +1,149 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py",
+ "source": "core/general/market/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 49,
- "converted": 15,
- "coverage_percent": 30.6,
- "full": 14,
- "partial": 1,
- "unsupported_count": 34,
+ "total": 48,
+ "full": 26,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:14:0",
+   "src": "core/general/market/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:15:0",
+   "src": "core/general/market/cog.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:17:0",
+   "src": "core/general/market/cog.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.economy_image` has unresolved symbol(s): render_market_chart_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:18:0",
+   "src": "core/general/market/cog.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:19:0",
+   "src": "core/general/market/cog.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): market_trade_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:20:0",
+   "src": "core/general/market/cog.py:37:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_with_files, wrap_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:22:0",
+   "src": "core/general/market/cog.py:38:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.paths` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.economy_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:56:0",
+   "src": "core/general/market/cog.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_chart_path` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:60:0",
+   "src": "core/general/market/cog.py:60:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_chart_font_path` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:74:0",
+   "src": "core/general/market/cog.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_market_changes` has unannotated parameter(s): state"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:91:0",
+   "src": "core/general/market/cog.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_chart_stats` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:109:0",
+   "src": "core/general/market/cog.py:109:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:138:0",
+   "src": "core/general/market/cog.py:138:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `history` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_render_chart` has unannotated parameter(s): history, stats"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:162:0",
+   "src": "core/general/market/cog.py:162:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:201:0",
+   "src": "core/general/market/cog.py:201:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:235:0",
+   "src": "core/general/market/cog.py:235:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:40:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:52:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `data_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:53:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `font_path` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/cog.py:494:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/market/cog.py:494:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/market/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

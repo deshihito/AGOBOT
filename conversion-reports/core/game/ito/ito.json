@@ -1,28 +1,26 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py",
+ "source": "core/game/ito/ito.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 115,
- "converted": 113,
- "coverage_percent": 98.3,
+ "total": 115,
  "full": 113,
- "partial": 0,
- "unsupported_count": 2,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/ito/ito.py:39:0",
+   "src": "core/game/ito/ito.py:39:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/ito/ito.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

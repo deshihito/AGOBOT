@@ -1,209 +1,131 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py",
+ "source": "core/game/hub/prison.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 212,
- "converted": 180,
- "coverage_percent": 84.9,
- "full": 157,
- "partial": 23,
- "unsupported_count": 32,
+ "total": 113,
+ "full": 91,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:29:0",
+   "src": "core/game/hub/prison.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:31:0",
+   "src": "core/game/hub/prison.py:44:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/game/hub/prison.py:85:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "src": "core/game/hub/prison.py:89:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.store_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:91:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:93:12",
+   "src": "core/game/hub/prison.py:119:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:94:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:95:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:96:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:96:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:96:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:99:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:103:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:103:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:105:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:106:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:119:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:122:0",
+   "src": "core/game/hub/prison.py:122:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:334:4",
+   "src": "core/game/hub/prison.py:334:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:349:15",
+   "src": "core/game/hub/prison.py:336:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/game/hub/prison.py:349:15",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:353:0",
+   "src": "core/game/hub/prison.py:353:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `block_message` has unannotated parameter(s): now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:46:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:112:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `data_path` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:115:14",
+   "src": "core/game/hub/prison.py:115:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stray_path` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/prison.py:329:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `threading.Lock` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/prison.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:34:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:35:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:36:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:37:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:38:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/prison.py:39:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

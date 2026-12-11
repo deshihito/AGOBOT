@@ -1,96 +1,89 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py",
+ "source": "tests/test_coder_endpoint.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 5,
- "coverage_percent": 29.4,
- "full": 2,
+ "total": 17,
+ "full": 5,
  "partial": 3,
- "unsupported_count": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:1:0",
+   "src": "tests/test_coder_endpoint.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:2:0",
+   "src": "tests/test_coder_endpoint.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:3:0",
+   "src": "tests/test_coder_endpoint.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hmac` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hmac` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:5:0",
+   "src": "tests/test_coder_endpoint.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `keep_alive` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai.coder_service` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:13:4",
-   "node": "Assign",
+   "src": "tests/test_coder_endpoint.py:13:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:19:0",
+   "src": "tests/test_coder_endpoint.py:19:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `coroutine` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `completed_future` has unannotated parameter(s): coroutine, loop"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:26:0",
+   "src": "tests/test_coder_endpoint.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `secret` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `signed_headers` has unannotated parameter(s): secret, body, nonce"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:42:0",
+   "src": "tests/test_coder_endpoint.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `monkeypatch` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `test_coder_endpoint_requires_a_valid_signature` has unannotated parameter(s): monkeypatch"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:49:0",
+   "src": "tests/test_coder_endpoint.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `monkeypatch` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `test_coder_endpoint_runs_on_bot_loop` has unannotated parameter(s): monkeypatch"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coder_endpoint.py:15:4",
+   "src": "tests/test_coder_endpoint.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_coder_endpoint.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_coder_endpoint.py:15:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as bool from the return expressions (no return annotation in the source)"
+   "reason": "return type of `is_ready` inferred as `bool`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

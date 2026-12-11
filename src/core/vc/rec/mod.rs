@@ -1,18 +1,12 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "common.rs"]
+//! Recording feature package split out of cogs/sio_rec.py.
+
 pub mod common;
-#[path = "deliver.rs"]
 pub mod deliver;
-#[path = "echo.rs"]
 pub mod echo;
-#[path = "entry.rs"]
 pub mod entry;
-#[path = "pitch.rs"]
 pub mod pitch;
-#[path = "restore.rs"]
 pub mod restore;
-#[path = "session.rs"]
 pub mod session;
-#[path = "sink.rs"]
 pub mod sink;
+
+fn main() {}

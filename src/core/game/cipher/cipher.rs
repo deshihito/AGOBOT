@@ -10,11 +10,11 @@
 //!
 //! 合言葉バンクは全て自作（商業作品の単語は使わない）。
 
-// UNIMPLEMENTED: import itertools (/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:14:0)
+// UNIMPLEMENTED: import `itertools` has no Rust mapping (core/game/cipher/cipher.py:14:0)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:15:0)
+// import random (mapped)
 
-const WORDS: &[&str] = &[
+pub const WORDS: &[&str] = &[
     "りんご",
     "バナナ",
     "みかん",
@@ -177,14 +177,17 @@ const WORDS: &[&str] = &[
     "宝物",
 ];
 
-const MAX_ROUNDS: i64 = 8;
+pub const MAX_ROUNDS: i64 = 8;
 
-const LOSE_TOKENS: i64 = 2;
+pub const LOSE_TOKENS: i64 = 2;
 
-// UNIMPLEMENTED: function code_label: parameter `code` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:42:0)
+// UNIMPLEMENTED: function `code_label` has unannotated parameter(s): code (core/game/cipher/cipher.py:42:0)
 
-// UNIMPLEMENTED: class CipherGame: field `teams` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/cipher/cipher.py:46:0)
+// UNIMPLEMENTED: class CipherGame: field `teams` has no usable type annotation (from the __init__ parameter) (core/game/cipher/cipher.py:46:0)
 
-fn main() {
-    let mut ALL_CODES = list(itertools::permutations((1, 2, 3, 4), 3));
+pub fn main() {
+    let mut ALL_CODES = itertools
+        .permutations((1, 2, 3, 4), 3)
+        .into_iter()
+        .collect::<Vec<_>>();
 }

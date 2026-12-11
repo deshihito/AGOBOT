@@ -1,70 +1,92 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py",
+ "source": "tests/test_globalvc_watchdog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 42,
- "converted": 33,
- "coverage_percent": 78.6,
- "full": 23,
- "partial": 10,
- "unsupported_count": 9,
+ "total": 45,
+ "full": 30,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:11:0",
+   "src": "tests/test_globalvc_watchdog.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:13:0",
+   "src": "tests/test_globalvc_watchdog.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:22:0",
+   "src": "tests/test_globalvc_watchdog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:26:0",
+   "src": "tests/test_globalvc_watchdog.py:26:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:50:0",
+   "src": "tests/test_globalvc_watchdog.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:17:4",
+   "src": "tests/test_globalvc_watchdog.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:20:4",
+   "src": "tests/test_globalvc_watchdog.py:20:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:95:4",
+   "src": "tests/test_globalvc_watchdog.py:95:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_globalvc_watchdog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:19:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:19:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

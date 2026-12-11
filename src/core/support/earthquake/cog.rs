@@ -13,47 +13,98 @@
 //! 設定は /support のアクション「地震情報」から開く管理者向けパネルで
 //! 行う（guild_settings の earthquake セクション、既定 OFF）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:17:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:19:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:20:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:21:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:22:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:24:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:25:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/support/earthquake/cog.py:24:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/earthquake/cog.py:25:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:28:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/earthquake/cog.py:26:0)
 
-// UNIMPLEMENTED: import core.support.earthquake (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:29:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.earthquake (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:30:0)
+// project import `core.support.earthquake` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:31:0)
+// project import `core.support.earthquake` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:32:0)
+pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:33:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup (core/support/earthquake/cog.py:32:0)
 
-const POLL_SECONDS: i64 = 30;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/earthquake/cog.py:33:0)
 
-const USER_AGENT: &str = "AGOBOT-EarthquakeFeed/1.0 (+https://agobot.app)";
+pub const POLL_SECONDS: i64 = 30;
 
-const ADMIN_REQUIRED: &str = "この設定には管理者権限が必要です。";
+pub const USER_AGENT: &str = "AGOBOT-EarthquakeFeed/1.0 (+https://agobot.app)";
 
-// UNIMPLEMENTED: function _can_manage: parameter `interaction` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:46:0)
+pub const ADMIN_REQUIRED: &str = "この設定には管理者権限が必要です。";
 
-// UNIMPLEMENTED: class EarthquakeSettingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:51:0)
+// UNIMPLEMENTED: function `_can_manage` has unannotated parameter(s): interaction (core/support/earthquake/cog.py:46:0)
 
-// UNIMPLEMENTED: class EarthquakeCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:191:0)
+// UNIMPLEMENTED: class EarthquakeSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/earthquake/cog.py:51:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/cog.py:338:0)
+// UNIMPLEMENTED: class EarthquakeCog: inheritance from commands.Cog is not supported in v1 (core/support/earthquake/cog.py:191:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/earthquake/cog.py:338:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.earthquake.cog");
 }

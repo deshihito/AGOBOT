@@ -32,43 +32,219 @@
 //! バッチフラッシュ＋原子差し替え。複数 cog が同じ状態を触るため、
 //! プロセス内で共有する単一インスタンスを shared_store() で返す。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:36:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:38:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/circulation/economy_pool.py:38:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:40:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:42:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:43:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:44:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:46:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:48:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:49:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:50:0)
+// typing import (Any) (erased)
 
-const POOL_SHARE: f64 = 0.7;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const TREASURY_RELEASE_RATE: f64 = 0.2;
+// project import `core.support` resolved via crate::
 
-const TREASURY_RELEASE_INTERVAL_DAYS: i64 = 7;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/circulation/economy_pool.py:50:0)
 
-const TREASURY_BOOST_THRESHOLD: i64 = 500000;
+pub const POOL_SHARE: f64 = 0.7;
 
-const TREASURY_BOOST_RATE: f64 = 0.5;
+pub const TREASURY_RELEASE_RATE: f64 = 0.2;
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+pub const TREASURY_RELEASE_INTERVAL_DAYS: i64 = 7;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+pub const TREASURY_BOOST_THRESHOLD: i64 = 500000;
 
-const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
+pub const TREASURY_BOOST_RATE: f64 = 0.5;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+pub const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     "pool",
     "treasury",
     "total_recycled",
@@ -79,71 +255,53 @@ const _INT_KEYS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     "total_house_paid",
 );
 
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([
-        ("pool", 0),
-        ("treasury", 0),
-        ("total_recycled", 0),
-        ("total_paid", 0),
-        ("total_released", 0),
-        ("total_boosted", 0),
-        ("lottery_boost_pending", 0),
-        ("total_house_paid", 0),
-        ("last_release_date", ()),
-    ])
-}
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/circulation/economy_pool.py:85:0)
 
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    for key in _INT_KEYS {
-        let mut value = raw.get(key);
-        if isinstance(value, int) && !isinstance(value, bool) && value > 0 {
-            state.insert(key, value);
-        }
-    }
-    let mut last = raw.get("last_release_date");
-    if isinstance(last, str) {
-        state.insert("last_release_date", last);
-    }
-    state
-}
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/economy_pool.py:94:0)
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("ECONOMY_POOL_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class EconomyPoolStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:118:0)
+// UNIMPLEMENTED: class EconomyPoolStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/economy_pool.py:118:0)
 
-fn shared_store() -> EconomyPoolStore {
-    "プロセス共有の単一インスタンス（複数 cog が同じ残高を触るため）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/economy_pool.py:599:4)
-    if _shared_store == () {
-        _shared_lock;
-        if _shared_store == () {
-            let mut _shared_store = EconomyPoolStore::new();
-        }
+pub fn shared_store() -> EconomyPoolStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/circulation/economy_pool.py:599:4)
+    if _shared_store.is_none() {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/circulation/economy_pool.py:601:8)
     }
     _shared_store
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("economy_pool.json");
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .join("economy_pool.py"),
-        "economy_pool.json",
-    );
-    let mut _shared_store: Option<EconomyPoolStore> = None;
-    let mut _shared_lock = threading::Lock();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.circulation.economy_pool");
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("economy_pool.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("economy_pool.py"),
+            "economy_pool.json",
+        );
+        let mut _shared_store: Option<EconomyPoolStore> = ();
+        let mut _shared_lock = __XlateLock::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

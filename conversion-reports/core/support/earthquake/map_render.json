@@ -1,27 +1,11 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/map_render.py",
+ "source": "core/support/earthquake/map_render.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 9,
- "converted": 7,
- "coverage_percent": 77.8,
- "full": 7,
+ "total": 9,
+ "full": 9,
  "partial": 0,
- "unsupported_count": 2,
- "unsupported": [
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/map_render.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/map_render.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake.feed` has no rule"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,

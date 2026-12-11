@@ -1,29 +1,22 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py",
+ "source": "code-harness/harness/web/app_main.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 15,
- "coverage_percent": 88.2,
- "full": 11,
- "partial": 4,
- "unsupported_count": 2,
- "unsupported": [
+ "total": 16,
+ "full": 13,
+ "partial": 3,
+ "unsupported": [],
+ "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py:4:0",
+   "src": "code-harness/harness/web/app_main.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `app` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app_main.py:7:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `serve` (no rule; not defined in this module)"
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

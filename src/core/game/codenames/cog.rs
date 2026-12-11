@@ -4,63 +4,117 @@
 //! 単語を選ぶ。キーカードはリーダーの ephemeral 表示でのみ見られる。
 //! 進行は core/game/codenames/codenames.py の状態機械に従う。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:8:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:9:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:10:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:11:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:12:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:14:0)
+pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:15:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/codenames/cog.py:14:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:17:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/codenames/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:18:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:21:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): codenames_key_cells, codenames_public_cells, render_cached, render_codenames_board (core/game/codenames/cog.py:19:0)
 
-// UNIMPLEMENTED: import core.game.codenames.codenames (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:22:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel (core/game/codenames/cog.py:21:0)
 
-const GAME_ID: &str = "codenames";
+pub use crate::core::game::codenames::codenames::other_team;
+pub use crate::core::game::codenames::codenames::TEAM_LABEL;
+// UNIMPLEMENTED: project import `core.game.codenames.codenames` has unresolved symbol(s): CodenamesGame (core/game/codenames/cog.py:22:0)
 
-const COLOR: i64 = 16777215;
+pub const GAME_ID: &str = "codenames";
 
-const RECRUIT_SECONDS: i64 = 45;
+pub const COLOR: i64 = 16777215;
 
-const KIND_MARK: &[(&str, &str)] = &[
+pub const RECRUIT_SECONDS: i64 = 45;
+
+pub const KIND_MARK: &[(&str, &str)] = &[
     ("red", "🔴"),
     ("blue", "🔵"),
     ("neutral", "⚪"),
     ("assassin", "💀"),
 ];
 
-// UNIMPLEMENTED: function status_text: parameter `session` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:34:0)
+// UNIMPLEMENTED: function `status_text` has unannotated parameter(s): session (core/game/codenames/cog.py:34:0)
 
-// UNIMPLEMENTED: function board_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:54:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/codenames/cog.py:54:0)
 
-// UNIMPLEMENTED: function board_file: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:67:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/codenames/cog.py:67:0)
 
-// UNIMPLEMENTED: class HintModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:72:0)
+// UNIMPLEMENTED: class HintModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/codenames/cog.py:72:0)
 
-// UNIMPLEMENTED: class ControlPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:94:0)
+// UNIMPLEMENTED: class ControlPanel: inheritance from GamePanelView is not supported in v1 (core/game/codenames/cog.py:94:0)
 
-// UNIMPLEMENTED: class GuessSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:154:0)
+// UNIMPLEMENTED: class GuessSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/codenames/cog.py:154:0)
 
-// UNIMPLEMENTED: class TeamJoinPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:186:0)
+// UNIMPLEMENTED: class TeamJoinPanel: inheritance from GamePanelView is not supported in v1 (core/game/codenames/cog.py:186:0)
 
-// UNIMPLEMENTED: class Codenames: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:234:0)
+// UNIMPLEMENTED: class Codenames: inheritance from commands.Cog is not supported in v1 (core/game/codenames/cog.py:234:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/codenames/cog.py:288:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.codenames.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ControlView = ControlPanel;
     let mut TeamJoinView = TeamJoinPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/codenames/cog.py:288:0)
 }

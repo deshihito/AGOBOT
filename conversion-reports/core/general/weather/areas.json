@@ -1,82 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py",
+ "source": "core/general/weather/areas.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 66,
- "converted": 55,
- "coverage_percent": 83.3,
- "full": 48,
- "partial": 7,
- "unsupported_count": 11,
+ "total": 62,
+ "full": 52,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:65:0",
+   "src": "core/general/weather/areas.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function offices_of_block: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:77:11",
+   "src": "core/general/weather/areas.py:77:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:92:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:95:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:96:11",
+   "src": "core/general/weather/areas.py:96:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:20:0",
+   "src": "core/general/weather/areas.py:20:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `BLOCKS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:35:31",
+   "src": "core/general/weather/areas.py:35:31",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:40:31",
+   "src": "core/general/weather/areas.py:40:31",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:45:31",
+   "src": "core/general/weather/areas.py:45:31",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/weather/areas.py:49:0",
+   "src": "core/general/weather/areas.py:49:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `MAJOR_CITIES` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/weather/areas.py:92:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/areas.py:95:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

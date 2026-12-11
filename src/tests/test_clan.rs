@@ -6,38 +6,44 @@
 //! - 作成コストは wallet CAS で支払い、失敗時は引かれない
 //! - 貢献フック（採掘）で実際にポイントが付く
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:11:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:14:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.game.clan (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_clan.py:14:0)
 
-// UNIMPLEMENTED: class StoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:20:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class _Wallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:76:0)
+// project import `core.game.clan` resolved via crate::
 
-// UNIMPLEMENTED: class _Bot: field `_wallet` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:98:0)
+// UNIMPLEMENTED: class StoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_clan.py:20:0)
 
-// UNIMPLEMENTED: class CogTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:106:0)
+// UNIMPLEMENTED: class _Wallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_clan.py:76:0)
 
-// UNIMPLEMENTED: class ContributionHookTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_clan.py:146:0)
+// UNIMPLEMENTED: class _Bot: field `_wallet` has no usable type annotation (from the __init__ parameter) (tests/test_clan.py:98:0)
 
-fn main() {
+// UNIMPLEMENTED: class CogTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_clan.py:106:0)
+
+// UNIMPLEMENTED: class ContributionHookTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_clan.py:146:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    unittest::main();
+    unittest.main();
 }

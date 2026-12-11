@@ -4,53 +4,138 @@
 //! それぞれの処理は各機能の cog にある実装関数（``_xxx_impl``）を呼ぶだけ。
 //! VC を誰が使っているかは core/vc/voice_session.py が持つ。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:7:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:10:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:13:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:14:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:15:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:16:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:17:0)
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/voice_entry.py:13:0)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:19:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:20:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:21:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:22:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:23:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:24:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/voice_entry.py:19:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:25:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/voice_entry.py:20:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/voice_entry.py:21:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:27:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voice_entry.py:22:0)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:28:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_TRIGGER_AVAILABLE, encodec, sf, torch (core/vc/voice_entry.py:23:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:29:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:30:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.hub (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:31:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/voice_entry.py:26:0)
 
-// UNIMPLEMENTED: import core.vc.trigger (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:32:0)
+pub use crate::core::vc::voice_session::feature_label;
+pub use crate::core::vc::voice_session::stop_hint;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/voice_entry.py:27:0)
 
-// UNIMPLEMENTED: import core.vc.tts (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/voice_entry.py:28:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_voice");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/voice_entry.py:38:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/vc/voice_entry.py:29:0)
+
+pub use crate::core::vc::common::format_elapsed;
+pub use crate::core::vc::common::COGS;
+pub use crate::core::vc::common::GVC_ROOM_FORMS;
+pub use crate::core::vc::common::LAZY_EXTENSIONS;
+pub use crate::core::vc::common::VOICE_GENRES;
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): CONNECTION_ACTIONS, STUDIO_FEATURES, STUDIO_ACTIONS, EFFECT_ACTIONS, COMMUNITY_NETWORKS, COMMUNITY_ACTIONS, VOICE_ACTIONS_BY_GENRE, GVC_ROOM_ACTIONS (core/vc/voice_entry.py:30:0)
+
+// UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): logger, VoiceHub, VoiceGenreSelect, VoiceActionSelect, VoicePanelView, GlobalRoomModal, GvcRoomModal (core/vc/voice_entry.py:31:0)
+
+pub use crate::core::vc::trigger::_encodec_compress;
+pub use crate::core::vc::trigger::_encodec_decompress;
+pub use crate::core::vc::trigger::_trim_to_wav;
+pub use crate::core::vc::trigger::_AUDIO_EXTS;
+pub use crate::core::vc::trigger::VOICE_TRIGGER_BANDWIDTH;
+pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_PER_GUILD;
+pub use crate::core::vc::trigger::VOICE_TRIGGER_MAX_SECONDS;
+pub use crate::core::vc::trigger::VOICE_TRIGGER_SAMPLE_RATE;
+// UNIMPLEMENTED: project import `core.vc.trigger` has unresolved symbol(s): logger, VOICE_TRIGGER_DIR, _ENCODEC_MODEL, VoiceTriggerError, _get_encodec_model, VoiceTriggerCog, _scan_recent_audios, VoiceTriggerPickAudioSelect, VoiceTriggerWordModal, VoiceTriggerRegisterView, VoiceTriggerDeleteSelect, VoiceTriggerManageView (core/vc/voice_entry.py:32:0)
+
+pub use crate::core::vc::tts::_tempo_filters;
+pub use crate::core::vc::tts::build_tts_filters;
+pub use crate::core::vc::tts::split_tts_text;
+pub use crate::core::vc::tts::TTSSettings;
+pub use crate::core::vc::tts::TTS_API_BASE;
+pub use crate::core::vc::tts::TTS_CHUNK_CHARS;
+pub use crate::core::vc::tts::TTS_DEFAULT_SPEAKER;
+pub use crate::core::vc::tts::TTS_IGNORE_PREFIXES;
+pub use crate::core::vc::tts::TTS_MAX_CHARS;
+pub use crate::core::vc::tts::TTS_QUEUE_MAX;
+pub use crate::core::vc::tts::TTS_SPEED_RANGE;
+// UNIMPLEMENTED: project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, TTSError, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal (core/vc/voice_entry.py:33:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/voice_entry.py:38:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
 }

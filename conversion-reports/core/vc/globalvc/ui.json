@@ -1,215 +1,174 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py",
+ "source": "core/vc/globalvc/ui.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 37,
- "converted": 4,
- "coverage_percent": 10.8,
- "full": 2,
- "partial": 2,
- "unsupported_count": 33,
+ "total": 39,
+ "full": 13,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:1:0",
+   "src": "core/vc/globalvc/ui.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:2:0",
+   "src": "core/vc/globalvc/ui.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `array` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:3:0",
+   "src": "core/vc/globalvc/ui.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:4:0",
+   "src": "core/vc/globalvc/ui.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:5:0",
+   "src": "core/vc/globalvc/ui.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:6:0",
+   "src": "core/vc/globalvc/ui.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:9:0",
+   "src": "core/vc/globalvc/ui.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): embed_text"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:10:0",
+   "src": "core/vc/globalvc/ui.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:11:0",
+   "src": "core/vc/globalvc/ui.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:12:0",
+   "src": "core/vc/globalvc/ui.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:13:0",
+   "src": "core/vc/globalvc/ui.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:14:0",
+   "src": "core/vc/globalvc/ui.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:15:0",
+   "src": "core/vc/globalvc/ui.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.textlink` has unresolved symbol(s): ROOM_TEXT_LINKS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.rooms` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.lang` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.textlink` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:38:0",
+   "src": "core/vc/globalvc/ui.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:55:0",
+   "src": "core/vc/globalvc/ui.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:106:0",
+   "src": "core/vc/globalvc/ui.py:106:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:118:0",
+   "src": "core/vc/globalvc/ui.py:118:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:25:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:26:4",
+   "src": "core/vc/globalvc/ui.py:26:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/ui.py:35:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/globalvc/ui.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

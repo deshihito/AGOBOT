@@ -11,31 +11,36 @@
 //! ゲームが壊れる秘密情報（手札・役職・各自のワード等）、認証・秘密情報、
 //! 他人の個人情報、入力/権限エラー通知、panel_recovery の開き直しだけ。
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:15:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:16:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_visibility_public.py:15:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:17:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_visibility_public.py:16:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:19:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_visibility_public.py:17:0)
 
-// UNIMPLEMENTED: function fake_interaction: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_visibility_public.py:19:0)
 
-// UNIMPLEMENTED: function find_button: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:44:0)
+// UNIMPLEMENTED: return type of `fake_interaction` cannot be determined uniquely from its return statements (tests/test_visibility_public.py:24:0)
 
-// UNIMPLEMENTED: class GameRankingVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:53:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_visibility_public.py:44:0)
 
-// UNIMPLEMENTED: class MusicQueueVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:85:0)
+// UNIMPLEMENTED: class GameRankingVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_visibility_public.py:53:0)
 
-// UNIMPLEMENTED: class MarketChartVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:98:0)
+// UNIMPLEMENTED: class MusicQueueVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_visibility_public.py:85:0)
 
-// UNIMPLEMENTED: class GeneralRankingVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:123:0)
+// UNIMPLEMENTED: class MarketChartVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_visibility_public.py:98:0)
 
-// UNIMPLEMENTED: class GameStartNoticeSourceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:155:0)
+// UNIMPLEMENTED: class GeneralRankingVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_visibility_public.py:123:0)
 
-// UNIMPLEMENTED: class Wave2PublicSourceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_visibility_public.py:196:0)
+// UNIMPLEMENTED: class GameStartNoticeSourceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_visibility_public.py:155:0)
 
-fn main() {
-    let mut ROOT = pathlib::Path(__file__).resolve().parents[1];
-    unittest::main();
+// UNIMPLEMENTED: class Wave2PublicSourceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_visibility_public.py:196:0)
+
+pub fn main() {
+    let mut ROOT = pathlib
+        .Path(std::path::PathBuf::from(file!()))
+        .resolve()
+        .parents[1 as usize];
+    unittest.main();
 }

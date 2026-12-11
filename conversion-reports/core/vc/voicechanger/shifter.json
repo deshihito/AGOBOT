@@ -1,131 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py",
+ "source": "core/vc/voicechanger/shifter.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 21,
- "converted": 2,
- "coverage_percent": 9.5,
- "full": 2,
- "partial": 0,
- "unsupported_count": 19,
+ "total": 21,
+ "full": 7,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:1:0",
+   "src": "core/vc/voicechanger/shifter.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:2:0",
+   "src": "core/vc/voicechanger/shifter.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:3:0",
+   "src": "core/vc/voicechanger/shifter.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:4:0",
+   "src": "core/vc/voicechanger/shifter.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:5:0",
+   "src": "core/vc/voicechanger/shifter.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:6:0",
+   "src": "core/vc/voicechanger/shifter.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:7:0",
+   "src": "core/vc/voicechanger/shifter.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:8:0",
+   "src": "core/vc/voicechanger/shifter.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:9:0",
+   "src": "core/vc/voicechanger/shifter.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `functools` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:10:0",
+   "src": "core/vc/voicechanger/shifter.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `functools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:23:0",
+   "src": "core/vc/voicechanger/shifter.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `win_size` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:20:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/voicechanger/shifter.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/shifter.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/shifter.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

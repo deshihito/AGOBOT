@@ -5,17 +5,20 @@
 //! - 名前は ``game.players`` の Member から取るので、グローバル（複数サーバー）のゲームでも
 //!   ゲームのチャンネルのサーバーにいない人の名前が出せる。
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:9:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/jinrou_review.py:9:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:10:0)
+pub use crate::core::support::emojis::JINROU;
+pub use crate::core::support::emojis::LOUPE;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:11:0)
+pub use crate::core::game::hub::game_v2::text_panel;
 
-const COLOR: i64 = 16777215;
+pub const COLOR: i64 = 16777215;
 
-const WOLF_ROLES: (&str, &str) = ("人狼", "デカ狼");
+pub const WOLF_ROLES: (&str, &str) = ("人狼", "デカ狼");
 
-const ACTION_TEXT: &[(&str, &str)] = &[
+pub const ACTION_TEXT: &[(&str, &str)] = &[
     ("騎士", "🛡 {a} が {t} を護衛"),
     ("罠師", "🪤 {a} が {t} に罠"),
     ("マサイ族", "👀 {a} が {t} を観察"),
@@ -25,7 +28,7 @@ const ACTION_TEXT: &[(&str, &str)] = &[
     ("大霊媒師", "🔮 {a} が {t} を霊視"),
 ];
 
-const ATTACK_TEXT: &[(&str, &str)] = &[
+pub const ATTACK_TEXT: &[(&str, &str)] = &[
     ("success", "成功"),
     ("guarded", "護衛で失敗"),
     ("party", "パーティで失敗"),
@@ -34,16 +37,16 @@ const ATTACK_TEXT: &[(&str, &str)] = &[
     ("attacker_dead", "襲撃者が先に死亡"),
 ];
 
-// UNIMPLEMENTED: function _log: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:37:0)
+// UNIMPLEMENTED: function `_log` has unannotated parameter(s): game (core/game/jinrou/jinrou_review.py:37:0)
 
-// UNIMPLEMENTED: function name_of: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:43:0)
+// UNIMPLEMENTED: function `name_of` has unannotated parameter(s): game, uid (core/game/jinrou/jinrou_review.py:43:0)
 
-// UNIMPLEMENTED: function note_divine: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:50:0)
+// UNIMPLEMENTED: function `note_divine` has unannotated parameter(s): game, seer_id, target_id, result (core/game/jinrou/jinrou_review.py:50:0)
 
-// UNIMPLEMENTED: function record_night: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:57:0)
+// UNIMPLEMENTED: function `record_night` has unannotated parameter(s): game, actions, cancelled, attacks, died (core/game/jinrou/jinrou_review.py:57:0)
 
-// UNIMPLEMENTED: function record_day: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:89:0)
+// UNIMPLEMENTED: function `record_day` has unannotated parameter(s): game, executed (core/game/jinrou/jinrou_review.py:89:0)
 
-// UNIMPLEMENTED: function build_view: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_review.py:98:0)
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): game (core/game/jinrou/jinrou_review.py:98:0)
 
 fn main() {}

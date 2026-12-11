@@ -1,76 +1,68 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py",
+ "source": "core/general/optout.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 19,
- "coverage_percent": 65.5,
- "full": 18,
+ "total": 34,
+ "full": 25,
  "partial": 1,
- "unsupported_count": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:17:0",
+   "src": "core/general/optout.py:21:0",
    "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
+  },
+  {
+   "src": "core/general/optout.py:38:10",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "reason": "method `load_all` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:41:0",
+   "src": "core/general/optout.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_raw` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:50:0",
+   "src": "core/general/optout.py:50:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `get_optouts` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:56:0",
+   "src": "core/general/optout.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_opted_out` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:80:0",
+   "src": "core/general/optout.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `set_optout` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:33:9",
+   "src": "core/general/optout.py:80:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
+  },
+  {
+   "src": "core/general/optout.py:33:9",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:36:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout.py:63:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/optout.py:28:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

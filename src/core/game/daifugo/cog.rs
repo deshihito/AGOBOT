@@ -12,47 +12,198 @@
 //! - 手番は 30 秒。時間切れはパス（場が空で自分が親のときは一番弱いカードを出す）。
 //! - 結果は 大富豪・富豪・平民・貧民・大貧民。大富豪の勝利を core/game/hub/party_ranking.py に記録する（人間 2 人以上のときだけ）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:16:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:17:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:18:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:19:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:21:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:22:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/daifugo/cog.py:21:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:23:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:24:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card_hand (core/game/daifugo/cog.py:23:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:25:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/daifugo/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:27:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/daifugo/cog.py:25:0)
 
-const GAME_ID: &str = "daifugo";
+// project import `core.game.hub` resolved via crate::
 
-const COLOR: i64 = 16777215;
+pub const GAME_ID: &str = "daifugo";
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const COLOR: i64 = 16777215;
 
-const TURN_SECONDS: i64 = 30;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const BOT_SECONDS: i64 = 1;
+pub const TURN_SECONDS: i64 = 30;
 
-const MIN_PLAYERS: i64 = 3;
+pub const BOT_SECONDS: i64 = 1;
 
-const MAX_PLAYERS: i64 = 6;
+pub const MIN_PLAYERS: i64 = 3;
 
-const JOKER: &str = "JOKER";
+pub const MAX_PLAYERS: i64 = 6;
 
-const PASS: &str = "パス";
+pub const JOKER: &str = "JOKER";
 
-const SUITS: &str = "SHDC";
+pub const PASS: &str = "パス";
 
-const ORDER: (
+pub const SUITS: &str = "SHDC";
+
+pub const ORDER: (
     &str,
     &str,
     &str,
@@ -70,20 +221,22 @@ const ORDER: (
     "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A", "2",
 );
 
-// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:46:0)
+// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:46:0)
 
-fn rank(card: String) -> String {
-    if card == JOKER {
-        JOKER.to_string()
+pub fn rank(card: String) -> String {
+    if card.as_str() == JOKER {
+        JOKER
     } else {
-        card[unimplemented!()]
+        __xlate_str_index(
+            &card,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        )
     }
     .to_string()
 }
 
-fn strength(r: String, revolution: bool) -> i64 {
-    "数字の強さ。ジョーカーは常に最強。";
-    if r == JOKER {
+pub fn strength(r: String, revolution: bool) -> i64 {
+    if r.as_str() == JOKER {
         return 100;
     }
     let mut i = ORDER.index(r);
@@ -94,73 +247,92 @@ fn strength(r: String, revolution: bool) -> i64 {
     }
 }
 
-// UNIMPLEMENTED: function sort_hand: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:62:0)
+// UNIMPLEMENTED: function `sort_hand` has unannotated parameter(s): hand (core/game/daifugo/cog.py:62:0)
 
-const SUIT_MARKS: &[(&str, &str)] = &[
+pub const SUIT_MARKS: &[(&str, &str)] = &[
     ("S", "スペード"),
     ("H", "ハート"),
     ("D", "ダイヤ"),
     ("C", "クラブ"),
 ];
 
-fn card_label(card: String) -> String {
-    "表示用にスート名で表す（内部表記 \"S5\" はそのまま保持）。\n\n    大富豪は「絵文字を使わない」が設計上の約束（テストで担保）なので、\n    スート記号（♠ 等）ではなく日本語のスート名で読みやすくする。\n    ";
-    if card == JOKER {
+pub fn card_label(card: String) -> String {
+    if card.as_str() == JOKER {
         return "ジョーカー".to_string();
     }
     format!(
         "{}{}",
         SUIT_MARKS
             .iter()
-            .find(|(k, _)| *k == card[0])
-            .map(|(_, v)| *v)
-            .unwrap_or(card[0]),
-        card[unimplemented!()]
+            .find(|(__k, _)| *__k == __xlate_str_index(&card, 0 as i64).as_str())
+            .map(|(_, __v)| *__v)
+            .unwrap_or(__xlate_str_index(&card, 0 as i64)),
+        __xlate_str_index(
+            &card,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
+        )
     )
 }
 
-// UNIMPLEMENTED: function label: parameter `play` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:80:0)
+// UNIMPLEMENTED: function `label` has unannotated parameter(s): play (core/game/daifugo/cog.py:80:0)
 
-// UNIMPLEMENTED: function legal_plays: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:84:0)
+// UNIMPLEMENTED: function `legal_plays` has unannotated parameter(s): hand, table (core/game/daifugo/cog.py:84:0)
 
-// UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:104:0)
+// UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:104:0)
 
-// UNIMPLEMENTED: class DaifugoGame: field `phase` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:115:0)
+// UNIMPLEMENTED: class DaifugoGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/daifugo/cog.py:115:0)
 
-fn table_text(g: DaifugoGame) -> String {
+pub fn table_text(g: DaifugoGame) -> String {
     let mut table = if g.table {
         label(g.table)
     } else {
         "（なし）"
     };
-    format!("場: {}", table)
-        + if g.revolution {
+    format!(
+        "{}{}",
+        format!("場: {}", table),
+        if g.revolution {
             "　【革命中】"
         } else {
             ""
         }
+    )
 }
 
-// UNIMPLEMENTED: function card_spec_of: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:280:0)
+// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/daifugo/cog.py:280:0)
 
-// UNIMPLEMENTED: function cards_specs: parameter `cards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:285:0)
+// UNIMPLEMENTED: function `cards_specs` has unannotated parameter(s): cards (core/game/daifugo/cog.py:285:0)
 
-// UNIMPLEMENTED: function table_image: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:289:0)
+// UNIMPLEMENTED: return type of `table_image` cannot be determined uniquely from its return statements (core/game/daifugo/cog.py:289:0)
 
-// UNIMPLEMENTED: function hand_file: parameter `cards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:298:0)
+// UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): cards, filename (core/game/daifugo/cog.py:298:0)
 
-// UNIMPLEMENTED: class PlaySelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:306:0)
+// UNIMPLEMENTED: class PlaySelect: inheritance from discord.ui.Select is not supported in v1 (core/game/daifugo/cog.py:306:0)
 
-// UNIMPLEMENTED: class PlayView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:316:0)
+// UNIMPLEMENTED: class PlayView: inheritance from discord.ui.View is not supported in v1 (core/game/daifugo/cog.py:316:0)
 
-// UNIMPLEMENTED: class TurnPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:323:0)
+// UNIMPLEMENTED: class TurnPanel: inheritance from GamePanelView is not supported in v1 (core/game/daifugo/cog.py:323:0)
 
-// UNIMPLEMENTED: class Daifugo: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:354:0)
+// UNIMPLEMENTED: class Daifugo: inheritance from commands.Cog is not supported in v1 (core/game/daifugo/cog.py:354:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    let mut BOT_IDS = (-1, -2);
-    let mut TurnView = TurnPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/daifugo/cog.py:636:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/daifugo/cog.py:636:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.daifugo.cog");
+        crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
+        let mut BOT_IDS = (-1, -2);
+        let mut TurnView = TurnPanel;
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

@@ -1,275 +1,258 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py",
+ "source": "core/vc/music/spatial.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 96,
- "converted": 53,
- "coverage_percent": 55.2,
- "full": 50,
- "partial": 3,
- "unsupported_count": 43,
+ "total": 91,
+ "full": 51,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:1:0",
+   "src": "core/vc/music/spatial.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:2:0",
+   "src": "core/vc/music/spatial.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:3:0",
+   "src": "core/vc/music/spatial.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.ui` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): _require_same_vc"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:4:0",
+   "src": "core/vc/music/spatial.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:5:0",
+   "src": "core/vc/music/spatial.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:6:0",
+   "src": "core/vc/music/spatial.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `string` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:7:0",
+   "src": "core/vc/music/spatial.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shlex` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:8:0",
+   "src": "core/vc/music/spatial.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `yt_dlp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:9:0",
+   "src": "core/vc/music/spatial.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:10:0",
+   "src": "core/vc/music/spatial.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `string` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:11:0",
+   "src": "core/vc/music/spatial.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:13:0",
+   "src": "core/vc/music/spatial.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:15:0",
+   "src": "core/vc/music/spatial.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shlex` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy.fft` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:16:0",
+   "src": "core/vc/music/spatial.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy.fft` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:17:0",
+   "src": "core/vc/music/spatial.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `yt_dlp` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:18:0",
+   "src": "core/vc/music/spatial.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:19:0",
+   "src": "core/vc/music/spatial.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:20:0",
+   "src": "core/vc/music/spatial.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:21:0",
+   "src": "core/vc/music/spatial.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:22:0",
+   "src": "core/vc/music/spatial.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:23:0",
+   "src": "core/vc/music/spatial.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:24:0",
+   "src": "core/vc/music/spatial.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy.fft` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy.fft` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.music_activity` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.hrtf` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.measured` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:46:0",
+   "src": "core/vc/music/spatial.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_wfs_tap_table` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:79:0",
+   "src": "core/vc/music/spatial.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.AudioSource is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:647:0",
+   "src": "core/vc/music/spatial.py:647:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `spatial_panel_embed` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:682:0",
+   "src": "core/vc/music/spatial.py:682:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:42:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:67:20",
+   "src": "core/vc/music/spatial.py:67:20",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/spatial.py:67:20",
-   "node": "MethodCall",
+   "src": "core/vc/music/spatial.py:67:20",
+   "node": "Call",
    "rule": null,
-   "reason": "method `array` has no rule"
+   "reason": "module function `np.array` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/music/spatial.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/spatial.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

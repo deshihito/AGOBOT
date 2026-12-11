@@ -1,88 +1,86 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py",
+ "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 17,
- "coverage_percent": 58.6,
- "full": 16,
+ "total": 36,
+ "full": 24,
  "partial": 1,
- "unsupported_count": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:1:0",
+   "src": "tests/test_disboard_rta_sabacha.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:2:0",
+   "src": "tests/test_disboard_rta_sabacha.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:3:0",
+   "src": "tests/test_disboard_rta_sabacha.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:5:0",
+   "src": "tests/test_disboard_rta_sabacha.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): SABACHA_BOT_ID, TAKASUMI_BOT_ID, COOLDOWN, _sabacha_next_time, detect_event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:12:0",
+   "src": "tests/test_disboard_rta_sabacha.py:12:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `author_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:40:0",
+   "src": "tests/test_disboard_rta_sabacha.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:78:0",
+   "src": "tests/test_disboard_rta_sabacha.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:8:11",
+   "src": "tests/test_disboard_rta_sabacha.py:8:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:8:11",
+   "src": "tests/test_disboard_rta_sabacha.py:8:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:9:18",
+   "src": "tests/test_disboard_rta_sabacha.py:9:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `timestamp` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_sabacha.py:99:4",
+   "src": "tests/test_disboard_rta_sabacha.py:99:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

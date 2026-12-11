@@ -1,250 +1,212 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py",
+ "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 52,
- "converted": 13,
- "coverage_percent": 25.0,
- "full": 6,
- "partial": 7,
- "unsupported_count": 39,
+ "total": 54,
+ "full": 19,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:11:0",
+   "src": "tests/test_safety_money.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:13:0",
+   "src": "tests/test_safety_money.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:14:0",
+   "src": "tests/test_safety_money.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:15:0",
+   "src": "tests/test_safety_money.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:17:0",
+   "src": "tests/test_safety_money.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): ItemsCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:18:0",
+   "src": "tests/test_safety_money.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): MarketCog, TradeModal"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:20:0",
+   "src": "tests/test_safety_money.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): MoneyPanelCog, status_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:21:0",
+   "src": "tests/test_safety_money.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): PayConfirmView, PayModal"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.money_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.money_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:44:0",
+   "src": "tests/test_safety_money.py:44:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:63:0",
+   "src": "tests/test_safety_money.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:79:0",
+   "src": "tests/test_safety_money.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:99:0",
+   "src": "tests/test_safety_money.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:107:0",
+   "src": "tests/test_safety_money.py:107:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `edits` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:115:0",
+   "src": "tests/test_safety_money.py:115:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:132:0",
+   "src": "tests/test_safety_money.py:132:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:138:0",
+   "src": "tests/test_safety_money.py:138:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_button` has unannotated parameter(s): view, label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:145:0",
+   "src": "tests/test_safety_money.py:145:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `tmp` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:164:0",
+   "src": "tests/test_safety_money.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:214:0",
+   "src": "tests/test_safety_money.py:214:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:260:0",
+   "src": "tests/test_safety_money.py:260:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:303:0",
+   "src": "tests/test_safety_money.py:303:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `pay_calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:311:0",
+   "src": "tests/test_safety_money.py:311:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:375:0",
+   "src": "tests/test_safety_money.py:375:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:440:0",
+   "src": "tests/test_safety_money.py:440:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:475:0",
+   "src": "tests/test_safety_money.py:475:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:23:0",
+   "src": "tests/test_safety_money.py:23:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:522:4",
+   "src": "tests/test_safety_money.py:522:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_safety_money.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_money.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -17,26 +17,26 @@ fn __str_of(v: &serde_json::Value) -> String {
         .unwrap_or_else(|| v.to_string())
 }
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/highlow/highlow.py:10:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/highlow/highlow.py:12:0)
+// import random (mapped)
 
-const SUITS: (&str, &str, &str, &str) = ("♠", "♥", "♦", "♣");
+pub const SUITS: (&str, &str, &str, &str) = ("♠", "♥", "♦", "♣");
 
-fn rank_label(rank: i64) -> String {
+pub fn rank_label(rank: i64) -> String {
     __str_of(&__get_or(
         &HashMap::from([(11, "J"), (12, "Q"), (13, "K"), (14, "A")]),
         rank,
-        (rank.to_string()),
+        serde_json::json!(format!("{}", rank)),
     ))
 }
 
-// UNIMPLEMENTED: function card_label: parameter `card` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/highlow/highlow.py:22:0)
+// UNIMPLEMENTED: function `card_label` has unannotated parameter(s): card (core/game/highlow/highlow.py:22:0)
 
-// UNIMPLEMENTED: function new_deck: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/highlow/highlow.py:27:0)
+// UNIMPLEMENTED: function `new_deck` has unannotated parameter(s): rng (core/game/highlow/highlow.py:27:0)
 
-// UNIMPLEMENTED: class HighLowGame: field `rng` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/highlow/highlow.py:33:0)
+// UNIMPLEMENTED: class HighLowGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/highlow/highlow.py:33:0)
 
-fn main() {
-    let mut RANKS = (2..15);
+pub fn main() {
+    let mut RANKS = (2..15).collect::<Vec<i64>>();
 }

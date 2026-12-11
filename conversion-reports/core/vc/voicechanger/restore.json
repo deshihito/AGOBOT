@@ -1,155 +1,143 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py",
+ "source": "core/vc/voicechanger/restore.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 26,
- "converted": 3,
- "coverage_percent": 11.5,
- "full": 2,
- "partial": 1,
- "unsupported_count": 23,
+ "total": 43,
+ "full": 22,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:1:0",
+   "src": "core/vc/voicechanger/restore.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:2:0",
+   "src": "core/vc/voicechanger/restore.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:3:0",
+   "src": "core/vc/voicechanger/restore.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:4:0",
+   "src": "core/vc/voicechanger/restore.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:5:0",
+   "src": "core/vc/voicechanger/restore.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:6:0",
+   "src": "core/vc/voicechanger/restore.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:7:0",
+   "src": "core/vc/voicechanger/restore.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:8:0",
+   "src": "core/vc/voicechanger/restore.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:9:0",
+   "src": "core/vc/voicechanger/restore.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `functools` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:10:0",
+   "src": "core/vc/voicechanger/restore.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:11:0",
+   "src": "core/vc/voicechanger/restore.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): we"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:12:0",
+   "src": "core/vc/voicechanger/restore.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): VoiceChangerSink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:13:0",
+   "src": "core/vc/voicechanger/restore.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `functools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voicechanger.sink` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:26:4",
+   "src": "core/vc/voicechanger/restore.py:26:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `voice_channel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:40:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/vc/voicechanger/restore.py:46:18",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `feature_entries` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:58:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/vc/voicechanger/restore.py:48:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/restore.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/vc/voicechanger/restore.py:58:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): snapshot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/voicechanger/restore.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/restore.py:47:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,12 +1,7 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "areas.rs"]
 pub mod areas;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "forecast.rs"]
 pub mod forecast;
-#[path = "render.rs"]
 pub mod render;
-#[path = "store.rs"]
 pub mod store;
+
+fn main() {}

@@ -1,41 +1,65 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py",
+ "source": "core/help/help/command_meta.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 66,
- "converted": 62,
- "coverage_percent": 93.9,
- "full": 56,
- "partial": 6,
- "unsupported_count": 4,
+ "total": 66,
+ "full": 58,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:159:0",
+   "src": "core/help/help/command_meta.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function game_guides: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:168:0",
+   "src": "core/help/help/command_meta.py:168:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `meta` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `resolve_guide` has unannotated parameter(s): meta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_meta.py:103:0",
+   "src": "core/help/help/command_meta.py:103:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `COMMAND_META` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/help/help/command_meta.py:20:4",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/help/help/command_meta.py:34:4",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/help/help/command_meta.py:51:4",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/help/help/command_meta.py:63:4",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/help/help/command_meta.py:85:4",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -17,62 +17,237 @@
 //! メモリ主体＋バッチフラッシュ＋原子差し替え。コインの支払いは
 //! cogs/clan.py が wallet の CAS 経路で行う。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:21:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:23:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/clan/clan.py:23:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:25:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import secrets (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:27:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:28:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:29:0)
+// UNIMPLEMENTED: import `secrets` has no Rust mapping (core/game/clan/clan.py:27:0)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:30:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:31:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:33:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/clan/clan.py:30:0)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:35:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:36:0)
+// import pathlib (mapped)
 
-const CREATE_COST: i64 = 10000;
+// typing import (Any) (erased)
 
-const RENAME_COST: i64 = 1000;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/game/clan/clan.py:35:0)
 
-const MAX_NAME_LENGTH: i64 = 20;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const HISTORY_REASON: &str = "clan_create";
+pub const CREATE_COST: i64 = 10000;
 
-const HISTORY_REASON_RENAME: &str = "clan_rename";
+pub const RENAME_COST: i64 = 1000;
 
-const POINTS_MINING: i64 = 5;
+pub const MAX_NAME_LENGTH: i64 = 20;
 
-const POINTS_CRAFT: i64 = 5;
+pub const HISTORY_REASON: &str = "clan_create";
 
-const POINTS_GACHA_PER_PULL: i64 = 1;
+pub const HISTORY_REASON_RENAME: &str = "clan_rename";
 
-const ACTIVITIES: (&str, &str, &str) = ("mining", "craft", "gacha");
+pub const POINTS_MINING: i64 = 5;
 
-const STATS_LEVEL: i64 = 3;
+pub const POINTS_CRAFT: i64 = 5;
 
-const KICK_COOLDOWN_DAYS: i64 = 3;
+pub const POINTS_GACHA_PER_PULL: i64 = 1;
 
-const LEAVE_COOLDOWN_DAYS: i64 = 5;
+pub const ACTIVITIES: (&str, &str, &str) = ("mining", "craft", "gacha");
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+pub const STATS_LEVEL: i64 = 3;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+pub const KICK_COOLDOWN_DAYS: i64 = 3;
 
-fn level_for(points: i64) -> i64 {
-    "累計貢献ポイントからクランレベルを導出する。";
+pub const LEAVE_COOLDOWN_DAYS: i64 = 5;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+pub fn level_for(points: i64) -> i64 {
     points = (points as i64);
-    let mut level = LEVEL_TABLE[0][0];
+    let mut level = LEVEL_TABLE[0 as usize][0 as usize];
     for (lv, required, _cap) in LEVEL_TABLE {
         if points >= required {
             level = lv;
@@ -81,19 +256,17 @@ fn level_for(points: i64) -> i64 {
     level
 }
 
-fn member_cap_for(points: i64) -> i64 {
-    "累計貢献ポイントからそのレベルの定員を返す。";
+pub fn member_cap_for(points: i64) -> i64 {
     let mut level = level_for(points);
     for (lv, _required, cap) in LEVEL_TABLE {
         if lv == level {
             return cap;
         }
     }
-    LEVEL_TABLE[0][2]
+    LEVEL_TABLE[0 as usize][2 as usize]
 }
 
-fn next_level_requirement(points: i64) -> Option<i64> {
-    "次のレベルに必要な累計貢献。最大レベルなら None。";
+pub fn next_level_requirement(points: i64) -> Option<i64> {
     let mut level = level_for(points);
     for (lv, required, _cap) in LEVEL_TABLE {
         if lv == level + 1 {
@@ -103,188 +276,123 @@ fn next_level_requirement(points: i64) -> Option<i64> {
     None
 }
 
-fn _new_invite_code(clan_id: String) -> String {
-    "招待コード（クランIDベース＋推測できない接尾辞）。";
-    format!("{}-{}", clan_id, secrets::token_hex(3).upper())
+pub fn _new_invite_code(clan_id: String) -> String {
+    format!("{}-{}", clan_id, secrets.token_hex(3).upper())
 }
 
-// UNIMPLEMENTED: class ClanError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:118:0)
+// UNIMPLEMENTED: class ClanError: inheritance from Exception is not supported in v1 (core/game/clan/clan.py:118:0)
 
-fn normalize_name(name: String) -> String {
-    "重複チェック用の正規化（NFKC＋小文字化＋空白圧縮）。";
-    let mut normalized = unicodedata::normalize("NFKC", (name.to_string()))
+pub fn normalize_name(name: String) -> String {
+    let mut normalized = unicodedata
+        .normalize("NFKC", format!("{}", name))
         .strip()
         .casefold();
     normalized.split().join(" ")
 }
 
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([
-        ("clans", HashMap::new()),
-        ("user_clan", HashMap::new()),
-        ("next_id", 1),
-        ("cooldowns", HashMap::new()),
-        ("bonus_claims", HashMap::new()),
-    ])
-}
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/clan/clan.py:128:0)
 
-fn _clean_stats(raw: Any) -> HashMap<String, i64> {
-    let mut stats = unimplemented!();
-    if isinstance(raw, dict) {
-        for activity in ACTIVITIES {
-            let mut value = raw.get(activity);
-            if isinstance(value, int) && value > 0 {
-                stats[(activity) as usize] = value;
-            }
-        }
-    }
-    stats
-}
+// UNIMPLEMENTED: function `_clean_stats` has unannotated parameter(s): raw (core/game/clan/clan.py:133:0)
 
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut clans = raw.get("clans");
-    if isinstance(clans, dict) {
-        for (clan_id, entry) in clans.items() {
-            if !isinstance(entry, dict) {
-                continue;
-            }
-            let mut members_raw = entry.get("members");
-            let mut members: HashMap<String, Any> = HashMap::new();
-            if isinstance(members_raw, dict) {
-                for (uid, member) in members_raw.items() {
-                    if !isinstance(member, dict) {
-                        continue;
-                    }
-                    let mut points = member.get("points");
-                    members.insert(
-                        (uid.to_string()),
-                        HashMap::from([
-                            ("joined_at", (member.get("joined_at") || "".to_string())),
-                            (
-                                "points",
-                                if isinstance(points, int) && points > 0 {
-                                    (points as i64)
-                                } else {
-                                    0
-                                },
-                            ),
-                        ]),
-                    );
-                }
-            }
-            if entry.get("leader") != () && members {
-                let mut total = entry.get("total_points");
-                let mut announced = entry.get("level_announced");
-                state["clans"][(clan_id.to_string()) as usize] = HashMap::from([
-                    ("name", (entry.get("name") || "".to_string())),
-                    ("leader", (entry["leader"].to_string())),
-                    ("created_at", (entry.get("created_at") || "".to_string())),
-                    ("members", members),
-                    (
-                        "total_points",
-                        if isinstance(total, int) && total > 0 {
-                            (total as i64)
-                        } else {
-                            members.values().iter().map(|m| *m["points"]).sum::<i64>()
-                        },
-                    ),
-                    ("stats", _clean_stats(entry.get("stats"))),
-                    ("invite_code", (entry.get("invite_code") || "".to_string())),
-                    (
-                        "level_announced",
-                        if isinstance(announced, int) && announced > 0 {
-                            (announced as i64)
-                        } else {
-                            1
-                        },
-                    ),
-                ]);
-            }
-        }
-    }
-    let mut user_clan = raw.get("user_clan");
-    if isinstance(user_clan, dict) {
-        for (uid, clan_id) in user_clan.items() {
-            if state["clans"].contains(&(clan_id.to_string()))
-                && state["clans"][(clan_id.to_string()) as usize]["members"]
-                    .contains(&(uid.to_string()))
-            {
-                state["user_clan"][(uid.to_string()) as usize] = (clan_id.to_string());
-            }
-        }
-    }
-    let mut next_id = raw.get("next_id");
-    if isinstance(next_id, int) && next_id > 0 {
-        state.insert("next_id", next_id);
-    }
-    let mut cooldowns = raw.get("cooldowns");
-    if isinstance(cooldowns, dict) {
-        for (uid, entry) in cooldowns.items() {
-            if isinstance(entry, dict) && isinstance(entry.get("until"), str) {
-                state["cooldowns"][(uid.to_string()) as usize] = HashMap::from([
-                    ("until", entry["until"]),
-                    ("kind", (entry.get("kind") || "".to_string())),
-                ]);
-            }
-        }
-    }
-    let mut bonus_claims = raw.get("bonus_claims");
-    if isinstance(bonus_claims, dict) {
-        for (uid, day) in bonus_claims.items() {
-            if isinstance(day, str) {
-                state["bonus_claims"][(uid.to_string()) as usize] = day;
-            }
-        }
-    }
-    state
-}
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/clan/clan.py:143:0)
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("CLAN_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class ClanStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:212:0)
+// UNIMPLEMENTED: class ClanStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/clan/clan.py:212:0)
 
-fn shared_store() -> ClanStore {
-    "プロセス共有の単一インスタンス（複数 cog が同じ状態を触るため）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:576:4)
-    if _shared_store == () {
-        _shared_lock;
-        if _shared_store == () {
-            let mut _shared_store = ClanStore::new();
-        }
+pub fn shared_store() -> ClanStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/clan/clan.py:576:4)
+    if _shared_store.is_none() {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/clan/clan.py:578:8)
     }
     _shared_store
 }
 
-fn award_points(user_id: String, points: i64, activity: Option<String>) {
-    "経済活動からの貢献フック。失敗しても呼び出し側に影響させない。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:586:4)
-    if points {
-        shared_store().add_points((user_id.to_string()), (points as i64), activity);
+pub fn award_points(user_id: String, points: i64, activity: Option<String>) {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                if (points != 0) {
+                    shared_store().add_points(format!("{}", user_id), (points as i64), activity);
+                }
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                logger.exception("clan: 貢献ポイントの加算に失敗 user=%s", user_id);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
     }
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:64:0)
-    let mut _DEFAULT_PATH = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf()
-        .parent()
-        .unwrap()
-        .to_path_buf()
-        .parent()
-        .unwrap()
-        .to_path_buf()
-        .join("data")
-        .join("clans.json");
-    let mut _shared_store: Option<ClanStore> = None;
-    let mut _shared_lock = threading::Lock();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.clan.clan");
+        // UNIMPLEMENTED: annotated assignment `LEVEL_TABLE` has an unsupported type annotation (core/game/clan/clan.py:64:0)
+        let mut _DEFAULT_PATH = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .join("data")
+            .join("clans.json");
+        let mut _shared_store: Option<ClanStore> = ();
+        let mut _shared_lock = __XlateLock::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

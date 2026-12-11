@@ -1,190 +1,134 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py",
+ "source": "tests/test_game_session_persistence.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 32,
- "converted": 3,
- "coverage_percent": 9.4,
- "full": 2,
- "partial": 1,
- "unsupported_count": 29,
+ "total": 33,
+ "full": 13,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:13:0",
+   "src": "tests/test_game_session_persistence.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:14:0",
+   "src": "tests/test_game_session_persistence.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:15:0",
+   "src": "tests/test_game_session_persistence.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shogi.shogi_engine` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.babanuki.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.chess.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.daifugo.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.othello.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shinkei.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shiritori.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shogi.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.uno.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.wordle.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:34:0",
+   "src": "tests/test_game_session_persistence.py:34:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeChannel is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:54:0",
+   "src": "tests/test_game_session_persistence.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_world` has unannotated parameter(s): channel_id, guild_id, user_ids"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:62:0",
+   "src": "tests/test_game_session_persistence.py:62:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:97:0",
+   "src": "tests/test_game_session_persistence.py:97:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:114:0",
+   "src": "tests/test_game_session_persistence.py:114:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:172:0",
+   "src": "tests/test_game_session_persistence.py:172:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:200:0",
+   "src": "tests/test_game_session_persistence.py:200:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:228:0",
+   "src": "tests/test_game_session_persistence.py:228:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:258:0",
+   "src": "tests/test_game_session_persistence.py:258:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:287:0",
+   "src": "tests/test_game_session_persistence.py:287:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:326:0",
+   "src": "tests/test_game_session_persistence.py:326:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:359:0",
+   "src": "tests/test_game_session_persistence.py:359:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:412:0",
+   "src": "tests/test_game_session_persistence.py:412:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_session_persistence.py:448:4",
+   "src": "tests/test_game_session_persistence.py:448:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_session_persistence.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

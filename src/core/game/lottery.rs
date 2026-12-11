@@ -22,143 +22,117 @@
 //! 環境変数 LOTTERY_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:26:0)
-
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:28:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:30:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:32:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:33:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:34:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:35:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:37:0)
-
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:39:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:40:0)
-
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:41:0)
-
-const TICKET_PRICE: i64 = 100;
-
-const MAX_TICKETS_PER_USER: i64 = 10;
-
-const PAYOUT_RATE: f64 = 0.9;
-
-const DRAW_HOUR: i64 = 21;
-
-const HISTORY_LIMIT: i64 = 30;
-
-const FLUSH_EVERY_EVENTS: i64 = 20;
-
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
-
-// UNIMPLEMENTED: function next_draw_time: parameter `after` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:77:0)
-
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("round", ()), ("history", vec![])])
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _clean_round(raw: Any) -> Option<HashMap<String, Any>> {
-    if !isinstance(raw, dict) {
-        return None;
-    }
-    let mut round_id = raw.get("id");
-    let mut pool = raw.get("pool");
-    let mut closes_at = raw.get("closes_at");
-    let mut tickets_raw = raw.get("tickets");
-    if !isinstance(round_id, int)
-        && isinstance(pool, int)
-        && isinstance(closes_at, str)
-        && isinstance(tickets_raw, dict)
-    {
-        return None;
-    }
-    let mut tickets = HashMap::new();
-    for (uid, count) in tickets_raw.items() {
-        if isinstance(count, int) && count > 0 {
-            tickets[(uid.to_string())] = (count as i64);
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    let mut boost = raw.get("boost");
-    Some(HashMap::from([
-        ("id", round_id),
-        ("pool", std::cmp::max(0, pool)),
-        ("tickets", tickets),
-        ("closes_at", closes_at),
-        (
-            "boost",
-            if isinstance(boost, int) && boost > 0 {
-                (boost as i64)
-            } else {
-                0
-            },
-        ),
-    ]))
-}
-
-fn _clean_history(raw: Any) -> Vec<HashMap<String, Any>> {
-    let mut history: Vec<HashMap<String, Any>> = vec![];
-    if !isinstance(raw, list) {
-        return history;
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
     }
-    for entry in raw {
-        if !isinstance(entry, dict) {
-            continue;
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
         }
-        let mut winners = vec![];
-        for winner in entry.get("winners") || vec![] {
-            if isinstance(winner, dict)
-                && isinstance(winner.get("user_id"), str)
-                && isinstance(winner.get("prize"), int)
-            {
-                winners.push(HashMap::from([
-                    ("user_id", winner["user_id"]),
-                    ("tickets", (winner.get("tickets") || 0 as i64)),
-                    ("prize", (winner["prize"] as i64)),
-                ]));
-            }
-        }
-        history.push(HashMap::from([
-            ("round_id", (entry.get("round_id") || 0 as i64)),
-            ("drawn_at", (entry.get("drawn_at") || "".to_string())),
-            ("pool", (entry.get("pool") || 0 as i64)),
-            ("payout", (entry.get("payout") || 0 as i64)),
-            ("burned", (entry.get("burned") || 0 as i64)),
-            ("carryover", (entry.get("carryover") || 0 as i64)),
-            ("boost", (entry.get("boost") || 0 as i64)),
-            ("winners", winners),
-        ]));
     }
-    history[unimplemented!()]
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    state.insert("round", _clean_round(raw.get("round")));
-    state.insert("history", _clean_history(raw.get("history")));
-    state
-}
+// from __future__ import annotations (compile-time only)
 
-fn default_path() -> Path {
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/lottery.py:28:0)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import random (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+// project import `core.support` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST, ItemError (core/game/lottery.py:41:0)
+
+pub const TICKET_PRICE: i64 = 100;
+
+pub const MAX_TICKETS_PER_USER: i64 = 10;
+
+pub const PAYOUT_RATE: f64 = 0.9;
+
+pub const DRAW_HOUR: i64 = 21;
+
+pub const HISTORY_LIMIT: i64 = 30;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: function `next_draw_time` has unannotated parameter(s): after (core/game/lottery.py:77:0)
+
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/lottery.py:86:0)
+
+// UNIMPLEMENTED: function `_clean_round` has unannotated parameter(s): raw (core/game/lottery.py:90:0)
+
+// UNIMPLEMENTED: function `_clean_history` has unannotated parameter(s): raw (core/game/lottery.py:110:0)
+
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/lottery.py:139:0)
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("LOTTERY_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class LotteryStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:159:0)
+// UNIMPLEMENTED: class LotteryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/lottery.py:159:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/game/lottery.py:64:0)
-    let mut _DEFAULT_PATH = data_paths.data_path("lottery.json");
-    let mut _STRAY_PATH = data_paths.stray_path(__file__, "lottery.json");
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.lottery");
+    // UNIMPLEMENTED: annotated assignment `PRIZE_SHARES` has an unsupported type annotation (core/game/lottery.py:64:0)
+    let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("lottery.json".to_string());
+    let mut _STRAY_PATH = data_paths.stray_path(std::path::PathBuf::from(file!()), "lottery.json");
 }

@@ -1,63 +1,117 @@
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:3:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:5:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (core/game/doubt/cog.py:3:0)
 
-// UNIMPLEMENTED: import core.general.user_names (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:6:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/doubt/cog.py:5:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:7:0)
+// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): fallback_name (core/game/doubt/cog.py:6:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:8:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:9:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card, render_card_hand, render_card_pile (core/game/doubt/cog.py:8:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:10:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_JOINED;
+pub use crate::core::game::hub::game_v2::GAME_MSG_NOT_YOUR_TURN;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/doubt/cog.py:9:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:12:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/doubt/cog.py:10:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:13:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:14:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:16:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:17:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:18:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:23:0)
+// import random (mapped)
 
-const SUIT_ORDER: &[(&str, i64)] = &[("S", 0), ("H", 1), ("D", 2), ("C", 3), ("JK", 4)];
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/game/doubt/cog.py:23:0)
 
-const SELECT_LIMIT: i64 = 25;
+pub const SUIT_ORDER: &[(&str, i64)] = &[("S", 0), ("H", 1), ("D", 2), ("C", 3), ("JK", 4)];
 
-// UNIMPLEMENTED: function card_sort_key: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:29:0)
+pub const SELECT_LIMIT: i64 = 25;
 
-// UNIMPLEMENTED: function sort_hand: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:41:0)
+// UNIMPLEMENTED: return type of `card_sort_key` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:29:0)
 
-const _RANK_LABELS: &[(i64, &str)] = &[(1, "A"), (11, "J"), (12, "Q"), (13, "K")];
+// UNIMPLEMENTED: function `sort_hand` has unannotated parameter(s): hand (core/game/doubt/cog.py:41:0)
 
-// UNIMPLEMENTED: function card_spec_of: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:50:0)
+pub const _RANK_LABELS: &[(i64, &str)] = &[(1, "A"), (11, "J"), (12, "Q"), (13, "K")];
 
-// UNIMPLEMENTED: function hand_file: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:59:0)
+// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:50:0)
 
-// UNIMPLEMENTED: function field_file: parameter `filename` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:66:0)
+// UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): hand, filename (core/game/doubt/cog.py:59:0)
 
-// UNIMPLEMENTED: class DoubtEngine: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:76:0)
+// UNIMPLEMENTED: function `field_file` has unannotated parameter(s): filename (core/game/doubt/cog.py:66:0)
 
-// UNIMPLEMENTED: class CardSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:110:0)
+// UNIMPLEMENTED: class DoubtEngine: field `players` has no usable type annotation (from the __init__ parameter) (core/game/doubt/cog.py:76:0)
 
-// UNIMPLEMENTED: class CardSelectView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:160:0)
+// UNIMPLEMENTED: class CardSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/doubt/cog.py:110:0)
 
-// UNIMPLEMENTED: class GameControlView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:168:0)
+// UNIMPLEMENTED: class CardSelectView: inheritance from discord.ui.View is not supported in v1 (core/game/doubt/cog.py:160:0)
 
-// UNIMPLEMENTED: class DoubtJoinView: inheritance from LobbyView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:235:0)
+// UNIMPLEMENTED: class GameControlView: inheritance from GamePanelView is not supported in v1 (core/game/doubt/cog.py:168:0)
 
-// UNIMPLEMENTED: class Doubt: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:268:0)
+// UNIMPLEMENTED: class DoubtJoinView: inheritance from LobbyView is not supported in v1 (core/game/doubt/cog.py:235:0)
 
-fn main() {
-    party_ranking.register("doubt");
-    let mut logger = logging::getLogger("cogs.doubt");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/doubt/cog.py:447:0)
+// UNIMPLEMENTED: class Doubt: inheritance from commands.Cog is not supported in v1 (core/game/doubt/cog.py:268:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/doubt/cog.py:447:0)
+
+pub fn main() {
+    crate::core::game::hub::party_ranking::register("doubt".to_string());
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.doubt"));
 }

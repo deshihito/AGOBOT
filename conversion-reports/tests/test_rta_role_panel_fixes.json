@@ -1,82 +1,73 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py",
+ "source": "tests/test_rta_role_panel_fixes.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 0,
- "coverage_percent": 0.0,
- "full": 0,
+ "total": 12,
+ "full": 1,
  "partial": 0,
- "unsupported_count": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:1:0",
+   "src": "tests/test_rta_role_panel_fixes.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:3:0",
+   "src": "tests/test_rta_role_panel_fixes.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:4:0",
+   "src": "tests/test_rta_role_panel_fixes.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:5:0",
+   "src": "tests/test_rta_role_panel_fixes.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:7:0",
+   "src": "tests/test_rta_role_panel_fixes.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): SokuNukeRta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:9:0",
+   "src": "tests/test_rta_role_panel_fixes.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): RolePanelSendButton, RolePanelUserView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:13:0",
+   "src": "tests/test_rta_role_panel_fixes.py:13:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `value` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:24:0",
+   "src": "tests/test_rta_role_panel_fixes.py:24:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `connect` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:30:0",
+   "src": "tests/test_rta_role_panel_fixes.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:51:0",
+   "src": "tests/test_rta_role_panel_fixes.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_rta_role_panel_fixes.py:97:0",
+   "src": "tests/test_rta_role_panel_fixes.py:97:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"

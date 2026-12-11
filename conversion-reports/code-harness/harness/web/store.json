@@ -1,46 +1,50 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py",
+ "source": "code-harness/harness/web/store.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 10,
- "converted": 5,
- "coverage_percent": 50.0,
- "full": 3,
- "partial": 2,
- "unsupported_count": 5,
+ "total": 10,
+ "full": 4,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py:7:0",
+   "src": "code-harness/harness/web/store.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py:10:0",
+   "src": "code-harness/harness/web/store.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `sqlite3` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `sqlite3` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/store.py:63:0",
+   "src": "code-harness/harness/web/store.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `db_path` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/web/store.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -15,34 +15,92 @@
 //! 例外：UNLIMITED_USER_IDS のユーザー（ユーザー本人）は回数制限の
 //! 対象外で、保存も固定もせず毎回新規に抽選する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:19:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:22:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:24:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:25:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:26:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:28:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:30:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import fortunes (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:32:0)
+// import datetime (mapped)
 
-fn is_unlimited_user(user_id: i64) -> bool {
-    "回数制限の対象外ユーザーかどうか。";
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+// project import `core.support` resolved via crate::
+
+pub use crate::core::general::omikuji::fortunes::Fortune;
+// UNIMPLEMENTED: project import `fortunes` has unresolved symbol(s): draw_fortune, seeded_rng (core/general/omikuji/store.py:32:0)
+
+pub fn is_unlimited_user(user_id: i64) -> bool {
     UNLIMITED_USER_IDS.contains(&user_id)
 }
 
-// UNIMPLEMENTED: function jst_day: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:51:0)
+// UNIMPLEMENTED: function `jst_day` has unannotated parameter(s): now (core/general/omikuji/store.py:51:0)
 
-// UNIMPLEMENTED: class OmikujiStore: field `_path` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/store.py:56:0)
+// UNIMPLEMENTED: class OmikujiStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/general/omikuji/store.py:56:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.omikuji.store");
     let mut JST = timezone(timedelta());
-    let mut _DEFAULT_PATH = data_paths.data_path("omikuji.json");
-    let mut UNLIMITED_USER_IDS = frozenset(unimplemented!());
+    let mut _DEFAULT_PATH = crate::core::support::data_paths::data_path("omikuji.json".to_string());
+    let mut UNLIMITED_USER_IDS = frozenset(todo!(
+        "UNIMPLEMENTED: expression Set is not supported in v1"
+    ));
 }

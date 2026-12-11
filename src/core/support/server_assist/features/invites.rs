@@ -2,88 +2,114 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:5:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:6:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:8:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:10:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/invites.py:8:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:11:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/invites.py:10:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:12:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/invites.py:11:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:13:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/invites.py:12:0)
 
-const KEY: &str = "invites";
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-fn __data__invites() -> &'static HashMap<String, i64> {
+pub const KEY: &str = "invites";
+
+pub fn __data__invites() -> &'static HashMap<String, i64> {
     static DATA: std::sync::OnceLock<HashMap<String, i64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn reset_cache() {
+pub fn reset_cache() {
     __data__invites().clear();
     _primed.clear();
 }
 
-fn _key(guild_id: i64, code: String) -> String {
+pub fn _key(guild_id: i64, code: String) -> String {
     format!("{}:{}", guild_id, code)
 }
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        (
-            "channel_id",
-            if isinstance(raw.get("channel_id"), int) {
-                raw.get("channel_id")
-            } else {
-                ()
-            },
-        ),
-    ])
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/invites.py:40:0)
 
-fn _remember(invites: Vec<Any>) {
-    for invite in invites {
-        let mut guild = getattr(invite, "guild", ());
-        let mut code = getattr(invite, "code", ());
-        if guild == () || !code {
-            continue;
-        }
-        __data__invites().insert(
-            _key(guild.id, code),
-            (getattr(invite, "uses", 0) || 0 as i64),
-        );
-    }
-}
+// UNIMPLEMENTED: function `_remember` has unannotated parameter(s): invites (core/support/server_assist/features/invites.py:48:0)
 
-fn start_tasks(cog: Any) {
-    let mut task = asyncio::create_task(prime(cog));
-    getattr(cog, "_feature_tasks", vec![]).push(task);
-}
+// UNIMPLEMENTED: function `prime` has unannotated parameter(s): cog (core/support/server_assist/features/invites.py:57:0)
 
-// UNIMPLEMENTED: function build_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:84:0)
+// UNIMPLEMENTED: function `start_tasks` has unannotated parameter(s): cog (core/support/server_assist/features/invites.py:68:0)
 
-// UNIMPLEMENTED: class InviteSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:148:0)
+// UNIMPLEMENTED: function `on_invite_create` has unannotated parameter(s): cog, invite (core/support/server_assist/features/invites.py:73:0)
 
-fn build_view(cog: Any, guild_id: i64) -> InviteSettingsView {
-    InviteSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: function `on_invite_delete` has unannotated parameter(s): cog, invite (core/support/server_assist/features/invites.py:77:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:28:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:57:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:73:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:77:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/invites.py:111:0)
+// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): member, invite (core/support/server_assist/features/invites.py:84:0)
+
+// UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): cog, member (core/support/server_assist/features/invites.py:111:0)
+
+// UNIMPLEMENTED: class InviteSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/invites.py:148:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/invites.py:173:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.invites");
+    let mut FEATURE = Feature::new();
+    // UNIMPLEMENTED: annotated assignment `_primed` has an unsupported type annotation (core/support/server_assist/features/invites.py:28:0)
 }

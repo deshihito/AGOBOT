@@ -1,227 +1,203 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py",
+ "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 179,
- "converted": 144,
- "coverage_percent": 80.4,
- "full": 130,
- "partial": 14,
- "unsupported_count": 35,
+ "total": 146,
+ "full": 115,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:7:0",
+   "src": "core/support/globalchat/globalchat_moderation.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:29:11",
+   "src": "core/support/globalchat/globalchat_moderation.py:29:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unicodedata.normalize` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:29:11",
+   "src": "core/support/globalchat/globalchat_moderation.py:29:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:32:15",
+   "src": "core/support/globalchat/globalchat_moderation.py:32:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ord` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:34:17",
+   "src": "core/support/globalchat/globalchat_moderation.py:34:17",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `chr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:35:15",
+   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isspace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:40:0",
+   "src": "core/support/globalchat/globalchat_moderation.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `words` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `find_ng_word` has unannotated parameter(s): words"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:52:19",
+   "src": "core/support/globalchat/globalchat_moderation.py:52:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:53:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:53:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:53:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:54:15",
+   "src": "core/support/globalchat/globalchat_moderation.py:54:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:56:12",
+   "src": "core/support/globalchat/globalchat_moderation.py:56:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:57:31",
+   "src": "core/support/globalchat/globalchat_moderation.py:57:31",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:58:18",
+   "src": "core/support/globalchat/globalchat_moderation.py:58:18",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:64:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:64:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:64:16",
+   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:65:15",
+   "src": "core/support/globalchat/globalchat_moderation.py:65:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:66:11",
+   "src": "core/support/globalchat/globalchat_moderation.py:66:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:68:18",
+   "src": "core/support/globalchat/globalchat_moderation.py:68:18",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:72:55",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:72:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:75:0",
+   "src": "core/support/globalchat/globalchat_moderation.py:71:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `_int_list` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:90:0",
+   "src": "core/support/globalchat/globalchat_moderation.py:75:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:96:0",
+   "src": "core/support/globalchat/globalchat_moderation.py:90:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:96:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `clock` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_moderation.py:85:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:31:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:53:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:64:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,64 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py",
+ "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 9,
- "converted": 1,
- "coverage_percent": 11.1,
- "full": 1,
- "partial": 0,
- "unsupported_count": 8,
+ "total": 10,
+ "full": 2,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:1:0",
+   "src": "tests/test_dice.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:2:0",
+   "src": "tests/test_dice.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:3:0",
+   "src": "tests/test_dice.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:4:0",
+   "src": "tests/test_dice.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_DICE_COUNT, MAX_SIDES, MAX_SIDES_DIGITS, parse_dice_message, roll_dice"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:9:0",
+   "src": "tests/test_dice.py:9:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:37:0",
+   "src": "tests/test_dice.py:37:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_dice.py:109:4",
+   "src": "tests/test_dice.py:109:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_dice.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

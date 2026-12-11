@@ -1,179 +1,143 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py",
+ "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 155,
- "converted": 128,
- "coverage_percent": 82.6,
- "full": 113,
- "partial": 15,
- "unsupported_count": 27,
+ "total": 156,
+ "full": 130,
+ "partial": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:22:0",
+   "src": "core/general/market/market.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.store_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:128:16",
+   "src": "core/general/market/market.py:128:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:133:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.floor` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:136:0",
+   "src": "core/general/market/market.py:136:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:140:0",
+   "src": "core/general/market/market.py:140:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_empty_state` has unannotated parameter(s): now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:159:0",
+   "src": "core/general/market/market.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_clean_state` has unannotated parameter(s): raw, now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:202:0",
+   "src": "core/general/market/market.py:202:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:524:0",
+   "src": "core/general/market/market.py:524:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:557:37",
+   "src": "core/general/market/market.py:557:37",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:557:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:39:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:41:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:41:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:41:6",
+   "src": "core/general/market/market.py:41:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:91:19",
+   "src": "core/general/market/market.py:41:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.log` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:121:16",
-   "node": "MethodCall",
    "rule": null,
-   "reason": "method `data_path` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:124:14",
+   "src": "core/general/market/market.py:41:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/market/market.py:124:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stray_path` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/market/market.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/market/market.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

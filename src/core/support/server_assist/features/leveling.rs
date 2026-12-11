@@ -2,111 +2,275 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:4:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:6:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:8:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:10:0)
-
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:11:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:12:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:13:0)
-
-const KEY: &str = "leveling";
-
-const MAX_REWARDS: i64 = 10;
-
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut rewards: HashMap<String, i64> = HashMap::new();
-    let mut raw_rewards = raw.get("role_rewards");
-    if isinstance(raw_rewards, dict) {
-        for (level, role_id) in raw_rewards.items() {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:35:12)
-            let mut level_int = (level as i64);
-            let mut role_int = (role_id as i64);
-            if 2 <= level_int && level_int <= 1000 && role_int > 0 {
-                rewards.insert((level_int.to_string()), role_int);
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
             }
         }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
     }
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("role_rewards", dict(sorted(rewards.iter()))),
-    ])
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i64> {
+// from __future__ import annotations (compile-time only)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/leveling.py:8:0)
+
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
+pub use crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET;
+
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings (core/support/server_assist/features/leveling.py:11:0)
+
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/leveling.py:12:0)
+
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/leveling.py:13:0)
+
+pub const KEY: &str = "leveling";
+
+pub const MAX_REWARDS: i64 = 10;
+
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/leveling.py:29:0)
+
+pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i64> {
     let mut chosen = ();
     let mut chosen_level = 0;
     for (raw_level, role_id) in rewards.iter() {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:52:8)
-        let mut value = (raw_level as i64);
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/leveling.py:52:8)
         if value <= level && value > chosen_level {
-            (chosen, chosen_level) = (role_id, value);
+            let (mut chosen, mut chosen_level) = (role_id, value);
         }
     }
     Some(chosen)
 }
 
-fn _parse_rewards(value: String) -> HashMap<String, i64> {
+// UNIMPLEMENTED: function `_grant_reward` has unannotated parameter(s): guild, member, current (core/support/server_assist/features/leveling.py:61:0)
+
+// UNIMPLEMENTED: function `handle_level_rewards` has unannotated parameter(s): cog, guild, member (core/support/server_assist/features/leveling.py:86:0)
+
+pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
     let mut rewards: HashMap<String, i64> = HashMap::new();
-    for token in re::split("[\\n,]+", value || "") {
-        token = token.strip();
-        if !token {
+    for token in regex::Regex::new(&"[\\n,]+")
+        .unwrap()
+        .split(&!value.is_empty() || !"".is_empty())
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>()
+    {
+        token = token.trim().to_string();
+        if !(!token.is_empty()) {
             continue;
         }
-        let mut separator = if token.contains(&"=") {
+        let mut separator = if token.contains("=") {
             "="
         } else {
-            if token.contains(&":") {
+            if token.contains(":") {
                 ":"
             } else {
                 ()
             }
         };
-        if separator == () {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:105:12)
-            panic!("raise");
+        if separator.is_none() {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "レベル=ロールID の形式で入力してください。"),
+            );
         }
-        (level_text, role_text) = token.split(separator, 1);
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:107:8)
-        let mut level = (level_text.strip() as i64);
-        let mut role_id = (role_text.strip() as i64);
-        if !2 <= level && level <= 1000 || role_id <= 0 {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:113:12)
-            panic!("raise");
+        let (mut level_text, mut role_text) = token
+            .split(&separator)
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>();
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope (core/support/server_assist/features/leveling.py:107:8)
+        if !({
+            let __cmp_0 = level;
+            (2 <= __cmp_0) && (__cmp_0 <= 1000)
+        }) || role_id <= 0
+        {
+            __xlate_raise(
+                "ValueError",
+                format!(
+                    "{}",
+                    "レベルは2〜1000、ロールIDは正の整数で入力してください。"
+                ),
+            );
         }
-        rewards.insert((level.to_string()), role_id);
+        rewards.insert(format!("{}", level), role_id);
     }
     if (rewards.len() as i64) > MAX_REWARDS {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:116:8)
-        panic!("raise");
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("レベル報酬は最大{}件です。", MAX_REWARDS)),
+        );
     }
-    dict(sorted(rewards.iter()))
+    dict({
+        let mut __v = rewards.items().clone();
+        __v.sort();
+        __v
+    })
 }
 
-// UNIMPLEMENTED: class LevelingRewardsButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:120:0)
+// UNIMPLEMENTED: class LevelingRewardsButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/leveling.py:120:0)
 
-// UNIMPLEMENTED: class LevelRewardsModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:133:0)
+// UNIMPLEMENTED: class LevelRewardsModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/leveling.py:133:0)
 
-// UNIMPLEMENTED: function _toggle_require: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:171:0)
+// UNIMPLEMENTED: function `_toggle_require` has unannotated parameter(s): view, interaction, value (core/support/server_assist/features/leveling.py:171:0)
 
-// UNIMPLEMENTED: class LevelingSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:179:0)
+// UNIMPLEMENTED: class LevelingSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/leveling.py:179:0)
 
-fn build_view(cog: Any, guild_id: i64) -> LevelingSettingsView {
-    LevelingSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/leveling.py:207:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:61:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/leveling.py:86:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.server_assist.features.leveling");
+        let mut FEATURE = Feature::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

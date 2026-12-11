@@ -1,64 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py",
+ "source": "core/game/insider/insider.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 111,
- "converted": 103,
- "coverage_percent": 92.8,
- "full": 102,
+ "total": 111,
+ "full": 103,
  "partial": 1,
- "unsupported_count": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:14:0",
+   "src": "core/game/insider/insider.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:35:11",
+   "src": "core/game/insider/insider.py:35:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unicodedata.normalize` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:35:11",
+   "src": "core/game/insider/insider.py:35:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:35:11",
+   "src": "core/game/insider/insider.py:35:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:35:11",
+   "src": "core/game/insider/insider.py:35:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:35:11",
+   "src": "core/game/insider/insider.py:35:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:38:0",
+   "src": "core/game/insider/insider.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/insider/insider.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

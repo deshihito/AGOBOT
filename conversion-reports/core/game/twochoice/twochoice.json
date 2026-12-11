@@ -1,46 +1,38 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py",
+ "source": "core/game/twochoice/twochoice.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 79,
- "converted": 74,
- "coverage_percent": 93.7,
- "full": 74,
- "partial": 0,
- "unsupported_count": 5,
+ "total": 79,
+ "full": 75,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:54:0",
+   "src": "core/game/twochoice/twochoice.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `pick_questions` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:58:0",
+   "src": "core/game/twochoice/twochoice.py:58:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `votes` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `tally` has unannotated parameter(s): votes"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:64:0",
+   "src": "core/game/twochoice/twochoice.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `votes` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `minority_side` has unannotated parameter(s): votes"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/twochoice/twochoice.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

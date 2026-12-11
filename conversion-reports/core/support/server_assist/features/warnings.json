@@ -1,348 +1,257 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py",
+ "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 234,
- "converted": 180,
- "coverage_percent": 76.9,
- "full": 161,
- "partial": 19,
- "unsupported_count": 54,
+ "total": 98,
+ "full": 58,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:2:0",
+   "src": "core/support/server_assist/features/warnings.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `uuid` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:4:0",
+   "src": "core/support/server_assist/features/warnings.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:5:0",
+   "src": "core/support/server_assist/features/warnings.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, register_persistent_views, update_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:6:0",
+   "src": "core/support/server_assist/features/warnings.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:7:0",
+   "src": "core/support/server_assist/features/warnings.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:8:0",
+   "src": "core/support/server_assist/features/warnings.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `uuid` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:40:4",
+   "src": "core/support/server_assist/features/warnings.py:40:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:43:4",
+   "src": "core/support/server_assist/features/warnings.py:43:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:44:4",
+   "src": "core/support/server_assist/features/warnings.py:44:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:48:4",
+   "src": "core/support/server_assist/features/warnings.py:48:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:50:19",
+   "src": "core/support/server_assist/features/warnings.py:50:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:65:0",
+   "src": "core/support/server_assist/features/warnings.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _cache_data: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:76:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:77:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:77:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:78:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:78:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:79:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:81:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:81:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:82:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:82:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:83:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:83:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:84:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:84:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:85:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:85:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:143:0",
+   "src": "core/support/server_assist/features/warnings.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:157:0",
+   "src": "core/support/server_assist/features/warnings.py:75:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:168:0",
+   "src": "core/support/server_assist/features/warnings.py:94:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `escalation_action_for` has unannotated parameter(s): current"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:200:0",
+   "src": "core/support/server_assist/features/warnings.py:104:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `escalation_label` has unannotated parameter(s): current"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:111:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_escalation` has unannotated parameter(s): guild, current"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:143:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `can_warn` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:157:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function build_panel_embed: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:168:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function build_log_embed: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:182:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record` has unannotated parameter(s): warning"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:200:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.UserSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:224:0",
+   "src": "core/support/server_assist/features/warnings.py:224:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:232:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `register_persistent_views` (no rule; not defined in this module)"
+   "src": "core/support/server_assist/features/warnings.py:231:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `register_views` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:235:0",
+   "src": "core/support/server_assist/features/warnings.py:235:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:317:0",
+   "src": "core/support/server_assist/features/warnings.py:317:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:348:0",
+   "src": "core/support/server_assist/features/warnings.py:348:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:370:0",
+   "src": "core/support/server_assist/features/warnings.py:370:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:388:0",
+   "src": "core/support/server_assist/features/warnings.py:388:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:413:0",
+   "src": "core/support/server_assist/features/warnings.py:413:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:19:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/server_assist/features/warnings.py:450:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:25:10",
+   "src": "core/support/server_assist/features/warnings.py:25:10",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:25:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Feature` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:35:0",
+   "src": "core/support/server_assist/features/warnings.py:34:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_cache` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:54:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:111:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:182:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/server_assist/features/warnings.py:35:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_locks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/warnings.py:36:0",
+   "src": "core/support/server_assist/features/warnings.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:36:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_last_warn` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:36:48",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

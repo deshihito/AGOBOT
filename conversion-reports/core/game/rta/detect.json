@@ -1,161 +1,168 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py",
+ "source": "core/game/rta/detect.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 5,
- "coverage_percent": 17.2,
- "full": 3,
- "partial": 2,
- "unsupported_count": 24,
+ "total": 29,
+ "full": 4,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:1:0",
+   "src": "core/game/rta/detect.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:2:0",
+   "src": "core/game/rta/detect.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:4:0",
+   "src": "core/game/rta/detect.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:5:0",
+   "src": "core/game/rta/detect.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `statistics` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:6:0",
+   "src": "core/game/rta/detect.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:8:0",
+   "src": "core/game/rta/detect.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:9:0",
+   "src": "core/game/rta/detect.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:10:0",
+   "src": "core/game/rta/detect.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:11:0",
+   "src": "core/game/rta/detect.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `statistics` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:12:0",
+   "src": "core/game/rta/detect.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): ALLOWED_CHANNEL_TYPES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:13:0",
+   "src": "core/game/rta/detect.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _collect_embed_text, _collect_message_text, _event_time, _has_rich_content, _parse_dt"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.helpers` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:27:0",
+   "src": "core/game/rta/detect.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_next_time_from_text` has unannotated parameter(s): text, event_at"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:59:0",
+   "src": "core/game/rta/detect.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `embeds` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_sabacha_next_time` has unannotated parameter(s): embeds, event_at"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:71:0",
+   "src": "core/game/rta/detect.py:71:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `embeds` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_named_field_next_time` has unannotated parameter(s): embeds, event_at, name_part"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:82:0",
+   "src": "core/game/rta/detect.py:82:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `detect_event` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:21:9",
+   "src": "core/game/rta/detect.py:24:7",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": null,
+   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:16",
+   "src": "core/game/rta/detect.py:24:16",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:16",
+   "src": "core/game/rta/detect.py:24:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/detect.py:24:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/rta/detect.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/detect.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

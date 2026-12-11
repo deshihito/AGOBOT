@@ -1,250 +1,218 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py",
+ "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 58,
- "converted": 19,
- "coverage_percent": 32.8,
- "full": 9,
- "partial": 10,
- "unsupported_count": 39,
+ "total": 63,
+ "full": 27,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:10:0",
+   "src": "tests/test_money_panel.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:12:0",
+   "src": "tests/test_money_panel.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:13:0",
+   "src": "tests/test_money_panel.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:15:0",
+   "src": "tests/test_money_panel.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): CirculationCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:16:0",
+   "src": "tests/test_money_panel.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:18:0",
+   "src": "tests/test_money_panel.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): ItemsCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:20:0",
+   "src": "tests/test_money_panel.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): MarketCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:24:0",
+   "src": "tests/test_money_panel.py:37:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog, MoneyPanelView, status_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:25:0",
+   "src": "tests/test_money_panel.py:38:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:41:0",
+   "src": "tests/test_money_panel.py:41:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:57:0",
+   "src": "tests/test_money_panel.py:57:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:69:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "tests/test_money_panel.py:67:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:73:0",
+   "src": "tests/test_money_panel.py:69:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `dispatch_general` has unannotated parameter(s): interaction, value"
+  },
+  {
+   "src": "tests/test_money_panel.py:73:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `modal` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:97:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "tests/test_money_panel.py:95:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:105:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "tests/test_money_panel.py:97:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:109:0",
+   "src": "tests/test_money_panel.py:103:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_money_panel.py:105:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_money_panel.py:109:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:119:0",
+   "src": "tests/test_money_panel.py:119:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_build` has unannotated parameter(s): wallet"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:155:0",
+   "src": "tests/test_money_panel.py:155:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `env` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_seed` has unannotated parameter(s): env"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:163:0",
+   "src": "tests/test_money_panel.py:163:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _button: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:170:0",
+   "src": "tests/test_money_panel.py:170:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:218:0",
+   "src": "tests/test_money_panel.py:218:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:257:0",
+   "src": "tests/test_money_panel.py:257:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:304:0",
+   "src": "tests/test_money_panel.py:304:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:335:0",
+   "src": "tests/test_money_panel.py:335:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:22:0",
+   "src": "tests/test_money_panel.py:22:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_money_panel.py:348:4",
+   "src": "tests/test_money_panel.py:348:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_money_panel.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_money_panel.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_money_panel.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_money_panel.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_money_panel.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

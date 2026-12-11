@@ -1,65 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py",
+ "source": "core/game/jinrou/jinrou_snapshot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 27,
- "converted": 19,
- "coverage_percent": 70.4,
- "full": 19,
- "partial": 0,
- "unsupported_count": 8,
+ "total": 27,
+ "full": 21,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:41:0",
+   "src": "core/game/jinrou/jinrou_snapshot.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `member` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_member_id` has unannotated parameter(s): member"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:45:0",
+   "src": "core/game/jinrou/jinrou_snapshot.py:45:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `build_state` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:97:0",
+   "src": "core/game/jinrou/jinrou_snapshot.py:97:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `save_boundary_safely` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:115:0",
+   "src": "core/game/jinrou/jinrou_snapshot.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `clear_safely` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:127:0",
+   "src": "core/game/jinrou/jinrou_snapshot.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_snapshot.py:31:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "reason": "function `apply_state` has unannotated parameter(s): game, state, resolve_member"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/jinrou/jinrou_snapshot.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

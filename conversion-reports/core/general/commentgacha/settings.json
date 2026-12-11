@@ -1,82 +1,56 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py",
+ "source": "core/general/commentgacha/settings.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 129,
- "converted": 118,
- "coverage_percent": 91.5,
- "full": 102,
- "partial": 16,
- "unsupported_count": 11,
+ "total": 34,
+ "full": 27,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:48:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:50:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:50:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:61:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:79:0",
+   "src": "core/general/commentgacha/settings.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_clean_channel_ids` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:21:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/commentgacha/settings.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `normalize_settings` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:25:0",
+   "src": "core/general/commentgacha/settings.py:79:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_settings` has unannotated parameter(s): store"
+  },
+  {
+   "src": "core/general/commentgacha/settings.py:84:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function fetch_settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/commentgacha/settings.py:25:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `COOLDOWN_PRESETS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:84:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/commentgacha/settings.py:38:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `DEFAULTS` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/commentgacha/settings.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

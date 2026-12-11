@@ -1,112 +1,110 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py",
+ "source": "tests/test_disboard_rta_new_services.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 33,
- "converted": 17,
- "coverage_percent": 51.5,
- "full": 16,
+ "total": 40,
+ "full": 24,
  "partial": 1,
- "unsupported_count": 16,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:1:0",
+   "src": "tests/test_disboard_rta_new_services.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:2:0",
+   "src": "tests/test_disboard_rta_new_services.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:3:0",
+   "src": "tests/test_disboard_rta_new_services.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:5:0",
+   "src": "tests/test_disboard_rta_new_services.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): COOLDOWN, DCAFE_BOT_ID, DICOALL_BOT_ID, DISCOM_BOT_ID, DSIO_BOT_ID, SHARKBOT_BOT_ID, _named_field_next_time, detect_event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:21:0",
+   "src": "tests/test_disboard_rta_new_services.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `author_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:50:0",
+   "src": "tests/test_disboard_rta_new_services.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:99:0",
+   "src": "tests/test_disboard_rta_new_services.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:126:0",
+   "src": "tests/test_disboard_rta_new_services.py:126:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:149:0",
+   "src": "tests/test_disboard_rta_new_services.py:149:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:192:0",
+   "src": "tests/test_disboard_rta_new_services.py:192:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:235:0",
+   "src": "tests/test_disboard_rta_new_services.py:235:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:17:11",
+   "src": "tests/test_disboard_rta_new_services.py:17:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:17:11",
+   "src": "tests/test_disboard_rta_new_services.py:17:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:18:18",
+   "src": "tests/test_disboard_rta_new_services.py:18:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `timestamp` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_new_services.py:246:4",
+   "src": "tests/test_disboard_rta_new_services.py:246:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_disboard_rta_new_services.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

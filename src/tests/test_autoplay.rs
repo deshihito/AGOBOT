@@ -1,37 +1,39 @@
 //! 放置したプレイヤーの代打ち（core/game/hub/autoplay.py）と、人狼・UNO への組み込みのテスト。d1 への通信はすべて差し替える。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:3:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:5:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:6:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:7:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_autoplay.py:6:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:9:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_autoplay.py:7:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:10:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:11:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import game_fakes (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:12:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_autoplay.py:11:0)
 
-// UNIMPLEMENTED: import core.game.jinrou.entry (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:13:0)
+// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_autoplay.py:12:0)
 
-// UNIMPLEMENTED: import core.game.uno.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:14:0)
+// project import `core.game.jinrou.entry` resolved via crate::
 
-const LEGAL: &[&str] = &["グー", "チョキ", "パー"];
+// project import `core.game.uno.cog` resolved via crate::
 
-// UNIMPLEMENTED: function use_temp_settings: parameter `test` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:19:0)
+pub const LEGAL: &[&str] = &["グー", "チョキ", "パー"];
 
-// UNIMPLEMENTED: class ChooseActionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:27:0)
+// UNIMPLEMENTED: function `use_temp_settings` has unannotated parameter(s): test (tests/test_autoplay.py:19:0)
 
-// UNIMPLEMENTED: class TakeIdleTurnTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:84:0)
+// UNIMPLEMENTED: class ChooseActionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:27:0)
 
-// UNIMPLEMENTED: class UnoAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:108:0)
+// UNIMPLEMENTED: class TakeIdleTurnTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:84:0)
 
-// UNIMPLEMENTED: class JinrouAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:151:0)
+// UNIMPLEMENTED: class UnoAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:108:0)
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: class JinrouAutoplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_autoplay.py:151:0)
+
+pub fn main() {
+    unittest.main();
 }

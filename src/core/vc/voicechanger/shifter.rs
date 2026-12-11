@@ -1,39 +1,93 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:3:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:4:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:5:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:6:0)
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/voicechanger/shifter.py:5:0)
 
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:7:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/voicechanger/shifter.py:6:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:8:0)
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/voicechanger/shifter.py:7:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:9:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/shifter.py:8:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:10:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/voicechanger/shifter.py:9:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:11:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/voicechanger/shifter.py:10:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:12:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:13:0)
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/voicechanger/shifter.py:12:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:14:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/voicechanger/shifter.py:13:0)
 
-// UNIMPLEMENTED: import functools (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:15:0)
+pub use crate::core::support::emojis::CLOCK;
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::PAUSE;
+pub use crate::core::support::emojis::THU;
 
-// UNIMPLEMENTED: import core.vc.voicechanger.common (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:17:0)
+// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/shifter.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.voicechanger.common (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:18:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): * (core/vc/voicechanger/shifter.py:17:0)
 
-// UNIMPLEMENTED: class AdaptiveWSOLAPitchShifter: field `win_size` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/vc/voicechanger/shifter.py:23:0)
+pub use crate::core::vc::voicechanger::common::CHANNELS;
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_voicechanger");
+// UNIMPLEMENTED: class AdaptiveWSOLAPitchShifter: field `win_size` has no usable type annotation (from the __init__ parameter) (core/vc/voicechanger/shifter.py:23:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));
 }

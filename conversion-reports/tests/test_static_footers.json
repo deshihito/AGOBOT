@@ -1,126 +1,119 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py",
+ "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 95,
- "converted": 78,
- "coverage_percent": 82.1,
- "full": 62,
- "partial": 16,
- "unsupported_count": 17,
+ "total": 98,
+ "full": 79,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:9:0",
+   "src": "tests/test_static_footers.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:11:0",
+   "src": "tests/test_static_footers.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:12:0",
+   "src": "tests/test_static_footers.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:21:0",
+   "src": "tests/test_static_footers.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:22:0",
+   "src": "tests/test_static_footers.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:24:0",
+   "src": "tests/test_static_footers.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): category_pages, overview_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_all_commands` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.uno.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.help` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:49:0",
+   "src": "tests/test_static_footers.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:63:0",
+   "src": "tests/test_static_footers.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:77:0",
+   "src": "tests/test_static_footers.py:77:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:17:4",
+   "src": "tests/test_static_footers.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:19:4",
+   "src": "tests/test_static_footers.py:19:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:95:4",
+   "src": "tests/test_static_footers.py:95:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:35:0",
+   "src": "tests/test_static_footers.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_static_footers.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_static_footers.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_static_footers.py:35:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_catalog` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_static_footers.py:38:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

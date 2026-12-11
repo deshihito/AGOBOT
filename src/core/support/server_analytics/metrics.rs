@@ -4,50 +4,52 @@
 //! 保存形式とは独立させ、既知の小さい日次データで単体テストできるように
 //! する。期間は終了日を含む直近 ``days`` 日（既定14日）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:10:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:11:0)
+// import datetime (mapped)
 
-struct Overview {}
-
+pub struct Overview {
+    pub total_messages: i64,
+    pub active_users: i64,
+    pub voice_seconds: i64,
+    pub new_members: i64,
+    pub recorded_days: i64,
+}
 impl Overview {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:16:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:18:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:19:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:20:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:21:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:22:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:23:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:25:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:26:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:27:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:28:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:29:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:30:4)
+    pub fn new(
+        total_messages: i64,
+        active_users: i64,
+        voice_seconds: i64,
+        new_members: i64,
+        recorded_days: i64,
+    ) -> Self {
+        Self {
+            total_messages,
+            active_users,
+            voice_seconds,
+            new_members,
+            recorded_days,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:18:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:19:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:25:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:26:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:27:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:28:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/metrics.py:29:4)
 }
 
-// UNIMPLEMENTED: function _window: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:33:0)
+// UNIMPLEMENTED: function `_window` has unannotated parameter(s): snapshot, end (core/support/server_analytics/metrics.py:33:0)
 
-// UNIMPLEMENTED: function _merge_counter: parameter `window` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:43:0)
+// UNIMPLEMENTED: function `_merge_counter` has unannotated parameter(s): window (core/support/server_analytics/metrics.py:43:0)
 
-// UNIMPLEMENTED: function _top: parameter `counter` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:51:0)
+// UNIMPLEMENTED: function `_top` has unannotated parameter(s): counter (core/support/server_analytics/metrics.py:51:0)
 
-// UNIMPLEMENTED: function build_overview: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:55:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_analytics/metrics.py:55:0)
 
-// UNIMPLEMENTED: function build_heatmap: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_analytics/metrics.py:81:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_analytics/metrics.py:81:0)
 
 fn main() {}

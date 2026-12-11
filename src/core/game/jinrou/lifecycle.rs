@@ -1,67 +1,115 @@
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:1:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:2:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:3:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:4:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:7:0)
-
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:8:0)
-
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:9:0)
-
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:10:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:11:0)
-
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:12:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:13:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:14:0)
-
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:15:0)
-
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:16:0)
-
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:17:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:18:0)
-
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:19:0)
-
-// UNIMPLEMENTED: import core.game.jinrou.common (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:21:0)
-
-// UNIMPLEMENTED: import core.game.jinrou.common (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:22:0)
-
-// UNIMPLEMENTED: import core.game.jinrou.game (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:23:0)
-
-// UNIMPLEMENTED: import core.game.jinrou.ratings (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:24:0)
-
-// UNIMPLEMENTED: import core.game.jinrou.views (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:25:0)
-
-struct LifecycleMixin {}
-
-impl LifecycleMixin {
-    // UNIMPLEMENTED: function get_game: parameter `channel_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:31:4)
-
-    // UNIMPLEMENTED: function get_wolves_names: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:37:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:51:4)
-
-    // UNIMPLEMENTED: function assign_roles: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:155:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:274:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:294:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:351:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/lifecycle.py:356:4)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.jinrou");
+// import logging (mapped)
+
+// typing import (Optional) (erased)
+
+// import asyncio (mapped)
+
+// import random (mapped)
+
+// import collections (mapped)
+
+// import os (mapped)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/lifecycle.py:7:0)
+
+// project import `core.game.hub` resolved via crate::
+
+// project import `core.game.jinrou` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/jinrou/lifecycle.py:10:0)
+
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
+
+// project import `core.game.jinrou` resolved via crate::
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/lifecycle.py:13:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/jinrou/lifecycle.py:14:0)
+
+// project import `core.game.hub` resolved via crate::
+
+// project import `core.game.jinrou` resolved via crate::
+
+// project import `core.game.hub` resolved via crate::
+
+// import math (mapped)
+
+// project import `config` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): * (core/game/jinrou/lifecycle.py:21:0)
+
+pub use crate::core::game::jinrou::common::AHO_FAKE_CANDIDATES;
+
+// UNIMPLEMENTED: project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame (core/game/jinrou/lifecycle.py:23:0)
+
+// UNIMPLEMENTED: project import `core.game.jinrou.ratings` has unresolved symbol(s): can_end_game, surrender_winner_is_wolf (core/game/jinrou/lifecycle.py:24:0)
+
+// UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): GlobalChannelProxy, GlobalJoinView, SetupView (core/game/jinrou/lifecycle.py:25:0)
+
+pub struct LifecycleMixin {}
+impl LifecycleMixin {
+    // UNIMPLEMENTED: function `get_game` has unannotated parameter(s): channel_id (core/game/jinrou/lifecycle.py:31:4)
+    // UNIMPLEMENTED: function `get_wolves_names` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:37:4)
+    // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/jinrou/lifecycle.py:51:4)
+    // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/jinrou/lifecycle.py:51:4)
+    // UNIMPLEMENTED: function `assign_roles` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:155:4)
+    // UNIMPLEMENTED: function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id (core/game/jinrou/lifecycle.py:274:4)
+    // UNIMPLEMENTED: function `force_end` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:294:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:351:4)
+    // UNIMPLEMENTED: function `open_setup` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:356:4)
+}
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
 }

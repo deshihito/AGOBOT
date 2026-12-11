@@ -1,125 +1,107 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py",
+ "source": "core/general/money_panel/daily_bonus.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 112,
- "converted": 94,
- "coverage_percent": 83.9,
- "full": 78,
- "partial": 16,
- "unsupported_count": 18,
+ "total": 66,
+ "full": 48,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:11:0",
+   "src": "core/general/money_panel/daily_bonus.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:13:0",
+   "src": "core/general/money_panel/daily_bonus.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/general/money_panel/daily_bonus.py:43:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "src": "core/general/money_panel/daily_bonus.py:47:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:49:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:51:14",
+   "src": "core/general/money_panel/daily_bonus.py:60:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:52:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:53:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:54:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:60:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:66:0",
+   "src": "core/general/money_panel/daily_bonus.py:66:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:154:4",
+   "src": "core/general/money_panel/daily_bonus.py:154:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:25:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/money_panel/daily_bonus.py:149:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `threading.Lock` has no rule"
+   "src": "core/general/money_panel/daily_bonus.py:156:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/money_panel/daily_bonus.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

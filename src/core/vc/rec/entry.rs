@@ -1,89 +1,306 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:1:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:3:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:4:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:6:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:7:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:8:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:9:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import ctypes.util (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:10:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:11:0)
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/rec/entry.py:9:0)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:12:0)
+// UNIMPLEMENTED: import `ctypes.util` has no Rust mapping (core/vc/rec/entry.py:10:0)
 
-// UNIMPLEMENTED: import scipy.signal (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:13:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:15:0)
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/rec/entry.py:12:0)
 
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:16:0)
+// UNIMPLEMENTED: import `scipy.signal` has no Rust mapping (core/vc/rec/entry.py:13:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:17:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:18:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/rec/entry.py:15:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:19:0)
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/rec/entry.py:16:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:20:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/entry.py:17:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:21:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/entry.py:18:0)
 
-// UNIMPLEMENTED: import core.vc.voice_recv_patch (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:22:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/rec/entry.py:19:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:23:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:24:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/rec/entry.py:21:0)
 
-// UNIMPLEMENTED: import core.vc.rec.common (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:25:0)
+// project import `core.vc.voice_recv_patch` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.rec.deliver (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:26:0)
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/entry.py:23:0)
 
-// UNIMPLEMENTED: import core.vc.rec.echo (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:27:0)
+// project import `core.support.emojis` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.rec.pitch (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:28:0)
+pub use crate::core::vc::rec::common::CHANNELS;
+pub use crate::core::vc::rec::common::NOTE_NAMES_FLAT;
+pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
+pub use crate::core::vc::rec::common::SAMPLE_RATE;
+pub use crate::core::vc::rec::common::SAMPLE_WIDTH;
+pub use crate::core::vc::rec::common::STATUS_UPDATE_INTERVAL;
+// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger, FRAME_SIZE, BYTES_PER_SECOND, MIN_SAVE_BYTES, RECORD_LIMIT_SECONDS, RESYNC_THRESHOLD_BYTES, OPUS_SILENCE, we (core/vc/rec/entry.py:25:0)
 
-// UNIMPLEMENTED: import core.vc.rec.restore (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:29:0)
+pub use crate::core::vc::rec::deliver::_pcm_to_wav;
+pub use crate::core::vc::rec::deliver::DeliverMixin;
+// UNIMPLEMENTED: project import `core.vc.rec.deliver` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger (core/vc/rec/entry.py:26:0)
 
-// UNIMPLEMENTED: import core.vc.rec.session (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:30:0)
+pub use crate::core::vc::rec::echo::EchoMixin;
+// UNIMPLEMENTED: project import `core.vc.rec.echo` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger (core/vc/rec/entry.py:27:0)
 
-// UNIMPLEMENTED: import core.vc.rec.sink (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:31:0)
+pub use crate::core::vc::rec::pitch::analyze_pitch_layers;
+pub use crate::core::vc::rec::pitch::format_notes;
+pub use crate::core::vc::rec::pitch::freq_to_notes;
+pub use crate::core::vc::rec::pitch::midi_to_freq;
+pub use crate::core::vc::rec::pitch::PitchMixin;
+// UNIMPLEMENTED: project import `core.vc.rec.pitch` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger (core/vc/rec/entry.py:28:0)
 
-fn ensure_opus() -> bool {
+pub use crate::core::vc::rec::restore::RestoreMixin;
+// UNIMPLEMENTED: project import `core.vc.rec.restore` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger (core/vc/rec/entry.py:29:0)
+
+pub use crate::core::vc::rec::session::SessionMixin;
+// UNIMPLEMENTED: project import `core.vc.rec.session` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger (core/vc/rec/entry.py:30:0)
+
+// UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): annotations, asyncio, io, logging, re, subprocess, threading, time, wave, ctypes, math, np, find_peaks, collections, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, VOICE_NOT_JOINED, voice_connection_failed, CLOCK, FAILED, MUSIC, PAUSE, logger, RecordingSink, _EchoAudioSource (core/vc/rec/entry.py:31:0)
+
+pub fn ensure_opus() -> bool {
     if discord.opus.is_loaded() {
         return true;
     }
     let mut opus_path = ctypes.util.find_library("opus");
     if opus_path {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:43:8)
-        discord.opus.load_opus(opus_path);
-        return true;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<bool> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                    discord.opus.load_opus(opus_path);
+                    return Some(true);
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<bool> { None },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
     }
     let mut possible_paths = vec![
-        "libopus.so.0",
-        "libopus.so",
-        "/usr/lib/aarch64-linux-gnu/libopus.so.0",
-        "/usr/lib/arm-linux-gnueabihf/libopus.so.0",
-        "/usr/lib/x86_64-linux-gnu/libopus.so.0",
+        "libopus.so.0".to_string(),
+        "libopus.so".to_string(),
+        "/usr/lib/aarch64-linux-gnu/libopus.so.0".to_string(),
+        "/usr/lib/arm-linux-gnueabihf/libopus.so.0".to_string(),
+        "/usr/lib/x86_64-linux-gnu/libopus.so.0".to_string(),
     ];
     for path in possible_paths {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:59:8)
-        discord.opus.load_opus(path);
-        return true;
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/rec/entry.py:59:8)
     }
     false
 }
 
-// UNIMPLEMENTED: class RecordingCog: inheritance from SessionMixin, PitchMixin, EchoMixin, RestoreMixin, DeliverMixin, commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:68:0)
+// UNIMPLEMENTED: class RecordingCog: inheritance from SessionMixin, PitchMixin, EchoMixin, RestoreMixin, DeliverMixin, commands.Cog is not supported in v1 (core/vc/rec/entry.py:68:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_rec");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/entry.py:104:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/vc/rec/entry.py:104:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

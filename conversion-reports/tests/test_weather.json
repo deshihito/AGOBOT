@@ -1,171 +1,174 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py",
+ "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 51,
- "converted": 26,
- "coverage_percent": 51.0,
- "full": 15,
- "partial": 11,
- "unsupported_count": 25,
+ "total": 57,
+ "full": 27,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:7:0",
+   "src": "tests/test_weather.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:10:0",
+   "src": "tests/test_weather.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:11:0",
+   "src": "tests/test_weather.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:12:0",
+   "src": "tests/test_weather.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.weather.store` has unresolved symbol(s): WeatherUserStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:14:0",
+   "src": "tests/test_weather.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.weather` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.weather.store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:29:22",
+   "src": "tests/test_weather.py:29:22",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:29:22",
+   "src": "tests/test_weather.py:29:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `read_text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:33:0",
+   "src": "tests/test_weather.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `test` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `use_temp_settings` has unannotated parameter(s): test"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:42:0",
+   "src": "tests/test_weather.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:67:0",
+   "src": "tests/test_weather.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:166:0",
+   "src": "tests/test_weather.py:166:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:186:0",
+   "src": "tests/test_weather.py:186:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:198:0",
+   "src": "tests/test_weather.py:198:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:232:0",
+   "src": "tests/test_weather.py:232:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:24:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:24:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:24:6",
+   "src": "tests/test_weather.py:24:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:25:10",
+   "src": "tests/test_weather.py:24:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:25:10",
+   "src": "tests/test_weather.py:24:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_weather.py:25:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_weather.py:25:10",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:255:4",
+   "src": "tests/test_weather.py:255:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_weather.py:28:0",
+   "src": "tests/test_weather.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_weather.py:28:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+   "reason": "return type of `load_fixture` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

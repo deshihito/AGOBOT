@@ -5,35 +5,188 @@
 //! ステップごとに新しいメッセージで送り、編集時の添付落ちを避ける。
 //! 操作は「進む/帰る」の2ボタン同時選択に分離する。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:9:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:10:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:11:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:13:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:14:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/ruins/cog.py:13:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:16:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/ruins/cog.py:14:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:18:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_tiles (core/game/ruins/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.game.ruins.ruins (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:19:0)
+pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
+pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/ruins/cog.py:18:0)
 
-const GAME_ID: &str = "ruins";
+pub use crate::core::game::ruins::ruins::TOTAL_ROUNDS;
+// UNIMPLEMENTED: project import `core.game.ruins.ruins` has unresolved symbol(s): RuinsGame (core/game/ruins/cog.py:19:0)
 
-const RECRUIT_SECONDS: i64 = 60;
+pub const GAME_ID: &str = "ruins";
 
-const DECIDE_SECONDS: i64 = 30;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-const MIN_PLAYERS: i64 = 3;
+pub const DECIDE_SECONDS: i64 = 30;
 
-const MAX_PLAYERS: i64 = 8;
+pub const MIN_PLAYERS: i64 = 3;
 
-const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[
+pub const MAX_PLAYERS: i64 = 8;
+
+pub const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[
     ("落石", ("落", &[121, 85, 72])),
     ("毒蛇", ("蛇", &[104, 159, 56])),
     ("大蜘蛛", ("蛛", &[84, 110, 122])),
@@ -41,38 +194,57 @@ const HAZARD_TILE: &[(&str, (&str, &[i64]))] = &[
     ("ミイラ", ("ミ", &[161, 136, 127])),
 ];
 
-fn path_png(game: RuinsGame) -> Vec<u8> {
-    let mut tiles = vec![];
+pub fn path_png(game: RuinsGame) -> Vec<u8> {
+    let mut tiles: Vec<(String, (i64, i64, i64))> = Vec::new();
     for (kind, value) in game.path {
         if kind == "treasure" {
-            tiles.push(((value.to_string()), (0, 150, 136)));
+            tiles.push((format!("{}", value), (0, 150, 136)));
         } else if kind == "artifact" {
             tiles.push(("秘", (255, 193, 7)));
         } else {
             tiles.push(
                 HAZARD_TILE
                     .iter()
-                    .find(|(k, _)| *k == value)
-                    .map(|(_, v)| *v)
+                    .find(|(__k, _)| *__k == value)
+                    .map(|(_, __v)| *__v)
                     .unwrap_or(("危", (120, 120, 120))),
             );
         }
     }
-    let mut rows = (0..(tiles.len() as i64))
-        .step_by(10 as usize)
-        .iter()
-        .map(|i| tiles[unimplemented!()])
+    let mut rows = !range(0, (tiles.len() as i64), 10)
+        .into_iter()
+        .map(|i| {
+            __xlate_index(
+                &tiles,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            )
+        })
         .collect()
-        || vec![vec![("・", (60, 60, 60))]];
+        .is_empty()
+        || !vec![vec![("・", (60, 60, 60))]].is_empty();
     render_tiles(rows)
 }
 
-// UNIMPLEMENTED: function event_text: parameter `event` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:49:0)
+// UNIMPLEMENTED: function `event_text` has unannotated parameter(s): event (core/game/ruins/cog.py:49:0)
 
-// UNIMPLEMENTED: class Ruins: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:67:0)
+// UNIMPLEMENTED: class Ruins: inheritance from commands.Cog is not supported in v1 (core/game/ruins/cog.py:67:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register("ruins");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/cog.py:189:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/ruins/cog.py:189:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.ruins.cog");
+        crate::core::game::hub::party_ranking::register("ruins".to_string());
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

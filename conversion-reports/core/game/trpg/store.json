@@ -1,89 +1,83 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py",
+ "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 43,
- "converted": 31,
- "coverage_percent": 72.1,
- "full": 26,
- "partial": 5,
- "unsupported_count": 12,
+ "total": 33,
+ "full": 21,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:7:0",
+   "src": "core/game/trpg/store.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:24:16",
+   "src": "core/game/trpg/store.py:24:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:27:0",
+   "src": "core/game/trpg/store.py:27:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:83:4",
+   "src": "core/game/trpg/store.py:83:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:90:0",
+   "src": "core/game/trpg/store.py:84:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/game/trpg/store.py:90:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `path` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:18:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:20:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `data_path` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/store.py:79:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `threading.Lock` has no rule"
+   "reason": "function `reset_store` has unannotated parameter(s): path"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/trpg/store.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/store.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/store.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/store.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/store.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

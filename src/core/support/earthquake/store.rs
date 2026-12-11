@@ -9,33 +9,90 @@
 //! またいでも同じ地震を二重投稿しない。投稿は稀なイベントなので、
 //! 更新のたびに即時保存する（バッチフラッシュにはしない）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:13:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:18:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:22:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.support.earthquake (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:23:0)
+// import threading (mapped)
 
-const EARTHQUAKE_SECTION: &str = "earthquake";
+// import pathlib (mapped)
 
-const DEFAULT_MIN_SCALE: i64 = 30;
+// typing import (Any) (erased)
 
-fn default_path() -> Path {
+// project import `core.support` resolved via crate::
+
+// project import `core.support.earthquake` resolved via crate::
+
+pub const EARTHQUAKE_SECTION: &str = "earthquake";
+
+pub const DEFAULT_MIN_SCALE: i64 = 30;
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("EARTHQUAKE_FEED_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: function _support_int: parameter `value` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:38:0)
+// UNIMPLEMENTED: function `_support_int` has unannotated parameter(s): value (core/support/earthquake/store.py:38:0)
 
-// UNIMPLEMENTED: function get_earthquake_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:44:0)
+// UNIMPLEMENTED: function `get_earthquake_settings` has unannotated parameter(s): store, guild_id (core/support/earthquake/store.py:44:0)
 
-// UNIMPLEMENTED: class PostedEvents: field `_path` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/store.py:66:0)
+// UNIMPLEMENTED: class PostedEvents: field `_path` has no usable type annotation (from the __init__ parameter) (core/support/earthquake/store.py:66:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("earthquake_feed.json");
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.earthquake.store");
+    let mut _DEFAULT_PATH =
+        crate::core::support::data_paths::data_path("earthquake_feed.json".to_string());
 }

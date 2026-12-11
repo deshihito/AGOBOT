@@ -1,106 +1,104 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py",
+ "source": "tests/test_board_ranking.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 31,
- "converted": 16,
- "coverage_percent": 51.6,
- "full": 11,
+ "total": 40,
+ "full": 23,
  "partial": 5,
- "unsupported_count": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:8:0",
+   "src": "tests/test_board_ranking.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:10:0",
+   "src": "tests/test_board_ranking.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:15:0",
+   "src": "tests/test_board_ranking.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:16:0",
-   "node": "Import",
+   "src": "tests/test_board_ranking.py:23:28",
+   "node": "Call",
    "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:17:0",
-   "node": "Import",
+   "src": "tests/test_board_ranking.py:23:28",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.chess.cog` has no rule"
+   "reason": "method `PartyRanking` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.othello.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shogi.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:22:0",
+   "src": "tests/test_board_ranking.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "function `user` has unannotated parameter(s): uid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:31:0",
+   "src": "tests/test_board_ranking.py:31:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:38:0",
+   "src": "tests/test_board_ranking.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:68:0",
+   "src": "tests/test_board_ranking.py:68:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:88:0",
+   "src": "tests/test_board_ranking.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:13:0",
+   "src": "tests/test_board_ranking.py:13:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_board_ranking.py:110:4",
+   "src": "tests/test_board_ranking.py:110:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_board_ranking.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_board_ranking.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_board_ranking.py:22:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fresh_ranking` inferred as `PartyRanking`"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

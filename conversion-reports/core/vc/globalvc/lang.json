@@ -1,83 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py",
+ "source": "core/vc/globalvc/lang.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 103,
- "converted": 92,
- "coverage_percent": 89.3,
- "full": 90,
- "partial": 2,
- "unsupported_count": 11,
+ "total": 101,
+ "full": 95,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:32:0",
+   "src": "core/vc/globalvc/lang.py:32:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_store` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:40:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:41:8",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:43:15",
+   "src": "core/vc/globalvc/lang.py:43:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `guild_locale` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:51:4",
+   "src": "core/vc/globalvc/lang.py:45:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:45:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:51:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:52:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:52:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:56:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/lang.py:17:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/globalvc/lang.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,88 +1,80 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py",
+ "source": "tests/test_hcd_modal_fixes.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 33,
- "converted": 21,
- "coverage_percent": 63.6,
- "full": 18,
- "partial": 3,
- "unsupported_count": 12,
+ "total": 32,
+ "full": 19,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:8:0",
+   "src": "tests/test_hcd_modal_fixes.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:12:0",
+   "src": "tests/test_hcd_modal_fixes.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:13:0",
+   "src": "tests/test_hcd_modal_fixes.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): ItemAmountModal"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:19:0",
+   "src": "tests/test_hcd_modal_fixes.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): TradeModal"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:23:0",
+   "src": "tests/test_hcd_modal_fixes.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:31:0",
+   "src": "tests/test_hcd_modal_fixes.py:31:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:15:39",
+   "src": "tests/test_hcd_modal_fixes.py:15:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:15:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:15:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:17:4",
+   "src": "tests/test_hcd_modal_fixes.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hcd_modal_fixes.py:47:4",
+   "src": "tests/test_hcd_modal_fixes.py:47:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_hcd_modal_fixes.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

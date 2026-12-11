@@ -1,6 +1,6 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
+//! ニュース通知（GDELT の新着記事をサーバーのチャンネルへ投稿）。
+
 pub mod cog;
-#[path = "feeds.rs"]
 pub mod feeds;
+
+fn main() {}

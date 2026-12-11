@@ -1,118 +1,103 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py",
+ "source": "core/general/miq/miq_ui.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 32,
- "converted": 14,
- "coverage_percent": 43.8,
- "full": 14,
+ "total": 32,
+ "full": 16,
  "partial": 0,
- "unsupported_count": 18,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:3:0",
+   "src": "core/general/miq/miq_ui.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:5:0",
+   "src": "core/general/miq/miq_ui.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_DEFAULT_PREFS, MIQ_FORMATS, miq_get_prefs, miq_resolve_format, miq_save_prefs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `miq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `meme` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:21:0",
+   "src": "core/general/miq/miq_ui.py:21:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:37:0",
+   "src": "core/general/miq/miq_ui.py:37:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:54:0",
+   "src": "core/general/miq/miq_ui.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:71:0",
+   "src": "core/general/miq/miq_ui.py:71:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:88:0",
+   "src": "core/general/miq/miq_ui.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:158:0",
+   "src": "core/general/miq/miq_ui.py:158:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:181:0",
+   "src": "core/general/miq/miq_ui.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `miq_output_can_manage` has unannotated parameter(s): user_id, requester_id, target_author_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:187:0",
+   "src": "core/general/miq/miq_ui.py:187:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:203:0",
+   "src": "core/general/miq/miq_ui.py:203:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:215:0",
+   "src": "core/general/miq/miq_ui.py:215:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:313:0",
+   "src": "core/general/miq/miq_ui.py:313:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:387:0",
+   "src": "core/general/miq/miq_ui.py:387:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:404:0",
+   "src": "core/general/miq/miq_ui.py:404:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_ui.py:447:0",
+   "src": "core/general/miq/miq_ui.py:447:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"

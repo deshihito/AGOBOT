@@ -1,40 +1,23 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "autoplay.rs"]
+//! Music feature package split out of cogs/sio_music.py.
+
 pub mod autoplay;
-#[path = "common.rs"]
 pub mod common;
-#[path = "connection.rs"]
 pub mod connection;
-#[path = "entry.rs"]
 pub mod entry;
-#[path = "history.rs"]
 pub mod history;
-#[path = "hrtf.rs"]
 pub mod hrtf;
-#[path = "loader.rs"]
 pub mod loader;
-#[path = "measured.rs"]
 pub mod measured;
-#[path = "music_activity.rs"]
 pub mod music_activity;
-#[path = "panel.rs"]
 pub mod panel;
-#[path = "playback.rs"]
 pub mod playback;
-#[path = "playlists.rs"]
 pub mod playlists;
-#[path = "restore.rs"]
 pub mod restore;
-#[path = "search.rs"]
 pub mod search;
-#[path = "sink.rs"]
 pub mod sink;
-#[path = "sources.rs"]
 pub mod sources;
-#[path = "spatial.rs"]
 pub mod spatial;
-#[path = "state.rs"]
 pub mod state;
-#[path = "ui.rs"]
 pub mod ui;
+
+fn main() {}

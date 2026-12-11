@@ -3,28 +3,30 @@
 //! オートコンプリートのフィルタ、root 別 dispatch 委譲、required 引数ありで
 //! 補完フローに入ることを、Discord に接続せずモックで確認する。
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:6:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_quick_palette.py:6:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:7:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_quick_palette.py:7:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:8:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_quick_palette.py:8:0)
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:10:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:11:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: function registry: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:14:0)
+pub fn registry() -> ActionRegistry {
+    crate::core::general::action_registry::default_registry()
+}
 
-// UNIMPLEMENTED: function fake_interaction: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:18:0)
+// UNIMPLEMENTED: return type of `fake_interaction` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:18:0)
 
-// UNIMPLEMENTED: function fake_bot: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:34:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_quick_palette.py:34:0)
 
-// UNIMPLEMENTED: class AutocompleteFilterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:38:0)
+// UNIMPLEMENTED: class AutocompleteFilterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_quick_palette.py:38:0)
 
-// UNIMPLEMENTED: class DispatchDelegationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:78:0)
+// UNIMPLEMENTED: class DispatchDelegationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_quick_palette.py:78:0)
 
-// UNIMPLEMENTED: class QuickCommandFlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_quick_palette.py:130:0)
+// UNIMPLEMENTED: class QuickCommandFlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_quick_palette.py:130:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

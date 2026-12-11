@@ -1,30 +1,18 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "ai_fill.rs"]
+//! Jinrou feature package split out of cogs/jinrou.py.
+
 pub mod ai_fill;
-#[path = "autoplay.rs"]
 pub mod autoplay;
-#[path = "common.rs"]
 pub mod common;
-#[path = "entry.rs"]
 pub mod entry;
-#[path = "game.rs"]
 pub mod game;
-#[path = "gameloop.rs"]
 pub mod gameloop;
-#[path = "helpers.rs"]
 pub mod helpers;
-#[path = "jinrou_guide.rs"]
 pub mod jinrou_guide;
-#[path = "jinrou_review.rs"]
 pub mod jinrou_review;
-#[path = "jinrou_snapshot.rs"]
 pub mod jinrou_snapshot;
-#[path = "lifecycle.rs"]
 pub mod lifecycle;
-#[path = "ratings.rs"]
 pub mod ratings;
-#[path = "results.rs"]
 pub mod results;
-#[path = "views.rs"]
 pub mod views;
+
+fn main() {}

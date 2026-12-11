@@ -1,18 +1,12 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "buffer.rs"]
+//! Recording feature package split out of cogs/sio_transcription.py.
+
 pub mod buffer;
-#[path = "common.rs"]
 pub mod common;
-#[path = "dsp.rs"]
 pub mod dsp;
-#[path = "entry.rs"]
 pub mod entry;
-#[path = "restore.rs"]
 pub mod restore;
-#[path = "session.rs"]
 pub mod session;
-#[path = "sink.rs"]
 pub mod sink;
-#[path = "speech_vad.rs"]
 pub mod speech_vad;
+
+fn main() {}

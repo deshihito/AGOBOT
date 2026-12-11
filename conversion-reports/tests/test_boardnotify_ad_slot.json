@@ -1,166 +1,176 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py",
+ "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 69,
- "converted": 44,
- "coverage_percent": 63.8,
- "full": 34,
- "partial": 10,
- "unsupported_count": 25,
+ "total": 78,
+ "full": 49,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:12:0",
+   "src": "tests/test_boardnotify_ad_slot.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `itertools` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `itertools` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:15:0",
+   "src": "tests/test_boardnotify_ad_slot.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:16:0",
+   "src": "tests/test_boardnotify_ad_slot.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:17:0",
+   "src": "tests/test_boardnotify_ad_slot.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:19:0",
+   "src": "tests/test_boardnotify_ad_slot.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:28:0",
+   "src": "tests/test_boardnotify_ad_slot.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): FakeDb, make_cog, make_message, seed_pending, sent_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:29:0",
+   "src": "tests/test_boardnotify_ad_slot.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): FakeStore, use_store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:30:0",
+   "src": "tests/test_boardnotify_ad_slot.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_bump_rta_record_ranks` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.test_sokunuke_rta_improvements` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:45:0",
+   "src": "tests/test_boardnotify_ad_slot.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_by_guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:67:0",
+   "src": "tests/test_boardnotify_ad_slot.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `case` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `use_ads_store` has unannotated parameter(s): case, store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:74:0",
+   "src": "tests/test_boardnotify_ad_slot.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `embed` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `ad_fields` has unannotated parameter(s): embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:78:0",
+   "src": "tests/test_boardnotify_ad_slot.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:124:0",
+   "src": "tests/test_boardnotify_ad_slot.py:124:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:131:0",
+   "src": "tests/test_boardnotify_ad_slot.py:131:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:157:0",
+   "src": "tests/test_boardnotify_ad_slot.py:157:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:186:0",
+   "src": "tests/test_boardnotify_ad_slot.py:186:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:23:4",
+   "src": "tests/test_boardnotify_ad_slot.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:26:4",
+   "src": "tests/test_boardnotify_ad_slot.py:26:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:38:5",
+   "src": "tests/test_boardnotify_ad_slot.py:38:5",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:38:5",
+   "src": "tests/test_boardnotify_ad_slot.py:38:5",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:199:4",
+   "src": "tests/test_boardnotify_ad_slot.py:199:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:25:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:25:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

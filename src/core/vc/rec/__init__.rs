@@ -1,3 +1,0 @@
-//! Recording feature package split out of cogs/sio_rec.py.
-
-fn main() {}

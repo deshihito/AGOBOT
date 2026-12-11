@@ -9,9 +9,9 @@
 //!
 //! 単語バンクは全て自作（商業作品のキーワードは使わない）。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:13:0)
+// import random (mapped)
 
-const WORDS: &[&str] = &[
+pub const WORDS: &[&str] = &[
     "りんご",
     "バナナ",
     "みかん",
@@ -214,16 +214,17 @@ const WORDS: &[&str] = &[
     "松",
 ];
 
-const EDGES: (&str, &str, &str, &str) = ("上", "右", "下", "左");
+pub const EDGES: (&str, &str, &str, &str) = ("上", "右", "下", "左");
 
-const PAIRS: ((i64, i64), (i64, i64), (i64, i64), (i64, i64)) = ((0, 1), (1, 2), (2, 3), (3, 0));
+pub const PAIRS: ((i64, i64), (i64, i64), (i64, i64), (i64, i64)) =
+    ((0, 1), (1, 2), (2, 3), (3, 0));
 
-const PAIR_NAMES: (&str, &str, &str, &str) = ("右上", "右下", "左下", "左上");
+pub const PAIR_NAMES: (&str, &str, &str, &str) = ("右上", "右下", "左下", "左上");
 
-const ROTATION_LABELS: (&str, &str, &str, &str) = ("そのまま", "右へ90°", "180°", "左へ90°");
+pub const ROTATION_LABELS: (&str, &str, &str, &str) = ("そのまま", "右へ90°", "180°", "左へ90°");
 
-// UNIMPLEMENTED: function placed_words: parameter `card_words` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:44:0)
+// UNIMPLEMENTED: function `placed_words` has unannotated parameter(s): card_words (core/game/yotsuba/yotsuba.py:44:0)
 
-// UNIMPLEMENTED: class YotsubaGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:52:0)
+// UNIMPLEMENTED: class YotsubaGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/yotsuba/yotsuba.py:52:0)
 
 fn main() {}

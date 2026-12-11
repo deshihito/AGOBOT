@@ -4,43 +4,48 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:5:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:6:0)
+// typing import (List, Optional, Tuple, Dict) (erased)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:7:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/shogi/shogi_engine.py:7:0)
 
-// UNIMPLEMENTED: import enum (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:8:0)
+// UNIMPLEMENTED: import `enum` has no Rust mapping (core/game/shogi/shogi_engine.py:8:0)
 
-// UNIMPLEMENTED: class Color: inheritance from enum.Enum is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:10:0)
+// UNIMPLEMENTED: class Color: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:10:0)
 
-// UNIMPLEMENTED: class PieceType: inheritance from enum.Enum is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:14:0)
+// UNIMPLEMENTED: class PieceType: inheritance from enum.Enum is not supported in v1 (core/game/shogi/shogi_engine.py:14:0)
 
-struct Piece {}
-
+pub struct Piece {
+    pub r#type: PieceType,
+    pub color: Color,
+    pub promoted: bool,
+}
 impl Piece {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:40:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:41:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:42:4)
-
-    // UNIMPLEMENTED: function __str__: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:44:4)
-
-    fn is_promotable(&self) -> bool {
+    pub fn new(r#type: PieceType, color: Color, promoted: bool) -> Self {
+        Self {
+            r#type,
+            color,
+            promoted,
+        }
+    }
+    // UNIMPLEMENTED: return type of `__str__` cannot be determined uniquely from its return statements (core/game/shogi/shogi_engine.py:44:4)
+    pub fn is_promotable(&self) -> bool {
         !(PieceType.GOLD, PieceType.KING).contains(&self.r#type)
     }
 }
 
-struct ShogiGame {}
-
+pub struct ShogiGame {}
 impl ShogiGame {
-    fn new() -> Self {
+    pub fn new() -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:54:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:55:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:59:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:60:8)
+        self._setup_initial();
         Self {}
     }
-
-    fn _setup_initial(&self) {
-        "Standard setup. Sente at bottom (rank 8), Gote at top (rank 0).\n        Files 0-8 from left (file 9) to right (file 1) from Sente's perspective.\n        ";
+    pub fn _setup_initial(&self) {
         let mut sente_back = vec![
             PieceType.LANCE,
             PieceType.KNIGHT,
@@ -52,13 +57,17 @@ impl ShogiGame {
             PieceType.KNIGHT,
             PieceType.LANCE,
         ];
-        for (f, pt) in enumerate(sente_back) {
-            self.board[8][(f) as usize] = Piece::new(pt, Color.SENTE);
+        for (f, pt) in sente_back
+            .into_iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:73:12)
         }
-        self.board[7][1] = Piece::new(PieceType.BISHOP, Color.SENTE);
-        self.board[7][7] = Piece::new(PieceType.ROOK, Color.SENTE);
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:82:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:83:8)
         for f in 0..9 {
-            self.board[6][(f) as usize] = Piece::new(PieceType.PAWN, Color.SENTE);
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:87:12)
         }
         let mut gote_back = vec![
             PieceType.LANCE,
@@ -71,54 +80,51 @@ impl ShogiGame {
             PieceType.KNIGHT,
             PieceType.LANCE,
         ];
-        for (f, pt) in enumerate(gote_back) {
-            self.board[0][(f) as usize] = Piece::new(pt, Color.GOTE);
+        for (f, pt) in gote_back
+            .into_iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:95:12)
         }
-        self.board[1][1] = Piece::new(PieceType.ROOK, Color.GOTE);
-        self.board[1][7] = Piece::new(PieceType.BISHOP, Color.GOTE);
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:98:8)
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:99:8)
         for f in 0..9 {
-            self.board[2][(f) as usize] = Piece::new(PieceType.PAWN, Color.GOTE);
+            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:103:12)
         }
     }
-
-    // UNIMPLEMENTED: function _generate_moves: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:105:4)
-
-    fn can_promote(&self, piece: Piece, from_rank: i64, to_rank: i64) -> bool {
-        if !piece.is_promotable() || piece.promoted {
+    // UNIMPLEMENTED: function _generate_moves: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:105:4)
+    pub fn can_promote(&self, piece: Piece, from_rank: i64, to_rank: i64) -> bool {
+        if !(piece.is_promotable()) || piece.promoted {
             return false;
         }
         let mut zone = if piece.color == Color.SENTE {
-            (0..3)
+            (0..3).collect::<Vec<i64>>()
         } else {
-            (6..9)
+            (6..9).collect::<Vec<i64>>()
         };
         zone.contains(&from_rank) || zone.contains(&to_rank)
     }
-
-    fn is_nifu(&self, color: Color, file: i64) -> bool {
-        "True if dropping a pawn on this file is illegal (already has unpromoted pawn).";
+    pub fn is_nifu(&self, color: Color, file: i64) -> bool {
         for r in 0..9 {
-            let mut p = self.board[(r) as usize][(file) as usize];
-            if p && p.color == color && p.r#type == PieceType.PAWN && !p.promoted {
+            let mut p = self.board[r as usize][file as usize];
+            if p && p.color == color && p.r#type == PieceType.PAWN && !(p.promoted) {
                 return true;
             }
         }
         false
     }
-
-    // UNIMPLEMENTED: function get_drop_squares: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:184:4)
-
-    // UNIMPLEMENTED: function _apply_move_unchecked: parameter `from_pos` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:209:4)
-
-    // UNIMPLEMENTED: function _move_is_legal: parameter `from_pos` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:242:4)
-
-    // UNIMPLEMENTED: function make_move: parameter `from_pos` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:279:4)
-
-    // UNIMPLEMENTED: function is_square_attacked: parameter `position` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:286:4)
-
-    fn is_in_check(&self, color: Color) -> bool {
-        let mut king = next(unimplemented!(), ());
-        king != ()
+    // UNIMPLEMENTED: function get_drop_squares: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:184:4)
+    // UNIMPLEMENTED: function `_apply_move_unchecked` has unannotated parameter(s): from_pos, to_pos, promote, drop_type (core/game/shogi/shogi_engine.py:209:4)
+    // UNIMPLEMENTED: function `_move_is_legal` has unannotated parameter(s): from_pos, to_pos, promote, drop_type, validate_uchifuzume (core/game/shogi/shogi_engine.py:242:4)
+    // UNIMPLEMENTED: function `make_move` has unannotated parameter(s): from_pos, to_pos (core/game/shogi/shogi_engine.py:279:4)
+    // UNIMPLEMENTED: function `is_square_attacked` has unannotated parameter(s): position (core/game/shogi/shogi_engine.py:286:4)
+    pub fn is_in_check(&self, color: Color) -> bool {
+        let mut king = next(
+            todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported"),
+            (),
+        );
+        king.is_some()
             && self.is_square_attacked(
                 king,
                 if color == Color.SENTE {
@@ -128,21 +134,15 @@ impl ShogiGame {
                 },
             )
     }
-
-    // UNIMPLEMENTED: function has_legal_move: parameter `validate_uchifuzume` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:304:4)
-
-    // UNIMPLEMENTED: function is_checkmate: parameter `validate_uchifuzume` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:329:4)
-
-    // UNIMPLEMENTED: function legal_destinations: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:333:4)
-
-    // UNIMPLEMENTED: function get_selectable_pieces: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:355:4)
-
-    // UNIMPLEMENTED: function get_legal_selectable_pieces: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:365:4)
-
-    // UNIMPLEMENTED: function get_hand_pieces: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/shogi_engine.py:379:4)
+    // UNIMPLEMENTED: function `has_legal_move` has unannotated parameter(s): validate_uchifuzume (core/game/shogi/shogi_engine.py:304:4)
+    // UNIMPLEMENTED: function `is_checkmate` has unannotated parameter(s): validate_uchifuzume (core/game/shogi/shogi_engine.py:329:4)
+    // UNIMPLEMENTED: function legal_destinations: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:333:4)
+    // UNIMPLEMENTED: function get_selectable_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:355:4)
+    // UNIMPLEMENTED: function get_legal_selectable_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:365:4)
+    // UNIMPLEMENTED: function get_hand_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:379:4)
 }
 
-fn main() {
+pub fn main() {
     let mut PROMOTED = HashMap::from([
         (PieceType.PAWN, "と"),
         (PieceType.LANCE, "成香"),

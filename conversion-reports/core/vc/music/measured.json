@@ -1,112 +1,49 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py",
+ "source": "core/vc/music/measured.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 232,
- "converted": 215,
- "coverage_percent": 92.7,
- "full": 179,
- "partial": 36,
- "unsupported_count": 17,
+ "total": 217,
+ "full": 203,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:9:0",
+   "src": "core/vc/music/measured.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.paths` has unresolved symbol(s): shared_asset_path"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:11:0",
+   "src": "core/vc/music/measured.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.paths` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:28:4",
+   "src": "core/vc/music/measured.py:28:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:31:4",
+   "src": "core/vc/music/measured.py:31:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:32:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:33:21",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:41:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `info` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:57:54",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:62:22",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:63:23",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `math.exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:77:11",
+   "src": "core/vc/music/measured.py:77:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:18:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:20:10",
+   "src": "core/vc/music/measured.py:20:10",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `shared_asset_path` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:71:14",
+   "src": "core/vc/music/measured.py:71:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
@@ -114,13 +51,33 @@
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/measured.py:26:0",
+   "src": "core/vc/music/measured.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/measured.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/measured.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/measured.py:26:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as bool from the return expressions (no return annotation in the source)"
+   "reason": "return type of `load_speakers` inferred as `bool`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

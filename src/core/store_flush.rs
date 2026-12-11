@@ -9,34 +9,43 @@
 //!   ``_flush_interval`` を初期化する（従来どおり各ストアに残す）
 //! - 保存本体 ``flush()`` を自前で定義する
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:13:0)
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:15:0)
+// from __future__ import annotations (compile-time only)
 
-struct DirtyFlushMixin {}
+// import time (mapped)
 
+pub struct DirtyFlushMixin {}
 impl DirtyFlushMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:19:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:21:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:22:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:23:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/store_flush.py:24:4)
-
-    fn _mark_dirty(&mut self) {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:21:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:22:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:23:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/store_flush.py:24:4)
+    pub fn _mark_dirty(&self) {
         self._dirty += 1;
         if self._dirty >= self._flush_every
-            || time::monotonic() - self._last_flush >= self._flush_interval
+            || __xlate_monotonic() - self._last_flush >= self._flush_interval
         {
             self.flush();
         }
     }
-
-    fn maybe_flush(&self) {
-        if self._dirty && time::monotonic() - self._last_flush >= self._flush_interval {
+    pub fn maybe_flush(&self) {
+        if self._dirty && __xlate_monotonic() - self._last_flush >= self._flush_interval {
             self.flush();
         }
     }

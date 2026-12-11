@@ -2,165 +2,426 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:3:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:4:0)
-
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:6:0)
-
-// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:9:0)
-
-// UNIMPLEMENTED: function entry: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:30:0)
-
-fn test_parse_valid_and_invalid() {
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:45:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:46:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:47:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:48:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:49:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:50:4)
-}
-
-fn test_poll_sends_and_deletes() {
-    let mut sent = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:56:4)
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
-    let mut worker = chat.WorldBoxChatWorker();
-    let mut handled = asyncio::run(worker.poll_once());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:63:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:64:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:65:4)
-}
-
-fn test_poll_keeps_failed_for_retry() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:69:4)
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
-    let mut worker = chat.WorldBoxChatWorker();
-    let mut handled = asyncio::run(worker.poll_once());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:75:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:76:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:77:4)
-}
-
-fn test_poll_cleans_broken_and_expired() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:81:4)
-    let mut old_ms = (time::time() - chat.ENTRY_MAX_AGE_SECONDS - 60 * 1000 as i64);
-    let mut kv = FakeKV::new(HashMap::from([
-        ("broken", HashMap::from([("id", 123)])),
-        ("expired", entry()),
-    ]));
-    let mut worker = chat.WorldBoxChatWorker();
-    let mut handled = asyncio::run(worker.poll_once());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:91:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:92:4)
-}
-
-fn test_poll_kv_failure_returns_zero() {
-    struct DownKV {}
-
-    impl DownKV {
-        // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:97:8)
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
     }
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:100:4)
-    let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:104:4)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
+    use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+    unsafe fn clone(_: *const ()) -> RawWaker {
+        raw()
+    }
+    unsafe fn wake(_: *const ()) {}
+    unsafe fn wake_by_ref(_: *const ()) {}
+    unsafe fn drop(_: *const ()) {}
+    fn raw() -> RawWaker {
+        static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop);
+        RawWaker::new(std::ptr::null(), &VTABLE)
+    }
+    let waker = unsafe { Waker::from_raw(raw()) };
+    let mut cx = Context::from_waker(&waker);
+    let mut f = std::pin::pin!(f);
+    loop {
+        match f.as_mut().poll(&mut cx) {
+            Poll::Ready(v) => return v,
+            Poll::Pending => std::thread::yield_now(),
+        }
+    }
 }
 
-fn test_poll_claims_before_send() {
-    "送信前に status \"sending\" + claim が書かれていること。";
-    let mut seen = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:113:4)
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
-    let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:119:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:120:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:121:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:122:4)
+// import asyncio (mapped)
+
+// import time (mapped)
+
+// project import `core.general.circulation` resolved via crate::
+
+// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_chat.py:9:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_worldbox_chat.py:30:0)
+
+pub fn test_parse_valid_and_invalid() {
+    if !(chat.parse_outbox_entry(entry()).is_some()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(entry()).is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(entry()).is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(entry()).is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry("not json").is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(()).is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_poll_no_resend_when_delete_fails() {
-    "投稿成功→削除失敗でも次回ポーリングで再送しない（新鮮な claim が守る）。";
-    // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:128:4)
+pub fn test_poll_sends_and_deletes() {
     let mut sent = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:134:4)
-    let mut kv = DeleteFailsKV(HashMap::from([("m1", entry())]));
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:56:4)
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    asyncio::run(worker.poll_once());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:141:4)
-    asyncio::run(worker.poll_once());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:144:4)
+    let mut handled = __xlate_block_on(worker.poll_once());
+    if !(handled == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![("123456789012345678", "でし", "こんにちは")]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_poll_drops_stale_claim_without_resend() {
-    "claim だけ古く残ったものは投稿済みか不明のため、再送せず破棄する。";
+pub fn test_poll_keeps_failed_for_retry() {
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:69:4)
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut worker = chat.WorldBoxChatWorker();
+    let mut handled = __xlate_block_on(worker.poll_once());
+    if !(handled == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.records.contains(&"m1")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+}
+
+pub fn test_poll_cleans_broken_and_expired() {
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:81:4)
+    let mut old_ms = ((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        - chat.ENTRY_MAX_AGE_SECONDS
+        - 60.0)
+        * 1000.0 as i64);
+    let mut kv = FakeKV::new(
+        serde_json::json!({ "broken": HashMap::from([("id", 123)]), "expired": entry() }),
+    );
+    let mut worker = chat.WorldBoxChatWorker();
+    let mut handled = __xlate_block_on(worker.poll_once());
+    if !(handled == 2) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !({
+        let mut __v = kv.deleted.clone();
+        __v.sort();
+        __v
+    } == vec!["broken".to_string(), "expired".to_string()])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+}
+
+pub fn test_poll_kv_failure_returns_zero() {
+    pub struct DownKV {}
+    impl DownKV {
+        pub async fn load_all(&self) {
+            __xlate_raise("RuntimeError", format!("{}", "down"));
+        }
+    }
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:100:4)
+    let mut worker = chat.WorldBoxChatWorker();
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+}
+
+pub fn test_poll_claims_before_send() {
+    let mut seen = serde_json::json!({});
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:113:4)
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut worker = chat.WorldBoxChatWorker();
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(seen
+        .get("status")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+        .clone()
+        .as_str()
+        == Some("sending"))
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(seen
+        .get("claim")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+        .clone()
+        .is_object()
+        && __truthy(
+            &seen
+                .get("claim")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+                .clone()
+                .get("token")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token")))
+                .clone(),
+        ))
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+}
+
+pub fn test_poll_no_resend_when_delete_fails() {
+    // UNIMPLEMENTED: class DeleteFailsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:128:4)
     let mut sent = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:151:4)
-    let mut old_ms = (time::time() - chat.CLAIM_STALE_SECONDS - 10 * 1000 as i64);
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:134:4)
+    let mut kv = DeleteFailsKV(serde_json::json!({ "m1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:158:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:159:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:160:4)
+    __xlate_block_on(worker.poll_once());
+    if !(sent == vec!["こんにちは".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    __xlate_block_on(worker.poll_once());
+    if !(sent == vec!["こんにちは".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_poll_skips_fresh_claim_from_other_worker() {
-    "他ワーカー（前回の自分）が claim 中のものは送らず、触らない。";
+pub fn test_poll_drops_stale_claim_without_resend() {
     let mut sent = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:167:4)
-    let mut now_ms = (time::time() * 1000 as i64);
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:151:4)
+    let mut old_ms = ((std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        - crate::core::general::circulation::worldbox_chat::CLAIM_STALE_SECONDS
+        - 10.0)
+        * 1000.0 as i64);
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:174:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:175:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:176:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:177:4)
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_poll_releases_claim_on_send_failure() {
-    "送信失敗時は claim を外して pending へ戻し、次回再試行できる。";
+pub fn test_poll_skips_fresh_claim_from_other_worker() {
+    let mut sent = vec![];
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:167:4)
+    let mut now_ms = (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0 as i64);
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
+    let mut worker = chat.WorldBoxChatWorker();
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.records.contains(&"m1")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+}
+
+pub fn test_poll_releases_claim_on_send_failure() {
     let mut calls = HashMap::from([("n", 0)]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:184:4)
-    let mut kv = FakeKV::new(HashMap::from([("m1", entry())]));
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:184:4)
+    let mut kv = FakeKV::new(serde_json::json!({ "m1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:190:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:191:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:192:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:193:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:195:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:196:4)
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.records.contains(&"m1")) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(kv.records["m1"])["status"] == "pending") {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chat.parse_outbox_entry(kv.records["m1"])["claim"].is_none()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(__xlate_block_on(worker.poll_once()) == 1) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(kv.deleted == vec!["m1".to_string()]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_poll_claim_lost_race_skips_send() {
-    "claim 書き込み後に他者の claim で上書きされていたら送らない。";
-    // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:202:4)
+pub fn test_poll_claim_lost_race_skips_send() {
+    // UNIMPLEMENTED: class RaceLostKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_chat.py:202:4)
     let mut sent = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:210:4)
-    let mut kv = RaceLostKV(HashMap::from([("m1", entry())]));
+    // UNIMPLEMENTED: function `sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:210:4)
+    let mut kv = RaceLostKV(serde_json::json!({ "m1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:216:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:217:4)
+    if !(__xlate_block_on(worker.poll_once()) == 0) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(sent == vec![]) {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
-fn test_event_entry_length_and_event_sender_dispatch() {
-    let mut long_text = "x" * chat.TEXT_MAX_EVENT + 20;
+pub fn test_event_entry_length_and_event_sender_dispatch() {
+    let mut long_text =
+        "x" * (crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT + 20);
     let mut parsed_event = chat.parse_outbox_entry(entry());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:223:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:224:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:225:4)
+    if !(parsed_event.is_some()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(parsed_event["kind"] == "event") {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !((parsed_event["text"].len() as i64)
+        == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
     let mut parsed_chat = chat.parse_outbox_entry(entry());
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:228:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:229:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:230:4)
+    if !(parsed_chat.is_some()) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(parsed_chat["kind"] == "chat") {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !((parsed_chat["text"].len() as i64)
+        == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
     let mut chats = vec![];
     let mut events = vec![];
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:235:4)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:239:4)
-    let mut kv = FakeKV::new(HashMap::from([("c1", entry()), ("e1", entry())]));
+    // UNIMPLEMENTED: function `chat_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:235:4)
+    // UNIMPLEMENTED: function `event_sender` has unannotated parameter(s): channel_id, name, text (tests/test_worldbox_chat.py:239:4)
+    let mut kv = FakeKV::new(serde_json::json!({ "c1": entry(), "e1": entry() }));
     let mut worker = chat.WorldBoxChatWorker();
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:248:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:249:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:250:4)
-    // UNIMPLEMENTED: statement Assert is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_chat.py:251:4)
+    if !(__xlate_block_on(worker.poll_once()) == 2) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(chats == vec![("123456789012345678", "でし", "会話")]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !(events == vec![("123456789012345678", "戦争", "宣戦布告")]) {
+        __xlate_raise("AssertionError", String::new());
+    }
+    if !({
+        let mut __v = kv.deleted.clone();
+        __v.sort();
+        __v
+    } == vec!["c1".to_string(), "e1".to_string()])
+    {
+        __xlate_raise("AssertionError", String::new());
+    }
 }
 
 fn main() {}

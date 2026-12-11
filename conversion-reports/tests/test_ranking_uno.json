@@ -1,40 +1,25 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py",
+ "source": "tests/test_ranking_uno.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 6,
- "converted": 1,
- "coverage_percent": 16.7,
- "full": 1,
+ "total": 6,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py:3:0",
+   "src": "tests/test_ranking_uno.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py:5:0",
+   "src": "tests/test_ranking_uno.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.uno.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_ranking_uno.py:8:0",
+   "src": "tests/test_ranking_uno.py:8:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"

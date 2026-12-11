@@ -1,161 +1,137 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py",
+ "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 45,
- "converted": 21,
- "coverage_percent": 46.7,
- "full": 18,
- "partial": 3,
- "unsupported_count": 24,
+ "total": 46,
+ "full": 24,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:11:0",
+   "src": "tests/test_memory_footprint.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:13:0",
+   "src": "tests/test_memory_footprint.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:16:0",
+   "src": "tests/test_memory_footprint.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:17:0",
+   "src": "tests/test_memory_footprint.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:18:0",
+   "src": "tests/test_memory_footprint.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:24:0",
+   "src": "tests/test_memory_footprint.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.member_access` has unresolved symbol(s): bot_client_kwargs, build_intents, get_or_fetch_member, list_all_members"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.member_access` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.bot_status` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.bot_status.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:33:0",
+   "src": "tests/test_memory_footprint.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:63:0",
+   "src": "tests/test_memory_footprint.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:89:0",
+   "src": "tests/test_memory_footprint.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_member` has unannotated parameter(s): uid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:93:0",
+   "src": "tests/test_memory_footprint.py:93:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:119:0",
+   "src": "tests/test_memory_footprint.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:144:0",
+   "src": "tests/test_memory_footprint.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_async_value` has unannotated parameter(s): value"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:144:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:174:0",
+   "src": "tests/test_memory_footprint.py:174:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:20:39",
+   "src": "tests/test_memory_footprint.py:20:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:20:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:20:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:22:4",
+   "src": "tests/test_memory_footprint.py:22:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:136:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:140:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:188:4",
+   "src": "tests/test_memory_footprint.py:188:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_memory_footprint.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

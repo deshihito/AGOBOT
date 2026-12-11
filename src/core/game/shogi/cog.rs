@@ -2,100 +2,159 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:3:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:4:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:5:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:6:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:8:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/shogi/cog.py:6:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:9:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:10:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT, asset_path (core/game/shogi/cog.py:8:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:12:0)
+pub use crate::core::support::emojis::LEFT;
+pub use crate::core::support::emojis::RIGHT;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:13:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): schedule_message_delete (core/game/shogi/cog.py:10:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:14:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/shogi/cog.py:12:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:15:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/shogi/cog.py:13:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:16:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.shogi.shogi_engine (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:19:0)
+pub use crate::core::game::hub::game_v2::_page_starts;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel, safe_delete, paginate_labels (core/game/shogi/cog.py:16:0)
 
-const GAME_ID: &str = "shogi";
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/shogi/cog.py:17:0)
 
-const COLOR: i64 = 9127187;
+pub use crate::core::game::shogi::shogi_engine::Piece;
+pub use crate::core::game::shogi::shogi_engine::ShogiGame;
+// UNIMPLEMENTED: project import `core.game.shogi.shogi_engine` has unresolved symbol(s): Color, PieceType (core/game/shogi/cog.py:19:0)
 
-const RECRUIT_SECONDS: i64 = 45;
+pub const GAME_ID: &str = "shogi";
 
-const TURN_SECONDS: i64 = 90;
+// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): s, winner (core/game/shogi/cog.py:27:0)
 
-const SQUARE_SIZE: i64 = 68;
+pub const COLOR: i64 = 9127187;
 
-const MARGIN: i64 = 140;
+pub const RECRUIT_SECONDS: i64 = 45;
 
-const PAGE_NEXT_VALUE: &str = "__next_page__";
+pub const TURN_SECONDS: i64 = 90;
 
-const PAGE_PREV_VALUE: &str = "__prev_page__";
+pub const SQUARE_SIZE: i64 = 68;
 
-// UNIMPLEMENTED: function make_labels: parameter `positions` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:59:0)
+pub const MARGIN: i64 = 140;
 
-// UNIMPLEMENTED: function _is_forced_promotion: parameter `piece` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:82:0)
+pub const PAGE_NEXT_VALUE: &str = "__next_page__";
 
-// UNIMPLEMENTED: function _shogi_candidates: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:98:0)
+pub const PAGE_PREV_VALUE: &str = "__prev_page__";
 
-// UNIMPLEMENTED: function _shogi_eval: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:118:0)
+// UNIMPLEMENTED: function `make_labels` has unannotated parameter(s): positions (core/game/shogi/cog.py:59:0)
 
-// UNIMPLEMENTED: function choose_ai_move: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:130:0)
+// UNIMPLEMENTED: function `_is_forced_promotion` has unannotated parameter(s): piece, to_rank (core/game/shogi/cog.py:82:0)
 
-// UNIMPLEMENTED: function _shogi_background: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:160:0)
+// UNIMPLEMENTED: function `_shogi_candidates` has unannotated parameter(s): game (core/game/shogi/cog.py:98:0)
 
-// UNIMPLEMENTED: function _piece_font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:195:0)
+// UNIMPLEMENTED: function `_shogi_eval` has unannotated parameter(s): game, side (core/game/shogi/cog.py:118:0)
 
-// UNIMPLEMENTED: function _draw_piece_base: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:208:0)
+// UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): game, difficulty (core/game/shogi/cog.py:130:0)
 
-// UNIMPLEMENTED: function _draw_piece: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:229:0)
+// UNIMPLEMENTED: function _shogi_background: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:160:0)
 
-// UNIMPLEMENTED: class ShogiRenderer: field `font_label` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:258:0)
+// UNIMPLEMENTED: return type of `_piece_font` cannot be determined uniquely from its return statements (core/game/shogi/cog.py:195:0)
 
-// UNIMPLEMENTED: function serialize_shogi_game: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:330:0)
+// UNIMPLEMENTED: function _draw_piece_base: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:208:0)
 
-// UNIMPLEMENTED: function deserialize_shogi_game: parameter `data` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:346:0)
+// UNIMPLEMENTED: function _draw_piece: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:229:0)
 
-// UNIMPLEMENTED: class ShogiSession: field `channel_id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:372:0)
+// UNIMPLEMENTED: class ShogiRenderer: field `font_label` has no usable type annotation (from the __init__ parameter) (core/game/shogi/cog.py:258:0)
 
-// UNIMPLEMENTED: function _board_panel: parameter `timeout` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:392:0)
+// UNIMPLEMENTED: function serialize_shogi_game: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:330:0)
 
-// UNIMPLEMENTED: class ShogiMoveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:397:0)
+// UNIMPLEMENTED: function `deserialize_shogi_game` has unannotated parameter(s): data (core/game/shogi/cog.py:346:0)
 
-// UNIMPLEMENTED: class ShogiMovePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:422:0)
+// UNIMPLEMENTED: class ShogiSession: field `channel_id` has no usable type annotation (from the __init__ parameter) (core/game/shogi/cog.py:372:0)
 
-// UNIMPLEMENTED: class ShogiPromotePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:453:0)
+// UNIMPLEMENTED: function `_board_panel` has unannotated parameter(s): timeout (core/game/shogi/cog.py:392:0)
 
-// UNIMPLEMENTED: class ShogiHandButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:482:0)
+// UNIMPLEMENTED: class ShogiMoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/shogi/cog.py:397:0)
 
-// UNIMPLEMENTED: class ShogiCancelButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:491:0)
+// UNIMPLEMENTED: class ShogiMovePanel: inheritance from GamePanelView is not supported in v1 (core/game/shogi/cog.py:422:0)
 
-// UNIMPLEMENTED: class ShogiCoordinateModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:500:0)
+// UNIMPLEMENTED: class ShogiPromotePanel: inheritance from GamePanelView is not supported in v1 (core/game/shogi/cog.py:453:0)
 
-// UNIMPLEMENTED: class ShogiCoordinateButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:518:0)
+// UNIMPLEMENTED: class ShogiHandButton: inheritance from discord.ui.Button is not supported in v1 (core/game/shogi/cog.py:482:0)
 
-// UNIMPLEMENTED: class Shogi: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:527:0)
+// UNIMPLEMENTED: class ShogiCancelButton: inheritance from discord.ui.Button is not supported in v1 (core/game/shogi/cog.py:491:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:27:0)
+// UNIMPLEMENTED: class ShogiCoordinateModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/shogi/cog.py:500:0)
+
+// UNIMPLEMENTED: class ShogiCoordinateButton: inheritance from discord.ui.Button is not supported in v1 (core/game/shogi/cog.py:518:0)
+
+// UNIMPLEMENTED: class Shogi: inheritance from commands.Cog is not supported in v1 (core/game/shogi/cog.py:527:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/shogi/cog.py:918:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.shogi.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut ASSET_DIR = asset_path("shogi");
     let mut BOARD_SIZE = 9 * SQUARE_SIZE;
     let mut IMG_W = BOARD_SIZE + 2 * MARGIN;
@@ -112,8 +171,8 @@ fn main() {
         (PieceType.KING, 20000),
     ]);
     let mut _SHOGI_BG_CACHE = ();
-    (_PIECE_BASE_W, _PIECE_BASE_H) = (248, 288);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:192:0)
+    let (mut _PIECE_BASE_W, mut _PIECE_BASE_H) = (248, 288);
+    // UNIMPLEMENTED: annotated assignment `_PIECE_FONT_CACHE` has an unsupported type annotation (core/game/shogi/cog.py:192:0)
     let mut _PIECE_TEXT = HashMap::from([
         (PieceType.ROOK, "飛"),
         (PieceType.BISHOP, "角"),
@@ -133,5 +192,4 @@ fn main() {
     ]);
     let mut ShogiMoveView = ShogiMovePanel;
     let mut ShogiPromoteView = ShogiPromotePanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shogi/cog.py:918:0)
 }

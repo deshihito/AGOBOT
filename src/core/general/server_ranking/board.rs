@@ -4,14 +4,16 @@
 //! user_id 欄にはギルドIDを入れ、アバター画像の代わりにサーバーアイコン
 //! （無ければ頭文字プレースホルダ）を描く。先頭ページは表彰台レイアウト。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:10:0)
+pub use crate::core::leaderboard_image::BoardRow;
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): render_leaderboard_png (core/general/server_ranking/board.py:10:0)
 
-// UNIMPLEMENTED: import scoring (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:12:0)
+pub use crate::core::general::server_ranking::scoring::format_vc_compact;
+pub use crate::core::general::server_ranking::scoring::PERIOD_LABELS;
 
-const ACCENT: (i64, i64, i64) = (32, 145, 178);
+pub const ACCENT: (i64, i64, i64) = (32, 145, 178);
 
-// UNIMPLEMENTED: function render_board_png: parameter `page_rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/board.py:18:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/server_ranking/board.py:18:0)
 
 fn main() {}

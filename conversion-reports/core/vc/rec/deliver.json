@@ -1,281 +1,270 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py",
+ "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 81,
- "converted": 37,
- "coverage_percent": 45.7,
- "full": 31,
- "partial": 6,
- "unsupported_count": 44,
+ "total": 147,
+ "full": 105,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:1:0",
+   "src": "core/vc/rec/deliver.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:2:0",
+   "src": "core/vc/rec/deliver.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ctypes.util` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:3:0",
+   "src": "core/vc/rec/deliver.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:4:0",
+   "src": "core/vc/rec/deliver.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy.signal` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:6:0",
+   "src": "core/vc/rec/deliver.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:7:0",
+   "src": "core/vc/rec/deliver.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:8:0",
+   "src": "core/vc/rec/deliver.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:9:0",
+   "src": "core/vc/rec/deliver.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:10:0",
+   "src": "core/vc/rec/deliver.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ctypes.util` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:11:0",
+   "src": "core/vc/rec/deliver.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:12:0",
+   "src": "core/vc/rec/deliver.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:13:0",
+   "src": "core/vc/rec/deliver.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy.signal` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:15:0",
+   "src": "core/vc/rec/deliver.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): MIN_SAVE_BYTES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:16:0",
+   "src": "core/vc/rec/deliver.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:17:0",
+   "src": "core/vc/rec/deliver.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "src": "core/vc/rec/deliver.py:36:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
+   "src": "core/vc/rec/deliver.py:47:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_deliver` has unannotated parameter(s): session"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
+   "src": "core/vc/rec/deliver.py:58:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
+   "src": "core/vc/rec/deliver.py:102:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `build_files` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:22:0",
-   "node": "Import",
+   "src": "core/vc/rec/deliver.py:128:20",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
+   "reason": "method `to_mp3` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.rec.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.rec.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.rec.sink` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:35:10",
+   "src": "core/vc/rec/deliver.py:132:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `io.BytesIO` has no rule"
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:36:9",
+   "src": "core/vc/rec/deliver.py:133:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `run_in_executor` has no rule"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:148:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:163:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:173:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `wave.open` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:37:8",
+   "src": "core/vc/rec/deliver.py:173:16",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `setnchannels` has no rule"
+   "reason": "method `decode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:38:8",
+   "src": "core/vc/rec/deliver.py:173:56",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:170:12",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `setsampwidth` has no rule"
+   "reason": "method `warning` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:39:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setframerate` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:40:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `writeframes` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:41:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getvalue` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:47:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:58:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:102:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:127:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:137:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:182:4",
+   "src": "core/vc/rec/deliver.py:182:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:183:15",
+   "src": "core/vc/rec/deliver.py:183:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:184:15",
+   "src": "core/vc/rec/deliver.py:184:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:185:15",
+   "src": "core/vc/rec/deliver.py:185:15",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:185:52",
+   "src": "core/vc/rec/deliver.py:185:52",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/rec/deliver.py:31:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/rec/deliver.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

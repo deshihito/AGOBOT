@@ -1,137 +1,131 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py",
+ "source": "tests/test_support_worldbox_link.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 49,
- "converted": 29,
- "coverage_percent": 59.2,
- "full": 21,
- "partial": 8,
- "unsupported_count": 20,
+ "total": 51,
+ "full": 30,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:11:0",
+   "src": "tests/test_support_worldbox_link.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:12:0",
+   "src": "tests/test_support_worldbox_link.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:14:0",
+   "src": "tests/test_support_worldbox_link.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:20:0",
+   "src": "tests/test_support_worldbox_link.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.common` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:21:0",
+   "src": "tests/test_support_worldbox_link.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SupportCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.worldbox` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.worldbox` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:32:0",
+   "src": "tests/test_support_worldbox_link.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:52:0",
+   "src": "tests/test_support_worldbox_link.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:121:0",
+   "src": "tests/test_support_worldbox_link.py:121:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:158:0",
+   "src": "tests/test_support_worldbox_link.py:158:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `records` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:169:0",
+   "src": "tests/test_support_worldbox_link.py:169:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channels` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_gc_cog` has unannotated parameter(s): channels"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:173:0",
+   "src": "tests/test_support_worldbox_link.py:173:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel_ids` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_guild` has unannotated parameter(s): channel_ids"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:187:0",
+   "src": "tests/test_support_worldbox_link.py:187:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `can_manage` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_interaction` has unannotated parameter(s): can_manage"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:198:0",
+   "src": "tests/test_support_worldbox_link.py:198:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:265:0",
+   "src": "tests/test_support_worldbox_link.py:265:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:18:4",
+   "src": "tests/test_support_worldbox_link.py:18:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_worldbox_link.py:279:4",
+   "src": "tests/test_support_worldbox_link.py:279:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_support_worldbox_link.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

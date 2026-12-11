@@ -12,33 +12,39 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import importlib (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:14:0)
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (tests/test_voice_recv_patch.py:14:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:17:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:27:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:29:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_voice_recv_patch.py:17:0)
 
-const SIO_COGS: (&str, &str, &str, &str) = (
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_voice_recv_patch.py:27:0)
+
+// project import `core.vc` resolved via crate::
+
+pub const SIO_COGS: (&str, &str, &str, &str) = (
     "core.vc.globalvc.entry",
     "core.vc.karaoke.entry",
     "core.vc.rec.entry",
     "core.vc.transcription.entry",
 );
 
-// UNIMPLEMENTED: function _make_client: parameter `session` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:35:0)
+// UNIMPLEMENTED: function `_make_client` has unannotated parameter(s): session, connection_attrs (tests/test_voice_recv_patch.py:35:0)
 
-// UNIMPLEMENTED: class FakeSession: field `behavior` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:49:0)
+// UNIMPLEMENTED: class FakeSession: field `behavior` has no usable type annotation (from the __init__ parameter) (tests/test_voice_recv_patch.py:49:0)
 
-// UNIMPLEMENTED: class PatchApplicationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:62:0)
+// UNIMPLEMENTED: class PatchApplicationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_voice_recv_patch.py:62:0)
 
-// UNIMPLEMENTED: class DaveMethodBehaviorTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_voice_recv_patch.py:89:0)
+// UNIMPLEMENTED: class DaveMethodBehaviorTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_voice_recv_patch.py:89:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -51,5 +57,5 @@ fn main() {
         os.environ.setdefault(_name, _value);
     }
     let mut VC_CLS = voice_recv.VoiceRecvClient;
-    unittest::main();
+    unittest.main();
 }

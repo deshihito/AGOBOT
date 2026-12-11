@@ -1,29 +1,29 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/liardice/liardice.py",
+ "source": "core/game/liardice/liardice.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 104,
- "converted": 102,
- "coverage_percent": 98.1,
- "full": 99,
- "partial": 3,
- "unsupported_count": 2,
+ "total": 98,
+ "full": 96,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/liardice/liardice.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/liardice/liardice.py:49:0",
+   "src": "core/game/liardice/liardice.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/liardice/liardice.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,93 +2,266 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:4:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:6:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:7:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:9:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:11:0)
-
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:12:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:13:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:14:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:15:0)
-
-const KEY: &str = "webhook";
-
-const WEBHOOK_NAME: &str = "AGOBOT-Webhook";
-
-const POST_COOLDOWN: f64 = 3.0;
-
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut channel_id = raw.get("channel_id");
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        (
-            "channel_id",
-            if isinstance(channel_id, int) && !isinstance(channel_id, bool) {
-                channel_id
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
             } else {
-                ()
-            },
-        ),
-    ])
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn sanitize_username(name: Option<String>) -> Option<String> {
-    "Webhook の表示名に使えない文字列を避ける (auth 機能と同じ方針)。";
-    let mut text = name || "".strip();
-    if !text {
+// from __future__ import annotations (compile-time only)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// import time (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/webhookbuilder.py:9:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/server_assist/features/webhookbuilder.py:11:0)
+
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/webhookbuilder.py:12:0)
+
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/webhookbuilder.py:13:0)
+
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/webhookbuilder.py:14:0)
+
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+
+pub const KEY: &str = "webhook";
+
+pub const WEBHOOK_NAME: &str = "AGOBOT-Webhook";
+
+pub const POST_COOLDOWN: f64 = 3.0;
+
+pub fn __data__last_post() -> &'static HashMap<(i64, i64), f64> {
+    static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/webhookbuilder.py:35:0)
+
+pub fn sanitize_username(name: Option<String>) -> Option<String> {
+    let mut text = name.is_some() || !"".is_empty().strip();
+    if !(text) {
         return None;
     }
-    text = re::sub(
-        "(?i)discord",
-        |m| format!("{}{}", m.group(0)[unimplemented!()], "​") + m.group(0)[unimplemented!()],
-        text,
-    );
-    text = re::sub(
-        "(?i)clyde",
-        |m| format!("{}{}", m.group(0)[unimplemented!()], "​") + m.group(0)[unimplemented!()],
-        text,
-    );
-    if ("everyone", "here").contains(&text.lower()) {
+    text = regex::Regex::new(&"(?i)discord")
+        .unwrap()
+        .replace_all(&text, |m| {
+            m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                + "​"
+                + m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                    .as_str()
+        })
+        .into_owned();
+    text = regex::Regex::new(&"(?i)clyde")
+        .unwrap()
+        .replace_all(&text, |m| {
+            m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                + "​"
+                + m.group(0)[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                    .as_str()
+        })
+        .into_owned();
+    if ("everyone", "here").contains(&text.to_lowercase()) {
         text = format!("{}さん", text);
     }
-    Some(text[unimplemented!()].strip() || ())
+    Some(
+        !__xlate_str_index(
+            &text,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        )
+        .trim()
+        .to_string()
+        .is_empty()
+            || (),
+    )
 }
 
-fn valid_avatar_url(value: Option<String>) -> Option<String> {
-    let mut text = value || "".strip();
+pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
+    let mut text = value.is_some() || !"".is_empty().strip();
     if text.startswith(("http://", "https://")) && (text.len() as i64) > 10 {
-        return Some(text[unimplemented!()]);
+        return Some(text[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
     }
     None
 }
 
-// UNIMPLEMENTED: class WebhookPostButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:107:0)
+// UNIMPLEMENTED: function `get_or_create_webhook` has unannotated parameter(s): channel (core/support/server_assist/features/webhookbuilder.py:67:0)
 
-// UNIMPLEMENTED: class WebhookPostModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:122:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/webhookbuilder.py:86:0)
 
-// UNIMPLEMENTED: class WebhookSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:185:0)
+// UNIMPLEMENTED: class WebhookPostButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/webhookbuilder.py:107:0)
 
-fn build_view(cog: Any, guild_id: i64) -> WebhookSettingsView {
-    WebhookSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: class WebhookPostModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/webhookbuilder.py:122:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _last_post: HashMap<(i64, i64), f64> = HashMap::new();
-    let mut _webhook_cache: HashMap<i64, Any> = HashMap::new();
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:67:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/webhookbuilder.py:86:0)
+// UNIMPLEMENTED: class WebhookSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/webhookbuilder.py:185:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/webhookbuilder.py:216:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.server_assist.features.webhookbuilder");
+        // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/webhookbuilder.py:24:0)
+        let mut FEATURE = Feature::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

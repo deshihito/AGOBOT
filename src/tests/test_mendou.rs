@@ -1,14 +1,19 @@
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_mendou.py:2:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_mendou.py:2:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_mendou.py:4:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import core.game.mendou.mendou (/home/hatch/workspace/BOT-xlate-src/tests/test_mendou.py:6:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_mendou.py:4:0)
 
-// UNIMPLEMENTED: class MendouGameTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_mendou.py:11:0)
+pub use crate::core::game::mendou::mendou::COPIES;
+pub use crate::core::game::mendou::mendou::DEAL_PER_PLAYER;
+pub use crate::core::game::mendou::mendou::KINDS;
+// UNIMPLEMENTED: project import `core.game.mendou.mendou` has unresolved symbol(s): MendouGame (tests/test_mendou.py:6:0)
 
-// UNIMPLEMENTED: class MendouPanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_mendou.py:128:0)
+// UNIMPLEMENTED: class MendouGameTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_mendou.py:11:0)
 
-fn main() {
+// UNIMPLEMENTED: class MendouPanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_mendou.py:128:0)
+
+pub fn main() {
     let mut DECK_SIZE = (KINDS.len() as i64) * COPIES;
-    unittest::main();
+    unittest.main();
 }

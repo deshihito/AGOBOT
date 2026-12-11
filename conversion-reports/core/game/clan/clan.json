@@ -1,425 +1,203 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py",
+ "source": "core/game/clan/clan.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 515,
- "converted": 447,
- "coverage_percent": 86.8,
- "full": 386,
- "partial": 61,
- "unsupported_count": 68,
+ "total": 185,
+ "full": 151,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:21:0",
+   "src": "core/game/clan/clan.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:23:0",
+   "src": "core/game/clan/clan.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:25:0",
+   "src": "core/game/clan/clan.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:27:0",
+   "src": "core/game/clan/clan.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.store_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:115:24",
+   "src": "core/game/clan/clan.py:115:24",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `secrets.token_hex` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:115:24",
+   "src": "core/game/clan/clan.py:115:24",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `upper` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:118:0",
+   "src": "core/game/clan/clan.py:118:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:124:17",
+   "src": "core/game/clan/clan.py:124:17",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unicodedata.normalize` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:124:17",
+   "src": "core/game/clan/clan.py:124:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:124:17",
+   "src": "core/game/clan/clan.py:124:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `casefold` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:125:20",
+   "src": "core/game/clan/clan.py:125:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:134:12",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "src": "core/game/clan/clan.py:128:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:135:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/game/clan/clan.py:133:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_stats` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:137:20",
+   "src": "core/game/clan/clan.py:143:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
+  },
+  {
+   "src": "core/game/clan/clan.py:209:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:138:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:145:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:147:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:148:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:149:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:150:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:152:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:154:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:155:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:156:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:158:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:160:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:161:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:163:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:164:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:165:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:167:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:169:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:173:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:175:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:175:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:176:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:178:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:181:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:182:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:183:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:186:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:187:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:189:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:190:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:191:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:192:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:192:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:192:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:195:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:197:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:198:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:199:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:200:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:209:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:212:0",
+   "src": "core/game/clan/clan.py:212:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:576:4",
+   "src": "core/game/clan/clan.py:576:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:586:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "src": "core/game/clan/clan.py:578:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:588:12",
+   "src": "core/game/clan/clan.py:588:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_points` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:38:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:64:0",
-   "node": "AnnAssign",
+   "src": "core/game/clan/clan.py:590:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "method `exception` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/clan/clan.py:571:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `threading.Lock` has no rule"
+   "src": "core/game/clan/clan.py:64:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `LEVEL_TABLE` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/clan/clan.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/clan/clan.py:89:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:98:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:107:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

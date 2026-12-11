@@ -1,587 +1,263 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py",
+ "source": "core/game/hub/game_records.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 741,
- "converted": 646,
- "coverage_percent": 87.2,
- "full": 514,
- "partial": 132,
- "unsupported_count": 95,
+ "total": 87,
+ "full": 43,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:14:0",
+   "src": "core/game/hub/game_records.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:39:16",
+   "src": "core/game/hub/game_records.py:39:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:44:11",
+   "src": "core/game/hub/game_records.py:44:11",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:48:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:51:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:52:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:55:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:56:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:58:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:59:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:60:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:61:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:68:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:71:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:72:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:75:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:76:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:78:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:79:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:80:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:80:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:81:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:81:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:88:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:91:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:92:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:95:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:96:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:97:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:99:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:100:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:108:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:111:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:112:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:114:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:115:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:116:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:122:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:125:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:126:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:128:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:129:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:130:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:131:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:137:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:140:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:141:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:144:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:145:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:146:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:148:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:149:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:157:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:160:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:161:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:163:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:164:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:165:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:170:0",
+   "src": "core/game/hub/game_records.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `fields` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_clean_flash` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:182:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/game/hub/game_records.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_wordle_daily` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:185:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
+   "src": "core/game/hub/game_records.py:87:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_sweeper` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:186:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/game/hub/game_records.py:107:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_highlow` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:188:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/game/hub/game_records.py:121:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_g2048` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:189:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/game/hub/game_records.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_sudoku` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:190:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/game/hub/game_records.py:156:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_twochoice` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:191:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/game/hub/game_records.py:170:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_coop` has unannotated parameter(s): raw, fields"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:196:0",
+   "src": "core/game/hub/game_records.py:181:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_guess` has unannotated parameter(s): raw"
+  },
+  {
+   "src": "core/game/hub/game_records.py:196:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:577:8",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "src": "core/game/hub/game_records.py:571:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `format_flash_line` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:591:8",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
+   "src": "core/game/hub/game_records.py:585:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `format_guess_stats` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:601:4",
+   "src": "core/game/hub/game_records.py:601:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:607:0",
+   "src": "core/game/hub/game_records.py:607:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_flash_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:616:0",
+   "src": "core/game/hub/game_records.py:616:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_sweeper_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:630:16",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:637:0",
+   "src": "core/game/hub/game_records.py:625:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `format_sweeper_line` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:647:0",
+   "src": "core/game/hub/game_records.py:637:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_wordle_daily_safely` has unannotated parameter(s): user_id, guild_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:665:0",
+   "src": "core/game/hub/game_records.py:647:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_highlow_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:682:0",
+   "src": "core/game/hub/game_records.py:656:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `format_highlow_line` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:690:0",
+   "src": "core/game/hub/game_records.py:665:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_2048_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:703:16",
-   "node": "JoinedStr",
-   "rule": "py-print",
-   "reason": "f-string format specifiers are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:710:0",
+   "src": "core/game/hub/game_records.py:673:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `format_2048_line` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:718:0",
+   "src": "core/game/hub/game_records.py:682:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_sudoku_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:726:0",
+   "src": "core/game/hub/game_records.py:690:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_nonogram_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:734:0",
+   "src": "core/game/hub/game_records.py:698:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `format_timed_line` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:742:0",
+   "src": "core/game/hub/game_records.py:710:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_twochoice_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:750:0",
+   "src": "core/game/hub/game_records.py:718:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_justone_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:758:0",
+   "src": "core/game/hub/game_records.py:726:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `record_ito_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:27:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/hub/game_records.py:734:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_hanabi_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:32:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `data_path` has no rule"
+   "src": "core/game/hub/game_records.py:742:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_wirecut_safely` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:35:14",
+   "src": "core/game/hub/game_records.py:750:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_yotsuba_safely` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:758:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_guess_safely` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "core/game/hub/game_records.py:35:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stray_path` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/game_records.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/game_records.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,99 +1,103 @@
 //! Automatic role assignment for new members.
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:4:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:5:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:7:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:9:0)
-
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:10:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:11:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:12:0)
-
-const KEY: &str = "autorole";
-
-const MAX_ROLES: i64 = 10;
-
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut role_ids: Vec<i64> = vec![];
-    let mut values = raw.get("role_ids");
-    if isinstance(values, list) {
-        for value in values {
-            if isinstance(value, int) && !isinstance(value, bool) && !role_ids.contains(&value) {
-                role_ids.push(value);
-            }
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("role_ids", role_ids[unimplemented!()]),
-        ("include_bots", bool(raw.get("include_bots", false))),
-    ])
-}
-
-fn _is_default(role: Any) -> bool {
-    let mut marker = getattr(role, "is_default", false);
-    bool(if callable(marker) { marker() } else { marker })
-}
-
-fn _assignable_roles(guild: Any, limit: Option<i64>) -> Vec<Any> {
-    let mut me = getattr(guild, "me", ());
-    let mut top = getattr(me, "top_role", ());
-    let mut roles: Vec<Any> = vec![];
-    for role in getattr(guild, "roles", vec![]) || vec![] {
-        if _is_default(role) || getattr(role, "managed", false) {
-            continue;
-        }
-        if top != () {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:56:12)
-            if role >= top {
-                continue;
-            }
-        }
-        roles.push(role);
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
     }
-    if limit != () {
-        roles[unimplemented!()]
-    } else {
-        roles
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
     }
 }
 
-fn _resolve_roles(guild: Any, role_ids: Vec<i64>) -> Vec<Any> {
-    let mut assignable = unimplemented!();
-    role_ids
-        .iter()
-        .filter(|role_id| assignable.contains(&**role_id))
-        .map(|role_id| assignable[(*role_id) as usize])
-        .collect()
-}
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: class AutoRoleSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:91:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: class AutoRoleBotsButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:134:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: class AutoRoleTestButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:150:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/autorole.py:7:0)
 
-// UNIMPLEMENTED: function _toggle_require: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:180:0)
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+pub use crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET;
 
-// UNIMPLEMENTED: class AutoRoleSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:188:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles, get_settings, update_settings (core/support/server_assist/features/autorole.py:10:0)
 
-fn build_view(cog: Any, guild_id: i64) -> AutoRoleSettingsView {
-    AutoRoleSettingsView::new(cog, guild_id)
-}
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView (core/support/server_assist/features/autorole.py:11:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:70:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autorole.py:222:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autorole.py:12:0)
+
+pub const KEY: &str = "autorole";
+
+pub const MAX_ROLES: i64 = 10;
+
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autorole.py:28:0)
+
+// UNIMPLEMENTED: function `_is_default` has unannotated parameter(s): role (core/support/server_assist/features/autorole.py:43:0)
+
+// UNIMPLEMENTED: function `_assignable_roles` has unannotated parameter(s): guild (core/support/server_assist/features/autorole.py:48:0)
+
+// UNIMPLEMENTED: function `_resolve_roles` has unannotated parameter(s): guild (core/support/server_assist/features/autorole.py:65:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/autorole.py:70:0)
+
+// UNIMPLEMENTED: class AutoRoleSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autorole.py:91:0)
+
+// UNIMPLEMENTED: class AutoRoleBotsButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/autorole.py:134:0)
+
+// UNIMPLEMENTED: class AutoRoleTestButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/autorole.py:150:0)
+
+// UNIMPLEMENTED: function `_toggle_require` has unannotated parameter(s): view, interaction, value (core/support/server_assist/features/autorole.py:180:0)
+
+// UNIMPLEMENTED: class AutoRoleSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/autorole.py:188:0)
+
+// UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): cog, member (core/support/server_assist/features/autorole.py:222:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autorole.py:234:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.autorole");
+    let mut FEATURE = Feature::new();
 }

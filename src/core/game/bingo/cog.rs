@@ -11,55 +11,115 @@
 //! 開示する（予告と開示で2通に増やさず、社交性のための演出だけ足す）。
 //! 開示メッセージには「手札を確認」ボタンを添える。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:15:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:17:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:19:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/bingo/cog.py:19:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:22:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/bingo/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.support.emojis` has unresolved symbol(s): POYOPOYO (core/game/bingo/cog.py:22:0)
 
-// UNIMPLEMENTED: import core.game.bingo.bingo (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:24:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:25:0)
+pub use crate::core::game::bingo::bingo::format_card;
+// UNIMPLEMENTED: project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession (core/game/bingo/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:26:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bingo_board, render_bingo_card, render_cached (core/game/bingo/cog.py:25:0)
 
-const GAME_ID: &str = "bingo";
+pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete, board_image_panel (core/game/bingo/cog.py:26:0)
 
-const RECRUIT_SECONDS: i64 = 60;
+pub const GAME_ID: &str = "bingo";
 
-const DRAW_INTERVAL: i64 = 10;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-const TEASE_SECONDS: i64 = 7;
+pub const DRAW_INTERVAL: i64 = 10;
 
-const MIN_PLAYERS: i64 = 2;
+pub const TEASE_SECONDS: i64 = 7;
 
-const MAX_PLAYERS: i64 = 99;
+pub const MIN_PLAYERS: i64 = 2;
 
-// UNIMPLEMENTED: function card_png: parameter `card` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:40:0)
+pub const MAX_PLAYERS: i64 = 99;
 
-fn board_png(session: BingoSession) -> Vec<u8> {
-    "引かれた番号の全体盤（75球の開示状況）。";
-    let mut key = ("bingo-board", tuple(sorted(session.drawn)));
+// UNIMPLEMENTED: function `card_png` has unannotated parameter(s): card (core/game/bingo/cog.py:40:0)
+
+pub fn board_png(session: BingoSession) -> Vec<u8> {
+    let mut key = (
+        "bingo-board",
+        tuple({
+            let mut __v = session.drawn.clone();
+            __v.sort();
+            __v
+        }),
+    );
     render_cached(key, || render_bingo_board(session.drawn))
 }
 
-// UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:54:0)
+// UNIMPLEMENTED: function board_file: return type annotation has no Rust equivalent in v1 (core/game/bingo/cog.py:54:0)
 
-// UNIMPLEMENTED: class CardCheckPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:58:0)
+// UNIMPLEMENTED: class CardCheckPanel: inheritance from GamePanelView is not supported in v1 (core/game/bingo/cog.py:58:0)
 
-// UNIMPLEMENTED: class Bingo: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:99:0)
+// UNIMPLEMENTED: class Bingo: inheritance from commands.Cog is not supported in v1 (core/game/bingo/cog.py:99:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register("bingo");
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/bingo/cog.py:198:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.bingo.cog");
+    crate::core::game::hub::party_ranking::register("bingo".to_string());
     let mut CardCheckView = CardCheckPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/bingo/cog.py:198:0)
 }

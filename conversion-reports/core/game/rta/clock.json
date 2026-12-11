@@ -1,155 +1,156 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py",
+ "source": "core/game/rta/clock.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 6,
- "coverage_percent": 20.7,
- "full": 4,
- "partial": 2,
- "unsupported_count": 23,
+ "total": 29,
+ "full": 6,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:1:0",
+   "src": "core/game/rta/clock.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:2:0",
+   "src": "core/game/rta/clock.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:4:0",
+   "src": "core/game/rta/clock.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:5:0",
+   "src": "core/game/rta/clock.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `statistics` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:6:0",
+   "src": "core/game/rta/clock.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:8:0",
+   "src": "core/game/rta/clock.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:9:0",
+   "src": "core/game/rta/clock.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:10:0",
+   "src": "core/game/rta/clock.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:11:0",
+   "src": "core/game/rta/clock.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `statistics` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:23:0",
+   "src": "core/game/rta/clock.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_limit` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:40:0",
+   "src": "core/game/rta/clock.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_mono` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:135:0",
+   "src": "core/game/rta/clock.py:135:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `ts` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_unix_to_ntp_bytes` has unannotated parameter(s): ts"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:141:0",
+   "src": "core/game/rta/clock.py:141:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `raw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ntp_bytes_to_unix` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:146:0",
+   "src": "core/game/rta/clock.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `t1` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ntp_offset_and_delay` has unannotated parameter(s): t1, t2, t3, t4"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:151:0",
+   "src": "core/game/rta/clock.py:151:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `addr` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_query_ntp_once` has unannotated parameter(s): addr, timeout"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:179:0",
+   "src": "core/game/rta/clock.py:179:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/clock.py:20:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "reason": "return type of `_query_ntp_offset` cannot be determined uniquely from its return statements"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/rta/clock.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/clock.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

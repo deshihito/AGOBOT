@@ -7,56 +7,64 @@
 //! 計画と投稿を確かめる。ブラウザ側の処理仕様（寸法・サイズ上限・GIF）は
 //! web/tests/bgcut.test.mjs 側で確かめる。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:11:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import base64 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:12:0)
+// UNIMPLEMENTED: import `base64` has no Rust mapping (tests/test_bg_cutout.py:12:0)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:13:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:19:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:25:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_bg_cutout.py:17:0)
 
-// UNIMPLEMENTED: import core.general.bg_cutout (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:26:0)
+// import pathlib (mapped)
 
-const _TEST_KEY: &str = "test-bot-api-key";
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_bg_cutout.py:19:0)
 
-// UNIMPLEMENTED: function _with_key: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:39:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: class TokenTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:45:0)
+pub use crate::core::general::bg_cutout::BgCutoutMixin;
+pub use crate::core::general::bg_cutout::BG_CUTOUT_RESULTS_NAMESPACE;
+// UNIMPLEMENTED: project import `core.general.bg_cutout` has unresolved symbol(s): BG_CUTOUT_TTL_SECONDS, bgcut_result_post_plan, bgcut_result_text, create_bgcut_token, verify_bgcut_token (tests/test_bg_cutout.py:26:0)
 
-// UNIMPLEMENTED: class _FakeUser: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:120:0)
+pub const _TEST_KEY: &str = "test-bot-api-key";
 
-// UNIMPLEMENTED: class _FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:126:0)
+// UNIMPLEMENTED: return type of `_with_key` cannot be determined uniquely from its return statements (tests/test_bg_cutout.py:39:0)
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:136:0)
+// UNIMPLEMENTED: class TokenTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_bg_cutout.py:45:0)
 
-// UNIMPLEMENTED: class _Harness: inheritance from BgCutoutMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:148:0)
+// UNIMPLEMENTED: class _FakeUser: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:120:0)
 
-// UNIMPLEMENTED: class FlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:154:0)
+// UNIMPLEMENTED: class _FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:126:0)
 
-const _NOW: f64 = 1700100000.0;
+// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:136:0)
 
-// UNIMPLEMENTED: function _record: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:221:0)
+// UNIMPLEMENTED: class _Harness: inheritance from BgCutoutMixin is not supported in v1 (tests/test_bg_cutout.py:148:0)
 
-// UNIMPLEMENTED: class _FakeKv: field `records` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:244:0)
+// UNIMPLEMENTED: class FlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_bg_cutout.py:154:0)
 
-// UNIMPLEMENTED: class PostPlanTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:257:0)
+pub const _NOW: f64 = 1700100000.0;
 
-// UNIMPLEMENTED: class _FakeBot: field `_channel` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:280:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_bg_cutout.py:221:0)
 
-// UNIMPLEMENTED: class PollerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:291:0)
+// UNIMPLEMENTED: class _FakeKv: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:244:0)
 
-// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_bg_cutout.py:337:0)
+// UNIMPLEMENTED: class PostPlanTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_bg_cutout.py:257:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class _FakeBot: field `_channel` has no usable type annotation (from the __init__ parameter) (tests/test_bg_cutout.py:280:0)
+
+// UNIMPLEMENTED: class PollerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_bg_cutout.py:291:0)
+
+// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_bg_cutout.py:337:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    unittest::main();
+    unittest.main();
 }

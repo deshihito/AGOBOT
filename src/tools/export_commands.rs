@@ -7,34 +7,134 @@
 //! 外部コマンドの起動は禁止、作業フォルダは一時フォルダ）、core.help.help.command_catalog で JSON にする。
 //! 読み込み中に cog が出すログは標準エラーへ回すので、標準出力には JSON だけが出る。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:11:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:14:0)
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/export_commands.py:13:0)
 
-// UNIMPLEMENTED: import contextlib (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:15:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import importlib.util (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:16:0)
+// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tools/export_commands.py:15:0)
 
-// UNIMPLEMENTED: import socket (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:19:0)
+// UNIMPLEMENTED: import `importlib.util` has no Rust mapping (tools/export_commands.py:16:0)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:20:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:22:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:24:0)
+// UNIMPLEMENTED: import `socket` has no Rust mapping (tools/export_commands.py:19:0)
 
-const DUMMY_ENV: &[(&str, &str)] = &[
+// import subprocess (mapped)
+
+// import sys (mapped)
+
+// import tempfile (mapped)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tools/export_commands.py:24:0)
+
+pub const DUMMY_ENV: &[(&str, &str)] = &[
     ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
     ("BOT_API_KEY", "dummy-key"),
     ("GROQ_API_KEY", "dummy-key"),
     ("GEMINI_API_KEY", "dummy-key"),
 ];
 
-const OPTIONAL_COGS: &[(&str, &str)] = &[("judgement", "needle")];
+pub const OPTIONAL_COGS: &[(&str, &str)] = &[("judgement", "needle")];
 
-const SHARED_FILES: (&str, &str, &str, &str, &str) = (
+pub const SHARED_FILES: (&str, &str, &str, &str, &str) = (
     "Assets",
     "assets",
     "font.ttf",
@@ -42,96 +142,61 @@ const SHARED_FILES: (&str, &str, &str, &str, &str) = (
     "global_channels.json",
 );
 
-struct OfflineDBAPI {}
-
+pub struct OfflineDBAPI {}
 impl OfflineDBAPI {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:43:4)
-
-    // UNIMPLEMENTED: function __getattr__: parameter `name` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:45:4)
-
-    // UNIMPLEMENTED: function __call__: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:48:4)
-
-    fn execute(&self) -> _Result {
+    // UNIMPLEMENTED: function `__getattr__` has unannotated parameter(s): name (tools/export_commands.py:45:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:48:4)
+    pub fn execute(&self) -> _Result {
         _Result::new()
     }
 }
 
-struct _Result {}
-
+pub struct _Result {}
 impl _Result {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:56:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:57:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tools/export_commands.py:56:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tools/export_commands.py:57:4)
 }
 
-// UNIMPLEMENTED: function _blocked: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:60:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:60:0)
 
-// UNIMPLEMENTED: decorator @contextlib.contextmanager (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:69:0)
-fn offline_environment() {
-    "ダミーのキー・ネットワーク禁止・一時フォルダの中で実行する。";
-    for (name, value) in DUMMY_ENV.items() {
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/export_commands.py:64:0)
+
+// UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tools/export_commands.py:69:0)
+pub fn offline_environment() {
+    for (name, value) in DUMMY_ENV.iter() {
         os.environ.setdefault(name, value);
     }
     let mut offline = OfflineDBAPI::new();
-    let mut previous_cwd = os::getcwd();
-    let mut work = tempfile::TemporaryDirectory();
-    let mut stack = contextlib::ExitStack();
-    for name in SHARED_FILES {
-        if ROOT / name.exists() {
-            std::path::PathBuf::from(work)
-                .join(name)
-                .symlink_to(ROOT / name);
-        }
-    }
-    // UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:79:8)
-    // UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:80:8)
-    stack.enter_context(patch.object(api_client, "get_client", || offline));
-    stack.enter_context(patch.object(config, "db_api", offline));
-    for (target, name, value) in (
-        (socket.socket, "connect", _blocked),
-        (socket, "create_connection", _blocked),
-        (socket, "getaddrinfo", _blocked),
-        (subprocess.Popen, "_execute_child", _blocked),
-        (asyncio, "create_subprocess_exec", _no_process),
-        (asyncio, "create_subprocess_shell", _no_process),
-    ) {
-        stack.enter_context(patch.object(target, name, value));
-    }
-    os::chdir(work);
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:93:8)
-    // UNIMPLEMENTED: expression Yield is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:94:12)
+    let mut previous_cwd = std::env::current_dir()
+        .unwrap()
+        .to_string_lossy()
+        .into_owned();
+    // UNIMPLEMENTED: `with` context manager is unsupported (tools/export_commands.py:75:4)
 }
 
-// UNIMPLEMENTED: function export_catalog: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:132:0)
+// UNIMPLEMENTED: return type of `load_offline_bot` cannot be determined uniquely from its return statements (tools/export_commands.py:99:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: function export_catalog: return type annotation has no Rust equivalent in v1 (tools/export_commands.py:132:0)
+
+// UNIMPLEMENTED: function `__py_main` has unannotated parameter(s): argv (tools/export_commands.py:147:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
+        }
+        __xlate_raise("SystemExit", format!("{}", __py_main(())));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:64:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:99:0)
-    let mut parser = argparse::ArgumentParser();
-    parser.add_argument("-o", "--output");
-    let mut args = parser.parse_args(argv);
-    let mut output = if args.output {
-        std::path::PathBuf::from(args.output)
-    } else {
-        ()
-    };
-    let mut catalog = export_catalog();
-    let mut text = serde_json::to_string(&catalog).unwrap() + "\n";
-    if output {
-        std::fs::write(&output, text).unwrap();
-        println!(
-            "{} 件のコマンドを {} に書き出しました。",
-            (catalog["commands"].len() as i64),
-            output.display()
-        );
-    } else {
-        sys.stdout.write(text);
-    }
-    return 0;
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/tools/export_commands.py:163:4)
-    panic!("raise");
 }

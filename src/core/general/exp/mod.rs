@@ -1,12 +1,7 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "exp.rs"]
 pub mod exp;
-#[path = "exp_board.rs"]
 pub mod exp_board;
-#[path = "exp_ui.rs"]
 pub mod exp_ui;
-#[path = "levelup.rs"]
 pub mod levelup;
-#[path = "levelup_card.rs"]
 pub mod levelup_card;
+
+fn main() {}

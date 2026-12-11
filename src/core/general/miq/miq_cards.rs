@@ -1,14 +1,18 @@
 //! MIQ のスタイル別レンダラ（トレカ・ネオン・ダーク・ポップ・パステル・チケット・ノート）。元 cogs/general.py から分割。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:3:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:5:0)
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/miq/miq_cards.py:5:0)
 
-// UNIMPLEMENTED: import miq (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:6:0)
+pub use crate::core::general::miq::miq::_miq_display_text;
+pub use crate::core::general::miq::miq::_miq_emoji_font_path;
+pub use crate::core::general::miq::miq::_miq_split_units;
+pub use crate::core::general::miq::miq::_miq_unit_bases;
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fallback_fonts, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_units_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
 
-// UNIMPLEMENTED: import miq_styles (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:14:0)
+// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
 
-const _MIQ_CARD_RARITIES: (
+pub const _MIQ_CARD_RARITIES: (
     (i64, (i64, i64), f64, &str),
     (i64, (i64, i64), f64, &str),
     (i64, (i64, i64), f64, &str),
@@ -20,7 +24,7 @@ const _MIQ_CARD_RARITIES: (
     (3, (5, 5), 3.6, "ultra"),
 );
 
-const _MIQ_CARD_FRAME_STOPS: &[(&str, &[(i64, i64, i64)])] = &[
+pub const _MIQ_CARD_FRAME_STOPS: &[(&str, &[(i64, i64, i64)])] = &[
     (
         "normal",
         &[
@@ -67,19 +71,19 @@ const _MIQ_CARD_FRAME_STOPS: &[(&str, &[(i64, i64, i64)])] = &[
     ),
 ];
 
-// UNIMPLEMENTED: function _miq_pick_card_rarity: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:39:0)
+// UNIMPLEMENTED: function `_miq_pick_card_rarity` has unannotated parameter(s): rng (core/general/miq/miq_cards.py:39:0)
 
-// UNIMPLEMENTED: function render_miq_card_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:45:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:45:0)
 
-// UNIMPLEMENTED: function render_miq_neon_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:154:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:154:0)
 
-// UNIMPLEMENTED: function render_miq_dark_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:199:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:199:0)
 
-// UNIMPLEMENTED: function render_miq_pop_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:240:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:240:0)
 
-// UNIMPLEMENTED: function render_miq_pastel_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:290:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:290:0)
 
-const _MIQ_TICKET_PALETTES: (
+pub const _MIQ_TICKET_PALETTES: (
     (
         i64,
         (i64, i64, i64),
@@ -167,16 +171,16 @@ const _MIQ_TICKET_PALETTES: (
     ),
 );
 
-// UNIMPLEMENTED: function _miq_pick_ticket_palette: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:366:0)
+// UNIMPLEMENTED: function `_miq_pick_ticket_palette` has unannotated parameter(s): rng (core/general/miq/miq_cards.py:366:0)
 
-// UNIMPLEMENTED: function render_miq_ticket_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:372:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:372:0)
 
-// UNIMPLEMENTED: function render_miq_note_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:451:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:451:0)
 
-// UNIMPLEMENTED: function _miq_glass_wrap: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:515:0)
+// UNIMPLEMENTED: function `_miq_glass_wrap` has unannotated parameter(s): draw, text, chain, emoji_path (core/general/miq/miq_cards.py:515:0)
 
-// UNIMPLEMENTED: function _miq_glass_draw_line: parameter `img` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:537:0)
+// UNIMPLEMENTED: function `_miq_glass_draw_line` has unannotated parameter(s): img, draw, line, chain, emoji_path, fill (core/general/miq/miq_cards.py:537:0)
 
-// UNIMPLEMENTED: function render_miq_glass_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq_cards.py:557:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq_cards.py:557:0)
 
 fn main() {}

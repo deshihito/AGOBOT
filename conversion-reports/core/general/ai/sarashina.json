@@ -1,234 +1,161 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py",
+ "source": "core/general/ai/sarashina.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 202,
- "converted": 167,
- "coverage_percent": 82.7,
- "full": 145,
- "partial": 22,
- "unsupported_count": 35,
+ "total": 202,
+ "full": 172,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:12:0",
+   "src": "core/general/ai/sarashina.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `collections.abc` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:14:0",
+   "src": "core/general/ai/sarashina.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `collections.abc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:46:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:46:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:46:11",
+   "src": "core/general/ai/sarashina.py:46:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:49:0",
+   "src": "core/general/ai/sarashina.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:70:36",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:71:22",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:72:22",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:72:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:77:14",
+   "src": "core/general/ai/sarashina.py:77:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:91:8",
+   "src": "core/general/ai/sarashina.py:91:8",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:100:31",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:112:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:113:19",
+   "src": "core/general/ai/sarashina.py:113:19",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:113:19",
+   "src": "core/general/ai/sarashina.py:113:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:113:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:117:12",
+   "src": "core/general/ai/sarashina.py:117:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:117:12",
+   "src": "core/general/ai/sarashina.py:117:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `min` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:124:8",
+   "src": "core/general/ai/sarashina.py:124:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `warning` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:128:8",
+   "src": "core/general/ai/sarashina.py:128:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `warning` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:152:0",
+   "src": "core/general/ai/sarashina.py:131:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `_with_key_failover` has unannotated parameter(s): attempt"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/ai/sarashina.py:152:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _transcription_form: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:26:22",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
+   "src": "core/general/ai/sarashina.py:160:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:26:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
+   "src": "core/general/ai/sarashina.py:192:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:27:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:27:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:30:0",
+   "src": "core/general/ai/sarashina.py:30:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:131:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:160:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:192:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `VOICES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/sarashina.py:60:0",
+   "src": "core/general/ai/sarashina.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:60:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_key_cooldown_until` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:60:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:74:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/sarashina.py:114:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

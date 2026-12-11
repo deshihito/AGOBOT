@@ -1,46 +1,32 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py",
+ "source": "core/game/trpg/session.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 8,
- "converted": 3,
- "coverage_percent": 37.5,
- "full": 3,
- "partial": 0,
- "unsupported_count": 5,
+ "total": 8,
+ "full": 5,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py:7:0",
+   "src": "core/game/trpg/session.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.trpg` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/session.py:17:0",
+   "src": "core/game/trpg/session.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `channel_id` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/trpg/session.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

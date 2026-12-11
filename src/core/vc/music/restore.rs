@@ -1,102 +1,471 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:1:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:2:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:3:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:4:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:5:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:6:0)
-
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:7:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:8:0)
-
-// UNIMPLEMENTED: import string (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:9:0)
-
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:10:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:12:0)
-
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:14:0)
-
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:15:0)
-
-// UNIMPLEMENTED: import yt_dlp (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:16:0)
-
-// UNIMPLEMENTED: import struct (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:17:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:18:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:19:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:20:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:21:0)
-
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:22:0)
-
-// UNIMPLEMENTED: import scipy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:23:0)
-
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:24:0)
-
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:26:0)
-
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:27:0)
-
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:28:0)
-
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:29:0)
-
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:30:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:31:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:32:0)
-
-// UNIMPLEMENTED: import core.vc.music.music_activity (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:33:0)
-
-// UNIMPLEMENTED: import core.vc.music.common (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:35:0)
-
-// UNIMPLEMENTED: import core.vc.music.common (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:36:0)
-
-struct RestoreMixin {}
-
-impl RestoreMixin {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:42:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:48:4)
-
-    // UNIMPLEMENTED: function _serialize_music_state: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:62:4)
-
-    fn _save_music_snapshot(&self, guild_id: i64) {
-        "現在の再生状態をスナップショットへ書く（対象が無ければエントリを消す）。";
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:135:8)
-        let mut store = voice_restore.get_store();
-        store.set_entry(
-            "music",
-            (guild_id.to_string()),
-            self._serialize_music_state(guild_id),
-        );
-        store.maybe_flush();
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
     }
-
-    fn _clear_music_snapshot(&self, guild_id: i64) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:144:8)
-        let mut store = voice_restore.get_store();
-        store.set_entry("music", (guild_id.to_string()), ());
-        store.maybe_flush();
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
     }
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:152:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:182:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/restore.py:262:4)
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_music");
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/restore.py:1:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (core/vc/music/restore.py:2:0)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/restore.py:3:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/restore.py:4:0)
+
+// import asyncio (mapped)
+
+// import time (mapped)
+
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/vc/music/restore.py:7:0)
+
+// import logging (mapped)
+
+// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/restore.py:9:0)
+
+// import subprocess (mapped)
+
+// import json (mapped)
+
+// import io (mapped)
+
+// import os (mapped)
+
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/restore.py:14:0)
+
+// import tempfile (mapped)
+
+// UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/restore.py:16:0)
+
+// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/restore.py:17:0)
+
+// import math (mapped)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/restore.py:19:0)
+
+// import threading (mapped)
+
+// import random (mapped)
+
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/restore.py:22:0)
+
+// UNIMPLEMENTED: import `scipy` has no Rust mapping (core/vc/music/restore.py:23:0)
+
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/restore.py:24:0)
+
+// import re (mapped)
+
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/restore.py:26:0)
+
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/restore.py:27:0)
+
+// project import `core.vc` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager (core/vc/music/restore.py:29:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/restore.py:30:0)
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/music/restore.py:31:0)
+
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::SUCCESS;
+
+// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/restore.py:33:0)
+
+// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/restore.py:35:0)
+
+pub use crate::core::vc::music::common::SNAPSHOT_INTERVAL_SECONDS;
+
+pub struct RestoreMixin {}
+impl RestoreMixin {
+    pub async fn cog_load(&self) {
+        if !(self._snapshot_loop.is_running()) {
+            self._snapshot_loop.start();
+        }
+    }
+    // UNIMPLEMENTED: decorator `@tasks.loop(seconds=SNAPSHOT_INTERVAL_SECONDS)` is unsupported by default (core/vc/music/restore.py:48:4)
+    pub async fn _snapshot_loop(&self) {
+        for guild_id in self.states.into_iter().collect::<Vec<_>>() {
+            self._save_music_snapshot(guild_id);
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    crate::core::vc::voice_restore::get_store().maybe_flush();
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    logger.debug("音楽スナップショットの定期保存に失敗しました");
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: function _serialize_music_state: return type annotation has no Rust equivalent in v1 (core/vc/music/restore.py:62:4)
+    pub fn _save_music_snapshot(&self, guild_id: i64) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<()> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut store = crate::core::vc::voice_restore::get_store();
+                    store.set_entry(
+                        "music",
+                        format!("{}", guild_id),
+                        self._serialize_music_state(guild_id),
+                    );
+                    store.maybe_flush();
+                    None
+                }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    logger.debug(
+                                        "guild %s: 音楽スナップショットの保存に失敗しました",
+                                        guild_id,
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_7 {
+                                Ok(__hr) => {
+                                    __try_ret_5 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_6 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return;
+            }
+        }
+    }
+    pub fn _clear_music_snapshot(&self, guild_id: i64) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_9: Option<()> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut store = crate::core::vc::voice_restore::get_store();
+                    store.set_entry("music", format!("{}", guild_id), ());
+                    store.maybe_flush();
+                    None
+                }));
+            match __try_res_8 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_9 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    logger.debug(
+                                        "guild %s: 音楽スナップショットの削除に失敗しました",
+                                        guild_id,
+                                    );
+                                    None
+                                }),
+                            );
+                            match __h_res_11 {
+                                Ok(__hr) => {
+                                    __try_ret_9 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_10 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_10 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_9 {
+                return;
+            }
+        }
+    }
+    pub async fn restore_after_restart(&self) {
+        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (snapshots) escape into enclosing scope (core/vc/music/restore.py:159:8)
+        for (guild_key, snapshot) in snapshots.iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:165:12)
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/restore.py:169:12)
+            if !(restored) {
+                self._clear_music_snapshot(guild_id);
+            }
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    crate::core::vc::voice_restore::get_store().flush();
+                    None
+                }));
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    logger.debug("音楽復旧後の保存に失敗しました");
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
+    }
+    // UNIMPLEMENTED: function `_restore_guild_music` has unannotated parameter(s): snapshot (core/vc/music/restore.py:182:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/music/restore.py:262:4)
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

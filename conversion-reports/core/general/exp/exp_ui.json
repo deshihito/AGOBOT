@@ -1,101 +1,83 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py",
+ "source": "core/general/exp/exp_ui.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 21,
- "converted": 7,
- "coverage_percent": 33.3,
- "full": 7,
- "partial": 0,
- "unsupported_count": 14,
+ "total": 21,
+ "full": 10,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:10:0",
+   "src": "core/general/exp/exp_ui.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:12:0",
+   "src": "core/general/exp/exp_ui.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `exp` has unresolved symbol(s): _as_int, _exp_ensure, _exp_load, _exp_root"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:13:0",
+   "src": "core/general/exp/exp_ui.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `exp_board` has unresolved symbol(s): build_rows, find_rank, paginate, render_board_png, render_card_png, rival_info, top_clan"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:14:0",
+   "src": "core/general/exp/exp_ui.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:16:0",
+   "src": "core/general/exp/exp_ui.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `exp_board` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:34:0",
+   "src": "core/general/exp/exp_ui.py:34:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:121:0",
+   "src": "core/general/exp/exp_ui.py:121:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:303:0",
+   "src": "core/general/exp/exp_ui.py:303:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:28:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/exp/exp_ui.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/exp/exp_ui.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/exp/exp_ui.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

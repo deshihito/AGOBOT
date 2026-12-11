@@ -8,160 +8,235 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:10:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:12:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:13:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:14:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/general/entry.py:13:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:16:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:17:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:19:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:21:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:22:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:25:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:26:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:27:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:28:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:29:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:30:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/entry.py:25:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:31:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/entry.py:26:0)
 
-// UNIMPLEMENTED: import core.general.exp (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:32:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/entry.py:27:0)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:33:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2, track_panel_message (core/general/entry.py:28:0)
 
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:34:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_guides (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:35:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.rta.views (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:36:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.sokunuke_rta.cog (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:37:0)
+// project import `core.general.exp` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.nurupo_rta.cog (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:38:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:39:0)
+// project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:40:0)
+pub use crate::core::game::hub::game_guides::GAME_ORDER;
+// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (core/general/entry.py:35:0)
 
-// UNIMPLEMENTED: import core.general.optout_ui (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:41:0)
+// UNIMPLEMENTED: project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView (core/general/entry.py:36:0)
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:42:0)
+// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView (core/general/entry.py:37:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:43:0)
+// UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView (core/general/entry.py:38:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:44:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.libretranslate (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:45:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.common (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:49:0)
+// UNIMPLEMENTED: project import `core.general.optout_ui` has unresolved symbol(s): OptOutSettingsView (core/general/entry.py:41:0)
 
-// UNIMPLEMENTED: import core.general.exp.exp (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:50:0)
+// project import `core.support.localization` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.exp.levelup (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:51:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.miq.miq (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:52:0)
+pub use crate::core::support::messages::feature_not_loaded;
+pub use crate::core::support::messages::CIRCULATION_NOT_LOADED;
+pub use crate::core::support::messages::GAMBLING_NOT_LOADED;
+pub use crate::core::support::messages::ITEMS_NOT_LOADED;
+pub use crate::core::support::messages::MARKET_NOT_LOADED;
+pub use crate::core::support::messages::MONEY_PANEL_NOT_LOADED;
+pub use crate::core::support::messages::WORKSHOP_NOT_LOADED;
 
-// UNIMPLEMENTED: import core.general.miq.miq_styles (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:53:0)
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (core/general/entry.py:45:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_cards (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:54:0)
+// UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): * (core/general/entry.py:49:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_line (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:55:0)
+// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): * (core/general/entry.py:50:0)
 
-// UNIMPLEMENTED: import core.general.meme (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:56:0)
+// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): * (core/general/entry.py:51:0)
 
-// UNIMPLEMENTED: import core.general.fast_html (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:57:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): * (core/general/entry.py:52:0)
 
-// UNIMPLEMENTED: import core.general.story54 (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:58:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): * (core/general/entry.py:53:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_ui (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:59:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_cards` has unresolved symbol(s): * (core/general/entry.py:54:0)
 
-// UNIMPLEMENTED: import core.general.shortcuts (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:64:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): * (core/general/entry.py:55:0)
 
-// UNIMPLEMENTED: import core.general.panel (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:65:0)
+// UNIMPLEMENTED: project import `core.general.meme` has unresolved symbol(s): * (core/general/entry.py:56:0)
 
-// UNIMPLEMENTED: import core.general.translation (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:66:0)
+// UNIMPLEMENTED: project import `core.general.fast_html` has unresolved symbol(s): * (core/general/entry.py:57:0)
 
-// UNIMPLEMENTED: import core.general.exp.exp_ui (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:67:0)
+// UNIMPLEMENTED: project import `core.general.story54` has unresolved symbol(s): * (core/general/entry.py:58:0)
 
-// UNIMPLEMENTED: import core.general.server_ranking.ui (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:68:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_ui` has unresolved symbol(s): * (core/general/entry.py:59:0)
 
-// UNIMPLEMENTED: import core.general.ai_ui (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:69:0)
+// UNIMPLEMENTED: project import `core.general.shortcuts` has unresolved symbol(s): * (core/general/entry.py:64:0)
 
-// UNIMPLEMENTED: import core.general.exp.exp (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:70:0)
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): * (core/general/entry.py:65:0)
 
-// UNIMPLEMENTED: import core.general.exp.levelup (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:71:0)
+// UNIMPLEMENTED: project import `core.general.translation` has unresolved symbol(s): * (core/general/entry.py:66:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:72:0)
+// UNIMPLEMENTED: project import `core.general.exp.exp_ui` has unresolved symbol(s): * (core/general/entry.py:67:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_styles (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:73:0)
+// UNIMPLEMENTED: project import `core.general.server_ranking.ui` has unresolved symbol(s): ServerRankingView (core/general/entry.py:68:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_cards (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:74:0)
+// UNIMPLEMENTED: project import `core.general.ai_ui` has unresolved symbol(s): * (core/general/entry.py:69:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_line (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:75:0)
+pub use crate::core::general::exp::exp::_exp_save;
+pub use crate::core::general::exp::exp::_write_exp_file;
+// UNIMPLEMENTED: project import `core.general.exp.exp` has unresolved symbol(s): _EXP_DATA, _EXP_LOCK, _as_float, _as_int, _exp_ensure, _exp_load, _exp_lock, _exp_root, _grant_chat_exp, _grant_vc_exp, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file, _store_fetch, _user_general_level (core/general/entry.py:70:0)
 
-// UNIMPLEMENTED: import core.general.meme (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:76:0)
+pub use crate::core::general::exp::levelup::_levelup_pick_display_font;
+pub use crate::core::general::exp::levelup::_levelup_pick_font;
+pub use crate::core::general::exp::levelup::_levelup_safe_name;
+pub use crate::core::general::exp::levelup::_LEVELUP_LATIN_FONTS;
+pub use crate::core::general::exp::levelup::_LEVELUP_SS;
+// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): _LEVELUP_CJK_FONTS, _LEVELUP_DISPLAY_FONTS, _LEVELUP_DISPLAY_PICK, _LEVELUP_FONT_PICK, _levelup_display_font, _levelup_draw_tracked, _levelup_font (core/general/entry.py:71:0)
 
-// UNIMPLEMENTED: import core.general.shortcuts (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:77:0)
+pub use crate::core::general::miq::miq::_font_covers_japanese;
+pub use crate::core::general::miq::miq::_miq_af;
+pub use crate::core::general::miq::miq::_miq_available_fonts;
+pub use crate::core::general::miq::miq::_miq_clean_text;
+pub use crate::core::general::miq::miq::_miq_discover_asset_fonts;
+pub use crate::core::general::miq::miq::_miq_display_text;
+pub use crate::core::general::miq::miq::_miq_emoji_font_path;
+pub use crate::core::general::miq::miq::_miq_emoji_width;
+pub use crate::core::general::miq::miq::_miq_font_has_char;
+pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
+pub use crate::core::general::miq::miq::_miq_split_units;
+pub use crate::core::general::miq::miq::_miq_unit_bases;
+pub use crate::core::general::miq::miq::_miq_write_file;
+pub use crate::core::general::miq::miq::_MIQ_EMOJI_PATHS;
+pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
+pub use crate::core::general::miq::miq::_MIQ_JP_PROBE;
+pub use crate::core::general::miq::miq::_MIQ_SYMBOL_PATHS;
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _MIQ_CUSTOM_EMOJI, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATA, _MIQ_EMOJI_PATH_CACHE, _MIQ_FONTS_CACHE, _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _MIQ_LOCK, _MIQ_NO_LINE_START, _MIQ_REPO_FONT, _miq_contrast, _miq_draw_centered, _miq_fallback_fonts, _miq_fit, _miq_font_cmap, _miq_is_image_attachment, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_sticker_renderable, _miq_unit_font, _miq_unit_width, _miq_wrap (core/general/entry.py:72:0)
 
-// UNIMPLEMENTED: import core.general.exp.levelup (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:78:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_special_font_path, _miq_star4, _miq_star5, _miq_vertical_columns (core/general/entry.py:73:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:79:0)
+pub use crate::core::general::miq::miq_cards::_MIQ_CARD_FRAME_STOPS;
+pub use crate::core::general::miq::miq_cards::_MIQ_CARD_RARITIES;
+pub use crate::core::general::miq::miq_cards::_MIQ_TICKET_PALETTES;
+// UNIMPLEMENTED: project import `core.general.miq.miq_cards` has unresolved symbol(s): _miq_pick_card_rarity, _miq_pick_ticket_palette (core/general/entry.py:74:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq_line (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:80:0)
+pub use crate::core::general::miq::miq_line::_miq_unicode_emoji_supported;
+// UNIMPLEMENTED: project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_CACHE, _MIQ_AGO_DIR, _MIQ_CUSTOM_EMOJI_TOKEN, _MIQ_DATED_FORMATS, _MIQ_FORMAT_RENDERERS, _MIQ_UNICODE_EMOJI_SUPPORTED, _miq_ago_images, _miq_line_atom_width, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_fit_media, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str, _miq_line_wrap_atoms (core/general/entry.py:75:0)
 
-// UNIMPLEMENTED: import core.general.meme (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:81:0)
+pub use crate::core::general::meme::_meme_font_path;
+// UNIMPLEMENTED: project import `core.general.meme` has unresolved symbol(s): _meme_fit, _meme_image_attachment (core/general/entry.py:76:0)
 
-// UNIMPLEMENTED: import core.general.fast_html (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:82:0)
+pub use crate::core::general::shortcuts::_MessageResponse;
+// UNIMPLEMENTED: project import `core.general.shortcuts` has unresolved symbol(s): _MessageFollowup (core/general/entry.py:77:0)
 
-// UNIMPLEMENTED: import core.general.bg_cutout (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:83:0)
+pub use crate::core::general::exp::levelup::LevelUpMixin;
 
-// UNIMPLEMENTED: import core.general.translation (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:84:0)
+pub use crate::core::general::miq::miq::MiqMixin;
 
-// UNIMPLEMENTED: import core.general.shortcuts (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:85:0)
+pub use crate::core::general::miq::miq_line::MiqLineMixin;
 
-// UNIMPLEMENTED: class RankingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:106:0)
+pub use crate::core::general::meme::MemeMixin;
 
-// UNIMPLEMENTED: class GeneralCog: inheritance from MiqMixin, MiqLineMixin, MemeMixin, FastHtmlMixin, BgCutoutMixin, Story54Mixin, LevelUpMixin, TranslationMixin, ShortcutsMixin, commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:150:0)
+pub use crate::core::general::fast_html::FastHtmlMixin;
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.general");
+pub use crate::core::general::bg_cutout::BgCutoutMixin;
+
+pub use crate::core::general::translation::TranslationMixin;
+
+pub use crate::core::general::shortcuts::ShortcutsMixin;
+
+// UNIMPLEMENTED: class RankingsView: inheritance from discord.ui.View is not supported in v1 (core/general/entry.py:106:0)
+
+// UNIMPLEMENTED: class GeneralCog: inheritance from MiqMixin, MiqLineMixin, MemeMixin, FastHtmlMixin, BgCutoutMixin, Story54Mixin, LevelUpMixin, TranslationMixin, ShortcutsMixin, commands.Cog is not supported in v1 (core/general/entry.py:150:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/entry.py:821:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut SHORTCUT_ROOTS = action_registry.build_shortcut_roots();
-    let mut RTA_BOARD_PRESETS = HashMap::from([
-        ("bump_leaderboard", HashMap::new()),
-        ("up_leaderboard", HashMap::new()),
-        (
-            "bump_global_leaderboard",
-            HashMap::from([("scope", "global")]),
-        ),
-        (
-            "up_global_leaderboard",
-            HashMap::from([("scope", "global")]),
-        ),
-        ("bump_slowest", HashMap::from([("slowest", true)])),
-        ("up_slowest", HashMap::from([("slowest", true)])),
-        (
-            "bump_global_slowest",
-            HashMap::from([("scope", "global"), ("slowest", true)]),
-        ),
-        (
-            "up_global_slowest",
-            HashMap::from([("scope", "global"), ("slowest", true)]),
-        ),
-    ]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/entry.py:821:0)
+    let mut RTA_BOARD_PRESETS = serde_json::json!({ "bump_leaderboard": serde_json::json!({  }), "up_leaderboard": serde_json::json!({  }), "bump_global_leaderboard": HashMap::from([("scope", "global")]), "up_global_leaderboard": HashMap::from([("scope", "global")]), "bump_slowest": HashMap::from([("slowest", true)]), "up_slowest": HashMap::from([("slowest", true)]), "bump_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }), "up_global_slowest": serde_json::json!({ "scope": "global", "slowest": true }) });
 }

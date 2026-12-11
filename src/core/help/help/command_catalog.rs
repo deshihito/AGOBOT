@@ -21,29 +21,27 @@
 //!       }]
 //!     }
 
-use std::collections::HashMap;
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:25:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (core/help/help/command_catalog.py:27:0)
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:27:0)
+// UNIMPLEMENTED: import `typing` has runtime use (typing) and is not erased (core/help/help/command_catalog.py:28:0)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:28:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:29:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/help/help/command_catalog.py:31:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:31:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/help/help/command_catalog.py:32:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:32:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/help/help/command_catalog.py:33:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:33:0)
+// project import `core.help.help` resolved via crate::
 
-// UNIMPLEMENTED: import core.help.help (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:35:0)
+pub const KINDS: (&str, &str) = ("slash", "prefix");
 
-const KINDS: (&str, &str) = ("slash", "prefix");
+pub const PREFIX: &str = "!";
 
-const PREFIX: &str = "!";
-
-const PERMISSION_LABELS: &[(&str, &str)] = &[
+pub const PERMISSION_LABELS: &[(&str, &str)] = &[
     ("administrator", "管理者"),
     ("manage_guild", "サーバー管理"),
     ("manage_channels", "チャンネルの管理"),
@@ -65,7 +63,7 @@ const PERMISSION_LABELS: &[(&str, &str)] = &[
     ("bot_admin", "Bot の管理者"),
 ];
 
-const TYPE_LABELS: &[(&str, &str)] = &[
+pub const TYPE_LABELS: &[(&str, &str)] = &[
     ("string", "文字"),
     ("integer", "整数"),
     ("number", "数値"),
@@ -78,59 +76,66 @@ const TYPE_LABELS: &[(&str, &str)] = &[
     ("flags", "オプション"),
 ];
 
-fn command_key(kind: String, name: String) -> String {
-    "command_meta で使うキー（\"/wallet\" や \"!gvc join\"）。";
-    format!("{}{}", if kind == "slash" { "/" } else { PREFIX }, name)
+pub fn command_key(kind: String, name: String) -> String {
+    format!(
+        "{}{}",
+        if kind.as_str() == "slash" {
+            "/"
+        } else {
+            PREFIX
+        },
+        name
+    )
 }
 
-fn permission_label(name: String) -> String {
+pub fn permission_label(name: String) -> String {
     PERMISSION_LABELS
         .iter()
-        .find(|(k, _)| *k == name)
-        .map(|(_, v)| *v)
+        .find(|(__k, _)| *__k == name.as_str())
+        .map(|(_, __v)| *__v)
         .unwrap_or(name)
         .to_string()
 }
 
-// UNIMPLEMENTED: function _flag_names: parameter `permissions` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:93:0)
+// UNIMPLEMENTED: function `_flag_names` has unannotated parameter(s): permissions (core/help/help/command_catalog.py:93:0)
 
-// UNIMPLEMENTED: function _check_info: parameter `check` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:99:0)
+// UNIMPLEMENTED: function `_check_info` has unannotated parameter(s): check (core/help/help/command_catalog.py:99:0)
 
-// UNIMPLEMENTED: function _merge_unique: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:116:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:116:0)
 
-// UNIMPLEMENTED: function _slash_root: parameter `command` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:126:0)
+// UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
 
-fn _clean_description(text: Option<String>) -> String {
-    text = Some(text || "".strip());
+pub fn _clean_description(text: Option<String>) -> String {
+    text = text.is_some() || !"".is_empty().strip();
     if ("…", "...").contains(&text) {
-        "".to_string()
+        ""
     } else {
         text
     }
     .to_string()
 }
 
-// UNIMPLEMENTED: function _slash_option: parameter `parameter` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:138:0)
+// UNIMPLEMENTED: function `_slash_option` has unannotated parameter(s): parameter (core/help/help/command_catalog.py:138:0)
 
-// UNIMPLEMENTED: function _slash_usage: parameter `options` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:158:0)
+// UNIMPLEMENTED: function `_slash_usage` has unannotated parameter(s): options (core/help/help/command_catalog.py:158:0)
 
-// UNIMPLEMENTED: function _slash_entry: parameter `command` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:166:0)
+// UNIMPLEMENTED: function `_slash_entry` has unannotated parameter(s): command (core/help/help/command_catalog.py:166:0)
 
-// UNIMPLEMENTED: function _annotation_type: parameter `annotation` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:195:0)
+// UNIMPLEMENTED: function `_annotation_type` has unannotated parameter(s): annotation (core/help/help/command_catalog.py:195:0)
 
-// UNIMPLEMENTED: function _prefix_summary: parameter `command` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:222:0)
+// UNIMPLEMENTED: function `_prefix_summary` has unannotated parameter(s): command (core/help/help/command_catalog.py:222:0)
 
-// UNIMPLEMENTED: function _prefix_entry: parameter `command` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:230:0)
+// UNIMPLEMENTED: function `_prefix_entry` has unannotated parameter(s): command (core/help/help/command_catalog.py:230:0)
 
-// UNIMPLEMENTED: function registered_commands: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:266:0)
+// UNIMPLEMENTED: function `registered_commands` has unannotated parameter(s): bot (core/help/help/command_catalog.py:266:0)
 
-// UNIMPLEMENTED: function _apply_meta: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:277:0)
+// UNIMPLEMENTED: function `_apply_meta` has unannotated parameter(s): entry, meta (core/help/help/command_catalog.py:277:0)
 
-// UNIMPLEMENTED: function build_catalog: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:294:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:294:0)
 
-const CATEGORY_FIELDS: (&str, &str, &str, &str) = ("id", "label", "description", "guide");
+pub const CATEGORY_FIELDS: (&str, &str, &str, &str) = ("id", "label", "description", "guide");
 
-const COMMAND_FIELDS: (
+pub const COMMAND_FIELDS: (
     &str,
     &str,
     &str,
@@ -156,19 +161,14 @@ const COMMAND_FIELDS: (
     "guide",
 );
 
-const OPTION_FIELDS: (&str, &str, &str, &str) = ("name", "type", "required", "description");
+pub const OPTION_FIELDS: (&str, &str, &str, &str) = ("name", "type", "required", "description");
 
-// UNIMPLEMENTED: function visible_commands: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:329:0)
+// UNIMPLEMENTED: function `visible_commands` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:329:0)
 
-// UNIMPLEMENTED: function find_command: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:334:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/help/help/command_catalog.py:334:0)
 
-// UNIMPLEMENTED: function validate_catalog: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:357:0)
+// UNIMPLEMENTED: function `validate_catalog` has unannotated parameter(s): catalog (core/help/help/command_catalog.py:357:0)
 
-fn main() {
-    let mut OTHER_CATEGORY = HashMap::from([
-        ("id", "other"),
-        ("label", "その他"),
-        ("description", "まだカテゴリが決まっていないコマンドです。"),
-        ("guide", ()),
-    ]);
+pub fn main() {
+    let mut OTHER_CATEGORY = serde_json::json!({ "id": "other", "label": "その他", "description": "まだカテゴリが決まっていないコマンドです。", "guide": () });
 }

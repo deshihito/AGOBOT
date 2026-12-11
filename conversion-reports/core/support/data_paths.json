@@ -1,142 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py",
+ "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 103,
- "converted": 82,
- "coverage_percent": 79.6,
- "full": 71,
- "partial": 11,
- "unsupported_count": 21,
+ "total": 50,
+ "full": 39,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.paths` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:40:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_shared_repo_root` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:51:0",
+   "src": "core/support/data_paths.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `module_file` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `stray_path` has unannotated parameter(s): module_file"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:63:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "src": "core/support/data_paths.py:61:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function read_json: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:82:4",
+   "src": "core/support/data_paths.py:82:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:83:4",
+   "src": "core/support/data_paths.py:83:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `warning` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:98:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/support/data_paths.py:91:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fill_merge` has unannotated parameter(s): canonical, stray"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:98:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:100:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:101:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:102:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:103:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:103:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:104:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:105:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:112:0",
+   "src": "core/support/data_paths.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:35:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:70:0",
+   "src": "core/support/data_paths.py:70:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_warned_strays` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/data_paths.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/data_paths.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/data_paths.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -10,42 +10,43 @@
 //! Components V2（GamePanelView + MediaGallery）にした。操作方式・
 //! ロジック・記録は不変。選択中の行・列ヒントとマスは画像上で強調される。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:14:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:15:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:16:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:17:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:19:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/nonogram/cog.py:19:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:20:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/nonogram/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:22:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_nonogram (core/game/nonogram/cog.py:23:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:24:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/nonogram/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.nonogram.nonogram (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:25:0)
+pub use crate::core::game::nonogram::nonogram::SIZES;
+// UNIMPLEMENTED: project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard, NonogramPuzzle (core/game/nonogram/cog.py:25:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:26:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/nonogram/cog.py:26:0)
 
-const GAME_ID: &str = "nonogram";
+pub const GAME_ID: &str = "nonogram";
 
-const CELL_LABEL: &[(i64, &str)] = &[(0, "未定"), (1, "塗り"), (2, "バツ")];
+pub const CELL_LABEL: &[(i64, &str)] = &[(0, "未定"), (1, "塗り"), (2, "バツ")];
 
-// UNIMPLEMENTED: function board_png: parameter `selected` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:32:0)
+// UNIMPLEMENTED: function `board_png` has unannotated parameter(s): selected (core/game/nonogram/cog.py:32:0)
 
-// UNIMPLEMENTED: function board_file: parameter `selected` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:40:0)
+// UNIMPLEMENTED: function `board_file` has unannotated parameter(s): selected (core/game/nonogram/cog.py:40:0)
 
-// UNIMPLEMENTED: class NonogramView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:44:0)
+// UNIMPLEMENTED: class NonogramView: inheritance from GamePanelView is not supported in v1 (core/game/nonogram/cog.py:44:0)
 
-// UNIMPLEMENTED: class SizeView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:165:0)
+// UNIMPLEMENTED: class SizeView: inheritance from GamePanelView is not supported in v1 (core/game/nonogram/cog.py:165:0)
 
-// UNIMPLEMENTED: class Nonogram: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:194:0)
+// UNIMPLEMENTED: class Nonogram: inheritance from commands.Cog is not supported in v1 (core/game/nonogram/cog.py:194:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nonogram/cog.py:203:0)
-}
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/nonogram/cog.py:203:0)
+
+fn main() {}

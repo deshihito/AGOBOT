@@ -9,76 +9,131 @@
 //! - 単語リストは Assets/wordle/answers.txt（答え）と allowed.txt（答え以外に推理で使える言葉）。
 //! - 勝利数は core/game/hub/party_ranking.py に記録する。手番の時間切れは無いので、放置対策（autoplay）はつながない。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:13:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:14:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:15:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:16:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:17:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:19:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:20:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:22:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): asset_path (core/game/wordle/cog.py:19:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:23:0)
+pub use crate::core::support::emojis::B_;
+pub use crate::core::support::emojis::G_;
+pub use crate::core::support::emojis::Y_;
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/wordle/cog.py:22:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:25:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:27:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, original_response_or_none, safe_delete (core/game/wordle/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:28:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/wordle/cog.py:25:0)
 
-const GAME_ID: &str = "wordle";
+// project import `core.game.hub` resolved via crate::
 
-const COLOR: i64 = 16777215;
+// project import `core.game.hub` resolved via crate::
 
-const WORD_LEN: i64 = 5;
+pub const GAME_ID: &str = "wordle";
 
-const MAX_GUESSES: i64 = 6;
+pub const COLOR: i64 = 16777215;
 
-const GAME_SECONDS: i64 = 600;
+pub const WORD_LEN: i64 = 5;
 
-const MODES: ((&str, &str), &[&str]) = (
+pub const MAX_GUESSES: i64 = 6;
+
+pub const GAME_SECONDS: i64 = 600;
+
+pub const MODES: ((&str, &str), &[&str]) = (
     ("shared", "みんなで（チャンネルの全員で推理）"),
     &["solo", "ひとりで（始めた人だけ）"],
 );
 
-// UNIMPLEMENTED: function _load: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:44:0)
+// UNIMPLEMENTED: function _load: return type annotation has no Rust equivalent in v1 (core/game/wordle/cog.py:44:0)
 
-// UNIMPLEMENTED: function daily_key: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:54:0)
+// UNIMPLEMENTED: function `daily_key` has unannotated parameter(s): now (core/game/wordle/cog.py:54:0)
 
-fn daily_answer(key: String) -> String {
-    "日付シードで決まる、その日の全員共通の答え。";
-    key = key || daily_key();
+pub fn daily_answer(key: String) -> String {
+    key = !key.is_empty() || !daily_key(()).is_empty();
     let mut seed = (key.replace("-", "") as i64);
-    random::Random(seed).choice(ANSWERS)
+    random.Random(seed).choice(ANSWERS)
 }
 
-// UNIMPLEMENTED: function score: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:66:0)
+// UNIMPLEMENTED: function score: return type annotation has no Rust equivalent in v1 (core/game/wordle/cog.py:66:0)
 
-// UNIMPLEMENTED: function check_guess: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:83:0)
+// UNIMPLEMENTED: return type of `check_guess` cannot be determined uniquely from its return statements (core/game/wordle/cog.py:83:0)
 
-// UNIMPLEMENTED: class WordleGame: field `host` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:93:0)
+// UNIMPLEMENTED: class WordleGame: field `host` has no usable type annotation (from the __init__ parameter) (core/game/wordle/cog.py:93:0)
 
-// UNIMPLEMENTED: class GuessModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:147:0)
+// UNIMPLEMENTED: class GuessModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/wordle/cog.py:147:0)
 
-// UNIMPLEMENTED: class BoardView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:158:0)
+// UNIMPLEMENTED: class BoardView: inheritance from GamePanelView is not supported in v1 (core/game/wordle/cog.py:158:0)
 
-// UNIMPLEMENTED: class Wordle: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:187:0)
+// UNIMPLEMENTED: class Wordle: inheritance from commands.Cog is not supported in v1 (core/game/wordle/cog.py:187:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/wordle/cog.py:388:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.wordle.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
     let mut DATA_DIR = asset_path("wordle");
-    (GREEN, YELLOW, GRAY) = (G_, Y_, B_);
+    let (mut GREEN, mut YELLOW, mut GRAY) = (G_, Y_, B_);
     let mut ANSWERS = _load("answers.txt".to_string());
     let mut VALID = set(ANSWERS) | set(_load("allowed.txt".to_string()));
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordle/cog.py:388:0)
 }

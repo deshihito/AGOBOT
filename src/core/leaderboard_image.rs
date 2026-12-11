@@ -11,106 +11,196 @@
 //!   アクセントカラーで識別する。
 //! - 先頭セクションは（行があれば）1位中央・2位左・3位右の表彰台にする。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:15:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:17:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:18:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/leaderboard_image.py:17:0)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:19:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:20:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/leaderboard_image.py:19:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:22:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:24:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/leaderboard_image.py:22:0)
 
-const BOARD_W: i64 = 1000;
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH, render_cached (core/leaderboard_image.py:24:0)
 
-const HEADER_H: i64 = 68;
+pub const BOARD_W: i64 = 1000;
 
-const PODIUM_H: i64 = 304;
+pub const HEADER_H: i64 = 68;
 
-const ROW_H: i64 = 92;
+pub const PODIUM_H: i64 = 304;
 
-const SECTION_H: i64 = 52;
+pub const ROW_H: i64 = 92;
 
-const BG: (i64, i64, i64) = (246, 247, 250);
+pub const SECTION_H: i64 = 52;
 
-const CARD: (i64, i64, i64) = (255, 255, 255);
+pub const BG: (i64, i64, i64) = (246, 247, 250);
 
-const CARD_BORDER: (i64, i64, i64) = (221, 225, 233);
+pub const CARD: (i64, i64, i64) = (255, 255, 255);
 
-const SHADOW: (i64, i64, i64) = (230, 233, 240);
+pub const CARD_BORDER: (i64, i64, i64) = (221, 225, 233);
 
-const INK: (i64, i64, i64) = (27, 31, 42);
+pub const SHADOW: (i64, i64, i64) = (230, 233, 240);
 
-const MUTE: (i64, i64, i64) = (107, 114, 130);
+pub const INK: (i64, i64, i64) = (27, 31, 42);
 
-const TRACK: (i64, i64, i64) = (231, 234, 241);
+pub const MUTE: (i64, i64, i64) = (107, 114, 130);
 
-const MEDAL_FILLS: &[(i64, (i64, i64, i64))] = &[
+pub const TRACK: (i64, i64, i64) = (231, 234, 241);
+
+pub const MEDAL_FILLS: &[(i64, (i64, i64, i64))] = &[
     (1, (245, 197, 66)),
     (2, (203, 213, 225)),
     (3, (232, 168, 110)),
 ];
 
-const MEDAL_INK: (i64, i64, i64) = (74, 56, 10);
+pub const MEDAL_INK: (i64, i64, i64) = (74, 56, 10);
 
-const RANK_INKS: &[(i64, (i64, i64, i64))] = &[
+pub const RANK_INKS: &[(i64, (i64, i64, i64))] = &[
     (1, (184, 134, 11)),
     (2, (119, 130, 148)),
     (3, (176, 106, 54)),
 ];
 
-const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
+pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-struct BoardRow {}
-
+pub struct BoardRow {}
 impl BoardRow {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:49:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:51:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:52:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:53:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:54:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:55:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:51:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:52:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:53:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:54:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/leaderboard_image.py:55:4)
 }
 
-// UNIMPLEMENTED: function fmt_int: parameter `value` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:58:0)
+// UNIMPLEMENTED: function `fmt_int` has unannotated parameter(s): value (core/leaderboard_image.py:58:0)
 
-// UNIMPLEMENTED: function _font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:72:0)
+// UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/leaderboard_image.py:72:0)
 
-// UNIMPLEMENTED: function _text_w: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:81:0)
+// UNIMPLEMENTED: function `_text_w` has unannotated parameter(s): draw, font (core/leaderboard_image.py:81:0)
 
-fn _has_ink(text: String) -> bool {
-    "同梱フォントで描いて実際にインクが乗るか（字形が無い文字は空白になる）。";
+pub fn _has_ink(text: String) -> bool {
     let mut font = _font(32);
     let mut probe = ImageDraw.Draw(Image.new("L", (8, 8), 0));
     let mut bbox = probe.textbbox((0, 0), text);
     let mut canvas = Image.new(
         "L",
         (
-            std::cmp::max(1, bbox[2] - bbox[0]) + 4,
-            std::cmp::max(1, bbox[3] - bbox[1]) + 4,
+            std::cmp::max(1, bbox[2 as usize] - bbox[0 as usize]) + 4,
+            std::cmp::max(1, bbox[3 as usize] - bbox[1 as usize]) + 4,
         ),
         0,
     );
     ImageDraw
         .Draw(canvas)
-        .text((2 - bbox[0], 2 - bbox[1]), text);
-    canvas.getextrema()[1] > 0
+        .text((2 - bbox[0 as usize], 2 - bbox[1 as usize]), text);
+    canvas.getextrema()[1 as usize] > 0
 }
 
-// UNIMPLEMENTED: function board_safe_name: parameter `name` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:98:0)
+// UNIMPLEMENTED: function `board_safe_name` has unannotated parameter(s): name (core/leaderboard_image.py:98:0)
 
-// UNIMPLEMENTED: function fit_text: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:111:0)
+// UNIMPLEMENTED: function `fit_text` has unannotated parameter(s): draw, font (core/leaderboard_image.py:111:0)
 
-const _PLACEHOLDER_COLORS: (
+pub const _PLACEHOLDER_COLORS: (
     (i64, i64, i64),
     (i64, i64, i64),
     (i64, i64, i64),
@@ -130,31 +220,51 @@ const _PLACEHOLDER_COLORS: (
     (52, 152, 219),
 );
 
-// UNIMPLEMENTED: function placeholder_avatar: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:131:0)
+// UNIMPLEMENTED: function placeholder_avatar: return type annotation has no Rust equivalent in v1 (core/leaderboard_image.py:131:0)
 
-// UNIMPLEMENTED: function circle_avatar: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:146:0)
+// UNIMPLEMENTED: function circle_avatar: return type annotation has no Rust equivalent in v1 (core/leaderboard_image.py:146:0)
 
-// UNIMPLEMENTED: function draw_bar: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:172:0)
+// UNIMPLEMENTED: function `draw_bar` has unannotated parameter(s): draw, color (core/leaderboard_image.py:172:0)
 
-// UNIMPLEMENTED: function _darken: parameter `color` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:181:0)
+// UNIMPLEMENTED: function `_darken` has unannotated parameter(s): color (core/leaderboard_image.py:181:0)
 
-// UNIMPLEMENTED: function _tint: parameter `color` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:185:0)
+// UNIMPLEMENTED: function `_tint` has unannotated parameter(s): color (core/leaderboard_image.py:185:0)
 
-// UNIMPLEMENTED: function _card_rect: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:190:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:190:0)
 
-// UNIMPLEMENTED: function _medal: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:200:0)
+// UNIMPLEMENTED: function `_medal` has unannotated parameter(s): draw (core/leaderboard_image.py:200:0)
 
-// UNIMPLEMENTED: function _version_of: parameter `sections` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:216:0)
+// UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): sections, avatars (core/leaderboard_image.py:216:0)
 
-// UNIMPLEMENTED: function render_leaderboard_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:230:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:230:0)
 
-// UNIMPLEMENTED: function _draw_leaderboard: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:250:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:250:0)
 
-// UNIMPLEMENTED: function _draw_podium: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:305:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:305:0)
 
-// UNIMPLEMENTED: function _draw_row: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:347:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/leaderboard_image.py:347:0)
 
-fn main() {
-    let mut _BOARD_FONT_PATH = FONT_PATH.parent / "assets" / "fonts" / "MPLUSRounded1c-Regular.ttf";
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/leaderboard_image.py:383:0)
+// UNIMPLEMENTED: function `fetch_avatar_bytes` has unannotated parameter(s): bot, user_ids (core/leaderboard_image.py:383:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _BOARD_FONT_PATH = __truediv(
+            (__truediv(
+                (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
+                ("fonts" as f64),
+            ) as f64),
+            ("MPLUSRounded1c-Regular.ttf" as f64),
+        );
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

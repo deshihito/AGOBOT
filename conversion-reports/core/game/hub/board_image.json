@@ -1,389 +1,401 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py",
+ "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 472,
- "converted": 410,
- "coverage_percent": 86.9,
- "full": 405,
- "partial": 5,
- "unsupported_count": 62,
+ "total": 466,
+ "full": 402,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:20:0",
+   "src": "core/game/hub/board_image.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:23:0",
+   "src": "core/game/hub/board_image.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.paths` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:38:0",
+   "src": "core/game/hub/board_image.py:38:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:55:0",
+   "src": "core/game/hub/board_image.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `key` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `render_cached` has unannotated parameter(s): key, producer"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:67:0",
+   "src": "core/game/hub/board_image.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:73:0",
+   "src": "core/game/hub/board_image.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:103:0",
+   "src": "core/game/hub/board_image.py:103:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:164:0",
+   "src": "core/game/hub/board_image.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ms_flag` has unannotated parameter(s): draw, x, y, tile"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:176:0",
+   "src": "core/game/hub/board_image.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ms_mine` has unannotated parameter(s): draw, x, y, tile"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:186:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `states` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:247:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:271:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:319:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `row_clues` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:386:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `players` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:446:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:501:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:508:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `specs` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:519:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `rank` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:528:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:560:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:570:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:581:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `spec` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:600:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `canvas` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:652:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `spec` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:663:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `cards` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:703:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:741:0",
+   "src": "core/game/hub/board_image.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:766:0",
+   "src": "core/game/hub/board_image.py:247:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `words` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:817:0",
+   "src": "core/game/hub/board_image.py:271:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:319:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:386:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:446:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:501:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `suited_card_spec` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/hub/board_image.py:508:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `card_hand_file` has unannotated parameter(s): specs"
+  },
+  {
+   "src": "core/game/hub/board_image.py:519:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `card_spec` has unannotated parameter(s): rank, suit"
+  },
+  {
+   "src": "core/game/hub/board_image.py:528:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_draw_suit` has unannotated parameter(s): draw, suit, cx, cy, size, color"
+  },
+  {
+   "src": "core/game/hub/board_image.py:560:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_card_stem` has unannotated parameter(s): draw, cx, cy, size, color"
+  },
+  {
+   "src": "core/game/hub/board_image.py:570:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_draw_star` has unannotated parameter(s): draw, cx, cy, r, color"
+  },
+  {
+   "src": "core/game/hub/board_image.py:581:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_card_corner` has unannotated parameter(s): spec, w, h"
+  },
+  {
+   "src": "core/game/hub/board_image.py:600:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_paint_card` has unannotated parameter(s): canvas, x, y, w, h, spec"
+  },
+  {
+   "src": "core/game/hub/board_image.py:652:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:663:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:703:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:741:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:766:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/game/hub/board_image.py:819:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:819:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.koikoi.koikoi` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:834:0",
+   "src": "core/game/hub/board_image.py:834:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `color` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_hana_fade` has unannotated parameter(s): color, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:839:0",
+   "src": "core/game/hub/board_image.py:839:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_hana_lens` has unannotated parameter(s): draw, cx, cy, length, width, ang_deg, fill"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:858:0",
+   "src": "core/game/hub/board_image.py:858:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_hana_blossom` has unannotated parameter(s): draw, cx, cy, r, petal, center"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:869:0",
+   "src": "core/game/hub/board_image.py:869:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_hana_bird` has unannotated parameter(s): draw, cx, cy, s, body"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:892:0",
+   "src": "core/game/hub/board_image.py:892:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_pine` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:935:0",
+   "src": "core/game/hub/board_image.py:935:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_plum` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:952:0",
+   "src": "core/game/hub/board_image.py:952:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_cherry` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:979:0",
+   "src": "core/game/hub/board_image.py:979:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_wisteria` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:999:0",
+   "src": "core/game/hub/board_image.py:999:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_iris` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1029:0",
+   "src": "core/game/hub/board_image.py:1029:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_peony` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1060:0",
+   "src": "core/game/hub/board_image.py:1060:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_hagi` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1098:0",
+   "src": "core/game/hub/board_image.py:1098:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_susuki` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1135:0",
+   "src": "core/game/hub/board_image.py:1135:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_chrysanth` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1168:0",
+   "src": "core/game/hub/board_image.py:1168:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_maple` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1208:0",
+   "src": "core/game/hub/board_image.py:1208:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_rain` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1249:0",
+   "src": "core/game/hub/board_image.py:1249:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_motif_paulownia` has unannotated parameter(s): d, c, x, y, w, h, f"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1302:0",
+   "src": "core/game/hub/board_image.py:1302:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `canvas` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_paint_hanafuda` has unannotated parameter(s): canvas, x, y, w, h, card_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1362:0",
+   "src": "core/game/hub/board_image.py:1362:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1374:0",
+   "src": "core/game/hub/board_image.py:1374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cards` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1420:0",
+   "src": "core/game/hub/board_image.py:1420:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1468:0",
+   "src": "core/game/hub/board_image.py:1468:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fit_font` has unannotated parameter(s): draw, text, max_w, start_size, min_size"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1488:0",
+   "src": "core/game/hub/board_image.py:1488:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `words` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1528:0",
+   "src": "core/game/hub/board_image.py:1528:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `key` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `codenames_public_cells` has unannotated parameter(s): key, revealed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1533:0",
+   "src": "core/game/hub/board_image.py:1533:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `key` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `codenames_key_cells` has unannotated parameter(s): key, revealed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1546:0",
+   "src": "core/game/hub/board_image.py:1546:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `drawn` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1587:0",
+   "src": "core/game/hub/board_image.py:1587:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1641:0",
+   "src": "core/game/hub/board_image.py:1641:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_mendou_tiles_height` has unannotated parameter(s): rows, per_row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1651:0",
+   "src": "core/game/hub/board_image.py:1651:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1706:0",
+   "src": "core/game/hub/board_image.py:1706:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cards` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:1742:0",
+   "src": "core/game/hub/board_image.py:1742:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/board_image.py:52:0",
+   "src": "core/game/hub/board_image.py:52:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_render_cache` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/board_image.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/board_image.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/board_image.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/board_image.py:817:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,32 +1,81 @@
 //! Per-guild language selection and the onboarding language reaction panel.
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:3:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:4:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:5:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/localization/cog.py:4:0)
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:6:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/localization/cog.py:5:0)
 
-// UNIMPLEMENTED: import core.support.guild_settings (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:7:0)
+// project import `core.support.localization` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:8:0)
+pub use crate::core::support::guild_settings::get_store;
 
-// UNIMPLEMENTED: function _get_store: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:13:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view (core/support/localization/cog.py:8:0)
 
-const _PATCHED: bool = false;
+// UNIMPLEMENTED: return type of `_get_store` cannot be determined uniquely from its return statements (core/support/localization/cog.py:13:0)
 
-fn install_discord_localization() {
-    "Translate every Discord-facing payload at the common transport boundary.";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:21:4)
+pub const _PATCHED: bool = false;
+
+pub fn install_discord_localization() {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/localization/cog.py:21:4)
     if _PATCHED {
         return;
     }
     let mut _PATCHED = true;
-    // UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:27:4)
-    // UNIMPLEMENTED: import discord.abc (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:28:4)
+    // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/localization/cog.py:27:4)
+    // UNIMPLEMENTED: import `discord.abc` has no Rust mapping (core/support/localization/cog.py:28:4)
     let mut targets = (
         (discord.abc.Messageable, "send"),
         (discord.InteractionResponse, "send_message"),
@@ -39,22 +88,23 @@ fn install_discord_localization() {
     );
     for (cls, method_name) in targets {
         let mut original = getattr(cls, method_name, ());
-        if original == () || getattr(original, "_agobot_localized", false) {
+        if original.is_none() || getattr(original, "_agobot_localized", false) {
             continue;
         }
-        // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:43:8)
+        // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/localization/cog.py:43:8)
         localized._agobot_localized = true;
         setattr(cls, method_name, localized);
     }
 }
 
-// UNIMPLEMENTED: class LanguageSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:63:0)
+// UNIMPLEMENTED: class LanguageSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/localization/cog.py:63:0)
 
-// UNIMPLEMENTED: class LanguageView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:81:0)
+// UNIMPLEMENTED: class LanguageView: inheritance from discord.ui.View is not supported in v1 (core/support/localization/cog.py:81:0)
 
-// UNIMPLEMENTED: class LocalizationCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:92:0)
+// UNIMPLEMENTED: class LocalizationCog: inheritance from commands.Cog is not supported in v1 (core/support/localization/cog.py:92:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/localization/cog.py:153:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/localization/cog.py:153:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.localization.cog");
 }

@@ -1,293 +1,240 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py",
+ "source": "core/vc/tts.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 280,
- "converted": 234,
- "coverage_percent": 83.6,
- "full": 196,
- "partial": 38,
- "unsupported_count": 46,
+ "total": 300,
+ "full": 259,
+ "partial": 16,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:1:0",
+   "src": "core/vc/tts.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shlex` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:2:0",
+   "src": "core/vc/tts.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:4:0",
+   "src": "core/vc/tts.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:7:0",
+   "src": "core/vc/tts.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shlex` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:8:0",
+   "src": "core/vc/tts.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:9:0",
+   "src": "core/vc/tts.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:10:0",
+   "src": "core/vc/tts.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:11:0",
+   "src": "core/vc/tts.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:13:0",
+   "src": "core/vc/tts.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:14:0",
+   "src": "core/vc/tts.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:15:0",
+   "src": "core/vc/tts.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.embeds` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.usage_stats` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:74:0",
+   "src": "core/vc/tts.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:80:4",
+   "src": "core/vc/tts.py:80:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:81:4",
+   "src": "core/vc/tts.py:83:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:82:4",
+   "src": "core/vc/tts.py:84:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:83:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:84:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:91:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:96:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:99:56",
+   "src": "core/vc/tts.py:99:56",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:101:4",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:112:19",
+   "src": "core/vc/tts.py:112:19",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:120:51",
+   "src": "core/vc/tts.py:120:51",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:130:55",
+   "src": "core/vc/tts.py:130:55",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:130:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.split` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:131:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:138:31",
+   "src": "core/vc/tts.py:138:31",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:139:24",
+   "src": "core/vc/tts.py:139:24",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:150:0",
+   "src": "core/vc/tts.py:150:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `clean_message_text` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:162:0",
+   "src": "core/vc/tts.py:162:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:567:0",
+   "src": "core/vc/tts.py:567:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:609:0",
+   "src": "core/vc/tts.py:609:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:29:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:35:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:59:25",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/tts.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:94:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/vc/tts.py:130:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

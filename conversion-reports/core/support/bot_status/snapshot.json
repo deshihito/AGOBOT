@@ -1,233 +1,149 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py",
+ "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 117,
- "converted": 81,
- "coverage_percent": 69.2,
- "full": 74,
- "partial": 7,
- "unsupported_count": 36,
+ "total": 77,
+ "full": 55,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:12:0",
+   "src": "core/support/bot_status/snapshot.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "src": "core/support/bot_status/snapshot.py:34:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_as_count` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:35:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:41:0",
+   "src": "core/support/bot_status/snapshot.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:77:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:78:8",
+   "src": "core/support/bot_status/snapshot.py:78:8",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `psutil` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `psutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:80:21",
-   "node": "MethodCall",
+   "src": "core/support/bot_status/snapshot.py:80:15",
+   "node": "Call",
    "rule": null,
-   "reason": "method `Process` has no rule"
+   "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:80:21",
+   "src": "core/support/bot_status/snapshot.py:80:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `psutil.Process` has no rule"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:80:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `memory_info` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:80:15",
+   "src": "core/support/bot_status/snapshot.py:84:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `resource` has no Rust mapping"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:87:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `round` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:83:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:84:8",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `resource` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:87:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getrusage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:87:15",
+   "src": "core/support/bot_status/snapshot.py:87:21",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `round` (no rule; not defined in this module)"
+   "reason": "module function `resource.getrusage` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:92:0",
+   "src": "core/support/bot_status/snapshot.py:92:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:137:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/support/bot_status/snapshot.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_day_entry` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:140:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:140:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:141:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:141:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:142:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:142:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:146:0",
+   "src": "core/support/bot_status/snapshot.py:146:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:185:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:186:8",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.usage_stats` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:188:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:188:17",
+   "src": "core/support/bot_status/snapshot.py:188:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `snapshot` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:188:17",
+   "src": "core/support/bot_status/snapshot.py:188:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:189:15",
+   "src": "core/support/bot_status/snapshot.py:189:15",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:21:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/bot_status/snapshot.py:198:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:27:24",
+   "src": "core/support/bot_status/snapshot.py:27:6",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.timedelta` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:27:6",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.timezone` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_status/snapshot.py:198:0",
-   "node": "AsyncFunctionDef",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "module function `datetime.timezone` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/bot_status/snapshot.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/bot_status/snapshot.py:195:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

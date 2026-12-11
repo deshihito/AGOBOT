@@ -1,196 +1,176 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py",
+ "source": "core/economy_image.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 72,
- "converted": 42,
- "coverage_percent": 58.3,
- "full": 39,
- "partial": 3,
- "unsupported_count": 30,
+ "total": 70,
+ "full": 43,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:14:0",
+   "src": "core/economy_image.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:16:0",
+   "src": "core/economy_image.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:17:0",
+   "src": "core/economy_image.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:18:0",
+   "src": "core/economy_image.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): circle_avatar, draw_bar, fit_text, fmt_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:20:0",
+   "src": "core/economy_image.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:45:4",
-   "node": "Expr",
+   "src": "core/economy_image.py:47:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:47:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:48:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:48:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:49:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:49:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:50:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:50:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:57:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:55:4",
-   "node": "Expr",
+   "src": "core/economy_image.py:58:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:57:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:59:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:58:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:60:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:59:4",
-   "node": "AnnAssign",
+   "src": "core/economy_image.py:61:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:60:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:61:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:67:0",
+   "src": "core/economy_image.py:67:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_wrap` has unannotated parameter(s): draw, font"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:102:0",
+   "src": "core/economy_image.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `title` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_version_of` has unannotated parameter(s): title, subtitle, banner, hero, sections, avatars"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:121:0",
+   "src": "core/economy_image.py:121:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `sections` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_normalize_sections` has unannotated parameter(s): sections"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:133:0",
+   "src": "core/economy_image.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:153:0",
+   "src": "core/economy_image.py:153:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_layout_rows` has unannotated parameter(s): draw, rows, sub_font"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:167:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:248:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:274:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:308:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `buckets` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:320:0",
+   "src": "core/economy_image.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:341:0",
+   "src": "core/economy_image.py:248:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/economy_image.py:274:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/economy_image.py:308:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_chart_version` has unannotated parameter(s): buckets, ma, stats"
+  },
+  {
+   "src": "core/economy_image.py:320:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/economy_image.py:341:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/economy_image.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/economy_image.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

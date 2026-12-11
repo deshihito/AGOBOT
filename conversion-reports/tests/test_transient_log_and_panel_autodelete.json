@@ -1,120 +1,111 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py",
+ "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 20,
- "converted": 2,
- "coverage_percent": 10.0,
- "full": 2,
+ "total": 21,
+ "full": 4,
  "partial": 0,
- "unsupported_count": 18,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:10:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:11:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:12:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:14:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:16:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:17:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2, edit_panel_v2, track_panel_from_interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:19:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.tts` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.tts` has unresolved symbol(s): TTSCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.connection` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:23:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:23:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `send_result` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:34:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_tts_cog` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:46:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:46:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:111:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:111:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:121:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:121:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:129:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:129:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:139:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:139:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:150:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:150:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_message` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:154:0",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:154:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_transient_log_and_panel_autodelete.py:238:4",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:238:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

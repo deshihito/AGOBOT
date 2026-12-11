@@ -1,58 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py",
+ "source": "core/support/stat/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 8,
- "converted": 1,
- "coverage_percent": 12.5,
+ "total": 8,
  "full": 0,
- "partial": 1,
- "unsupported_count": 7,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:1:0",
+   "src": "core/support/stat/cog.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:2:0",
+   "src": "core/support/stat/cog.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:4:0",
+   "src": "core/support/stat/cog.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:6:0",
+   "src": "core/support/stat/cog.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib.metadata` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib.metadata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:9:0",
+   "src": "core/support/stat/cog.py:9:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/stat/cog.py:36:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/stat/cog.py:36:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/stat/cog.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/stat/cog.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

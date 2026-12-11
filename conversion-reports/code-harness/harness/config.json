@@ -1,226 +1,158 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py",
+ "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 135,
- "converted": 100,
- "coverage_percent": 74.1,
- "full": 87,
- "partial": 13,
- "unsupported_count": 35,
+ "total": 138,
+ "full": 111,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:38:4",
+   "src": "code-harness/harness/config.py:43:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:39:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:40:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:41:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:42:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:43:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:44:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:47:4",
+   "src": "code-harness/harness/config.py:47:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@classmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:47:4",
+   "src": "code-harness/harness/config.py:47:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `from_dict` has unannotated parameter(s): cls, d"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:54:4",
+   "src": "code-harness/harness/config.py:63:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:55:4",
+   "src": "code-harness/harness/config.py:65:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:56:4",
+   "src": "code-harness/harness/config.py:66:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:57:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:58:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:63:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:65:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:66:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:69:4",
+   "src": "code-harness/harness/config.py:69:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@classmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:69:4",
+   "src": "code-harness/harness/config.py:69:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `defaults` has unannotated parameter(s): cls"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:88:4",
+   "src": "code-harness/harness/config.py:88:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@classmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:88:4",
+   "src": "code-harness/harness/config.py:88:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `d` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `from_dict` has unannotated parameter(s): cls, d"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:111:4",
+   "src": "code-harness/harness/config.py:111:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function to_dict: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:128:10",
+   "src": "code-harness/harness/config.py:128:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:131:11",
+   "src": "code-harness/harness/config.py:131:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `cwd` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:136:7",
+   "src": "code-harness/harness/config.py:136:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:137:8",
+   "src": "code-harness/harness/config.py:137:8",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:138:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:138:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:138:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `from_dict` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:141:11",
+   "src": "code-harness/harness/config.py:141:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `defaults` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:146:31",
+   "src": "code-harness/harness/config.py:146:31",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `to_dict` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:146:4",
+   "src": "code-harness/harness/config.py:146:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/config.py:146:4",
+   "src": "code-harness/harness/config.py:146:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `write_text` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/config.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/config.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/config.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/config.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/config.py:119:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -1,173 +1,137 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py",
+ "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 77,
- "converted": 51,
- "coverage_percent": 66.2,
- "full": 47,
- "partial": 4,
- "unsupported_count": 26,
+ "total": 76,
+ "full": 55,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:15:0",
+   "src": "core/game/janken/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:17:0",
+   "src": "core/game/janken/cog.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:19:0",
+   "src": "core/game/janken/cog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:22:0",
+   "src": "core/game/janken/cog.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:52:0",
+   "src": "core/game/janken/cog.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `choices` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `judge` has unannotated parameter(s): choices"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:62:0",
+   "src": "core/game/janken/cog.py:62:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `auto_hand` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:71:16",
+   "src": "core/game/janken/cog.py:71:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:71:56",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `data_path` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:74:0",
+   "src": "core/game/janken/cog.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:148:0",
+   "src": "core/game/janken/cog.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `phase` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:169:0",
+   "src": "core/game/janken/cog.py:169:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:192:0",
+   "src": "core/game/janken/cog.py:192:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_janken_join_hook` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:201:0",
+   "src": "core/game/janken/cog.py:201:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:236:0",
+   "src": "core/game/janken/cog.py:236:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:35:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:38:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `register` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/janken/cog.py:446:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/janken/cog.py:446:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/janken/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/janken/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

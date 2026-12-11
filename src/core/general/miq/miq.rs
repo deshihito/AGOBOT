@@ -1,28 +1,155 @@
 //! MIQ（引用画像）の中核：フォント解決・絵文字フォールバック・基本描画・設定保存。元 cogs/general.py から分割。
 
-use std::collections::HashMap;
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:3:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:5:0)
+pub use crate::core::paths::repo_root as _shared_repo_root;
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:6:0)
+pub use crate::core::support::emojis::AGO_TICKET;
+pub use crate::core::support::emojis::BOOK;
+pub use crate::core::support::emojis::DICE;
+pub use crate::core::support::emojis::GAME;
+pub use crate::core::support::emojis::MUSIC;
 
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:8:0)
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/miq/miq.py:8:0)
 
-// UNIMPLEMENTED: import exp.levelup (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:9:0)
+pub use crate::core::general::exp::levelup::_levelup_pick_font;
+pub use crate::core::general::exp::levelup::_levelup_safe_name;
+// UNIMPLEMENTED: project import `exp.levelup` has unresolved symbol(s): _levelup_font (core/general/miq/miq.py:9:0)
 
-const MIQ_MAX_CHARS: i64 = 400;
+pub const MIQ_MAX_CHARS: i64 = 400;
 
-const MIQ_COOLDOWN: f64 = 3.0;
+pub const MIQ_COOLDOWN: f64 = 3.0;
 
-const MIQ_GIF_MAX_FRAMES: i64 = 24;
+pub const MIQ_GIF_MAX_FRAMES: i64 = 24;
 
-const MIQ_LINE_MAX_MESSAGES: i64 = 4;
+pub const MIQ_LINE_MAX_MESSAGES: i64 = 4;
 
-const MIQ_LINE_MAX_IMAGES: i64 = 2;
+pub const MIQ_LINE_MAX_IMAGES: i64 = 2;
 
-const MIQ_RANDOM_POOL: (
+pub const MIQ_RANDOM_POOL: (
     &str,
     &str,
     &str,
@@ -64,18 +191,17 @@ const MIQ_RANDOM_POOL: (
     "glass",
 );
 
-// UNIMPLEMENTED: function miq_resolve_format: parameter `prefs_or_format` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:59:0)
+// UNIMPLEMENTED: function `miq_resolve_format` has unannotated parameter(s): prefs_or_format (core/general/miq/miq.py:59:0)
 
-fn _miq_repo_root() -> Path {
-    "リポジトリルートを返す (解決の正は core/paths.py)。";
+pub fn _miq_repo_root() -> Path {
     _shared_repo_root()
 }
 
-fn _miq_af(name: String) -> String {
-    (_MIQ_ASSET_FONTS / name.to_string())
+pub fn _miq_af(name: String) -> String {
+    format!("{}", __truediv((_MIQ_ASSET_FONTS as f64), (name as f64)))
 }
 
-const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[
+pub const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[
     (
         "bw",
         ("Black/White (default)", "🖤", (0, 0, 0), (255, 255, 255)),
@@ -93,23 +219,119 @@ const MIQ_THEMES: &[(&str, (&str, &str, (i64, i64, i64), (i64, i64, i64)))] = &[
     ),
 ];
 
-const _MIQ_JP_PROBE: &str = "あア漢字かなカナ、。ー";
+pub const _MIQ_JP_PROBE: &str = "あア漢字かなカナ、。ー";
 
-fn _font_covers_japanese(path: String) -> bool {
-    "フォントが日本語の基本字形を持つか。読み込めるだけでは □ にならない。\n\n    fontTools が無い環境では判定できないため True を返し、従来動作を保つ。\n    matplotlib 経由などで fontTools が入っている環境では厳密に判定する。\n    ";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:161:4)
-    // UNIMPLEMENTED: import fontTools.ttLib (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:162:8)
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:165:4)
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:166:8)
-    let mut font = TTFont(path);
-    let mut cmap = font.getBestCmap();
-    return _MIQ_JP_PROBE.iter().all(|ch| cmap.contains(&ord(*ch)));
+pub fn _font_covers_japanese(path: String) -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                // UNIMPLEMENTED: import `fontTools.ttLib` has no Rust mapping (core/general/miq/miq.py:162:8)
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(true);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<bool> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope (core/general/miq/miq.py:166:8)
+                return Some(
+                    _MIQ_JP_PROBE
+                        .chars()
+                        .map(|__c| __c.to_string())
+                        .all(|ch| cmap.contains(&ord(*ch))),
+                );
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
 }
 
-fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
-    "assets/fonts/ に置かれたフォントを自動で選択肢にする。\n\n    ユーザーが後からフォントファイル (.ttf/.otf/.ttc) を assets/fonts/ に\n    入れるだけで、コードを変更しなくても MIQ のフォント選択肢に出る。\n    ファイル名がそのまま表示名になり、キーはファイル名から作る。\n    日本語非対応のファイルは □ 防止のため除外する。\n    ";
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:186:4)
-    if !_MIQ_ASSET_FONTS.is_dir() {
+pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:186:4)
+    if !(_MIQ_ASSET_FONTS.is_dir()) {
         return vec![];
     }
     let mut discovered: Vec<(String, String, String)> = vec![];
@@ -118,45 +340,48 @@ fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         __v.sort();
         __v
     } {
-        if !entry.is_file() || !(".ttf", ".otf", ".ttc").contains(&entry.suffix.lower()) {
+        if !(entry.is_file()) || !(".ttf", ".otf", ".ttc").contains(&entry.suffix.lower()) {
             continue;
         }
-        let mut path = (entry.to_string());
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:195:8)
-        ImageFont.truetype(path, 20);
-        if !_font_covers_japanese(path) {
+        let mut path = format!("{}", entry);
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:195:8)
+        if !(_font_covers_japanese(path)) {
             continue;
         }
-        let mut key = re::sub("[^a-z0-9]+", "_", entry.stem.lower()).strip("_") || "asset";
+        let mut key = !regex::Regex::new(&"[^a-z0-9]+")
+            .unwrap()
+            .replace_all(&entry.stem.lower(), "_".as_str())
+            .into_owned()
+            .strip("_")
+            .is_empty()
+            || !"asset".is_empty();
         discovered.push((key, entry.stem, path));
     }
     discovered
 }
 
-fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
-    "利用可能なフォント [(key, label, path)] を返す(初回のみ探索)。常に1件以上返る。\n\n    以前は「Pillowで読み込めるか」だけで選んでいたため、日本語非対応の\n    フォントが選ばれて □ になることがあった。今は日本語対応も確認する。\n    assets/fonts/ に置かれたフォントは、上の _MIQ_FONT_DEFS に無くても\n    自動で選択肢に加わる。\n    ";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:215:4)
-    if _MIQ_FONTS_CACHE != () {
+pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/miq/miq.py:215:4)
+    if _MIQ_FONTS_CACHE.is_some() {
         return _MIQ_FONTS_CACHE;
     }
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:218:4)
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:218:4)
     let mut found: Vec<(String, String, Option<String>)> = vec![];
     for (key, label, paths) in _MIQ_FONT_DEFS {
         for path in paths {
-            if !path || !os.path.exists(path) {
+            if !(path) || !(std::path::Path::new(&path).exists()) {
                 continue;
             }
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:225:12)
-            ImageFont.truetype(path, 20);
-            if !_font_covers_japanese(path) {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:225:12)
+            if !(_font_covers_japanese(path)) {
                 continue;
             }
             found.push((key, label, path));
             break;
         }
     }
-    let mut _seen_paths = unimplemented!();
-    let mut _seen_keys = unimplemented!();
+    let mut _seen_paths = todo!("UNIMPLEMENTED: expression SetComp is not supported in v1");
+    let mut _seen_keys = todo!("UNIMPLEMENTED: expression SetComp is not supported in v1");
     for (key, label, path) in _miq_discover_asset_fonts() {
         if _seen_paths.contains(&path) || _seen_keys.contains(&key) {
             continue;
@@ -165,97 +390,149 @@ fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         _seen_paths.add(path);
         _seen_keys.add(key);
     }
-    if found.is_empty() {
+    if !(!found.is_empty()) {
         let mut repo = _MIQ_REPO_FONT;
-        if repo && os.path.exists(repo) {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:249:12)
-            ImageFont.truetype(repo, 20);
-            if _font_covers_japanese(repo) {
-                found.push(("hachi", "Hachi Maru Pop (リポジトリ同梱)", repo));
+        if repo && std::path::Path::new(&repo).exists() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<Vec<(String, String, Option<String>)>> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                    || -> Option<Vec<(String, String, Option<String>)>> {
+                        ImageFont.truetype(repo, 20);
+                        if _font_covers_japanese(repo) {
+                            found.push(("hachi", "Hachi Maru Pop (リポジトリ同梱)", repo));
+                        }
+                        None
+                    },
+                ));
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_11 =
+                                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                        || -> Option<Vec<(String, String, Option<String>)>> {
+                                            logger
+                                                .debug("MIQ: フォント情報の読み込みに失敗しました");
+                                            None
+                                        },
+                                    ));
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return __v;
+                }
             }
         }
     }
-    if found.is_empty() {
-        found.push(("default", "Default", _levelup_pick_font()[0]));
+    if !(!found.is_empty()) {
+        found.push(("default", "Default", _levelup_pick_font()[0 as usize]));
     }
     let mut _MIQ_FONTS_CACHE = found;
     found
 }
 
-// UNIMPLEMENTED: function _miq_load_font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:261:0)
+// UNIMPLEMENTED: return type of `_miq_load_font` cannot be determined uniquely from its return statements (core/general/miq/miq.py:261:0)
 
-const _MIQ_EMOJI_SIZE: i64 = 109;
+pub const _MIQ_EMOJI_SIZE: i64 = 109;
 
-const _MIQ_EMOJI_PATHS: (&str, &str, &str, &str) = (
+pub const _MIQ_EMOJI_PATHS: (&str, &str, &str, &str) = (
     "assets/fonts/NotoColorEmoji.ttf",
     "assets/fonts/emoji.ttf",
     "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
     "/usr/share/fonts/truetype/noto/NotoColorEmoji-Regular.ttf",
 );
 
-const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
+pub const _MIQ_SYMBOL_PATHS: (&str, &str, &str, &str) = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansSymbols-Regular.ttf",
     "/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
 );
 
-fn _miq_emoji_font_path() -> Option<String> {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:296:4)
-    if _MIQ_EMOJI_PATH_CACHE != () {
+pub fn _miq_emoji_font_path() -> Option<String> {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/miq/miq.py:296:4)
+    if _MIQ_EMOJI_PATH_CACHE.is_some() {
         return Some(_MIQ_EMOJI_PATH_CACHE);
     }
     let mut _MIQ_EMOJI_PATH_CACHE = "";
     let mut root = _MIQ_REPO_ROOT;
-    for cand in _MIQ_EMOJI_PATHS {
-        let mut p = if !cand.startswith("/") {
-            (root / cand.to_string())
+    for cand in _MIQ_EMOJI_PATHS.into_iter() {
+        let mut p = if !(cand.startswith("/")) {
+            format!("{}", __truediv((root as f64), (cand as f64)))
         } else {
             cand
         };
-        if os.path.exists(p) {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:304:12)
-            // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:305:16)
-            ImageFont.truetype(p, _MIQ_EMOJI_SIZE);
-            _MIQ_EMOJI_PATH_CACHE = p;
-            break;
+        if std::path::Path::new(&p).exists() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:304:12)
         }
     }
-    Some(_MIQ_EMOJI_PATH_CACHE || ())
+    Some(!_MIQ_EMOJI_PATH_CACHE.is_empty() || ())
 }
 
-// UNIMPLEMENTED: function _miq_font_cmap: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:316:0)
+// UNIMPLEMENTED: return type of `_miq_font_cmap` cannot be determined uniquely from its return statements (core/general/miq/miq.py:316:0)
 
-fn _miq_font_has_char(path: String, ch: String) -> bool {
+pub fn _miq_font_has_char(path: String, ch: String) -> bool {
     let mut cmap = _miq_font_cmap(path);
-    if cmap == () {
+    if cmap.is_none() {
         return true;
     }
     cmap.contains(&ord(ch))
 }
 
-fn _miq_split_units(text: String) -> Vec<String> {
-    "絵文字シーケンス（VS16・肌色・ZWJ・キーキャップ）を1単位にまとめる。";
+pub fn _miq_split_units(text: String) -> Vec<String> {
     let mut units: Vec<String> = vec![];
     let mut i = 0;
-    let mut n = (text.len() as i64);
+    let mut n = (text.chars().count() as i64);
     while i < n {
-        let mut unit = text[(i) as usize];
+        let mut unit = __xlate_str_index(&text, i as i64);
         i += 1;
         while i < n {
-            let mut o = ord(text[(i) as usize]);
-            if (65039, 65038).contains(&o) || 127995 <= o && o <= 127999 {
-                unit += text[(i) as usize];
+            let mut o = ord(__xlate_str_index(&text, i as i64));
+            if (65039, 65038).contains(&o) || {
+                let __cmp_12 = o;
+                (127995 <= __cmp_12) && (__cmp_12 <= 127999)
+            } {
+                unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
                 continue;
             }
             if o == 8205 && i + 1 < n {
-                unit += text[(i) as usize] + text[(i + 1) as usize];
+                unit.push_str(&format!(
+                    "{}{}",
+                    __xlate_str_index(&text, i as i64),
+                    __xlate_str_index(&text, i + 1 as i64)
+                ));
                 i += 2;
                 continue;
             }
             if o == 8419 {
-                unit += text[(i) as usize];
+                unit.push_str(&__xlate_str_index(&text, i as i64));
                 i += 1;
                 break;
             }
@@ -266,77 +543,126 @@ fn _miq_split_units(text: String) -> Vec<String> {
     units
 }
 
-fn _miq_unit_bases(unit: String) -> String {
-    "単位から修飾子（VS・ZWJ・肌色・キーキャップ）を除いた実体文字だけ返す。";
-    unit.iter()
+pub fn _miq_unit_bases(unit: String) -> String {
+    unit.chars()
+        .map(|__c| __c.to_string())
         .filter(|ch| {
-            !(65039, 65038, 8205, 8419).contains(&ord(**ch))
-                && !127995 <= ord(**ch)
-                && ord(**ch) <= 127999
+            !(65039, 65038, 8205, 8419).contains(&ord(ch))
+                && !({
+                    let __cmp_13 = ord(ch);
+                    (127995 <= __cmp_13) && (__cmp_13 <= 127999)
+                })
         })
-        .map(|ch| *ch)
-        .collect()
+        .map(|ch| ch)
         .join("")
 }
 
-fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
-    if !emoji_path {
+pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
+    if !(emoji_path.is_some()) {
         return false;
     }
     let mut bases = _miq_unit_bases(unit);
-    if bases.is_empty() {
+    if !(!bases.is_empty()) {
         return false;
     }
-    let mut o = ord(bases[0]);
-    if o < 8192 && !"©®".contains(bases[0]) {
+    let mut o = ord(__xlate_str_index(&bases, 0 as i64));
+    if o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64)) {
         return false;
     }
-    _miq_font_has_char(emoji_path, bases[0])
+    _miq_font_has_char(emoji_path, __xlate_str_index(&bases, 0 as i64))
 }
 
-// UNIMPLEMENTED: function _miq_fallback_fonts: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:387:0)
+// UNIMPLEMENTED: return type of `_miq_fallback_fonts` cannot be determined uniquely from its return statements (core/general/miq/miq.py:387:0)
 
-// UNIMPLEMENTED: function _miq_unit_font: parameter `chain` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:419:0)
+// UNIMPLEMENTED: function `_miq_unit_font` has unannotated parameter(s): chain (core/general/miq/miq.py:419:0)
 
-fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
-    "カラー絵文字の実描画幅（縦横比を保って size 高さで貼ったときの幅）。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:432:4)
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:433:8)
-    let mut font = ImageFont.truetype(emoji_path, _MIQ_EMOJI_SIZE);
-    let mut tmp = Image.new("RGBA", (160, 160), (0, 0, 0, 0));
-    ImageDraw.Draw(tmp).text((10, 10), unit);
-    let mut bbox = tmp.getbbox();
-    if !bbox {
-        return (size as f64);
+pub fn _miq_emoji_width(unit: String, size: i64, emoji_path: String) -> f64 {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_15: Option<f64> = None;
+        let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<f64> {
+                // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:433:8)
+                let mut font = ImageFont.truetype(emoji_path, _MIQ_EMOJI_SIZE);
+                let mut tmp = Image.new("RGBA", (160, 160), (0, 0, 0, 0));
+                ImageDraw.Draw(tmp).text((10, 10), unit);
+                let mut bbox = tmp.getbbox();
+                if !(bbox) {
+                    return Some((size as f64));
+                }
+                return Some((__truediv((size * (todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") - todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) as f64), (todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") - todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") as f64)) as f64));
+                None
+            },
+        ));
+        match __try_res_14 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_15 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_17 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<f64> {
+                                logger.debug("MIQ: 絵文字幅の計測に失敗しました");
+                                return Some((size as f64));
+                                None
+                            },
+                        ));
+                        match __h_res_17 {
+                            Ok(__hr) => {
+                                __try_ret_15 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_16 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_16 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_16 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_16 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_15 {
+            return __v;
+        }
     }
-    return (size * bbox[2] - bbox[0] / bbox[3] - bbox[1] as f64);
+    unreachable!();
 }
 
-// UNIMPLEMENTED: function _miq_unit_width: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:447:0)
+// UNIMPLEMENTED: function `_miq_unit_width` has unannotated parameter(s): draw, chain (core/general/miq/miq.py:447:0)
 
-// UNIMPLEMENTED: function _miq_render_emoji_unit: parameter `layer` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:461:0)
+// UNIMPLEMENTED: function `_miq_render_emoji_unit` has unannotated parameter(s): layer, draw (core/general/miq/miq.py:461:0)
 
-// UNIMPLEMENTED: function _miq_draw_centered: parameter `layer` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:485:0)
+// UNIMPLEMENTED: function `_miq_draw_centered` has unannotated parameter(s): layer, draw, fill (core/general/miq/miq.py:485:0)
 
-// UNIMPLEMENTED: function _miq_wrap_units: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:523:0)
+// UNIMPLEMENTED: function `_miq_wrap_units` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:523:0)
 
-// UNIMPLEMENTED: function _miq_fit_units: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:551:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:551:0)
 
-// UNIMPLEMENTED: function _miq_draw_units_line: parameter `layer` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:574:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:574:0)
 
-// UNIMPLEMENTED: function _miq_units_width: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:595:0)
+// UNIMPLEMENTED: function `_miq_units_width` has unannotated parameter(s): draw, text, primary_path (core/general/miq/miq.py:595:0)
 
-// UNIMPLEMENTED: function _miq_truncate_units: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:611:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:611:0)
 
-// UNIMPLEMENTED: function _miq_draw_name_units: parameter `layer` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:641:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:641:0)
 
-fn _miq_display_text(text: Option<String>) -> String {
-    "名前・ユーザー名用：制御文字と改行だけ落とし、絵文字・記号は残す。";
-    if !text {
+pub fn _miq_display_text(text: Option<String>) -> String {
+    if !(text.is_some()) {
         return "".to_string();
     }
-    let mut out = vec![];
-    for ch in text {
+    let mut out: Vec<String> = Vec::new();
+    for ch in text.into_iter() {
         let mut o = ord(ch);
         if o < 32 || o == 127 {
             out.push(" ".to_string());
@@ -347,13 +673,59 @@ fn _miq_display_text(text: Option<String>) -> String {
     out.join("").trim().to_string()
 }
 
-fn _miq_clean_text(text: Option<String>) -> String {
-    "引用テキストを整形する。\n\n    以前は絵文字・記号（U+1F000以上、U+2190〜U+2BFF、ZWJ、VSなど）を\n    ここで落としていたため、絵文字が消え、対応フォントが無い文字は\n    描画時に □ になっていた。今は落とさない。描画側が文字ごとに\n    フォールバックフォント／カラー絵文字を選び、どのフォントにも\n    無い文字だけを描画時に落とす（□ にはしない）。\n    ";
-    text = Some(_MIQ_CUSTOM_EMOJI.sub("", text || ""));
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:709:4)
-    text = Some(discord.utils.remove_markdown(text));
+pub fn _miq_clean_text(text: Option<String>) -> String {
+    text = _MIQ_CUSTOM_EMOJI.sub("", text.is_some() || !"".is_empty());
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_19: Option<String> = None;
+        let mut __try_pend_20: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_18 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                text = discord.utils.remove_markdown(text);
+                None
+            }));
+        match __try_res_18 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_19 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_21 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                logger.debug("MIQ: マークダウン除去に失敗しました");
+                                None
+                            },
+                        ));
+                        match __h_res_21 {
+                            Ok(__hr) => {
+                                __try_ret_19 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_20 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_20 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_20 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_20 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_19 {
+            return __v;
+        }
+    }
     let mut out: Vec<String> = vec![];
-    for ch in text {
+    for ch in text.into_iter() {
         let mut o = ord(ch);
         if ch == "\n" {
             out.push(ch);
@@ -365,223 +737,234 @@ fn _miq_clean_text(text: Option<String>) -> String {
             out.push(ch);
         }
     }
-    let mut cleaned = re::sub("\\n{3,}", "\n\n", out.join("")).strip();
-    if (cleaned.len() as i64) > MIQ_MAX_CHARS {
-        cleaned = format!("{}{}", cleaned[unimplemented!()].rstrip(), "…");
+    let mut cleaned = regex::Regex::new(&"\\n{3,}")
+        .unwrap()
+        .replace_all(&out.join(""), "\n\n".as_str())
+        .into_owned()
+        .trim()
+        .to_string();
+    if (cleaned.chars().count() as i64) > MIQ_MAX_CHARS {
+        cleaned = format!(
+            "{}{}",
+            __xlate_str_index(
+                &cleaned,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
+            )
+            .trim_end()
+            .to_string(),
+            "…"
+        );
     }
     cleaned
 }
 
-// UNIMPLEMENTED: function _miq_wrap: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:733:0)
+// UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): draw, font (core/general/miq/miq.py:733:0)
 
-// UNIMPLEMENTED: function _miq_fit: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:760:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:760:0)
 
-// UNIMPLEMENTED: function _miq_mix: parameter `a` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:779:0)
+// UNIMPLEMENTED: function `_miq_mix` has unannotated parameter(s): a, b (core/general/miq/miq.py:779:0)
 
-// UNIMPLEMENTED: function _miq_lum: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:784:0)
+// UNIMPLEMENTED: function `_miq_lum` has unannotated parameter(s): c (core/general/miq/miq.py:784:0)
 
-// UNIMPLEMENTED: function _miq_contrast: parameter `color` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:788:0)
+// UNIMPLEMENTED: function `_miq_contrast` has unannotated parameter(s): color (core/general/miq/miq.py:788:0)
 
-// UNIMPLEMENTED: function render_miq_frames: parameter `frames` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:800:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:800:0)
 
-// UNIMPLEMENTED: function _miq_open_avatar: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:911:0)
+// UNIMPLEMENTED: return type of `_miq_open_avatar` cannot be determined uniquely from its return statements (core/general/miq/miq.py:911:0)
 
-// UNIMPLEMENTED: function render_miq_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:922:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:922:0)
 
-// UNIMPLEMENTED: function _miq_save_png: parameter `img` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:931:0)
+// UNIMPLEMENTED: function `_miq_save_png` has unannotated parameter(s): img (core/general/miq/miq.py:931:0)
 
-// UNIMPLEMENTED: function _miq_sticker_renderable: parameter `sticker` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:940:0)
+// UNIMPLEMENTED: function `_miq_sticker_renderable` has unannotated parameter(s): sticker (core/general/miq/miq.py:940:0)
 
-// UNIMPLEMENTED: function _miq_is_image_attachment: parameter `att` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:947:0)
+// UNIMPLEMENTED: function `_miq_is_image_attachment` has unannotated parameter(s): att (core/general/miq/miq.py:947:0)
 
-// UNIMPLEMENTED: function _miq_line_message_has_media: parameter `message` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:955:0)
+// UNIMPLEMENTED: function `_miq_line_message_has_media` has unannotated parameter(s): message (core/general/miq/miq.py:955:0)
 
-// UNIMPLEMENTED: function _miq_lock: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:994:0)
+// UNIMPLEMENTED: function _miq_lock: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:994:0)
 
-// UNIMPLEMENTED: function _miq_read_file: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1001:0)
+// UNIMPLEMENTED: function _miq_read_file: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1001:0)
 
-fn _miq_write_file(payload: String) {
+pub fn _miq_write_file(payload: String) {
     MIQ_FILE.parent.mkdir();
-    let mut tmp = MIQ_FILE.with_name(format!("{}{}", MIQ_FILE.name, ".tmp"));
-    let mut f = tmp.open("w");
-    f.write(payload);
-    f.flush();
-    os.fsync(f.fileno());
+    let mut tmp = MIQ_FILE.with_name(MIQ_FILE.name + ".tmp");
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq.py:1030:4)
     os.replace(tmp, MIQ_FILE);
 }
 
-// UNIMPLEMENTED: function _miq_root: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1037:0)
+// UNIMPLEMENTED: function _miq_root: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1037:0)
 
-// UNIMPLEMENTED: function miq_get_prefs: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1047:0)
+// UNIMPLEMENTED: function miq_get_prefs: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1047:0)
 
-fn miq_is_refusing(user_id: Option<i64>) -> bool {
-    "そのユーザーが「自分のメッセージの引用を拒否」しているか。";
-    if user_id == () {
+pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
+    if user_id.is_none() {
         return false;
     }
-    bool(miq_get_prefs(user_id)["refuse"])
+    miq_get_prefs(user_id)["refuse"]
 }
 
-// UNIMPLEMENTED: function miq_render_options: parameter `prefs` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1095:0)
+// UNIMPLEMENTED: function `miq_save_prefs` has unannotated parameter(s): prefs (core/general/miq/miq.py:1076:0)
 
-// UNIMPLEMENTED: function is_miq_trigger: parameter `message` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1112:0)
+// UNIMPLEMENTED: function `miq_render_options` has unannotated parameter(s): prefs, bot_user (core/general/miq/miq.py:1095:0)
 
-struct MiqMixin {}
+// UNIMPLEMENTED: function `is_miq_trigger` has unannotated parameter(s): message, bot_user (core/general/miq/miq.py:1112:0)
 
+pub struct MiqMixin {}
 impl MiqMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1132:4)
-
-    fn _miq_cooldown_ok(&mut self, user_id: i64) -> bool {
-        let mut now = time.monotonic();
+    pub fn _miq_cooldown_ok(&self, user_id: i64) -> bool {
+        let mut now = __xlate_monotonic();
         if now - self._miq_last.get(user_id, 0.0) < MIQ_COOLDOWN {
             return false;
         }
-        self._miq_last[(user_id) as usize] = now;
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/miq/miq.py:1138:8)
         if (self._miq_last.len() as i64) > 500 {
-            self._miq_last = unimplemented!();
+            self._miq_last = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
         }
         true
     }
-
-    fn _miq_pillow_missing(&mut self) {
-        if !self._levelup_pillow_warned {
+    pub fn _miq_pillow_missing(&self) {
+        if !(self._levelup_pillow_warned) {
             self._levelup_pillow_warned = true;
             logger.warning("MIQ: Pillow が未インストールです (pip install pillow)");
         }
     }
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1150:4)
-
-    // UNIMPLEMENTED: function _miq_output_view: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1158:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1173:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1217:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1246:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1297:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:1150:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/miq/miq.py:1158:4)
+    // UNIMPLEMENTED: function `_miq_regenerate_file` has unannotated parameter(s): target, size_limit (core/general/miq/miq.py:1173:4)
+    // UNIMPLEMENTED: function `_miq_create_done` has unannotated parameter(s): interaction (core/general/miq/miq.py:1217:4)
+    // UNIMPLEMENTED: function `miq_context` has unannotated parameter(s): interaction, message (core/general/miq/miq.py:1246:4)
+    // UNIMPLEMENTED: function `_miq_from_reply` has unannotated parameter(s): message (core/general/miq/miq.py:1297:4)
 }
 
-fn main() {
-    (MIQ_W, MIQ_H) = (1200, 630);
-    (MIQ_NEW_W, MIQ_NEW_H) = (1200, 675);
-    let mut MIQ_FORMATS = HashMap::from([
-        ("random", ("ランダム", DICE)),
-        ("quote", ("引用 (従来)", "🖼️")),
-        ("manga", ("漫画風", "💥")),
-        ("music", ("音楽再生風", MUSIC)),
-        ("line", ("LINE風", "💬")),
-        ("news", ("ニュース速報風", "📺")),
-        ("xpost", ("X投稿風", "🐦")),
-        ("rpg", ("RPG風", GAME)),
-        ("blueprint", ("設計図風", "📐")),
-        ("pixel", ("レトロゲーム風", "👾")),
-        ("card", ("トレカ風", "🎴")),
-        ("neon", ("ネオン風", "🌃")),
-        ("dark", ("ダーク風", "🎬")),
-        ("pop", ("ポップ風", "💛")),
-        ("pastel", ("パステル風", "🌸")),
-        ("ticket", ("チケット風", AGO_TICKET)),
-        ("note", ("ノート風", "📓")),
-        ("pair", ("ペアハート風", "💞")),
-        ("versus", ("VS対決風", "⚔️")),
-        ("luxury", ("ゴールド縦書き風", "👑")),
-        ("tate", ("和風縦書き風", "🎋")),
-        ("novel", ("小説風", BOOK)),
-        ("glass", ("グラスカード風", "💠")),
-    ]);
-    let mut _MIQ_REPO_ROOT = _miq_repo_root();
-    let mut _MIQ_ASSET_FONTS = _MIQ_REPO_ROOT / "assets" / "fonts";
-    let mut _MIQ_REPO_FONT = (_MIQ_REPO_ROOT / "font.ttf".to_string());
-    let mut _MIQ_FONT_DEFS = (
-        (
-            "mplus",
-            "M PLUS Rounded 1c",
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let (mut MIQ_W, mut MIQ_H) = (1200, 630);
+        let (mut MIQ_NEW_W, mut MIQ_NEW_H) = (1200, 675);
+        let mut MIQ_FORMATS = serde_json::json!({ "random": ("ランダム", DICE), "quote": ("引用 (従来)", "🖼️"), "manga": ("漫画風", "💥"), "music": ("音楽再生風", MUSIC), "line": ("LINE風", "💬"), "news": ("ニュース速報風", "📺"), "xpost": ("X投稿風", "🐦"), "rpg": ("RPG風", GAME), "blueprint": ("設計図風", "📐"), "pixel": ("レトロゲーム風", "👾"), "card": ("トレカ風", "🎴"), "neon": ("ネオン風", "🌃"), "dark": ("ダーク風", "🎬"), "pop": ("ポップ風", "💛"), "pastel": ("パステル風", "🌸"), "ticket": ("チケット風", AGO_TICKET), "note": ("ノート風", "📓"), "pair": ("ペアハート風", "💞"), "versus": ("VS対決風", "⚔️"), "luxury": ("ゴールド縦書き風", "👑"), "tate": ("和風縦書き風", "🎋"), "novel": ("小説風", BOOK), "glass": ("グラスカード風", "💠") });
+        let mut _MIQ_REPO_ROOT = _miq_repo_root();
+        let mut _MIQ_ASSET_FONTS = __truediv(
+            (__truediv((_MIQ_REPO_ROOT as f64), ("assets" as f64)) as f64),
+            ("fonts" as f64),
+        );
+        let mut _MIQ_REPO_FONT = format!(
+            "{}",
+            __truediv((_MIQ_REPO_ROOT as f64), ("font.ttf" as f64))
+        );
+        let mut _MIQ_FONT_DEFS = (
             (
-                os.getenv("MIQ_FONT_MPLUS") || "",
-                _miq_af("MPLUSRounded1c-Medium.ttf".to_string()),
-                _miq_af("MPLUSRounded1c-Regular.ttf".to_string()),
-                _miq_af("MPLUSRounded1c-Bold.ttf".to_string()),
-                _miq_af("mplus.ttf".to_string()),
-                "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf",
-                "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf",
-                "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf",
-                "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
-                os.path
-                    .expandvars("%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf"),
-                os.path
-                    .expanduser("~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"),
+                "mplus",
+                "M PLUS Rounded 1c",
+                (
+                    std::env::var(&"MIQ_FONT_MPLUS").ok().is_some() || !"".is_empty(),
+                    _miq_af("MPLUSRounded1c-Medium.ttf".to_string()),
+                    _miq_af("MPLUSRounded1c-Regular.ttf".to_string()),
+                    _miq_af("MPLUSRounded1c-Bold.ttf".to_string()),
+                    _miq_af("mplus.ttf".to_string()),
+                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf",
+                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf",
+                    "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf",
+                    "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
+                    os.path.expandvars(
+                        "%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
+                    ),
+                    os.path
+                        .expanduser("~/.local/share/fonts/MPLUSRounded1c-Medium.ttf"),
+                ),
             ),
-        ),
-        (
-            "notosans",
-            "Noto Sans JP",
             (
-                os.getenv("MIQ_FONT_NOTOSANS") || "",
-                _miq_af("NotoSansJP-Regular.ttf".to_string()),
-                _miq_af("NotoSansJP-Medium.ttf".to_string()),
-                _miq_af("NotoSansJP[wght].ttf".to_string()),
-                "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-                "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-                "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
-                "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
-                "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf",
+                "notosans",
+                "Noto Sans JP",
+                (
+                    std::env::var(&"MIQ_FONT_NOTOSANS").ok().is_some() || !"".is_empty(),
+                    _miq_af("NotoSansJP-Regular.ttf".to_string()),
+                    _miq_af("NotoSansJP-Medium.ttf".to_string()),
+                    _miq_af("NotoSansJP[wght].ttf".to_string()),
+                    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+                    "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf",
+                ),
             ),
-        ),
-        (
-            "notoserif",
-            "Noto Serif JP",
             (
-                os.getenv("MIQ_FONT_NOTOSERIF") || "",
-                _miq_af("NotoSerifJP-Regular.ttf".to_string()),
-                _miq_af("NotoSerifJP-Medium.ttf".to_string()),
-                _miq_af("NotoSerifJP[wght].ttf".to_string()),
-                "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
-                "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-                "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc",
-                "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc",
-                "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf",
+                "notoserif",
+                "Noto Serif JP",
+                (
+                    std::env::var(&"MIQ_FONT_NOTOSERIF").ok().is_some() || !"".is_empty(),
+                    _miq_af("NotoSerifJP-Regular.ttf".to_string()),
+                    _miq_af("NotoSerifJP-Medium.ttf".to_string()),
+                    _miq_af("NotoSerifJP[wght].ttf".to_string()),
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+                    "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc",
+                    "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc",
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf",
+                ),
             ),
-        ),
-        (
-            "yugothic",
-            "游ゴシック",
             (
-                "C:/Windows/Fonts/YuGothM.ttc",
-                "C:/Windows/Fonts/YuGothR.ttc",
-                "/System/Library/Fonts/Supplemental/YuGothic.ttc",
+                "yugothic",
+                "游ゴシック",
+                (
+                    "C:/Windows/Fonts/YuGothM.ttc",
+                    "C:/Windows/Fonts/YuGothR.ttc",
+                    "/System/Library/Fonts/Supplemental/YuGothic.ttc",
+                ),
             ),
-        ),
-        ("meiryo", "メイリオ", ("C:/Windows/Fonts/meiryo.ttc",)),
-        (
-            "hiragino",
-            "ヒラギノ角ゴ",
+            ("meiryo", "メイリオ", ("C:/Windows/Fonts/meiryo.ttc",)),
             (
-                "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
-                "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+                "hiragino",
+                "ヒラギノ角ゴ",
+                (
+                    "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
+                    "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+                ),
             ),
-        ),
-        (
-            "hachi",
-            "Hachi Maru Pop (リポジトリ同梱)",
-            (os.getenv("MIQ_FONT_HACHI") || "", _MIQ_REPO_FONT),
-        ),
-    );
-    let mut _MIQ_FONTS_CACHE: Option<Vec<(String, String, Option<String>)>> = None;
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:290:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:291:0)
-    let mut _MIQ_EMOJI_PATH_CACHE = ();
-    let mut _MIQ_CUSTOM_EMOJI = re::compile("<a?:\\w+:\\d+>");
-    let mut _MIQ_NO_LINE_START =
-        set("。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；");
-    let mut _MIQ_CUSTOM_EMOJI_TOKEN = re::compile("<(a?):(\\w+):(\\d+)>");
-    let mut MIQ_FILE = std::path::PathBuf::from(
-        os.getenv("MIQ_DATA_PATH") || _MIQ_REPO_ROOT / "data" / "miq.json",
-    );
-    let mut _MIQ_STRAY_FILE = std::env::current_exe().unwrap().parents[2] / "data" / "miq.json";
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:977:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:990:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:991:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/miq/miq.py:1076:0)
+            (
+                "hachi",
+                "Hachi Maru Pop (リポジトリ同梱)",
+                (
+                    std::env::var(&"MIQ_FONT_HACHI").ok().is_some() || !"".is_empty(),
+                    _MIQ_REPO_FONT,
+                ),
+            ),
+        );
+        let mut _MIQ_FONTS_CACHE: Option<Vec<(String, String, Option<String>)>> = ();
+        // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
+        // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
+        let mut _MIQ_EMOJI_PATH_CACHE = ();
+        let mut _MIQ_CUSTOM_EMOJI = re.compile("<a?:\\w+:\\d+>");
+        let mut _MIQ_NO_LINE_START = set(
+            "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；",
+        );
+        let mut _MIQ_CUSTOM_EMOJI_TOKEN = re.compile("<(a?):(\\w+):(\\d+)>");
+        let mut MIQ_FILE = std::path::PathBuf::from(
+            std::env::var(&"MIQ_DATA_PATH").ok().is_some()
+                || __truediv(
+                    (__truediv((_MIQ_REPO_ROOT as f64), ("data" as f64)) as f64),
+                    ("miq.json" as f64),
+                ),
+        );
+        let mut _MIQ_STRAY_FILE = __truediv(
+            (__truediv(
+                (std::env::current_exe().unwrap().parents[2 as usize] as f64),
+                ("data" as f64),
+            ) as f64),
+            ("miq.json" as f64),
+        );
+        // UNIMPLEMENTED: annotated assignment `MIQ_DEFAULT_PREFS` has an unsupported type annotation (core/general/miq/miq.py:977:0)
+        // UNIMPLEMENTED: annotated assignment `_MIQ_DATA` has an unsupported type annotation (core/general/miq/miq.py:990:0)
+        // UNIMPLEMENTED: annotated assignment `_MIQ_LOCK` has an unsupported type annotation (core/general/miq/miq.py:991:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

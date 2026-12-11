@@ -13,103 +13,128 @@
 //!
 //! コインの支払いとロールの付け外しは cogs/role_shop.py が担う。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:17:0)
-
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:19:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:21:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:23:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:24:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:25:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:27:0)
-
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:29:0)
-
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:30:0)
-
-const SECTION: &str = "role_shop";
-
-const MAX_ITEMS_PER_GUILD: i64 = 10;
-
-const MIN_DAYS: i64 = 1;
-
-const MAX_DAYS: i64 = 365;
-
-const MIN_PRICE: i64 = 1;
-
-const HISTORY_REASON: &str = "role_buy";
-
-const FLUSH_EVERY_EVENTS: i64 = 20;
-
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
-
-// UNIMPLEMENTED: class RoleShopError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:54:0)
-
-// UNIMPLEMENTED: function products: parameter `section` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:62:0)
-
-// UNIMPLEMENTED: function find_product: parameter `section` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:82:0)
-
-// UNIMPLEMENTED: function with_product: parameter `section` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:89:0)
-
-// UNIMPLEMENTED: function without_product: parameter `section` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:108:0)
-
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("grants", HashMap::new())])
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut grants = raw.get("grants");
-    if isinstance(grants, dict) {
-        for (gid, users) in grants.items() {
-            if !isinstance(users, dict) {
-                continue;
-            }
-            let mut cleaned_users: HashMap<String, Any> = HashMap::new();
-            for (uid, roles) in users.items() {
-                if !isinstance(roles, dict) {
-                    continue;
-                }
-                let mut cleaned_roles = unimplemented!();
-                if cleaned_roles {
-                    cleaned_users.insert((uid.to_string()), cleaned_roles);
-                }
-            }
-            if cleaned_users {
-                state["grants"][(gid.to_string()) as usize] = cleaned_users;
-            }
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    state
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn default_path() -> Path {
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/role_shop/role_shop.py:19:0)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/general/role_shop/role_shop.py:29:0)
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+pub const SECTION: &str = "role_shop";
+
+pub const MAX_ITEMS_PER_GUILD: i64 = 10;
+
+pub const MIN_DAYS: i64 = 1;
+
+pub const MAX_DAYS: i64 = 365;
+
+pub const MIN_PRICE: i64 = 1;
+
+pub const HISTORY_REASON: &str = "role_buy";
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: class RoleShopError: inheritance from Exception is not supported in v1 (core/general/role_shop/role_shop.py:54:0)
+
+// UNIMPLEMENTED: function `products` has unannotated parameter(s): section (core/general/role_shop/role_shop.py:62:0)
+
+// UNIMPLEMENTED: function `find_product` has unannotated parameter(s): section (core/general/role_shop/role_shop.py:82:0)
+
+// UNIMPLEMENTED: function `with_product` has unannotated parameter(s): section (core/general/role_shop/role_shop.py:89:0)
+
+// UNIMPLEMENTED: function `without_product` has unannotated parameter(s): section (core/general/role_shop/role_shop.py:108:0)
+
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/role_shop/role_shop.py:118:0)
+
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/role_shop/role_shop.py:122:0)
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("ROLE_SHOP_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class RoleShopStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:153:0)
+// UNIMPLEMENTED: class RoleShopStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/role_shop/role_shop.py:153:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.role_shop.role_shop");
     let mut _DEFAULT_PATH = std::env::current_exe()
         .unwrap()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .join("data")
         .join("role_shop.json");

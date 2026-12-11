@@ -1,160 +1,182 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py",
+ "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 60,
- "converted": 36,
- "coverage_percent": 60.0,
- "full": 26,
- "partial": 10,
- "unsupported_count": 24,
+ "total": 62,
+ "full": 32,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:12:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:13:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:14:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:16:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:25:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:26:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.sokunuke_rta.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:38:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:38:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_by_guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:65:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `case` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `use_store` has unannotated parameter(s): case, store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:72:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:72:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:114:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:114:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:170:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:170:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:185:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:185:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:231:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:231:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:273:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:273:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:315:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:315:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:356:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:356:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:390:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:390:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `fake_panel_interaction` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:402:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:402:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:505:0",
+   "src": "tests/test_sokunuke_rta_improvements.py:505:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:20:4",
+   "src": "tests/test_sokunuke_rta_improvements.py:20:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:23:4",
+   "src": "tests/test_sokunuke_rta_improvements.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sokunuke_rta_improvements.py:502:4",
+   "src": "tests/test_sokunuke_rta_improvements.py:502:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:22:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:22:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

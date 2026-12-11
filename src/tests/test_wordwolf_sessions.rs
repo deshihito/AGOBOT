@@ -4,42 +4,48 @@
 //! 1 ゲームしか開けなかった。セッション化（channel_id -> WordWolfSession）で
 //! 2 チャンネルが干渉せずに進むことを確かめる。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:8:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:10:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:11:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_wordwolf_sessions.py:10:0)
 
-// UNIMPLEMENTED: import game_fakes (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:20:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_wordwolf_sessions.py:11:0)
 
-// UNIMPLEMENTED: import core.game.wordwolf.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:22:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:23:0)
+// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_wordwolf_sessions.py:20:0)
 
-// UNIMPLEMENTED: class WordWolfSessionsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_wordwolf_sessions.py:26:0)
+// project import `core.game.wordwolf.cog` resolved via crate::
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// project import `core.game.hub` resolved via crate::
+
+// UNIMPLEMENTED: class WordWolfSessionsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_wordwolf_sessions.py:26:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    if !sys.path.contains(
-        &(std::env::current_exe()
+    if !sys.path.contains(&format!(
+        "{}",
+        std::env::current_exe()
             .unwrap()
             .parent()
-            .unwrap()
+            .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
-            .to_string()),
-    ) {
+    )) {
         sys.path.insert(
             0,
-            (std::env::current_exe()
-                .unwrap()
-                .parent()
-                .unwrap()
-                .to_path_buf()
-                .to_string()),
+            format!(
+                "{}",
+                std::env::current_exe()
+                    .unwrap()
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf()
+            ),
         );
     }
-    unittest::main();
+    unittest.main();
 }

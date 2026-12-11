@@ -3,39 +3,266 @@
 //! 通話が始まったときに、両サーバーのアイコンと名前を並べたカードを描く。
 //! アイコンが無いサーバーは名前の頭文字のプレースホルダで描く。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:7:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: String,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().to_string(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let st = s.as_ref();
+        let n = st.chars().count() as i64;
+        if self.pos >= self.buf.len() {
+            self.buf.push_str(st);
+            self.pos = self.buf.len();
+        } else {
+            self.buf.insert_str(self.pos, st);
+            self.pos += st.len();
+        }
+        n
+    }
+    fn getvalue(&self) -> String {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> String {
+        let out = self.buf[self.pos..].to_string();
+        self.pos = self.buf.len();
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        self.buf.extend_from_slice(b);
+        self.pos = self.buf.len();
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:10:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:11:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:13:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:15:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/vc/match_image.py:13:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:16:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH (core/vc/match_image.py:15:0)
 
-const _BG: (i64, i64, i64) = (248, 249, 252);
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name (core/vc/match_image.py:16:0)
 
-const _INK: (i64, i64, i64) = (32, 34, 42);
+pub const _BG: (i64, i64, i64) = (248, 249, 252);
 
-const _SUB: (i64, i64, i64) = (105, 112, 125);
+pub const _INK: (i64, i64, i64) = (32, 34, 42);
 
-const _ACCENT: (i64, i64, i64) = (37, 99, 235);
+pub const _SUB: (i64, i64, i64) = (105, 112, 125);
 
-const _ACCENT2: (i64, i64, i64) = (16, 163, 127);
+pub const _ACCENT: (i64, i64, i64) = (37, 99, 235);
 
-// UNIMPLEMENTED: function _font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:29:0)
+pub const _ACCENT2: (i64, i64, i64) = (16, 163, 127);
 
-// UNIMPLEMENTED: function _fit_font: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:38:0)
+// UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/vc/match_image.py:29:0)
 
-// UNIMPLEMENTED: function _circle_icon: parameter `color` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:50:0)
+// UNIMPLEMENTED: function `_fit_font` has unannotated parameter(s): draw (core/vc/match_image.py:38:0)
 
-// UNIMPLEMENTED: function _draw_arrows: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:76:0)
+// UNIMPLEMENTED: function `_circle_icon` has unannotated parameter(s): color (core/vc/match_image.py:50:0)
 
-fn render_match_card(
+// UNIMPLEMENTED: function `_draw_arrows` has unannotated parameter(s): draw (core/vc/match_image.py:76:0)
+
+pub fn render_match_card(
     name_a: String,
     name_b: String,
     icon_a: Option<Vec<u8>>,
@@ -43,18 +270,31 @@ fn render_match_card(
     members_a: Option<i64>,
     members_b: Option<i64>,
 ) -> Vec<u8> {
-    "通話開始カード（両サーバーのアイコン・名前・参加人数）を PNG で返す。";
     let mut img = Image.new("RGB", (CARD_W, CARD_H), _BG);
     let mut draw = ImageDraw.Draw(img);
     draw.rectangle((0, 0, CARD_W, 10));
     let mut title_font = _font("DelaGothicOne-Regular.ttf".to_string(), 44);
     let mut title = "ランダム通話";
     let mut bbox = draw.textbbox((0, 0), title);
-    draw.text((CARD_W - bbox[2] - bbox[0] / 2 - bbox[0], 30), title);
+    draw.text(
+        (
+            __truediv((CARD_W - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0)
+                - bbox[0 as usize],
+            30,
+        ),
+        title,
+    );
     let mut sub_font = _font("MPLUSRounded1c-Regular.ttf".to_string(), 22);
     let mut sub = "通話を開始しました";
     bbox = draw.textbbox((0, 0), sub);
-    draw.text((CARD_W - bbox[2] - bbox[0] / 2 - bbox[0], 88), sub);
+    draw.text(
+        (
+            __truediv((CARD_W - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0)
+                - bbox[0 as usize],
+            88,
+        ),
+        sub,
+    );
     let mut icon_size = 168;
     let mut centers = vec![(215, 215), (705, 215)];
     let mut names = vec![board_safe_name(name_a), board_safe_name(name_b)];
@@ -63,54 +303,77 @@ fn render_match_card(
     let mut colors = vec![_ACCENT, _ACCENT2];
     for ((cx, cy), name, icon, count, color) in zip(centers, names, icons, counts, colors) {
         let mut icon_img = _circle_icon(
-            Some(icon),
+            icon,
             if name {
-                name[unimplemented!()]
+                name[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
             } else {
-                "?".to_string()
+                "?"
             },
             icon_size,
             color,
         );
-        img.paste(icon_img, (cx - icon_size / 2, cy - icon_size / 2), icon_img);
+        img.paste(
+            icon_img,
+            (cx - __floordiv(icon_size, 2), cy - __floordiv(icon_size, 2)),
+            icon_img,
+        );
         let mut name_font = _fit_font(
             draw,
-            name || "サーバー",
+            name || !"サーバー".is_empty(),
             "MPLUSRounded1c-Regular.ttf".to_string(),
             30,
             16,
             360,
         );
-        bbox = draw.textbbox((0, 0), name || "サーバー");
+        bbox = draw.textbbox((0, 0), name || !"サーバー".is_empty());
         draw.text(
             (
-                cx - bbox[2] - bbox[0] / 2 - bbox[0],
-                cy + icon_size / 2 + 14,
+                cx - __truediv((bbox[2 as usize] - bbox[0 as usize] as f64), 2.0)
+                    - bbox[0 as usize],
+                cy + __floordiv(icon_size, 2) + 14,
             ),
-            name || "サーバー",
+            name || !"サーバー".is_empty(),
         );
-        if count != () {
+        if count.is_some() {
             let mut count_text = format!("{}人が参加中", count);
             let mut count_font = _font("MPLUSRounded1c-Regular.ttf".to_string(), 20);
             bbox = draw.textbbox((0, 0), count_text);
             draw.text(
                 (
-                    cx - bbox[2] - bbox[0] / 2 - bbox[0],
-                    cy + icon_size / 2 + 56,
+                    cx - __truediv((bbox[2 as usize] - bbox[0 as usize] as f64), 2.0)
+                        - bbox[0 as usize],
+                    cy + __floordiv(icon_size, 2) + 56,
                 ),
                 count_text,
             );
         }
     }
-    _draw_arrows(draw, CARD_W / 2, 215);
-    let mut buf = io::BytesIO();
+    _draw_arrows(draw, __floordiv(CARD_W, 2), 215);
+    let mut buf = __XlateBytesIO::new(Vec::new());
     img.save(buf);
     buf.getvalue()
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_saito");
-    let mut _FONTS_DIR = FONT_PATH.parent / "assets" / "fonts";
-    (CARD_W, CARD_H) = (920, 400);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/match_image.py:141:0)
+// UNIMPLEMENTED: function `fetch_guild_icon_bytes` has unannotated parameter(s): guild (core/vc/match_image.py:141:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_saito"));
+        let mut _FONTS_DIR = __truediv(
+            (__truediv((FONT_PATH.parent as f64), ("assets" as f64)) as f64),
+            ("fonts" as f64),
+        );
+        let (mut CARD_W, mut CARD_H) = (920, 400);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

@@ -1,22 +1,13 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/thirtyone/thirtyone.py",
+ "source": "core/game/thirtyone/thirtyone.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 7,
- "converted": 5,
- "coverage_percent": 71.4,
- "full": 5,
+ "total": 7,
+ "full": 6,
  "partial": 0,
- "unsupported_count": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/thirtyone/thirtyone.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/thirtyone/thirtyone.py:14:0",
+   "src": "core/game/thirtyone/thirtyone.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"

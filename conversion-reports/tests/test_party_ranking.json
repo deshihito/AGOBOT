@@ -1,78 +1,63 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py",
+ "source": "tests/test_party_ranking.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 13,
- "converted": 2,
- "coverage_percent": 15.4,
- "full": 2,
+ "total": 14,
+ "full": 5,
  "partial": 0,
- "unsupported_count": 11,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:3:0",
+   "src": "tests/test_party_ranking.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:4:0",
+   "src": "tests/test_party_ranking.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:6:0",
+   "src": "tests/test_party_ranking.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:7:0",
+   "src": "tests/test_party_ranking.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:12:0",
+   "src": "tests/test_party_ranking.py:12:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:17:0",
+   "src": "tests/test_party_ranking.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `missing` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:68:0",
+   "src": "tests/test_party_ranking.py:68:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:105:0",
+   "src": "tests/test_party_ranking.py:105:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_party_ranking.py:145:4",
+   "src": "tests/test_party_ranking.py:145:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

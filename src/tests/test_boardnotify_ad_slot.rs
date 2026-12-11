@@ -9,54 +9,60 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import itertools (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:12:0)
+// UNIMPLEMENTED: import `itertools` has no Rust mapping (tests/test_boardnotify_ad_slot.py:12:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:15:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:16:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:17:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_boardnotify_ad_slot.py:15:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_boardnotify_ad_slot.py:16:0)
 
-// UNIMPLEMENTED: import cogs.support (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:28:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:29:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:30:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_boardnotify_ad_slot.py:19:0)
 
-// UNIMPLEMENTED: import core.support.panel (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:31:0)
+// project import `cogs.support` resolved via crate::
 
-// UNIMPLEMENTED: import tests.test_bump_rta_record_ranks (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:32:0)
+// project import `core` resolved via crate::
 
-// UNIMPLEMENTED: import tests.test_sokunuke_rta_improvements (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:35:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.sokunuke_rta.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:36:0)
+// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_boardnotify_ad_slot.py:31:0)
 
-const LEGACY_SECTION: &str = "boardnotify";
+// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): FakeDb, make_cog, make_message, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
 
-const LEGACY_KEY: &str = "ads_enabled";
+// UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): FakeStore, use_store (tests/test_boardnotify_ad_slot.py:35:0)
 
-// UNIMPLEMENTED: class AdsFakeStore: field `_by_guild` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:45:0)
+// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta (tests/test_boardnotify_ad_slot.py:36:0)
 
-// UNIMPLEMENTED: function use_ads_store: parameter `case` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:67:0)
+pub const LEGACY_SECTION: &str = "boardnotify";
 
-// UNIMPLEMENTED: function ad_fields: parameter `embed` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:74:0)
+pub const LEGACY_KEY: &str = "ads_enabled";
 
-// UNIMPLEMENTED: class CreativeRotationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:78:0)
+// UNIMPLEMENTED: class AdsFakeStore: field `_by_guild` has no usable type annotation (from the __init__ parameter) (tests/test_boardnotify_ad_slot.py:45:0)
 
-// UNIMPLEMENTED: class ForcedDisplayApiTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:124:0)
+// UNIMPLEMENTED: function `use_ads_store` has unannotated parameter(s): case, store (tests/test_boardnotify_ad_slot.py:67:0)
 
-// UNIMPLEMENTED: class BumpRecordAdTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:131:0)
+// UNIMPLEMENTED: function `ad_fields` has unannotated parameter(s): embed (tests/test_boardnotify_ad_slot.py:74:0)
 
-// UNIMPLEMENTED: class SokunukeRecordAdTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:157:0)
+// UNIMPLEMENTED: class CreativeRotationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_boardnotify_ad_slot.py:78:0)
 
-// UNIMPLEMENTED: class SettingsPanelTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_boardnotify_ad_slot.py:186:0)
+// UNIMPLEMENTED: class ForcedDisplayApiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_boardnotify_ad_slot.py:124:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class BumpRecordAdTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_boardnotify_ad_slot.py:131:0)
+
+// UNIMPLEMENTED: class SokunukeRecordAdTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_boardnotify_ad_slot.py:157:0)
+
+// UNIMPLEMENTED: class SettingsPanelTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_boardnotify_ad_slot.py:186:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -69,5 +75,5 @@ fn main() {
         os.environ.setdefault(_name, _value);
     }
     let mut T0 = datetime(2026, 11, 1, 0, 0, 0);
-    unittest::main();
+    unittest.main();
 }

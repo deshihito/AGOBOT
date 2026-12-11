@@ -1,14 +1,16 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "badge.rs"]
+//! 地震情報フィード（気象庁発表の地震情報をサーバーへ自動投稿する）。
+//!
+//! データ源は P2P地震情報 API（気象庁の電文を JSON 化して再配信する無料
+//! サービス）。ポーリング・投稿判定は cog.py、電文のパースと整形は
+//! feed.py、投稿文面（Components V2）は render.py、震度バッジ画像は
+//! badge.py、震度分布マップは map_render.py（v1 では未実装で差し替え口
+//! だけ用意）、設定と既読状態の保存は store.py が担う。
+
 pub mod badge;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "feed.rs"]
 pub mod feed;
-#[path = "map_render.rs"]
 pub mod map_render;
-#[path = "render.rs"]
 pub mod render;
-#[path = "store.rs"]
 pub mod store;
+
+fn main() {}

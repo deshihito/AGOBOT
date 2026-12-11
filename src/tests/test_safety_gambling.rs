@@ -11,70 +11,78 @@
 //! - E-1: _refund_orphaned は返金 credit の前にストアを flush する。
 //! - E-13: GamblingStore の既定 RNG は SystemRandom。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:18:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:20:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:21:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:23:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:27:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_gambling.py:21:0)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:28:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:29:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_gambling.py:23:0)
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:30:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.gambling.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:31:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.game (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:32:0)
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemError (tests/test_safety_gambling.py:29:0)
 
-// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:35:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: class _CardRng: field `_cards` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:51:0)
+// project import `core.game.gambling.cog` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:64:0)
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_safety_gambling.py:32:0)
 
-// UNIMPLEMENTED: class _RefundFailWallet: inheritance from _FakeWallet is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:80:0)
+// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_gambling.py:35:0)
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:92:0)
+// UNIMPLEMENTED: class _CardRng: field `_cards` has no usable type annotation (from the __init__ parameter) (tests/test_safety_gambling.py:51:0)
 
-// UNIMPLEMENTED: function _cog: parameter `wallet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:100:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_safety_gambling.py:64:0)
 
-// UNIMPLEMENTED: function _playing_duel: parameter `wallet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:114:0)
+// UNIMPLEMENTED: class _RefundFailWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_safety_gambling.py:80:0)
 
-// UNIMPLEMENTED: class DefaultRngTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:126:0)
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_safety_gambling.py:92:0)
 
-// UNIMPLEMENTED: class CancelDuelStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:143:0)
+// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, rng, cards (tests/test_safety_gambling.py:100:0)
 
-// UNIMPLEMENTED: class CancelDuelCogTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:185:0)
+// UNIMPLEMENTED: function `_playing_duel` has unannotated parameter(s): wallet (tests/test_safety_gambling.py:114:0)
 
-// UNIMPLEMENTED: class SlotPenaltyClampTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:258:0)
+// UNIMPLEMENTED: class DefaultRngTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:126:0)
 
-// UNIMPLEMENTED: function _raise_item_error: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:286:0)
+// UNIMPLEMENTED: class CancelDuelStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:143:0)
 
-// UNIMPLEMENTED: class StartRefundCheckTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:290:0)
+// UNIMPLEMENTED: class CancelDuelCogTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:185:0)
 
-// UNIMPLEMENTED: class RefundOrphanedFlushOrderTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_gambling.py:328:0)
+// UNIMPLEMENTED: class SlotPenaltyClampTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:258:0)
 
-fn main() {
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_gambling.py:286:0)
+
+// UNIMPLEMENTED: class StartRefundCheckTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:290:0)
+
+// UNIMPLEMENTED: class RefundOrphanedFlushOrderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_gambling.py:328:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    unittest::main();
+    unittest.main();
 }

@@ -5,67 +5,78 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:7:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:11:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:12:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/help/help/cog.py:11:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:13:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/help/help/cog.py:12:0)
 
-// UNIMPLEMENTED: import core.help.help.command_catalog (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:15:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/help/help/cog.py:13:0)
 
-// UNIMPLEMENTED: import core.help.help.command_meta (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:17:0)
+pub use crate::core::help::help::command_catalog::command_key;
+pub use crate::core::help::help::command_catalog::permission_label;
+// UNIMPLEMENTED: project import `core.help.help.command_catalog` has unresolved symbol(s): build_catalog, find_command, registered_commands, visible_commands (core/help/help/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:18:0)
+// UNIMPLEMENTED: project import `core.help.help.command_meta` has unresolved symbol(s): COMMAND_META (core/help/help/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:19:0)
+pub use crate::core::support::emojis::BACK;
+pub use crate::core::support::emojis::BOOK;
+pub use crate::core::support::emojis::LEFT;
+pub use crate::core::support::emojis::RIGHT;
 
-const EMBED_TITLE: i64 = 256;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, track_panel_from_interaction, wrap_panel_view (core/help/help/cog.py:19:0)
 
-const EMBED_DESCRIPTION: i64 = 4096;
+pub const EMBED_TITLE: i64 = 256;
 
-const FIELD_VALUE: i64 = 1024;
+pub const EMBED_DESCRIPTION: i64 = 4096;
 
-const FIELD_NAME: i64 = 256;
+pub const FIELD_VALUE: i64 = 1024;
 
-const MAX_FIELDS: i64 = 25;
+pub const FIELD_NAME: i64 = 256;
 
-const SELECT_OPTIONS: i64 = 25;
+pub const MAX_FIELDS: i64 = 25;
 
-const OPTION_TEXT: i64 = 100;
+pub const SELECT_OPTIONS: i64 = 25;
 
-const CHOICES: i64 = 25;
+pub const OPTION_TEXT: i64 = 100;
 
-const CHOICE_TEXT: i64 = 100;
+pub const CHOICES: i64 = 25;
 
-const PAGE_BUDGET: i64 = 3500;
+pub const CHOICE_TEXT: i64 = 100;
 
-const COLOR: i64 = 16777215;
+pub const PAGE_BUDGET: i64 = 3500;
 
-const VIEW_TIMEOUT: i64 = 600;
+pub const COLOR: i64 = 16777215;
 
-fn clip(text: Option<String>, limit: i64) -> String {
-    text = Some(text || "");
+pub const VIEW_TIMEOUT: i64 = 600;
+
+pub fn clip(text: Option<String>, limit: i64) -> String {
+    text = text.is_some() || !"".is_empty();
     if (text.len() as i64) <= limit {
         text
     } else {
-        format!("{}{}", text[unimplemented!()], "…")
+        text[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")] + "…"
     }
 }
 
-fn discord_markdown(text: String) -> String {
-    "Markdown の見出し（## など）を、埋め込みでも読みやすい太字に置き換える。";
-    re::sub("^#{1,6}\\s*(.+?)\\s*$", "**\\1**", text || "").strip()
+pub fn discord_markdown(text: String) -> String {
+    regex::Regex::new(&"^#{1,6}\\s*(.+?)\\s*$")
+        .unwrap()
+        .replace_all(&!text.is_empty() || !"".is_empty(), "**\\1**".as_str())
+        .into_owned()
+        .trim()
+        .to_string()
 }
 
-// UNIMPLEMENTED: function _category: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:47:0)
+// UNIMPLEMENTED: function `_category` has unannotated parameter(s): catalog (core/help/help/cog.py:47:0)
 
-// UNIMPLEMENTED: function _permission_note: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:51:0)
+// UNIMPLEMENTED: function `_permission_note` has unannotated parameter(s): entry (core/help/help/cog.py:51:0)
 
-// UNIMPLEMENTED: function entry_line: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:57:0)
+// UNIMPLEMENTED: function `entry_line` has unannotated parameter(s): entry (core/help/help/cog.py:57:0)
 
-fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Option<String>)>> {
+pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Option<String>)>> {
     static DATA: std::sync::OnceLock<HashMap<String, Vec<(String, Option<String>)>>> =
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -117,11 +128,8 @@ fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Option<
     })
 }
 
-fn panel_action_lines(category_id: String) -> Vec<String> {
-    "カテゴリに対応するパネル機能を「開き方」つきの行として生成する。\n\n    レジストリの読み込みに失敗しても /help 自体は壊さない（空リストを返す）。\n    ";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:92:4)
-    // UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:93:8)
-    let mut specs = action_registry.default_registry().all();
+pub fn panel_action_lines(category_id: String) -> Vec<String> {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (specs) escape into enclosing scope (core/help/help/cog.py:92:4)
     let mut targets = __data_ACTION_CATEGORY_MAP()
         .get(&category_id)
         .cloned()
@@ -132,13 +140,13 @@ fn panel_action_lines(category_id: String) -> Vec<String> {
             if spec.root != root {
                 continue;
             }
-            if genre != () && spec.genre != genre {
+            if genre.is_some() && spec.genre != genre {
                 continue;
             }
             if ("game", "vc").contains(&root) {
                 let mut route = format!("/{}", root);
             } else {
-                route = format!("/{} → {}", root, spec.genre_label);
+                let mut route = format!("/{} → {}", root, spec.genre_label);
             }
             lines.push(format!("・{}（{}）", spec.label, route));
         }
@@ -146,37 +154,37 @@ fn panel_action_lines(category_id: String) -> Vec<String> {
     lines
 }
 
-const HIDDEN_FEATURE_LINE: &str =
+pub const HIDDEN_FEATURE_LINE: &str =
     "隠し機能: チャンネルで「今北産業」と送ると、直近の会話を最大3行で要約します。";
 
-// UNIMPLEMENTED: function overview_embed: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:118:0)
+// UNIMPLEMENTED: function `overview_embed` has unannotated parameter(s): catalog (core/help/help/cog.py:118:0)
 
-// UNIMPLEMENTED: function category_pages: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:135:0)
+// UNIMPLEMENTED: function `category_pages` has unannotated parameter(s): catalog (core/help/help/cog.py:135:0)
 
-// UNIMPLEMENTED: function command_embed: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:163:0)
+// UNIMPLEMENTED: function `command_embed` has unannotated parameter(s): entry, catalog (core/help/help/cog.py:163:0)
 
-// UNIMPLEMENTED: function guide_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:192:0)
+// UNIMPLEMENTED: function guide_embed: return type annotation has no Rust equivalent in v1 (core/help/help/cog.py:192:0)
 
-// UNIMPLEMENTED: function command_choices: parameter `catalog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:197:0)
+// UNIMPLEMENTED: function `command_choices` has unannotated parameter(s): catalog (core/help/help/cog.py:197:0)
 
-// UNIMPLEMENTED: class CategorySelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:222:0)
+// UNIMPLEMENTED: class CategorySelect: inheritance from discord.ui.Select is not supported in v1 (core/help/help/cog.py:222:0)
 
-// UNIMPLEMENTED: class FunctionSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:240:0)
+// UNIMPLEMENTED: class FunctionSelect: inheritance from discord.ui.Select is not supported in v1 (core/help/help/cog.py:240:0)
 
-const CATEGORY_GUIDE: &str = "__category__";
+pub const CATEGORY_GUIDE: &str = "__category__";
 
-// UNIMPLEMENTED: class GuideSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:266:0)
+// UNIMPLEMENTED: class GuideSelect: inheritance from discord.ui.Select is not supported in v1 (core/help/help/cog.py:266:0)
 
-// UNIMPLEMENTED: class HelpView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:296:0)
+// UNIMPLEMENTED: class HelpView: inheritance from discord.ui.View is not supported in v1 (core/help/help/cog.py:296:0)
 
-// UNIMPLEMENTED: class BackView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:373:0)
+// UNIMPLEMENTED: class BackView: inheritance from discord.ui.View is not supported in v1 (core/help/help/cog.py:373:0)
 
-// UNIMPLEMENTED: class CommandView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:400:0)
+// UNIMPLEMENTED: class CommandView: inheritance from discord.ui.View is not supported in v1 (core/help/help/cog.py:400:0)
 
-// UNIMPLEMENTED: class CatalogHelpCommand: inheritance from commands.HelpCommand is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:436:0)
+// UNIMPLEMENTED: class CatalogHelpCommand: inheritance from commands.HelpCommand is not supported in v1 (core/help/help/cog.py:436:0)
 
-// UNIMPLEMENTED: class HelpCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:484:0)
+// UNIMPLEMENTED: class HelpCog: inheritance from commands.Cog is not supported in v1 (core/help/help/cog.py:484:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/help/help/cog.py:534:0)
-}
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/help/help/cog.py:534:0)
+
+fn main() {}

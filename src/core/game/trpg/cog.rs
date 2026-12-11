@@ -7,49 +7,103 @@
 //! 状態は TrpgSession（コード側）が正を持ち、game_restore にチェック
 //! ポイントを保存して再起動から復帰する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:11:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:14:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:16:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:17:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/trpg/cog.py:16:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:19:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/trpg/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:20:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.trpg (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:21:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line (core/game/trpg/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.trpg.packs (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:22:0)
+// project import `core.game.trpg` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.trpg.session (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:23:0)
+pub use crate::core::game::trpg::packs::PACK_ORDER;
+// UNIMPLEMENTED: project import `core.game.trpg.packs` has unresolved symbol(s): PACKS, get_pack (core/game/trpg/cog.py:22:0)
 
-// UNIMPLEMENTED: import core.game.trpg.store (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:24:0)
+pub use crate::core::game::trpg::session::MAX_PLAYERS;
+// UNIMPLEMENTED: project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession (core/game/trpg/cog.py:23:0)
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:25:0)
+pub use crate::core::game::trpg::store::get_store;
 
-const GAME_ID: &str = "trpg";
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/trpg/cog.py:25:0)
 
-const GAME_NAME: &str = "AI TRPG";
+pub const GAME_ID: &str = "trpg";
 
-// UNIMPLEMENTED: class _CharacterNameModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:38:0)
+pub const GAME_NAME: &str = "AI TRPG";
 
-// UNIMPLEMENTED: class _CharacterConfirmView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:51:0)
+// UNIMPLEMENTED: class _CharacterNameModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/trpg/cog.py:38:0)
 
-// UNIMPLEMENTED: class _CharacterCreateView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:81:0)
+// UNIMPLEMENTED: class _CharacterConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:51:0)
 
-// UNIMPLEMENTED: class _CharacterEditModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:180:0)
+// UNIMPLEMENTED: class _CharacterCreateView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:81:0)
 
-// UNIMPLEMENTED: class _CharacterDeleteConfirmView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:198:0)
+// UNIMPLEMENTED: class _CharacterEditModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/trpg/cog.py:180:0)
 
-// UNIMPLEMENTED: class _CharacterManageView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:226:0)
+// UNIMPLEMENTED: class _CharacterDeleteConfirmView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:198:0)
 
-// UNIMPLEMENTED: class TrpgCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:301:0)
+// UNIMPLEMENTED: class _CharacterManageView: inheritance from discord.ui.View is not supported in v1 (core/game/trpg/cog.py:226:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/trpg/cog.py:581:0)
+// UNIMPLEMENTED: class TrpgCog: inheritance from commands.Cog is not supported in v1 (core/game/trpg/cog.py:301:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/trpg/cog.py:581:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.trpg.cog");
 }

@@ -1,106 +1,86 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py",
+ "source": "tests/test_server_assist_embed_ext.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 36,
- "converted": 21,
- "coverage_percent": 58.3,
- "full": 18,
- "partial": 3,
- "unsupported_count": 15,
+ "total": 35,
+ "full": 21,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:2:0",
+   "src": "tests/test_server_assist_embed_ext.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:6:0",
+   "src": "tests/test_server_assist_embed_ext.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:7:0",
+   "src": "tests/test_server_assist_embed_ext.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.features` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:19:0",
+   "src": "tests/test_server_assist_embed_ext.py:19:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:39:0",
+   "src": "tests/test_server_assist_embed_ext.py:39:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:64:0",
+   "src": "tests/test_server_assist_embed_ext.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:9:39",
+   "src": "tests/test_server_assist_embed_ext.py:9:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:9:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:9:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:11:4",
+   "src": "tests/test_server_assist_embed_ext.py:11:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_embed_ext.py:96:4",
+   "src": "tests/test_server_assist_embed_ext.py:96:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_server_assist_embed_ext.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

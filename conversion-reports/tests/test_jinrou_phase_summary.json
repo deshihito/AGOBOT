@@ -1,96 +1,81 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py",
+ "source": "tests/test_jinrou_phase_summary.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 16,
- "converted": 2,
- "coverage_percent": 12.5,
- "full": 2,
+ "total": 17,
+ "full": 5,
  "partial": 0,
- "unsupported_count": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:7:0",
+   "src": "tests/test_jinrou_phase_summary.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:8:0",
+   "src": "tests/test_jinrou_phase_summary.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:9:0",
+   "src": "tests/test_jinrou_phase_summary.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:11:0",
+   "src": "tests/test_jinrou_phase_summary.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:13:0",
+   "src": "tests/test_jinrou_phase_summary.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): phase_summary_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.gameloop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.results` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:18:0",
+   "src": "tests/test_jinrou_phase_summary.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `member` has unannotated parameter(s): uid, name"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:22:0",
+   "src": "tests/test_jinrou_phase_summary.py:22:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:47:0",
+   "src": "tests/test_jinrou_phase_summary.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_game` has unannotated parameter(s): channel, players, roles"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:61:0",
+   "src": "tests/test_jinrou_phase_summary.py:61:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:72:0",
+   "src": "tests/test_jinrou_phase_summary.py:72:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:113:0",
+   "src": "tests/test_jinrou_phase_summary.py:113:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_jinrou_phase_summary.py:132:4",
+   "src": "tests/test_jinrou_phase_summary.py:132:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

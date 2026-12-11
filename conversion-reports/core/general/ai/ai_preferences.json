@@ -1,151 +1,136 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py",
+ "source": "core/general/ai/ai_preferences.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 69,
- "converted": 46,
- "coverage_percent": 66.7,
- "full": 40,
- "partial": 6,
- "unsupported_count": 23,
+ "total": 105,
+ "full": 84,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:2:0",
+   "src": "core/general/ai/ai_preferences.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:4:0",
-   "node": "Import",
+   "src": "core/general/ai/ai_preferences.py:12:10",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
+   "reason": "method `load_all` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:18:12",
+   "src": "core/general/ai/ai_preferences.py:13:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:14:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_all` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:18:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load_local` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:18:12",
+   "src": "core/general/ai/ai_preferences.py:18:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:19:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:19:47",
+   "src": "core/general/ai/ai_preferences.py:19:47",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:27:12",
+   "src": "core/general/ai/ai_preferences.py:23:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:27:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load_local` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:27:12",
+   "src": "core/general/ai/ai_preferences.py:27:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:28:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:28:47",
+   "src": "core/general/ai/ai_preferences.py:28:47",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:36:12",
+   "src": "core/general/ai/ai_preferences.py:32:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:36:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `load_local` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:36:12",
+   "src": "core/general/ai/ai_preferences.py:36:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:37:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:37:47",
+   "src": "core/general/ai/ai_preferences.py:37:47",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:48:0",
+   "src": "core/general/ai/ai_preferences.py:41:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:45:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/general/ai/ai_preferences.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `set_store_for_tests` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:6:9",
+   "src": "core/general/ai/ai_preferences.py:6:9",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:7:15",
+   "src": "core/general/ai/ai_preferences.py:7:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:8:19",
+   "src": "core/general/ai/ai_preferences.py:8:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:11:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:22:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:31:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:40:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_preferences.py:44:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
  "partial_notes": [],

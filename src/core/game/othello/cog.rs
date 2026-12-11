@@ -1,86 +1,142 @@
 //! /game のオセロ（2人対戦、標準8x8ルール）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:3:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:4:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:5:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:7:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:9:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:10:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, asset_path (core/game/othello/cog.py:7:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:11:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/othello/cog.py:9:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:12:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/othello/cog.py:10:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:13:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:14:0)
+// project import `core.game.hub` resolved via crate::
 
-const GAME_ID: &str = "othello";
+pub use crate::core::game::hub::game_v2::text_panel;
+pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel (core/game/othello/cog.py:13:0)
 
-const COLOR: i64 = 16777215;
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/othello/cog.py:14:0)
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const GAME_ID: &str = "othello";
 
-const TURN_SECONDS: i64 = 60;
+pub const COLOR: i64 = 16777215;
 
-const BOARD_SIZE: i64 = 800;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const SELECT_PAGE_SIZE: i64 = 25;
+pub const TURN_SECONDS: i64 = 60;
 
-// UNIMPLEMENTED: function labelled_moves: parameter `moves` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:32:0)
+pub const BOARD_SIZE: i64 = 800;
 
-// UNIMPLEMENTED: function render_board_image: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:38:0)
+pub const SELECT_PAGE_SIZE: i64 = 25;
 
-// UNIMPLEMENTED: function board_attachment: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:74:0)
+// UNIMPLEMENTED: function `labelled_moves` has unannotated parameter(s): moves (core/game/othello/cog.py:32:0)
 
-// UNIMPLEMENTED: function new_board: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:79:0)
+// UNIMPLEMENTED: function `render_board_image` has unannotated parameter(s): board, moves (core/game/othello/cog.py:38:0)
 
-// UNIMPLEMENTED: function captures: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:85:0)
+// UNIMPLEMENTED: function `board_attachment` has unannotated parameter(s): board, moves (core/game/othello/cog.py:74:0)
 
-// UNIMPLEMENTED: function legal_moves: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:99:0)
+// UNIMPLEMENTED: return type of `new_board` cannot be determined uniquely from its return statements (core/game/othello/cog.py:79:0)
 
-// UNIMPLEMENTED: function play_move: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:103:0)
+// UNIMPLEMENTED: function `captures` has unannotated parameter(s): board, player, row, col (core/game/othello/cog.py:85:0)
 
-// UNIMPLEMENTED: function _copy_board: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:140:0)
+// UNIMPLEMENTED: function `legal_moves` has unannotated parameter(s): board, player (core/game/othello/cog.py:99:0)
 
-// UNIMPLEMENTED: function _apply_move_copy: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:144:0)
+// UNIMPLEMENTED: function `play_move` has unannotated parameter(s): board, player, row, col (core/game/othello/cog.py:103:0)
 
-// UNIMPLEMENTED: function _ai_score: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:150:0)
+// UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/othello/cog.py:113:0)
 
-// UNIMPLEMENTED: function _ai_minimax: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:160:0)
+// UNIMPLEMENTED: function `_copy_board` has unannotated parameter(s): board (core/game/othello/cog.py:140:0)
 
-// UNIMPLEMENTED: function choose_ai_move: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:181:0)
+// UNIMPLEMENTED: function `_apply_move_copy` has unannotated parameter(s): board, player, move (core/game/othello/cog.py:144:0)
 
-// UNIMPLEMENTED: function render: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:193:0)
+// UNIMPLEMENTED: function `_ai_score` has unannotated parameter(s): board, player (core/game/othello/cog.py:150:0)
 
-// UNIMPLEMENTED: class OthelloGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:199:0)
+// UNIMPLEMENTED: function `_ai_minimax` has unannotated parameter(s): board, turn, ai_color, depth, alpha, beta (core/game/othello/cog.py:160:0)
 
-fn board_panel(title: String, body: String, filename: String) -> GamePanelView {
-    "盤面画像つきの表示専用パネル（開始・通知・終了表示用）。";
+// UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board, player, difficulty (core/game/othello/cog.py:181:0)
+
+// UNIMPLEMENTED: function `render` has unannotated parameter(s): board (core/game/othello/cog.py:193:0)
+
+// UNIMPLEMENTED: class OthelloGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/othello/cog.py:199:0)
+
+pub fn board_panel(title: String, body: String, filename: String) -> GamePanelView {
     board_image_panel(title, body, filename)
 }
 
-// UNIMPLEMENTED: class OthelloMoveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:223:0)
+// UNIMPLEMENTED: class OthelloMoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/game/othello/cog.py:223:0)
 
-// UNIMPLEMENTED: class OthelloMovePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:244:0)
+// UNIMPLEMENTED: class OthelloMovePanel: inheritance from GamePanelView is not supported in v1 (core/game/othello/cog.py:244:0)
 
-// UNIMPLEMENTED: class Othello: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:262:0)
+// UNIMPLEMENTED: class Othello: inheritance from commands.Cog is not supported in v1 (core/game/othello/cog.py:262:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    (EMPTY, BLACK, WHITE) = (".", "●", "○");
-    let mut DIRECTIONS = unimplemented!();
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/othello/cog.py:470:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.othello.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
+    let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
+    let mut DIRECTIONS =
+        todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
     let mut ASSET_DIR = asset_path("reversi");
     let mut MOVE_LABELS = tuple("123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:113:0)
     let mut OthelloMoveView = OthelloMovePanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/othello/cog.py:470:0)
 }

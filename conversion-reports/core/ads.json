@@ -1,234 +1,173 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/ads.py",
+ "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 150,
- "converted": 116,
- "coverage_percent": 77.3,
- "full": 107,
- "partial": 9,
- "unsupported_count": 34,
+ "total": 137,
+ "full": 111,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:31:0",
+   "src": "core/ads.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `itertools` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `itertools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:56:4",
-   "node": "AnnAssign",
+   "src": "core/ads.py:56:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:57:4",
-   "node": "AnnAssign",
+   "src": "core/ads.py:57:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:58:4",
-   "node": "AnnAssign",
+   "src": "core/ads.py:58:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:91:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_kv_factory` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:93:4",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:95:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:98:0",
+   "src": "core/ads.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `factory` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function _get_kv: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:104:0",
+   "src": "core/ads.py:98:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `set_kv_factory` has unannotated parameter(s): factory"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:174:4",
+   "src": "core/ads.py:104:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `partner_creatives_from_records` has unannotated parameter(s): records, registry_guild_ids"
+  },
+  {
+   "src": "core/ads.py:141:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/ads.py:174:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:177:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:180:49",
+   "src": "core/ads.py:180:49",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `done` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:182:4",
+   "src": "core/ads.py:182:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:183:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.get_running_loop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:186:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `refresh_partner_ads` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:186:28",
+   "src": "core/ads.py:186:28",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `create_task` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:192:21",
+   "src": "core/ads.py:192:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:206:15",
+   "src": "core/ads.py:206:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:208:28",
+   "src": "core/ads.py:208:28",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:40:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:64:4",
+   "src": "core/ads.py:64:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:69:4",
+   "src": "core/ads.py:69:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:76:16",
+   "src": "core/ads.py:76:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `itertools.count` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:77:17",
+   "src": "core/ads.py:77:17",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `itertools.count` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:78:19",
+   "src": "core/ads.py:78:19",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `itertools.count` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:83:0",
+   "src": "core/ads.py:83:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_partner_refresh_task` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:86:0",
+   "src": "core/ads.py:86:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:141:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_kv_factory` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:81:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_partner_creatives` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "src": "core/ads.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/ads.py:82:0",
-   "node": "AnnAssign",
-   "rule": "module-data-static",
-   "reason": "module-level data `_partner_loaded_at` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+   "src": "core/ads.py:35:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/ads.py:36:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/ads.py:37:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,173 +1,137 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/main.py",
+ "source": "main.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 104,
- "converted": 78,
- "coverage_percent": 75.0,
- "full": 75,
- "partial": 3,
- "unsupported_count": 26,
+ "total": 118,
+ "full": 96,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:2:0",
+   "src": "main.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:3:0",
+   "src": "main.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:5:0",
+   "src": "main.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `traceback` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:6:0",
+   "src": "main.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `traceback` has no rule"
+   "rule": "project-import",
+   "reason": "project import `keep_alive` has unresolved symbol(s): configure_coder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `defining` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `keep_alive` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:48:0",
+   "src": "main.py:48:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from logging.Handler is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:57:0",
+   "src": "main.py:57:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Bot is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:17:4",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "main.py:221:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `sync_application_commands` has unannotated parameter(s): client"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:221:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "main.py:242:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@bot.command()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:242:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "main.py:242:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.is_owner()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:256:13",
+   "src": "main.py:242:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `sync` has unannotated parameter(s): ctx"
+  },
+  {
+   "src": "main.py:257:24",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:257:24",
-   "node": "Call",
-   "rule": "py-import-stdlib",
    "reason": "module function `logging.Formatter` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:257:0",
+   "src": "main.py:257:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setFormatter` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:261:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:262:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setLevel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:263:0",
+   "src": "main.py:263:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `addHandler` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:266:0",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:266:0",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setLevel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:270:4",
+   "src": "main.py:270:4",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `configure_coder` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:271:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `keep_alive` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:273:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/main.py:274:8",
+   "src": "main.py:274:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `run` has no rule"
+  },
+  {
+   "src": "main.py:276:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `traceback.format_exc` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "main.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "main.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "main.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "main.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,143 +1,161 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py",
+ "source": "tests/test_sarashina_ai.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 72,
- "converted": 51,
- "coverage_percent": 70.8,
- "full": 43,
- "partial": 8,
- "unsupported_count": 21,
+ "total": 71,
+ "full": 47,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:8:0",
+   "src": "tests/test_sarashina_ai.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:9:0",
+   "src": "tests/test_sarashina_ai.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:19:0",
+   "src": "tests/test_sarashina_ai.py:19:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `status` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:46:0",
+   "src": "tests/test_sarashina_ai.py:46:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `http` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:63:0",
+   "src": "tests/test_sarashina_ai.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `responses` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:82:0",
+   "src": "tests/test_sarashina_ai.py:82:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `form` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `form_fields` has unannotated parameter(s): form"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:95:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:98:26",
+   "src": "tests/test_sarashina_ai.py:98:26",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:100:12",
+   "src": "tests/test_sarashina_ai.py:100:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:101:8",
+   "src": "tests/test_sarashina_ai.py:101:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:104:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:106:16",
+   "src": "tests/test_sarashina_ai.py:106:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:109:8",
+   "src": "tests/test_sarashina_ai.py:108:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:109:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:111:4",
+   "src": "tests/test_sarashina_ai.py:111:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:119:0",
+   "src": "tests/test_sarashina_ai.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SarashinaTestCase, unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:164:0",
+   "src": "tests/test_sarashina_ai.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SarashinaTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:235:0",
+   "src": "tests/test_sarashina_ai.py:235:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SarashinaTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:285:0",
+   "src": "tests/test_sarashina_ai.py:285:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:13:12",
+   "src": "tests/test_sarashina_ai.py:13:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_sarashina_ai.py:294:4",
+   "src": "tests/test_sarashina_ai.py:294:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_sarashina_ai.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:99:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:104:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_sarashina_ai.py:15:6",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

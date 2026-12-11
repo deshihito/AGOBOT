@@ -1,187 +1,172 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py",
+ "source": "core/general/shortcuts.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 32,
- "converted": 3,
- "coverage_percent": 9.4,
- "full": 1,
- "partial": 2,
- "unsupported_count": 29,
+ "total": 31,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:3:0",
+   "src": "core/general/shortcuts.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:5:0",
+   "src": "core/general/shortcuts.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `miq.miq` has unresolved symbol(s): is_miq_trigger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `miq.miq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:8:0",
+   "src": "core/general/shortcuts.py:8:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `params` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `shortcut_vc_params` has unannotated parameter(s): params"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:28:0",
+   "src": "core/general/shortcuts.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:63:0",
+   "src": "core/general/shortcuts.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:95:0",
+   "src": "core/general/shortcuts.py:95:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:144:0",
+   "src": "core/general/shortcuts.py:144:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:153:0",
+   "src": "core/general/shortcuts.py:153:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:164:0",
+   "src": "core/general/shortcuts.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:176:0",
+   "src": "core/general/shortcuts.py:176:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:228:0",
+   "src": "core/general/shortcuts.py:228:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:248:0",
+   "src": "core/general/shortcuts.py:248:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:282:0",
+   "src": "core/general/shortcuts.py:282:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:316:0",
+   "src": "core/general/shortcuts.py:295:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `begin_shortcut_registration` has unannotated parameter(s): interaction, panel"
+  },
+  {
+   "src": "core/general/shortcuts.py:316:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:334:0",
+   "src": "core/general/shortcuts.py:334:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:365:0",
+   "src": "core/general/shortcuts.py:365:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:404:4",
+   "src": "core/general/shortcuts.py:404:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "__init__ parameter `source` has no usable type annotation"
+   "reason": "function `__init__` has unannotated parameter(s): source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:407:4",
+   "src": "core/general/shortcuts.py:407:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `is_done` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:410:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/shortcuts.py:410:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:413:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/shortcuts.py:413:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:419:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/general/shortcuts.py:419:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send_modal` has unannotated parameter(s): modal"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:424:0",
+   "src": "core/general/shortcuts.py:424:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:434:0",
+   "src": "core/general/shortcuts.py:434:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:449:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/general/shortcuts.py:451:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:451:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:499:0",
+   "src": "core/general/shortcuts.py:499:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `panel` has no rule"
+   "rule": "project-import",
+   "reason": "project import `panel` has unresolved symbol(s): GeneralPanel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:500:0",
+   "src": "core/general/shortcuts.py:500:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/shortcuts.py:295:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "project-import",
+   "reason": "project import `core.general.entry` has unresolved symbol(s): SHORTCUT_ROOTS"
   }
  ],
  "partial_notes": [],

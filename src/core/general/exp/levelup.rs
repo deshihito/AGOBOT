@@ -1,43 +1,140 @@
 //! レベルアップカードの描画と通知。元 cogs/general.py から分割。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:3:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:5:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import exp (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:6:0)
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/exp/levelup.py:5:0)
 
-const LEVELUP_SECTION: &str = "levelup_notify";
+pub use crate::core::general::exp::exp::level_from_exp;
+// UNIMPLEMENTED: project import `exp` has unresolved symbol(s): _REPO_ROOT (core/general/exp/levelup.py:6:0)
 
-// UNIMPLEMENTED: function get_levelup_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:11:0)
+pub const LEVELUP_SECTION: &str = "levelup_notify";
 
-const _LEVELUP_SS: i64 = 2;
+// UNIMPLEMENTED: function `get_levelup_settings` has unannotated parameter(s): store (core/general/exp/levelup.py:11:0)
 
-const _LEVELUP_LATIN_FONTS: (&str, &str, &str, &str) = (
+pub const _LEVELUP_SS: i64 = 2;
+
+pub const _LEVELUP_LATIN_FONTS: (&str, &str, &str, &str) = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
     "C:/Windows/Fonts/arialbd.ttf",
     "/System/Library/Fonts/Helvetica.ttc",
 );
 
-fn _levelup_pick_font() -> (Option<String>, bool) {
-    "本文用フォント(CJK 可なら True)を返す(初回のみ探索)。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:100:4)
-    if _LEVELUP_FONT_PICK != () {
+pub fn _levelup_pick_font() -> (Option<String>, bool) {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/exp/levelup.py:100:4)
+    if _LEVELUP_FONT_PICK.is_some() {
         return _LEVELUP_FONT_PICK;
     }
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:103:4)
-    let mut pick: (Option<String>, bool) = (None, false);
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:103:4)
+    let mut pick: (Option<String>, bool) = ((), false);
     for (cjk, paths) in ((true, _LEVELUP_CJK_FONTS), (false, _LEVELUP_LATIN_FONTS)) {
         for path in paths {
-            if !path || !os.path.exists(path) {
+            if !(path) || !(std::path::Path::new(&path).exists()) {
                 continue;
             }
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:110:12)
-            ImageFont.truetype(path, 20);
-            pick = (Some(path), cjk);
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/exp/levelup.py:110:12)
+            pick = (path, cjk);
             break;
         }
-        if pick[0] {
+        if pick[0 as usize] {
             break;
         }
     }
@@ -45,45 +142,57 @@ fn _levelup_pick_font() -> (Option<String>, bool) {
     pick
 }
 
-fn _levelup_pick_display_font() -> Option<String> {
-    "「LEVEL UP」などの見出しに使う極太ディスプレイフォントを返す。\n\n    参考画像に寄せるため、まず専用の太字サンセリフ体(Bahnschrift / Oswald / Anton 等)を探し、\n    無ければ本文フォントにフォールバックする。\n    ";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:129:4)
+pub fn _levelup_pick_display_font() -> Option<String> {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/general/exp/levelup.py:129:4)
     if _LEVELUP_DISPLAY_PICK != false {
         return Some(_LEVELUP_DISPLAY_PICK);
     }
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:132:4)
-    let mut chosen: Option<String> = None;
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:132:4)
+    let mut chosen: Option<String> = ();
     for path in _LEVELUP_DISPLAY_FONTS {
-        if !path || !os.path.exists(path) {
+        if !(path) || !(std::path::Path::new(&path).exists()) {
             continue;
         }
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:138:8)
-        ImageFont.truetype(path, 20);
-        chosen = Some(path);
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/exp/levelup.py:138:8)
+        chosen = path;
         break;
     }
-    if chosen == () {
-        chosen = Some(_levelup_pick_font()[0]);
+    if chosen.is_none() {
+        chosen = _levelup_pick_font()[0 as usize];
     }
     let mut _LEVELUP_DISPLAY_PICK = chosen;
     chosen
 }
 
-// UNIMPLEMENTED: function _levelup_font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:151:0)
+// UNIMPLEMENTED: return type of `_levelup_font` cannot be determined uniquely from its return statements (core/general/exp/levelup.py:151:0)
 
-// UNIMPLEMENTED: function _levelup_display_font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:166:0)
+// UNIMPLEMENTED: return type of `_levelup_display_font` cannot be determined uniquely from its return statements (core/general/exp/levelup.py:166:0)
 
-// UNIMPLEMENTED: function _levelup_draw_tracked: parameter `d` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:178:0)
+// UNIMPLEMENTED: function `_levelup_draw_tracked` has unannotated parameter(s): d, xy, text, font, fill (core/general/exp/levelup.py:178:0)
 
-fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
-    "画像に描けない文字(絵文字など)を落とす。日本語フォントが無ければASCIIのみ。";
+pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     let mut out = vec![];
-    for ch in (name || "".to_string()) {
+    for ch in (if !name.is_empty() || !"".is_empty() {
+        "True"
+    } else {
+        "False"
+    })
+    .to_string()
+    .chars()
+    .map(|__c| __c.to_string())
+    {
         let mut o = ord(ch);
-        if o >= 126976 || 8592 <= o && o <= 11263 || (8205, 65039, 65038).contains(&o) || o < 32 {
+        if o >= 126976
+            || {
+                let __cmp_0 = o;
+                (8592 <= __cmp_0) && (__cmp_0 <= 11263)
+            }
+            || (8205, 65039, 65038).contains(&o)
+            || o < 32
+        {
             continue;
         }
-        if !can_cjk && o > 126 {
+        if !(can_cjk) && o > 126 {
             continue;
         }
         out.push(ch);
@@ -91,93 +200,134 @@ fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     out.join("").trim().to_string()
 }
 
-fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
-    "次の general レベルまでの (進捗 0..1, チャットの残りEXP, VCの残りEXP)。\n\n    進捗の定義はサーバー活動ボード (exp_board) の general 軸と同じ\n    「chat/vc 両軸のレベル内進捗の平均」。\n    ";
-    (_, ccur, cneed) = level_from_exp((chat_exp || 0 as i64), CHAT_EXP_BASE, CHAT_EXP_RATIO);
-    (_, vcur, vneed) = level_from_exp((vc_exp || 0 as i64), VC_EXP_BASE, VC_EXP_RATIO);
+pub fn levelup_xp_info(chat_exp: i64, vc_exp: i64) -> (f64, i64, i64) {
+    let (_, mut ccur, mut cneed) = level_from_exp(
+        (if (chat_exp != 0) || (0 != 0) {
+            1i64
+        } else {
+            0i64
+        }),
+        CHAT_EXP_BASE,
+        CHAT_EXP_RATIO,
+    );
+    let (_, mut vcur, mut vneed) = level_from_exp(
+        (if (vc_exp != 0) || (0 != 0) {
+            1i64
+        } else {
+            0i64
+        }),
+        VC_EXP_BASE,
+        VC_EXP_RATIO,
+    );
     let mut frac = 0.0;
     if cneed > 0 {
-        frac += ccur / cneed;
+        frac += __truediv((ccur as f64), (cneed as f64));
     }
     if vneed > 0 {
-        frac += vcur / vneed;
+        frac += __truediv((vcur as f64), (vneed as f64));
     }
     (
-        std::cmp::min(1.0, frac / 2.0),
+        (1.0).min(__truediv(frac, 2.0)),
         std::cmp::max(0, cneed - ccur),
         std::cmp::max(0, vneed - vcur),
     )
 }
 
-// UNIMPLEMENTED: function render_levelup_card: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:229:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:229:0)
 
-struct LevelUpMixin {}
-
+pub struct LevelUpMixin {}
 impl LevelUpMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:494:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:496:4)
-
-    // UNIMPLEMENTED: decorator @staticmethod (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:512:4)
-    // UNIMPLEMENTED: function _levelup_can_post: parameter `me` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:512:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:521:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:533:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:573:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:631:4)
+    // UNIMPLEMENTED: function `_levelup_user` has unannotated parameter(s): guild (core/general/exp/levelup.py:496:4)
+    // UNIMPLEMENTED: decorator `@staticmethod` is unsupported by default (core/general/exp/levelup.py:512:4)
+    // UNIMPLEMENTED: function `_levelup_can_post` has unannotated parameter(s): channel, me (core/general/exp/levelup.py:512:4)
+    pub async fn _fetch_bot_avatar(&self) -> Option<Vec<u8>> {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/exp/levelup.py:523:8)
+        unreachable!();
+    }
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:533:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/exp/levelup.py:573:4)
+    // UNIMPLEMENTED: function `_notify_level_rewards` has unannotated parameter(s): guild, member (core/general/exp/levelup.py:631:4)
 }
 
-fn main() {
-    (LEVELUP_CARD_W, LEVELUP_CARD_H) = (1000, 360);
-    let mut _LEVELUP_CJK_FONTS = (
-        os.getenv("LEVELUP_FONT_PATH") || "",
-        (_REPO_ROOT / "assets" / "fonts" / "MPLUSRounded1c-Regular.ttf".to_string()),
-        (_REPO_ROOT / "font.ttf".to_string()),
-        "C:/Windows/Fonts/meiryob.ttc",
-        "C:/Windows/Fonts/YuGothB.ttc",
-        "C:/Windows/Fonts/msgothic.ttc",
-        "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
-        "/System/Library/Fonts/Hiragino Sans GB.ttc",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-        "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf",
-        "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
-        "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
-        "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-        "/usr/share/fonts/opentype/ipaexfont-gothic/ipaexg.ttf",
-        "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
-        "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf",
-    );
-    let mut _LEVELUP_DISPLAY_FONTS = (
-        os.getenv("LEVELUP_DISPLAY_FONT_PATH") || "",
-        (_REPO_ROOT / "assets" / "fonts" / "DelaGothicOne-Regular.ttf".to_string()),
-        "/usr/share/fonts/truetype/bahnschrift/bahnschrift.ttf",
-        "/usr/share/fonts/truetype/oswald/Oswald-Medium.ttf",
-        "/usr/share/fonts/truetype/oswald/Oswald-SemiBold.ttf",
-        "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-SemiBold.ttf",
-        "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
-        "C:/Windows/Fonts/bahnschrift.ttf",
-        "C:/Windows/Fonts/BAHNSCHRIFT.TTF",
-        "/usr/share/fonts/truetype/anton/Anton-Regular.ttf",
-        "/usr/share/fonts/truetype/bebasneue/BebasNeue-Regular.ttf",
-        "/usr/share/fonts/truetype/archivo-black/ArchivoBlack-Regular.ttf",
-        "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
-        "/usr/share/fonts/truetype/oswald/Oswald-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSansDisplay-Black.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSansDisplay-CondensedBlack.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/System/Library/Fonts/Supplemental/Impact.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Black.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-        "/System/Library/Fonts/Helvetica.ttc",
-        "C:/Windows/Fonts/impact.ttf",
-        "C:/Windows/Fonts/ariblk.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-    );
-    let mut _LEVELUP_FONT_PICK: Option<(Option<String>, bool)> = None;
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/exp/levelup.py:95:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let (mut LEVELUP_CARD_W, mut LEVELUP_CARD_H) = (1000, 360);
+        let mut _LEVELUP_CJK_FONTS = (
+            std::env::var(&"LEVELUP_FONT_PATH").ok().is_some() || !"".is_empty(),
+            format!(
+                "{}",
+                __truediv(
+                    (__truediv(
+                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
+                        ("fonts" as f64)
+                    ) as f64),
+                    ("MPLUSRounded1c-Regular.ttf" as f64)
+                )
+            ),
+            format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
+            "C:/Windows/Fonts/meiryob.ttc",
+            "C:/Windows/Fonts/YuGothB.ttc",
+            "C:/Windows/Fonts/msgothic.ttc",
+            "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf",
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/opentype/ipaexfont-gothic/ipaexg.ttf",
+            "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+            "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf",
+        );
+        let mut _LEVELUP_DISPLAY_FONTS = (
+            std::env::var(&"LEVELUP_DISPLAY_FONT_PATH").ok().is_some() || !"".is_empty(),
+            format!(
+                "{}",
+                __truediv(
+                    (__truediv(
+                        (__truediv((_REPO_ROOT as f64), ("assets" as f64)) as f64),
+                        ("fonts" as f64)
+                    ) as f64),
+                    ("DelaGothicOne-Regular.ttf" as f64)
+                )
+            ),
+            "/usr/share/fonts/truetype/bahnschrift/bahnschrift.ttf",
+            "/usr/share/fonts/truetype/oswald/Oswald-Medium.ttf",
+            "/usr/share/fonts/truetype/oswald/Oswald-SemiBold.ttf",
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-SemiBold.ttf",
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
+            "C:/Windows/Fonts/bahnschrift.ttf",
+            "C:/Windows/Fonts/BAHNSCHRIFT.TTF",
+            "/usr/share/fonts/truetype/anton/Anton-Regular.ttf",
+            "/usr/share/fonts/truetype/bebasneue/BebasNeue-Regular.ttf",
+            "/usr/share/fonts/truetype/archivo-black/ArchivoBlack-Regular.ttf",
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
+            "/usr/share/fonts/truetype/oswald/Oswald-Bold.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansDisplay-Black.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansDisplay-CondensedBlack.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/System/Library/Fonts/Supplemental/Impact.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+            "/System/Library/Fonts/Helvetica.ttc",
+            "C:/Windows/Fonts/impact.ttf",
+            "C:/Windows/Fonts/ariblk.ttf",
+            "C:/Windows/Fonts/arialbd.ttf",
+        );
+        let mut _LEVELUP_FONT_PICK: Option<(Option<String>, bool)> = ();
+        // UNIMPLEMENTED: annotated assignment `_LEVELUP_DISPLAY_PICK` has an unsupported type annotation (core/general/exp/levelup.py:95:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

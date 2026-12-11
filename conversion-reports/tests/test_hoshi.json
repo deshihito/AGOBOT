@@ -1,53 +1,59 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py",
+ "source": "tests/test_hoshi.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 20,
- "converted": 14,
- "coverage_percent": 70.0,
- "full": 13,
- "partial": 1,
- "unsupported_count": 6,
+ "total": 22,
+ "full": 15,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:2:0",
+   "src": "tests/test_hoshi.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:3:0",
+   "src": "tests/test_hoshi.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hoshi.hoshi` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:12:8",
+   "src": "tests/test_hoshi.py:12:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `place` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:15:0",
+   "src": "tests/test_hoshi.py:15:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hoshi.py:102:4",
+   "src": "tests/test_hoshi.py:102:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_hoshi.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hoshi.py:10:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

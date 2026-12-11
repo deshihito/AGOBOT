@@ -1,233 +1,216 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py",
+ "source": "core/vc/globalvc/textlink.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 52,
- "converted": 16,
- "coverage_percent": 30.8,
- "full": 11,
- "partial": 5,
- "unsupported_count": 36,
+ "total": 63,
+ "full": 30,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:1:0",
+   "src": "core/vc/globalvc/textlink.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `array` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:2:0",
+   "src": "core/vc/globalvc/textlink.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `array` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:3:0",
+   "src": "core/vc/globalvc/textlink.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:4:0",
+   "src": "core/vc/globalvc/textlink.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:5:0",
+   "src": "core/vc/globalvc/textlink.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:6:0",
+   "src": "core/vc/globalvc/textlink.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:9:0",
+   "src": "core/vc/globalvc/textlink.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:10:0",
+   "src": "core/vc/globalvc/textlink.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:11:0",
+   "src": "core/vc/globalvc/textlink.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:12:0",
+   "src": "core/vc/globalvc/textlink.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:13:0",
+   "src": "core/vc/globalvc/textlink.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): ROOMS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.rooms` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:36:4",
+   "src": "core/vc/globalvc/textlink.py:38:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:37:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:38:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:47:0",
+   "src": "core/vc/globalvc/textlink.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _text_link_to_dict: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:64:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:65:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:66:44",
+   "src": "core/vc/globalvc/textlink.py:66:44",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:66:8",
+   "src": "core/vc/globalvc/textlink.py:66:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_section` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:70:8",
+   "src": "core/vc/globalvc/textlink.py:70:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:23:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:24:4",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:31:9",
+   "src": "core/vc/globalvc/textlink.py:72:8",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:75:0",
-   "node": "AsyncFunctionDef",
+   "src": "core/vc/globalvc/textlink.py:72:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "method `debug` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/textlink.py:133:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/vc/globalvc/textlink.py:75:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_text_links` has unannotated parameter(s): bot"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:133:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:24:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/globalvc/textlink.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:41:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOM_TEXT_LINKS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:41:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:44:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `CHANNEL_TO_ROOM` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:44:34",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

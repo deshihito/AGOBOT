@@ -2,33 +2,48 @@
 //!
 //! 公開境界の要: スナップショットにユーザーID等の ID 類が含まれないこと。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:5:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:7:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:11:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import core.support.public_ranking.snapshot (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:17:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: function exp_row: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:22:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: class BuildSnapshotTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:26:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_public_ranking_snapshot.py:11:0)
 
-// UNIMPLEMENTED: import core.support.public_ranking.snapshot (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:100:0)
+pub use crate::core::support::public_ranking::snapshot::TOP_N;
+// UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_public_ranking_snapshot.py:17:0)
 
-// UNIMPLEMENTED: function event: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:105:0)
+// UNIMPLEMENTED: function `exp_row` has unannotated parameter(s): user_id, value, level (tests/test_public_ranking_snapshot.py:22:0)
 
-// UNIMPLEMENTED: class BestRtaRowsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:110:0)
+// UNIMPLEMENTED: class BuildSnapshotTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_public_ranking_snapshot.py:26:0)
 
-// UNIMPLEMENTED: class PoolRtaBoardsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:136:0)
+// UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): best_rta_rows, pool_rta_boards (tests/test_public_ranking_snapshot.py:100:0)
 
-// UNIMPLEMENTED: class BuildSnapshotRtaBoardsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_public_ranking_snapshot.py:174:0)
+// UNIMPLEMENTED: function `event` has unannotated parameter(s): user_id, elapsed_ms, completed_at (tests/test_public_ranking_snapshot.py:105:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class BestRtaRowsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_public_ranking_snapshot.py:110:0)
+
+// UNIMPLEMENTED: class PoolRtaBoardsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_public_ranking_snapshot.py:136:0)
+
+// UNIMPLEMENTED: class BuildSnapshotRtaBoardsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_public_ranking_snapshot.py:174:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    let mut NOW = datetime::datetime(2026, 11, 7, 12, 0);
-    unittest::main();
+    let mut NOW = datetime.datetime(2026, 11, 7, 12, 0);
+    unittest.main();
 }

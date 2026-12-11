@@ -1,34 +1,38 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py",
+ "source": "core/game/onenight/onenight.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 26,
- "converted": 23,
- "coverage_percent": 88.5,
+ "total": 26,
  "full": 22,
- "partial": 1,
- "unsupported_count": 3,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:33:0",
+   "src": "core/game/onenight/onenight.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `build_deck` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:41:0",
+   "src": "core/game/onenight/onenight.py:41:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/onenight/onenight.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/onenight/onenight.py:22:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

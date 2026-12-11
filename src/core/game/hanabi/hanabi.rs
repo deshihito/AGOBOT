@@ -7,11 +7,11 @@
 //! - アクション: 出す / 捨てる（ヒント+1） / ヒント（対象者の全該当カードに色か数字を伝える、ヒント-1）。
 //! - ミス3回で終了。山札が尽きたら全員あと1手ずつで終了。スコアは完成した花火の合計。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:11:0)
+// import random (mapped)
 
-const COLORS: &[&str] = &["赤", "青", "黄", "緑", "白"];
+pub const COLORS: &[&str] = &["赤", "青", "黄", "緑", "白"];
 
-const COLOR_EMOJI: &[(&str, &str)] = &[
+pub const COLOR_EMOJI: &[(&str, &str)] = &[
     ("赤", "🟥"),
     ("青", "🟦"),
     ("黄", "🟨"),
@@ -19,15 +19,15 @@ const COLOR_EMOJI: &[(&str, &str)] = &[
     ("白", "⬜"),
 ];
 
-const COUNTS: &[(i64, i64)] = &[(1, 3), (2, 2), (3, 2), (4, 2), (5, 1)];
+pub const COUNTS: &[(i64, i64)] = &[(1, 3), (2, 2), (3, 2), (4, 2), (5, 1)];
 
-const MAX_HINTS: i64 = 8;
+pub const MAX_HINTS: i64 = 8;
 
-const MAX_FUSE: i64 = 3;
+pub const MAX_FUSE: i64 = 3;
 
-// UNIMPLEMENTED: function build_deck: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:20:0)
+// UNIMPLEMENTED: function `build_deck` has unannotated parameter(s): rng (core/game/hanabi/hanabi.py:20:0)
 
-fn hand_size(player_count: i64) -> i64 {
+pub fn hand_size(player_count: i64) -> i64 {
     if player_count <= 3 {
         5
     } else {
@@ -35,6 +35,6 @@ fn hand_size(player_count: i64) -> i64 {
     }
 }
 
-// UNIMPLEMENTED: class HanabiGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/hanabi/hanabi.py:30:0)
+// UNIMPLEMENTED: class HanabiGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/hanabi/hanabi.py:30:0)
 
 fn main() {}

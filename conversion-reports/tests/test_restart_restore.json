@@ -1,179 +1,191 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py",
+ "source": "tests/test_restart_restore.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 61,
- "converted": 34,
- "coverage_percent": 55.7,
- "full": 23,
+ "total": 64,
+ "full": 33,
  "partial": 11,
- "unsupported_count": 27,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:10:0",
+   "src": "tests/test_restart_restore.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:14:0",
+   "src": "tests/test_restart_restore.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:15:0",
+   "src": "tests/test_restart_restore.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:16:0",
+   "src": "tests/test_restart_restore.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:37:0",
+   "src": "tests/test_restart_restore.py:37:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:45:0",
+   "src": "tests/test_restart_restore.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `fetched_message` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:59:0",
+   "src": "tests/test_restart_restore.py:59:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `connected` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:76:0",
+   "src": "tests/test_restart_restore.py:76:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:89:0",
+   "src": "tests/test_restart_restore.py:89:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:103:0",
+   "src": "tests/test_restart_restore.py:103:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `guilds` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:113:0",
+   "src": "tests/test_restart_restore.py:113:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:125:0",
+   "src": "tests/test_restart_restore.py:125:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:173:0",
+   "src": "tests/test_restart_restore.py:173:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:219:0",
+   "src": "tests/test_restart_restore.py:219:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:257:0",
+   "src": "tests/test_restart_restore.py:257:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:347:0",
+   "src": "tests/test_restart_restore.py:347:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:384:0",
+   "src": "tests/test_restart_restore.py:384:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:23:4",
+   "src": "tests/test_restart_restore.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:26:4",
+   "src": "tests/test_restart_restore.py:26:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_restart_restore.py:443:4",
+   "src": "tests/test_restart_restore.py:443:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_restart_restore.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:25:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_restart_restore.py:25:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

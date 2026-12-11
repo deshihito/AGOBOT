@@ -22,40 +22,182 @@
 //! 値で毎起動巻き戻される事故 (2026-11-14 の経済リセット巻き戻し) を
 //! 起こした。そのため「初回移行のみ」に改めた (PR #525 の MIQ と同じ方式)。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:26:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:29:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:31:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:33:0)
+// import logging (mapped)
 
-fn repo_root() -> Path {
-    "リポジトリルートを返す (解決の正は core/paths.py)。";
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+pub use crate::core::paths::repo_root as _shared_repo_root;
+
+pub fn repo_root() -> Path {
     _shared_repo_root()
 }
 
-fn data_path(filename: String) -> Path {
-    "正規の保存先 ``<repo>/data/<filename>`` を返す。";
-    _REPO_ROOT / "data" / filename
+pub fn data_path(filename: String) -> Path {
+    __truediv(
+        (__truediv((_REPO_ROOT as f64), ("data" as f64)) as f64),
+        (filename as f64),
+    )
 }
 
-// UNIMPLEMENTED: function stray_path: parameter `module_file` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:51:0)
+// UNIMPLEMENTED: function `stray_path` has unannotated parameter(s): module_file (core/support/data_paths.py:51:0)
 
-fn read_json(path: Path) -> Option<Any> {
-    "JSON ファイルを読む。無い・壊れている・読めない場合は None。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:63:4)
-    return Some(
-        serde_json::from_str::<serde_json::Value>(
-            &std::fs::read_to_string(&std::path::PathBuf::from(path)).unwrap(),
-        )
-        .unwrap(),
-    );
-}
+// UNIMPLEMENTED: function read_json: return type annotation has no Rust equivalent in v1 (core/support/data_paths.py:61:0)
 
-fn note_stray_ignored(stray: Path, canonical: Option<Path>) {
-    "正規ファイルが存在するため stray を無視したことを警告する。\n\n    同じ stray についてはプロセス内で1回だけ警告する。独自の読み取り\n    実装を持つストア (lottery / usage_stats 等) からも使う共通入口。\n    ";
-    let mut key = (std::path::PathBuf::from(stray).to_string());
+pub fn note_stray_ignored(stray: Path, canonical: Option<Path>) {
+    let mut key = format!("{}", std::path::PathBuf::from(stray));
     if _warned_strays.contains(&key) {
         return;
     }
@@ -63,29 +205,25 @@ fn note_stray_ignored(stray: Path, canonical: Option<Path>) {
     logger.warning("data_paths: 旧保存先 %s にデータが残っていますが、正規保存先 %s が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical);
 }
 
-fn fill_merge(canonical: Any, stray: Any) -> Any {
-    "dict 型ストアのマージ: 旧パス (stray) を主、正規パスは補完のみ。\n\n    旧意味論のマージ規則の記録として残すヘルパーで、現在の\n    ``load_migrated`` はマージを行わない (正規パスが正、stray は\n    正規ファイルが無い場合にだけ丸ごと読む)。\n    ";
-    if !isinstance(canonical, dict) || !isinstance(stray, dict) {
-        return stray;
-    }
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:100:4)
-    for (key, stray_value) in stray.items() {
-        let mut canonical_value = merged.get(key);
-        if isinstance(canonical_value, dict) && isinstance(stray_value, dict) {
-            let mut inner = dict(canonical_value);
-            inner.update(stray_value);
-            merged[(key) as usize] = inner;
-        } else {
-            merged[(key) as usize] = stray_value;
+// UNIMPLEMENTED: function `fill_merge` has unannotated parameter(s): canonical, stray (core/support/data_paths.py:91:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/data_paths.py:112:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.support.data_paths");
+        let mut _REPO_ROOT = repo_root();
+        // UNIMPLEMENTED: annotated assignment `_warned_strays` has an unsupported type annotation (core/support/data_paths.py:70:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
         }
+        std::panic::resume_unwind(__payload);
     }
-    merged
-}
-
-// UNIMPLEMENTED: function load_migrated: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:112:0)
-
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _REPO_ROOT = repo_root();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/data_paths.py:70:0)
 }

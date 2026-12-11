@@ -1,71 +1,59 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py",
+ "source": "core/game/hub/game_panels.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 3,
- "coverage_percent": 25.0,
- "full": 3,
- "partial": 0,
- "unsupported_count": 9,
+ "total": 12,
+ "full": 5,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:2:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "src": "core/game/hub/game_panels.py:10:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_delete` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/game/hub/game_panels.py:20:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:6:6",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/hub/game_panels.py:31:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `adopt` has unannotated parameter(s): channel, message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:7:0",
+   "src": "core/game/hub/game_panels.py:42:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send_as_response` has unannotated parameter(s): interaction, channel, view"
+  },
+  {
+   "src": "core/game/hub/game_panels.py:56:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `clear` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/hub/game_panels.py:7:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:10:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:20:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:31:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:42:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_panels.py:56:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_active` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/game_panels.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

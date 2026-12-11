@@ -17,53 +17,43 @@
 //! 文面はランクの吉凶と矛盾しないよう、吉系は前向き・凶系は慎みを
 //! 促す内容で統一している。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:21:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:23:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:24:0)
+// import dataclasses (mapped)
 
-struct Fortune {}
-
+pub struct Fortune {}
 impl Fortune {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:337:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:339:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:340:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:341:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:342:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:343:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:345:4)
-
-    // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:347:4)
-
-    // UNIMPLEMENTED: decorator @classmethod (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:358:4)
-    // UNIMPLEMENTED: function from_dict: parameter `raw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:358:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:339:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:340:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:341:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:342:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:343:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/fortunes.py:345:4)
+    // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (core/general/omikuji/fortunes.py:347:4)
+    // UNIMPLEMENTED: decorator `@classmethod` is unsupported by default (core/general/omikuji/fortunes.py:358:4)
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): cls, raw (core/general/omikuji/fortunes.py:358:4)
 }
 
-// UNIMPLEMENTED: function _weighted_pick: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:374:0)
+// UNIMPLEMENTED: function `_weighted_pick` has unannotated parameter(s): rng, options, weights (core/general/omikuji/fortunes.py:374:0)
 
-// UNIMPLEMENTED: function pick_format: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:385:0)
+// UNIMPLEMENTED: function `pick_format` has unannotated parameter(s): rng (core/general/omikuji/fortunes.py:385:0)
 
-// UNIMPLEMENTED: function pick_rank: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:390:0)
+// UNIMPLEMENTED: function `pick_rank` has unannotated parameter(s): rng (core/general/omikuji/fortunes.py:390:0)
 
-// UNIMPLEMENTED: function draw_fortune: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:396:0)
+// UNIMPLEMENTED: function `draw_fortune` has unannotated parameter(s): rng (core/general/omikuji/fortunes.py:396:0)
 
-// UNIMPLEMENTED: function seeded_rng: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:415:0)
+// UNIMPLEMENTED: function seeded_rng: return type annotation has no Rust equivalent in v1 (core/general/omikuji/fortunes.py:415:0)
 
-fn main() {
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:27:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:33:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:36:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:40:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:45:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:53:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:59:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:123:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:187:0)
+pub fn main() {
+    // UNIMPLEMENTED: annotated assignment `RANKS` has an unsupported type annotation (core/general/omikuji/fortunes.py:27:0)
+    // UNIMPLEMENTED: annotated assignment `RANK_WEIGHTS` has an unsupported type annotation (core/general/omikuji/fortunes.py:33:0)
+    // UNIMPLEMENTED: annotated assignment `FORMATS` has an unsupported type annotation (core/general/omikuji/fortunes.py:36:0)
+    // UNIMPLEMENTED: annotated assignment `FORMAT_WEIGHTS` has an unsupported type annotation (core/general/omikuji/fortunes.py:40:0)
+    // UNIMPLEMENTED: annotated assignment `FORMAT_RANK_WEIGHTS` has an unsupported type annotation (core/general/omikuji/fortunes.py:45:0)
+    // UNIMPLEMENTED: annotated assignment `ITEMS` has an unsupported type annotation (core/general/omikuji/fortunes.py:53:0)
+    // UNIMPLEMENTED: annotated assignment `WAKA` has an unsupported type annotation (core/general/omikuji/fortunes.py:59:0)
+    // UNIMPLEMENTED: annotated assignment `SUMMARIES` has an unsupported type annotation (core/general/omikuji/fortunes.py:123:0)
+    // UNIMPLEMENTED: annotated assignment `ITEM_FORTUNES` has an unsupported type annotation (core/general/omikuji/fortunes.py:187:0)
 }

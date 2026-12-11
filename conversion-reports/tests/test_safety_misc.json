@@ -1,221 +1,233 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py",
+ "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 57,
- "converted": 23,
- "coverage_percent": 40.4,
- "full": 10,
- "partial": 13,
- "unsupported_count": 34,
+ "total": 60,
+ "full": 20,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:12:0",
+   "src": "tests/test_safety_misc.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:14:0",
+   "src": "tests/test_safety_misc.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:17:0",
+   "src": "tests/test_safety_misc.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:32:0",
+   "src": "tests/test_safety_misc.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:57:0",
+   "src": "tests/test_safety_misc.py:57:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:75:0",
+   "src": "tests/test_safety_misc.py:75:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:96:0",
+   "src": "tests/test_safety_misc.py:96:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:143:0",
+   "src": "tests/test_safety_misc.py:143:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:162:0",
+   "src": "tests/test_safety_misc.py:162:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:173:0",
+   "src": "tests/test_safety_misc.py:173:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `member_ids` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_vc` has unannotated parameter(s): member_ids"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:179:0",
+   "src": "tests/test_safety_misc.py:179:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:206:0",
+   "src": "tests/test_safety_misc.py:206:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_impl` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:219:0",
+   "src": "tests/test_safety_misc.py:219:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `kwargs` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_kwargs_text` has unannotated parameter(s): kwargs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:235:0",
+   "src": "tests/test_safety_misc.py:235:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:291:0",
+   "src": "tests/test_safety_misc.py:291:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:351:0",
+   "src": "tests/test_safety_misc.py:351:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:374:0",
+   "src": "tests/test_safety_misc.py:374:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:385:0",
+   "src": "tests/test_safety_misc.py:385:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:426:0",
+   "src": "tests/test_safety_misc.py:426:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:486:0",
+   "src": "tests/test_safety_misc.py:486:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:507:0",
+   "src": "tests/test_safety_misc.py:507:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:541:0",
+   "src": "tests/test_safety_misc.py:541:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:569:0",
+   "src": "tests/test_safety_misc.py:569:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:617:0",
+   "src": "tests/test_safety_misc.py:617:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:668:0",
+   "src": "tests/test_safety_misc.py:668:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:26:0",
+   "src": "tests/test_safety_misc.py:26:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:27:0",
+   "src": "tests/test_safety_misc.py:27:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_safety_misc.py:711:4",
+   "src": "tests/test_safety_misc.py:711:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_safety_misc.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_safety_misc.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

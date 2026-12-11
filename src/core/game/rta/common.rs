@@ -17,79 +17,131 @@
 //!   message is fed back into the schedule, so the message is created at the due
 //!   time instead of one request-latency after it.
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:20:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:21:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import socket (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:23:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import struct (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:24:0)
+// UNIMPLEMENTED: import `socket` has no Rust mapping (core/game/rta/common.py:23:0)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:25:0)
+// UNIMPLEMENTED: import `struct` has no Rust mapping (core/game/rta/common.py:24:0)
 
-// UNIMPLEMENTED: import concurrent.futures (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:27:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:28:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:29:0)
+// UNIMPLEMENTED: import `concurrent.futures` has no Rust mapping (core/game/rta/common.py:27:0)
 
-// UNIMPLEMENTED: import statistics (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:30:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:32:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:33:0)
+// UNIMPLEMENTED: import `statistics` has no Rust mapping (core/game/rta/common.py:30:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:34:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/common.py:32:0)
 
-// UNIMPLEMENTED: import core.support.api_retry (/home/hatch/workspace/BOT-xlate-src/core/game/rta/common.py:35:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/rta/common.py:33:0)
 
-const DISBOARD_BOT_ID: i64 = 302050872383242240;
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/rta/common.py:34:0)
 
-const DISOKU_BOT_ID: i64 = 761562078095867916;
+// UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/common.py:35:0)
 
-const SABACHA_BOT_ID: i64 = 1233072112139501608;
+pub const DISBOARD_BOT_ID: i64 = 302050872383242240;
 
-const TAKASUMI_BOT_ID: i64 = 981314695543783484;
+pub const DISOKU_BOT_ID: i64 = 761562078095867916;
 
-const DICOALL_BOT_ID: i64 = 903541413298450462;
+pub const SABACHA_BOT_ID: i64 = 1233072112139501608;
 
-const DCAFE_BOT_ID: i64 = 850493201064132659;
+pub const TAKASUMI_BOT_ID: i64 = 981314695543783484;
 
-const SHARKBOT_BOT_ID: i64 = 1322100616369147924;
+pub const DICOALL_BOT_ID: i64 = 903541413298450462;
 
-const DSIO_BOT_ID: i64 = 341738423134060544;
+pub const DCAFE_BOT_ID: i64 = 850493201064132659;
 
-const DISCOM_BOT_ID: i64 = 1454830591504814100;
+pub const SHARKBOT_BOT_ID: i64 = 1322100616369147924;
 
-const REMINDER_ANCHOR: &str = "latest";
+pub const DSIO_BOT_ID: i64 = 341738423134060544;
 
-const PREP_LEAD: f64 = 15.0;
+pub const DISCOM_BOT_ID: i64 = 1454830591504814100;
 
-const SEND_MARGIN: f64 = 0.03;
+pub const REMINDER_ANCHOR: &str = "latest";
 
-const DEFAULT_SEND_LEAD: f64 = 0.15;
+pub const PREP_LEAD: f64 = 15.0;
 
-const MAX_SEND_ATTEMPTS: i64 = 3;
+pub const SEND_MARGIN: f64 = 0.03;
 
-const RECONCILE_SECONDS: i64 = 30;
+pub const DEFAULT_SEND_LEAD: f64 = 0.15;
 
-const CLOCK_WINDOW: f64 = 600.0;
+pub const MAX_SEND_ATTEMPTS: i64 = 3;
 
-const CLOCK_MIN_SAMPLES: i64 = 5;
+pub const RECONCILE_SECONDS: i64 = 30;
 
-const CLOCK_STALE_AFTER: f64 = 1800.0;
+pub const CLOCK_WINDOW: f64 = 600.0;
 
-const NTP_REFRESH_SECONDS: f64 = 300.0;
+pub const CLOCK_MIN_SAMPLES: i64 = 5;
 
-const NTP_FRESH_SECONDS: f64 = 900.0;
+pub const CLOCK_STALE_AFTER: f64 = 1800.0;
 
-const DISCORD_EPOCH_MS: i64 = 1420070400000;
+pub const NTP_REFRESH_SECONDS: f64 = 300.0;
 
-const RTA_BOARD_FILENAME: &str = "rta_leaderboard.png";
+pub const NTP_FRESH_SECONDS: f64 = 900.0;
 
-const SERVICE_LABELS: &[(&str, &str)] = &[
+pub const DISCORD_EPOCH_MS: i64 = 1420070400000;
+
+pub const RTA_BOARD_FILENAME: &str = "rta_leaderboard.png";
+
+pub const SERVICE_LABELS: &[(&str, &str)] = &[
     ("bump", "bump"),
     ("up", "up"),
     ("vote", "鯖ちゃんねる"),
@@ -101,21 +153,11 @@ const SERVICE_LABELS: &[(&str, &str)] = &[
     ("discom", "DISCOM"),
 ];
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.disboard_rta");
-    let mut COOLDOWN = HashMap::from([
-        ("bump", timedelta()),
-        ("up", timedelta()),
-        ("vote", timedelta()),
-        ("takasumi", timedelta()),
-        ("dicoall", timedelta()),
-        ("dcafe", timedelta()),
-        ("sharkbot", timedelta()),
-        ("dsio", timedelta()),
-        ("discom", timedelta()),
-    ]);
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
+    let mut COOLDOWN = serde_json::json!({ "bump": timedelta(), "up": timedelta(), "vote": timedelta(), "takasumi": timedelta(), "dicoall": timedelta(), "dcafe": timedelta(), "sharkbot": timedelta(), "dsio": timedelta(), "discom": timedelta() });
     let mut STALE_SECONDS = 6 * 3600;
-    let mut PERMANENT_HTTP_STATUS = unimplemented!();
+    let mut PERMANENT_HTTP_STATUS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
     let mut ACTION_CHOICES = vec![
         app_commands.Choice(),
         app_commands.Choice(),
@@ -139,5 +181,5 @@ fn main() {
         app_commands.Choice(),
         app_commands.Choice(),
     ];
-    let mut ALLOWED_CHANNEL_TYPES = unimplemented!();
+    let mut ALLOWED_CHANNEL_TYPES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
 }

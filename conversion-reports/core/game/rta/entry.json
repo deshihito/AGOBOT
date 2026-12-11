@@ -1,173 +1,180 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py",
+ "source": "core/game/rta/entry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 30,
- "converted": 4,
- "coverage_percent": 13.3,
- "full": 2,
- "partial": 2,
- "unsupported_count": 26,
+ "total": 30,
+ "full": 3,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:1:0",
+   "src": "core/game/rta/entry.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:2:0",
+   "src": "core/game/rta/entry.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:4:0",
+   "src": "core/game/rta/entry.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:5:0",
+   "src": "core/game/rta/entry.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `statistics` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:6:0",
+   "src": "core/game/rta/entry.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:8:0",
+   "src": "core/game/rta/entry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:9:0",
+   "src": "core/game/rta/entry.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:10:0",
+   "src": "core/game/rta/entry.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:11:0",
+   "src": "core/game/rta/entry.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `statistics` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): logger, _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once, _query_ntp_offset"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:12:0",
+   "src": "core/game/rta/entry.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): logger, COOLDOWN, STALE_SECONDS, PERMANENT_HTTP_STATUS, ACTION_CHOICES, EVENT_TYPE_CHOICES, LEADERBOARD_SCOPE_CHOICES, ALLOWED_CHANNEL_TYPES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:13:0",
+   "src": "core/game/rta/entry.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.detect` has unresolved symbol(s): logger, _JST, _named_field_next_time, _sabacha_next_time, detect_event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:14:0",
+   "src": "core/game/rta/entry.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.events` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:15:0",
+   "src": "core/game/rta/entry.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): logger, _collect_embed_text, _collect_component_text, _collect_message_text, _has_rich_content, _white_embed, _snowflake_ts, _snowflake_datetime, _parse_dt, _rank_line, _interaction_id, _event_time, _timing_summary"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:16:0",
+   "src": "core/game/rta/entry.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.clock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.reminder` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:17:0",
+   "src": "core/game/rta/entry.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.settings` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:18:0",
+   "src": "core/game/rta/entry.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.detect` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.types` has unresolved symbol(s): logger, _GONE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:19:0",
+   "src": "core/game/rta/entry.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.events` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.views` has unresolved symbol(s): logger, BumpRtaRoleView, RtaBoardView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:20:0",
+   "src": "core/game/rta/entry.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.helpers` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.worker` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.reminder` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.views` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.worker` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:30:0",
+   "src": "core/game/rta/entry.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SettingsMixin, ReminderMixin, WorkerMixin, EventsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:27:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/entry.py:71:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/rta/entry.py:71:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/rta/entry.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/entry.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,131 +1,71 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/config.py",
+ "source": "config.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 54,
- "converted": 35,
- "coverage_percent": 64.8,
- "full": 33,
- "partial": 2,
- "unsupported_count": 19,
+ "total": 55,
+ "full": 38,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:3:0",
+   "src": "config.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `dotenv` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dotenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:27:0",
+   "src": "config.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_bot_admin_ids: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:47:0",
+   "src": "config.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `get_now` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:7:0",
+   "src": "config.py:7:0",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `load_dotenv` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:10:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:14:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:14:19",
+   "src": "config.py:14:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:17:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_client` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:21:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:22:17",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:37:37",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:37:37",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:41:21",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:41:21",
+   "src": "config.py:41:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:42:25",
+   "src": "config.py:45:6",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:45:24",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.timedelta` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/config.py:45:6",
-   "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `datetime.timezone` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "config.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "config.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

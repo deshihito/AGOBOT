@@ -1,94 +1,122 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py",
+ "source": "tests/test_vc_effects_stability.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 48,
- "converted": 35,
- "coverage_percent": 72.9,
- "full": 25,
- "partial": 10,
- "unsupported_count": 13,
+ "total": 51,
+ "full": 31,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:10:0",
+   "src": "tests/test_vc_effects_stability.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:13:0",
+   "src": "tests/test_vc_effects_stability.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:28:0",
+   "src": "tests/test_vc_effects_stability.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_playing` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:50:0",
+   "src": "tests/test_vc_effects_stability.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `loop` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:55:0",
+   "src": "tests/test_vc_effects_stability.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:104:0",
+   "src": "tests/test_vc_effects_stability.py:104:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:165:0",
+   "src": "tests/test_vc_effects_stability.py:165:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:196:0",
+   "src": "tests/test_vc_effects_stability.py:196:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:20:4",
+   "src": "tests/test_vc_effects_stability.py:20:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:23:4",
+   "src": "tests/test_vc_effects_stability.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_effects_stability.py:209:4",
+   "src": "tests/test_vc_effects_stability.py:209:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_vc_effects_stability.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:22:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:22:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

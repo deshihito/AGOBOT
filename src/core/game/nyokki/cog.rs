@@ -6,46 +6,103 @@
 //! 状態パネルの編集で進行を表示する。CPU の宣言は Bot がそのチャンネルに
 //! 実際に発言する形にする。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:10:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:11:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:12:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:13:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:15:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/nyokki/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:18:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/nyokki/cog.py:16:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.nyokki.nyokki (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:26:0)
+pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, original_response_or_none, safe_delete (core/game/nyokki/cog.py:19:0)
 
-const GAME_ID: &str = "nyokki";
+pub use crate::core::game::nyokki::nyokki::MAX_PLAYERS;
+pub use crate::core::game::nyokki::nyokki::MAX_ROUNDS;
+pub use crate::core::game::nyokki::nyokki::MIN_PLAYERS;
+pub use crate::core::game::nyokki::nyokki::WINDOW_SECONDS;
+// UNIMPLEMENTED: project import `core.game.nyokki.nyokki` has unresolved symbol(s): NyokkiSession, parse_declaration (core/game/nyokki/cog.py:26:0)
 
-const RECRUIT_SECONDS: i64 = 60;
+pub const GAME_ID: &str = "nyokki";
 
-const POLL_SECONDS: f64 = 0.25;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-const ROUND_NOTICE_SECONDS: i64 = 4;
+pub const POLL_SECONDS: f64 = 0.25;
 
-const CHANT: &str = "たけのこ、たけのこ、ニョッキッキ！";
+pub const ROUND_NOTICE_SECONDS: i64 = 4;
 
-const REACTION_FIRST: &str = "🌱";
+pub const CHANT: &str = "たけのこ、たけのこ、ニョッキッキ！";
 
-const REACTION_COLLISION: &str = "💥";
+pub const REACTION_FIRST: &str = "🌱";
 
-const REACTION_WRONG: &str = "❌";
+pub const REACTION_COLLISION: &str = "💥";
 
-// UNIMPLEMENTED: class _Match: field `channel` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:50:0)
+pub const REACTION_WRONG: &str = "❌";
 
-// UNIMPLEMENTED: class Nyokki: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:64:0)
+// UNIMPLEMENTED: class _Match: field `channel` has no usable type annotation (from the __init__ parameter) (core/game/nyokki/cog.py:50:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+// UNIMPLEMENTED: class Nyokki: inheritance from commands.Cog is not supported in v1 (core/game/nyokki/cog.py:64:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/nyokki/cog.py:364:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.nyokki.cog");
     let mut CPU_ID_BASE = -1000;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/cog.py:364:0)
 }

@@ -1,395 +1,365 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py",
+ "source": "core/vc/transcription/dsp.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 228,
- "converted": 165,
- "coverage_percent": 72.4,
- "full": 148,
- "partial": 17,
- "unsupported_count": 63,
+ "total": 215,
+ "full": 157,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:1:0",
+   "src": "core/vc/transcription/dsp.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `functools` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:2:0",
+   "src": "core/vc/transcription/dsp.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:3:0",
+   "src": "core/vc/transcription/dsp.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `functools` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:4:0",
+   "src": "core/vc/transcription/dsp.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:5:0",
+   "src": "core/vc/transcription/dsp.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:7:0",
+   "src": "core/vc/transcription/dsp.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:8:0",
+   "src": "core/vc/transcription/dsp.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:9:0",
+   "src": "core/vc/transcription/dsp.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:11:0",
+   "src": "core/vc/transcription/dsp.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:12:0",
+   "src": "core/vc/transcription/dsp.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:13:0",
+   "src": "core/vc/transcription/dsp.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): voice_connection_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:14:0",
+   "src": "core/vc/transcription/dsp.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:15:0",
+   "src": "core/vc/transcription/dsp.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.transcription.speech_vad` has unresolved symbol(s): SpeechDetector"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:16:0",
+   "src": "core/vc/transcription/dsp.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_recv_patch` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.transcription.speech_vad` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.transcription.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.transcription.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:39:0",
+   "src": "core/vc/transcription/dsp.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _lowpass_taps: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:50:0",
+   "src": "core/vc/transcription/dsp.py:50:0",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@functools.lru_cache(maxsize=8)` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:50:0",
+   "src": "core/vc/transcription/dsp.py:50:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _spectrum_masks: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:63:8",
+   "src": "core/vc/transcription/dsp.py:63:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:63:8",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:63:8",
+   "node": "Call",
    "rule": null,
-   "reason": "method `frombuffer` has no rule"
+   "reason": "module function `np.frombuffer` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:67:13",
+   "src": "core/vc/transcription/dsp.py:67:13",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:67:11",
+   "src": "core/vc/transcription/dsp.py:67:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reshape` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:67:11",
+   "src": "core/vc/transcription/dsp.py:67:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:67:11",
+   "src": "core/vc/transcription/dsp.py:67:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:67:11",
+   "src": "core/vc/transcription/dsp.py:67:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mean` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:68:24",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:68:16",
+   "node": "Call",
    "rule": null,
-   "reason": "method `mean` has no rule"
+   "reason": "module function `np.sqrt` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:68:16",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:68:24",
+   "node": "Call",
    "rule": null,
-   "reason": "method `sqrt` has no rule"
+   "reason": "module function `np.mean` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:70:19",
+   "src": "core/vc/transcription/dsp.py:70:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.abs` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:70:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rfft` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:70:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `abs` has no rule"
+   "src": "core/vc/transcription/dsp.py:70:12",
+   "node": "BinOp",
+   "rule": "py-pow-untyped",
+   "reason": "`**` with untyped operands is unsupported in Rust"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:71:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sum` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:74:22",
+   "src": "core/vc/transcription/dsp.py:71:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sum` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:77:0",
+   "src": "core/vc/transcription/dsp.py:74:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sum` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `x` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_highpass` has unannotated parameter(s): x"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:88:18",
+   "src": "core/vc/transcription/dsp.py:88:18",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:88:18",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:88:18",
+   "node": "Call",
    "rule": null,
-   "reason": "method `frombuffer` has no rule"
+   "reason": "module function `np.frombuffer` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:91:15",
+   "src": "core/vc/transcription/dsp.py:91:15",
    "node": "Constant",
    "rule": null,
    "reason": "literal of type bytes is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:94:23",
+   "src": "core/vc/transcription/dsp.py:94:23",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:94:11",
+   "src": "core/vc/transcription/dsp.py:94:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reshape` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:94:11",
+   "src": "core/vc/transcription/dsp.py:94:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:94:11",
+   "src": "core/vc/transcription/dsp.py:94:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:94:11",
+   "src": "core/vc/transcription/dsp.py:94:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mean` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:98:20",
+   "src": "core/vc/transcription/dsp.py:98:20",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `resample_poly` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:98:20",
+   "src": "core/vc/transcription/dsp.py:98:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:100:20",
+   "src": "core/vc/transcription/dsp.py:100:20",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:100:20",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:100:20",
+   "node": "Call",
    "rule": null,
-   "reason": "method `convolve` has no rule"
+   "reason": "module function `np.convolve` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:100:62",
+   "src": "core/vc/transcription/dsp.py:100:62",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:105:24",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:105:17",
+   "node": "Call",
    "rule": null,
-   "reason": "method `abs` has no rule"
+   "reason": "module function `np.max` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:105:17",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:105:24",
+   "node": "Call",
    "rule": null,
-   "reason": "method `max` has no rule"
+   "reason": "module function `np.abs` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:111:11",
-   "node": "MethodCall",
+   "src": "core/vc/transcription/dsp.py:111:11",
+   "node": "Call",
    "rule": null,
-   "reason": "method `clip` has no rule"
+   "reason": "module function `np.clip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:111:11",
+   "src": "core/vc/transcription/dsp.py:111:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `astype` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:111:11",
+   "src": "core/vc/transcription/dsp.py:111:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:25:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:26:4",
+   "src": "core/vc/transcription/dsp.py:26:4",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy.signal` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:33:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:36:0",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `patch_voice_recv_client` (no rule; not defined in this module)"
+   "rule": "py-import-external",
+   "reason": "import `scipy.signal` has no Rust mapping"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/transcription/dsp.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/dsp.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

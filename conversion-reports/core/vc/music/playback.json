@@ -1,287 +1,318 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py",
+ "source": "core/vc/music/playback.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 51,
- "converted": 6,
- "coverage_percent": 11.8,
- "full": 2,
- "partial": 4,
- "unsupported_count": 45,
+ "total": 97,
+ "full": 47,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:1:0",
+   "src": "core/vc/music/playback.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:2:0",
+   "src": "core/vc/music/playback.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:3:0",
+   "src": "core/vc/music/playback.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:4:0",
+   "src": "core/vc/music/playback.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:5:0",
+   "src": "core/vc/music/playback.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `string` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:6:0",
+   "src": "core/vc/music/playback.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shlex` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:7:0",
+   "src": "core/vc/music/playback.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `yt_dlp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:8:0",
+   "src": "core/vc/music/playback.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:9:0",
+   "src": "core/vc/music/playback.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `string` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:10:0",
+   "src": "core/vc/music/playback.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:12:0",
+   "src": "core/vc/music/playback.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:14:0",
+   "src": "core/vc/music/playback.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shlex` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:15:0",
+   "src": "core/vc/music/playback.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:16:0",
+   "src": "core/vc/music/playback.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `yt_dlp` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:17:0",
+   "src": "core/vc/music/playback.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:18:0",
+   "src": "core/vc/music/playback.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:19:0",
+   "src": "core/vc/music/playback.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:20:0",
+   "src": "core/vc/music/playback.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:21:0",
+   "src": "core/vc/music/playback.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:22:0",
+   "src": "core/vc/music/playback.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.spatial` has unresolved symbol(s): PythonSpatialAudioSource"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.music_activity` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.spatial` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:42:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:228:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:264:4",
+   "src": "core/vc/music/playback.py:42:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "return type of `check_queue` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:276:4",
+   "src": "core/vc/music/playback.py:228:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `error` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_send_message` has unannotated parameter(s): ctx_or_interaction, text, embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:355:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/vc/music/playback.py:264:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_make_loop_track` has unannotated parameter(s): state"
+  },
+  {
+   "src": "core/vc/music/playback.py:276:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play_next` has unannotated parameter(s): error"
+  },
+  {
+   "src": "core/vc/music/playback.py:355:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_impl` has unannotated parameter(s): interaction, file"
+  },
+  {
+   "src": "core/vc/music/playback.py:523:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_stop_impl` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/vc/music/playback.py:546:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_seek_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/playback.py:570:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_pause_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/playback.py:603:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_skip_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/playback.py:620:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_loop_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/playback.py:629:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_shuffle_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/playback.py:641:14",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `defer` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:523:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:546:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:570:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:603:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:620:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:629:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:638:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:38:9",
+   "src": "core/vc/music/playback.py:642:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/playback.py:642:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `we` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/playback.py:644:8",
+   "node": "AsyncFor",
+   "rule": null,
+   "reason": "statement AsyncFor is not supported in v1"
+  },
+  {
+   "src": "core/vc/music/playback.py:650:33",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/vc/music/playback.py:651:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/playback.py:651:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/music/playback.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -8,92 +8,98 @@
 //! - E-5b 市場モーダルの NaN/inf 拒否
 //! - E-5c アイテム購入の debit 後失敗時返金の戻り値確認
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:11:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:13:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:14:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:15:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:17:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:18:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:20:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_money.py:18:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:21:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:25:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_safety_money.py:20:0)
 
-// UNIMPLEMENTED: import core.general.money_panel (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:27:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_safety_money.py:21:0)
 
-// UNIMPLEMENTED: import core.general.money_panel (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:28:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_safety_money.py:25:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:29:0)
+// project import `core.general.money_panel` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:30:0)
+// project import `core.general.money_panel` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:31:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:32:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:33:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:34:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:35:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_safety_money.py:33:0)
 
-// UNIMPLEMENTED: import core.general.panel (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:36:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MarketCog, TradeModal (tests/test_safety_money.py:34:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:37:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): MoneyPanelCog, status_embed (tests/test_safety_money.py:35:0)
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:44:0)
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): PayConfirmView, PayModal (tests/test_safety_money.py:36:0)
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:63:0)
+pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 
-// UNIMPLEMENTED: class _FakeResponse: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:79:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:44:0)
 
-// UNIMPLEMENTED: class _FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:99:0)
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:63:0)
 
-// UNIMPLEMENTED: class _FakeMessage: field `edits` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:107:0)
+// UNIMPLEMENTED: class _FakeResponse: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:79:0)
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:115:0)
+// UNIMPLEMENTED: class _FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:99:0)
 
-// UNIMPLEMENTED: function _user: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:132:0)
+// UNIMPLEMENTED: class _FakeMessage: field `edits` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:107:0)
 
-// UNIMPLEMENTED: function _button: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:138:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:115:0)
 
-// UNIMPLEMENTED: function _panel_cog: parameter `tmp` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:145:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_money.py:132:0)
 
-// UNIMPLEMENTED: class ClaimStarterSafetyTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:164:0)
+// UNIMPLEMENTED: function `_button` has unannotated parameter(s): view, label (tests/test_safety_money.py:138:0)
 
-// UNIMPLEMENTED: class MoneyPanelPrisonDisplayTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:214:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_safety_money.py:145:0)
 
-// UNIMPLEMENTED: class PayPrisonRecheckTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:260:0)
+// UNIMPLEMENTED: class ClaimStarterSafetyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:164:0)
 
-// UNIMPLEMENTED: class _RecordingWalletCog: field `pay_calls` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:303:0)
+// UNIMPLEMENTED: class MoneyPanelPrisonDisplayTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:214:0)
 
-// UNIMPLEMENTED: class PayConfirmFlowTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:311:0)
+// UNIMPLEMENTED: class PayPrisonRecheckTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:260:0)
 
-// UNIMPLEMENTED: class FlushBeforeWalletTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:375:0)
+// UNIMPLEMENTED: class _RecordingWalletCog: field `pay_calls` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:303:0)
 
-// UNIMPLEMENTED: class TradeModalFiniteTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:440:0)
+// UNIMPLEMENTED: class PayConfirmFlowTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:311:0)
 
-// UNIMPLEMENTED: class ItemBuyRefundFailureTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_safety_money.py:475:0)
+// UNIMPLEMENTED: class FlushBeforeWalletTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:375:0)
 
-fn main() {
+// UNIMPLEMENTED: class TradeModalFiniteTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:440:0)
+
+// UNIMPLEMENTED: class ItemBuyRefundFailureTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_safety_money.py:475:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    unittest::main();
+    unittest.main();
 }

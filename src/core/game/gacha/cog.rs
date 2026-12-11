@@ -9,45 +9,96 @@
 //! 実行として入口で拒否する。入口は新規スラッシュを作らず、/general
 //! のマネージャンル（general:gacha）とマネーパネルのボタンから。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:13:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:15:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:17:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:19:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/gacha/cog.py:19:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:22:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/gacha/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.clan (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:23:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.gacha (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:24:0)
+// project import `core.game.clan` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:25:0)
+// project import `core.game.gacha` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:26:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:27:0)
+pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:28:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view (core/game/gacha/cog.py:27:0)
 
-const GACHA_COLOR: i64 = 15105570;
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: function summary_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:35:0)
+pub const GACHA_COLOR: i64 = 15105570;
 
-// UNIMPLEMENTED: function collection_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:56:0)
+// UNIMPLEMENTED: function `summary_embed` has unannotated parameter(s): cog (core/game/gacha/cog.py:35:0)
 
-// UNIMPLEMENTED: class GachaView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:83:0)
+// UNIMPLEMENTED: function `collection_embed` has unannotated parameter(s): cog (core/game/gacha/cog.py:56:0)
 
-// UNIMPLEMENTED: class PartyView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:156:0)
+// UNIMPLEMENTED: class GachaView: inheritance from discord.ui.View is not supported in v1 (core/game/gacha/cog.py:83:0)
 
-// UNIMPLEMENTED: class GachaCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:195:0)
+// UNIMPLEMENTED: class PartyView: inheritance from discord.ui.View is not supported in v1 (core/game/gacha/cog.py:156:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.gacha");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gacha/cog.py:343:0)
+// UNIMPLEMENTED: class GachaCog: inheritance from commands.Cog is not supported in v1 (core/game/gacha/cog.py:195:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/gacha/cog.py:343:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.gacha"));
 }

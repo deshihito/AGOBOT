@@ -1,570 +1,635 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py",
+ "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 423,
- "converted": 335,
- "coverage_percent": 79.2,
- "full": 267,
- "partial": 68,
- "unsupported_count": 88,
+ "total": 417,
+ "full": 310,
+ "partial": 32,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:15:0",
+   "src": "tests/test_all_commands.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `contextlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:16:0",
+   "src": "tests/test_all_commands.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `contextlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:18:0",
+   "src": "tests/test_all_commands.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shutil` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:19:0",
+   "src": "tests/test_all_commands.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:20:0",
+   "src": "tests/test_all_commands.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:22:0",
+   "src": "tests/test_all_commands.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:23:0",
+   "src": "tests/test_all_commands.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:24:0",
+   "src": "tests/test_all_commands.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:25:0",
+   "src": "tests/test_all_commands.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:91:4",
+   "src": "tests/test_all_commands.py:91:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "__init__ parameter `data` has no usable type annotation"
+   "reason": "function `__init__` has unannotated parameter(s): data, count"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:96:4",
+   "src": "tests/test_all_commands.py:96:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "__init__ parameter `db` has no usable type annotation"
+   "reason": "function `__init__` has unannotated parameter(s): db, table"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:102:4",
+   "src": "tests/test_all_commands.py:102:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:106:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:110:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:114:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:118:4",
+   "src": "tests/test_all_commands.py:106:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:123:4",
+   "src": "tests/test_all_commands.py:110:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `column` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:128:4",
+   "src": "tests/test_all_commands.py:114:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:129:4",
+   "src": "tests/test_all_commands.py:118:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:130:4",
+   "src": "tests/test_all_commands.py:123:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_add` has unannotated parameter(s): column, test"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:131:4",
+   "src": "tests/test_all_commands.py:128:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `eq` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:132:4",
+   "src": "tests/test_all_commands.py:129:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `neq` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:133:4",
+   "src": "tests/test_all_commands.py:130:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `gt` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:134:4",
+   "src": "tests/test_all_commands.py:131:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `gte` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:135:4",
+   "src": "tests/test_all_commands.py:132:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `lt` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:136:4",
+   "src": "tests/test_all_commands.py:133:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `c` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `lte` has unannotated parameter(s): c, v"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:137:4",
-   "node": "Assign",
+   "src": "tests/test_all_commands.py:134:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `in_` has unannotated parameter(s): c, values"
+  },
+  {
+   "src": "tests/test_all_commands.py:135:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_` has unannotated parameter(s): c, v"
+  },
+  {
+   "src": "tests/test_all_commands.py:136:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `like` has unannotated parameter(s): c, v"
+  },
+  {
+   "src": "tests/test_all_commands.py:137:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:140:4",
+   "src": "tests/test_all_commands.py:140:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@property` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:144:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `column` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:148:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `n` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:152:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `start` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:159:4",
-   "node": "Assign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:161:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:165:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:167:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:169:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:173:108",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:174:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:174:87",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:174:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `next` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:176:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:177:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:179:26",
-   "node": "DictLit",
-   "rule": "py-dict-literal",
-   "reason": "dict unpacking (**) is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:181:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:183:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_match` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:186:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:187:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:187:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:190:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:191:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:191:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:194:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:194:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:196:30",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:197:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:207:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:210:4",
-   "node": "Assign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:212:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `name` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:217:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `replies` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:236:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `recorder` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:253:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:275:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:322:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:325:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:329:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:359:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:378:0",
+   "src": "tests/test_all_commands.py:144:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:383:4",
-   "node": "Assign",
+   "src": "tests/test_all_commands.py:148:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:152:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:159:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:384:4",
-   "node": "Assign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "tests/test_all_commands.py:161:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_match` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:385:4",
-   "node": "Assign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:387:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:390:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:396:4",
-   "node": "Assign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:405:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:31:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `insert` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:36:55",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `tempfile.gettempdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:36:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:37:62",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `tempfile.gettempdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:37:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:38:4",
+   "src": "tests/test_all_commands.py:165:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:86:17",
+   "src": "tests/test_all_commands.py:169:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:173:108",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:174:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `next` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:174:75",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:174:87",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:176:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:177:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:179:26",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "tests/test_all_commands.py:181:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:183:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_match` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:186:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:187:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:190:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:191:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:194:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_all_commands.py:196:30",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:197:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_all_commands.py:205:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_all_commands.py:207:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `table` has unannotated parameter(s): name"
+  },
+  {
+   "src": "tests/test_all_commands.py:210:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:212:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:217:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `replies` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "tests/test_all_commands.py:236:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_message` has unannotated parameter(s): recorder"
+  },
+  {
+   "src": "tests/test_all_commands.py:248:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:253:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_member` has unannotated parameter(s): user_id, guild, recorder, name"
+  },
+  {
+   "src": "tests/test_all_commands.py:275:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_env` has unannotated parameter(s): bot"
+  },
+  {
+   "src": "tests/test_all_commands.py:325:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:329:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_interaction` has unannotated parameter(s): bot"
+  },
+  {
+   "src": "tests/test_all_commands.py:359:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_context` has unannotated parameter(s): bot, command"
+  },
+  {
+   "src": "tests/test_all_commands.py:378:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:383:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:384:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:385:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:387:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:396:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:399:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:405:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
+  },
+  {
+   "src": "tests/test_all_commands.py:31:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:38:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "tests/test_all_commands.py:86:17",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:248:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:399:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:570:4",
+   "src": "tests/test_all_commands.py:570:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:73:0",
+   "src": "tests/test_all_commands.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_all_commands.py:73:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `KNOWN_ISSUES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:140:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type inferred as Self from the return expressions (no return annotation in the source)"
+   "src": "tests/test_all_commands.py:73:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:155:4",
+   "src": "tests/test_all_commands.py:140:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Self from the return expressions (no return annotation in the source)"
+   "reason": "return type of `not_` inferred as `FakeQuery`"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:164:4",
+   "src": "tests/test_all_commands.py:155:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as FakeResponse from the return expressions (no return annotation in the source)"
+   "reason": "return type of `single` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_all_commands.py:164:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `FakeResponse`"
+  },
+  {
+   "src": "tests/test_all_commands.py:170:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:173:41",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:183:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:185:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:187:32",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:189:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:191:32",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:197:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_all_commands.py:322:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__aenter__` inferred as `AsyncCM`"
+  },
+  {
+   "src": "tests/test_all_commands.py:390:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `wait` inferred as `i64`"
+  },
+  {
+   "src": "tests/test_all_commands.py:33:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:59:13",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:64:13",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:65:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:68:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_all_commands.py:69:46",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

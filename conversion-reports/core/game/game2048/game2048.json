@@ -1,40 +1,32 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/game2048.py",
+ "source": "core/game/game2048/game2048.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 8,
- "coverage_percent": 66.7,
- "full": 8,
- "partial": 0,
- "unsupported_count": 4,
+ "total": 12,
+ "full": 9,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/game2048.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/game2048.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/game2048.py:16:0",
+   "src": "core/game/game2048/game2048.py:16:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `line` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_merge_line` has unannotated parameter(s): line"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/game2048/game2048.py:35:0",
+   "src": "core/game/game2048/game2048.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/game2048/game2048.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

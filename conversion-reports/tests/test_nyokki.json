@@ -1,136 +1,128 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py",
+ "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 22,
- "converted": 2,
- "coverage_percent": 9.1,
- "full": 2,
- "partial": 0,
- "unsupported_count": 20,
+ "total": 23,
+ "full": 4,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:7:0",
+   "src": "tests/test_nyokki.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:8:0",
+   "src": "tests/test_nyokki.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:9:0",
+   "src": "tests/test_nyokki.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:10:0",
+   "src": "tests/test_nyokki.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:12:0",
+   "src": "tests/test_nyokki.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): NyokkiSession, parse_declaration"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:14:0",
+   "src": "tests/test_nyokki.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.nyokki.cog` has unresolved symbol(s): Nyokki, _Match"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.nyokki.nyokki` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.nyokki` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.nyokki.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:27:0",
+   "src": "tests/test_nyokki.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `events` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `types_of` has unannotated parameter(s): events"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:31:0",
+   "src": "tests/test_nyokki.py:31:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `players` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_session` has unannotated parameter(s): players, cpus, seed, start"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:40:0",
+   "src": "tests/test_nyokki.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:77:0",
+   "src": "tests/test_nyokki.py:77:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:173:0",
+   "src": "tests/test_nyokki.py:173:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:249:0",
+   "src": "tests/test_nyokki.py:249:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:285:0",
+   "src": "tests/test_nyokki.py:285:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeChatMessage is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:294:0",
+   "src": "tests/test_nyokki.py:294:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `t` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:306:0",
+   "src": "tests/test_nyokki.py:306:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:369:0",
+   "src": "tests/test_nyokki.py:369:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nyokki.py:422:4",
+   "src": "tests/test_nyokki.py:422:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nyokki.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nyokki.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -6,36 +6,90 @@
 //! exp_board.py の純関数に寄せ、ここは View と非同期の名前/アバター
 //! 解決・他機能からの集計だけを持つ。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:10:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:12:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:13:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:14:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:16:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import exp (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:17:0)
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/exp/exp_ui.py:16:0)
 
-// UNIMPLEMENTED: import exp_board (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:20:0)
+pub use crate::core::general::exp::exp::general_level;
+pub use crate::core::general::exp::exp::level_from_exp;
+// UNIMPLEMENTED: project import `exp` has unresolved symbol(s): _as_int, _exp_ensure, _exp_load, _exp_root (core/general/exp/exp_ui.py:17:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:24:0)
+pub use crate::core::general::exp::exp_board::AXIS_LABELS;
+pub use crate::core::general::exp::exp_board::PAGE_SIZE;
+// UNIMPLEMENTED: project import `exp_board` has unresolved symbol(s): build_rows, find_rank, paginate, render_board_png, render_card_png, rival_info, top_clan (core/general/exp/exp_ui.py:20:0)
 
-// UNIMPLEMENTED: import core.general.user_names (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:25:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:26:0)
+// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name, resolve_display_names (core/general/exp/exp_ui.py:25:0)
 
-const BOARD_FILENAME: &str = "exp_board.png";
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes (core/general/exp/exp_ui.py:26:0)
 
-const CARD_FILENAME: &str = "exp_card.png";
+pub const BOARD_FILENAME: &str = "exp_board.png";
 
-// UNIMPLEMENTED: class ExpStatusView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:34:0)
+pub const CARD_FILENAME: &str = "exp_card.png";
 
-// UNIMPLEMENTED: class ExpRankingView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:121:0)
+// UNIMPLEMENTED: class ExpStatusView: inheritance from discord.ui.View is not supported in v1 (core/general/exp/exp_ui.py:34:0)
 
-// UNIMPLEMENTED: class ActivityBoardView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/exp/exp_ui.py:303:0)
+// UNIMPLEMENTED: class ExpRankingView: inheritance from discord.ui.View is not supported in v1 (core/general/exp/exp_ui.py:121:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+// UNIMPLEMENTED: class ActivityBoardView: inheritance from discord.ui.View is not supported in v1 (core/general/exp/exp_ui.py:303:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.exp.exp_ui");
 }

@@ -15,37 +15,37 @@
 //! 通して、embeds と V2 フラグが同居しないことを固定する。フェイクは実物が
 //! 持つ属性だけに限定する (PR #648 の教訓)。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_translation_panel_v2.py:19:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:20:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_translation_panel_v2.py:20:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:21:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_translation_panel_v2.py:21:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:23:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_translation_panel_v2.py:23:0)
 
-// UNIMPLEMENTED: import discord.utils (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:24:0)
+// UNIMPLEMENTED: import `discord.utils` has no Rust mapping (tests/test_translation_panel_v2.py:24:0)
 
-// UNIMPLEMENTED: import discord.webhook.async_ (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:25:0)
+// UNIMPLEMENTED: import `discord.webhook.async_` has no Rust mapping (tests/test_translation_panel_v2.py:25:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:27:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.translation (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:28:0)
+// UNIMPLEMENTED: project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView (tests/test_translation_panel_v2.py:28:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:33:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_translation_panel_v2.py:33:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `calls` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:38:0)
+// UNIMPLEMENTED: class FakeResponse: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_translation_panel_v2.py:38:0)
 
-// UNIMPLEMENTED: function make_interaction: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:54:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id, guild_id (tests/test_translation_panel_v2.py:54:0)
 
-// UNIMPLEMENTED: function walk: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:69:0)
+// UNIMPLEMENTED: function `walk` has unannotated parameter(s): view (tests/test_translation_panel_v2.py:69:0)
 
-// UNIMPLEMENTED: function payload_data: parameter `kwargs` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:82:0)
+// UNIMPLEMENTED: function `payload_data` has unannotated parameter(s): kwargs (tests/test_translation_panel_v2.py:82:0)
 
-// UNIMPLEMENTED: function rendered_text: parameter `wrapper` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:95:0)
+// UNIMPLEMENTED: function `rendered_text` has unannotated parameter(s): wrapper (tests/test_translation_panel_v2.py:95:0)
 
-// UNIMPLEMENTED: class TranslationPanelV2Test: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_translation_panel_v2.py:102:0)
+// UNIMPLEMENTED: class TranslationPanelV2Test: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_translation_panel_v2.py:102:0)
 
-fn main() {
-    let mut V2_FLAG = discord::MessageFlags().value;
-    unittest::main();
+pub fn main() {
+    let mut V2_FLAG = discord.MessageFlags().value;
+    unittest.main();
 }

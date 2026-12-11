@@ -1,172 +1,182 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py",
+ "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 32,
- "converted": 6,
- "coverage_percent": 18.8,
- "full": 5,
+ "total": 36,
+ "full": 8,
  "partial": 1,
- "unsupported_count": 26,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:3:0",
+   "src": "core/support/logs.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:11:0",
+   "src": "core/support/logs.py:11:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:53:0",
+   "src": "core/support/logs.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:67:0",
+   "src": "core/support/logs.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:198:0",
+   "src": "core/support/logs.py:198:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from ActivityLogSettingsView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:216:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/support/logs.py:218:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_activity_log_settings` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:218:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:239:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_activity_target` has unannotated parameter(s): guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:239:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:270:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_moderation_action_enabled` has unannotated parameter(s): guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:270:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:277:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_send_activity` has unannotated parameter(s): guild, embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:277:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:289:4",
+   "src": "core/support/logs.py:289:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:289:4",
+   "src": "core/support/logs.py:289:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `limit` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_clip` has unannotated parameter(s): value, limit"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:294:4",
+   "src": "core/support/logs.py:294:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:294:4",
+   "src": "core/support/logs.py:294:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `after` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `message_edit_embed` has unannotated parameter(s): before, after"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:324:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:324:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_recent_audit_entry` has unannotated parameter(s): guild, action"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:338:4",
+   "src": "core/support/logs.py:338:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@staticmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:338:4",
+   "src": "core/support/logs.py:338:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `target` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `moderation_embed` has unannotated parameter(s): target, entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:359:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:359:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:371:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:359:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message_edit` has unannotated parameter(s): before, after"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:408:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:371:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:437:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:371:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_update` has unannotated parameter(s): before, after"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:449:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:408:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/logs.py:465:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/logs.py:408:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_remove` has unannotated parameter(s): member"
+  },
+  {
+   "src": "core/support/logs.py:437:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
+  },
+  {
+   "src": "core/support/logs.py:437:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_ban` has unannotated parameter(s): guild, user"
+  },
+  {
+   "src": "core/support/logs.py:449:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_vc_log_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/logs.py:465:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
+  },
+  {
+   "src": "core/support/logs.py:465:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_voice_state_update` has unannotated parameter(s): member, before, after"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/logs.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -13,25 +13,25 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:15:0)
+// import random (mapped)
 
-const WOLF: &str = "人狼";
+pub const WOLF: &str = "人狼";
 
-const SEER: &str = "占い師";
+pub const SEER: &str = "占い師";
 
-const ROBBER: &str = "怪盗";
+pub const ROBBER: &str = "怪盗";
 
-const VILLAGER: &str = "村人";
+pub const VILLAGER: &str = "村人";
 
-const MIN_PLAYERS: i64 = 3;
+pub const MIN_PLAYERS: i64 = 3;
 
-const MAX_PLAYERS: i64 = 6;
+pub const MAX_PLAYERS: i64 = 6;
 
-// UNIMPLEMENTED: function build_deck: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:33:0)
+// UNIMPLEMENTED: function `build_deck` has unannotated parameter(s): rng (core/game/onenight/onenight.py:33:0)
 
-// UNIMPLEMENTED: class OneNightSession: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/onenight/onenight.py:41:0)
+// UNIMPLEMENTED: class OneNightSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/onenight/onenight.py:41:0)
 
-fn main() {
+pub fn main() {
     let mut ROLE_INFO = HashMap::from([
         (
             WOLF,

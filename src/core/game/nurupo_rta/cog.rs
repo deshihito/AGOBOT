@@ -11,79 +11,133 @@
 //!   全実行を残し、ペアごとの最速/最遅と全サーバー集計は都度導出する。
 //! - 経済には接続しない。ギルド設定トグルは v1 では持たない（常時有効）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:14:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:18:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:19:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:20:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:21:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:23:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:24:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/nurupo_rta/cog.py:21:0)
 
-// UNIMPLEMENTED: import core (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/nurupo_rta/cog.py:23:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:27:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/nurupo_rta/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.support.localization.localization (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:28:0)
+// project import `core` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:29:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.user_names (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:30:0)
+// UNIMPLEMENTED: project import `core.support.localization.localization` has unresolved symbol(s): guild_locale (core/game/nurupo_rta/cog.py:28:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:31:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/nurupo_rta/cog.py:29:0)
 
-const NURUPO_BOARD_FILENAME: &str = "nurupo_leaderboard.png";
+// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/game/nurupo_rta/cog.py:30:0)
 
-const NURUPO_ACCENT: (i64, i64, i64) = (14, 165, 233);
+pub use crate::core::leaderboard_image::BoardRow;
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png (core/game/nurupo_rta/cog.py:31:0)
 
-const SECTION: &str = "nurupo_rta";
+pub const NURUPO_BOARD_FILENAME: &str = "nurupo_leaderboard.png";
 
-const WINDOW_SECONDS: f64 = 60.0;
+pub const NURUPO_ACCENT: (i64, i64, i64) = (14, 165, 233);
 
-const GA_MAX_CHARS: i64 = 5;
+pub const SECTION: &str = "nurupo_rta";
 
-const GA_CHARS: (&str, &str, &str, &str) = ("ガ", "カ", "が", "か");
+pub const WINDOW_SECONDS: f64 = 60.0;
 
-const NURUPO_PHRASES: (&str, &str) = ("ぬるぽ", "ヌルポ");
+pub const GA_MAX_CHARS: i64 = 5;
 
-const RECORDS_CAP: i64 = 1000;
+pub const GA_CHARS: (&str, &str, &str, &str) = ("ガ", "カ", "が", "か");
 
-// UNIMPLEMENTED: function _normalize: parameter `content` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:47:0)
+pub const NURUPO_PHRASES: (&str, &str) = ("ぬるぽ", "ヌルポ");
 
-// UNIMPLEMENTED: function is_nurupo: parameter `content` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:52:0)
+pub const RECORDS_CAP: i64 = 1000;
 
-// UNIMPLEMENTED: function is_ga: parameter `content` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:58:0)
+// UNIMPLEMENTED: function `_normalize` has unannotated parameter(s): content (core/game/nurupo_rta/cog.py:47:0)
 
-// UNIMPLEMENTED: function _fmt_time: parameter `elapsed_ms` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:64:0)
+// UNIMPLEMENTED: function `is_nurupo` has unannotated parameter(s): content (core/game/nurupo_rta/cog.py:52:0)
 
-// UNIMPLEMENTED: class PendingNurupo: field `window` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:73:0)
+// UNIMPLEMENTED: function `is_ga` has unannotated parameter(s): content (core/game/nurupo_rta/cog.py:58:0)
 
-// UNIMPLEMENTED: function _settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:112:0)
+// UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
 
-// UNIMPLEMENTED: function _elapsed_ms_or_none: parameter `row` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:117:0)
+// UNIMPLEMENTED: class PendingNurupo: field `window` has no usable type annotation (from the __init__ parameter) (core/game/nurupo_rta/cog.py:73:0)
 
-// UNIMPLEMENTED: function _pair_of: parameter `row` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:126:0)
+// UNIMPLEMENTED: function `_settings` has unannotated parameter(s): store (core/game/nurupo_rta/cog.py:112:0)
 
-// UNIMPLEMENTED: function _pair_records: parameter `records` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:137:0)
+// UNIMPLEMENTED: function `_elapsed_ms_or_none` has unannotated parameter(s): row (core/game/nurupo_rta/cog.py:117:0)
 
-// UNIMPLEMENTED: function _global_pair_records: parameter `all_settings` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:160:0)
+// UNIMPLEMENTED: function `_pair_of` has unannotated parameter(s): row (core/game/nurupo_rta/cog.py:126:0)
 
-// UNIMPLEMENTED: function _pair_best_ms: parameter `records` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:169:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:137:0)
 
-// UNIMPLEMENTED: function _rank_of: parameter `rows` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:181:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:160:0)
 
-// UNIMPLEMENTED: class NurupoRta: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:192:0)
+// UNIMPLEMENTED: function `_pair_best_ms` has unannotated parameter(s): records (core/game/nurupo_rta/cog.py:169:0)
 
-// UNIMPLEMENTED: class NurupoBoardView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:406:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/nurupo_rta/cog.py:181:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/nurupo_rta/cog.py:488:0)
+// UNIMPLEMENTED: class NurupoRta: inheritance from commands.Cog is not supported in v1 (core/game/nurupo_rta/cog.py:192:0)
+
+// UNIMPLEMENTED: class NurupoBoardView: inheritance from discord.ui.View is not supported in v1 (core/game/nurupo_rta/cog.py:406:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/nurupo_rta/cog.py:488:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.nurupo_rta.cog");
 }

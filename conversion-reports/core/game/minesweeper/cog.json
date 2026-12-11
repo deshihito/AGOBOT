@@ -1,136 +1,128 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py",
+ "source": "core/game/minesweeper/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 48,
- "converted": 28,
- "coverage_percent": 58.3,
- "full": 27,
- "partial": 1,
- "unsupported_count": 20,
+ "total": 48,
+ "full": 29,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:19:0",
+   "src": "core/game/minesweeper/cog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:20:0",
+   "src": "core/game/minesweeper/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:21:0",
+   "src": "core/game/minesweeper/cog.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_minesweeper"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:23:0",
+   "src": "core/game/minesweeper/cog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:24:0",
+   "src": "core/game/minesweeper/cog.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:26:0",
+   "src": "core/game/minesweeper/cog.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): DIFFICULTIES, MinesweeperBoard"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:27:0",
+   "src": "core/game/minesweeper/cog.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.minesweeper.minesweeper` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:46:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:46:16",
+   "src": "core/game/minesweeper/cog.py:46:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `chr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:49:0",
+   "src": "core/game/minesweeper/cog.py:46:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ord` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/minesweeper/cog.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:68:0",
+   "src": "core/game/minesweeper/cog.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `selected` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:75:0",
+   "src": "core/game/minesweeper/cog.py:75:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `selected` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:79:0",
+   "src": "core/game/minesweeper/cog.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:219:0",
+   "src": "core/game/minesweeper/cog.py:219:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:250:0",
+   "src": "core/game/minesweeper/cog.py:250:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/cog.py:259:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/minesweeper/cog.py:259:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/minesweeper/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/minesweeper/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/minesweeper/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

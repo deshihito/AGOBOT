@@ -1,317 +1,702 @@
 //! SNS新着通知 (X / YouTube / GitHub / 汎用RSS) の取得・UI。元 cogs/support.py から分割。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:3:0)
-
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:5:0)
-
-// UNIMPLEMENTED: import common (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:6:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:7:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:8:0)
-
-const SNS_SECTION: &str = "sns_notify";
-
-const SNS_MAX_SUBS: i64 = 10;
-
-const SNS_MAX_SEEN: i64 = 100;
-
-const SNS_MAX_SEND_PER_CYCLE: i64 = 5;
-
-fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:19:4)
-    return std::cmp::max(minimum, (os.getenv(name, "") || default as i64));
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 
-const SNS_USER_AGENT: &str = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+// from __future__ import annotations (compile-time only)
 
-const SNS_PLATFORMS: &[(&str, &[(&str, &str)])] = &[("youtube", &[("label", "YouTube"), ("emoji", "▶️"), ("color", 16711680), ("noun", "動画"), ("open", "YouTubeで開く")]), ("x", &[("label", "X"), ("emoji", "𝕏"), ("color", 16777215), ("noun", "ポスト"), ("open", "Xで開く")]), ("github", &[("label", "GitHub"), ("emoji", "🐙"), ("color", 2369839), ("noun", "更新"), ("open", "GitHubで開く")]), ("rss", &[("label", "RSS"), ("emoji", "📰"), ("color", 15885602), ("noun", "記事"), ("open", "記事を開く")])];
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/sns.py:5:0)
 
-const _SNS_NS: &[(&str, &str)] = &[("a", "http://www.w3.org/2005/Atom"), ("yt", "http://www.youtube.com/xml/schemas/2015"), ("media", "http://search.yahoo.com/mrss/")];
+// UNIMPLEMENTED: project import `common` has unresolved symbol(s): _html, _support_int (core/support/sns.py:6:0)
 
-const SNS_GITHUB_KINDS: &[(&str, &str)] = &[("prs", "PR"), ("issues", "Issue"), ("commits", "コミット")];
+pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: function default_github_options: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:50:0)
+pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-// UNIMPLEMENTED: function normalize_github_options: parameter `raw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:54:0)
+pub const SNS_SECTION: &str = "sns_notify";
 
-fn parse_github_repo(raw: String) -> String {
-    "owner/repo 形式またはGitHubのリポジトリURLを owner/repo に正規化する。";
-    let mut text = raw || "".strip();
-    let mut r#match = re::match("^(?:https?://)?(?:www\\.)?github\\.com/([^/\\s]+)/([^/\\s#?]+)(?:[/?#].*)?$", text, re.I);
+pub const SNS_MAX_SUBS: i64 = 10;
+
+pub const SNS_MAX_SEEN: i64 = 100;
+
+pub const SNS_MAX_SEND_PER_CYCLE: i64 = 5;
+
+pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                return Some(std::cmp::max(
+                    minimum,
+                    (if !std::env::var(&name)
+                        .unwrap_or_else(|_| "".to_string())
+                        .is_empty()
+                        || (default != 0)
+                    {
+                        1i64
+                    } else {
+                        0i64
+                    }),
+                ));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(default);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
+}
+
+pub const SNS_USER_AGENT: &str = "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+pub const SNS_PLATFORMS: &[(&str, &[(&str, &str)])] = &[
+    (
+        "youtube",
+        &[
+            ("label", "YouTube"),
+            ("emoji", "▶️"),
+            ("color", 16711680),
+            ("noun", "動画"),
+            ("open", "YouTubeで開く"),
+        ],
+    ),
+    (
+        "x",
+        &[
+            ("label", "X"),
+            ("emoji", "𝕏"),
+            ("color", 16777215),
+            ("noun", "ポスト"),
+            ("open", "Xで開く"),
+        ],
+    ),
+    (
+        "github",
+        &[
+            ("label", "GitHub"),
+            ("emoji", "🐙"),
+            ("color", 2369839),
+            ("noun", "更新"),
+            ("open", "GitHubで開く"),
+        ],
+    ),
+    (
+        "rss",
+        &[
+            ("label", "RSS"),
+            ("emoji", "📰"),
+            ("color", 15885602),
+            ("noun", "記事"),
+            ("open", "記事を開く"),
+        ],
+    ),
+];
+
+pub const _SNS_NS: &[(&str, &str)] = &[
+    ("a", "http://www.w3.org/2005/Atom"),
+    ("yt", "http://www.youtube.com/xml/schemas/2015"),
+    ("media", "http://search.yahoo.com/mrss/"),
+];
+
+pub const SNS_GITHUB_KINDS: &[(&str, &str)] =
+    &[("prs", "PR"), ("issues", "Issue"), ("commits", "コミット")];
+
+// UNIMPLEMENTED: function default_github_options: return type annotation has no Rust equivalent in v1 (core/support/sns.py:50:0)
+
+// UNIMPLEMENTED: function `normalize_github_options` has unannotated parameter(s): raw (core/support/sns.py:54:0)
+
+pub fn parse_github_repo(raw: String) -> String {
+    let mut text = !raw.is_empty() || !"".is_empty().strip();
+    let mut r#match = re.r#match(
+        "^(?:https?://)?(?:www\\.)?github\\.com/([^/\\s]+)/([^/\\s#?]+)(?:[/?#].*)?$",
+        text,
+        re.I,
+    );
     if r#match {
-        (owner, repo) = (r#match.group(1), r#match.group(2));
+        let (mut owner, mut repo) = (r#match.group(1), r#match.group(2));
     } else {
         let mut parts = text.split("/");
         if (parts.len() as i64) != 2 {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:77:12)
-            panic!("raise");
+            __xlate_raise(
+                "SnsError",
+                format!(
+                    "{}",
+                    "リポジトリを owner/repo の形式か、GitHubのリポジトリURLで入力してください。"
+                ),
+            );
         }
-        (owner, repo) = parts;
+        let (mut owner, mut repo) = parts;
     }
     let mut repo = repo.removesuffix(".git");
-    if !_GH_OWNER_RE.fullmatch(owner) || !_GH_REPO_RE.fullmatch(repo) || unimplemented!().contains(&repo) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:81:8)
-        panic!("raise");
+    if !(_GH_OWNER_RE.fullmatch(owner))
+        || !(_GH_REPO_RE.fullmatch(repo))
+        || todo!("UNIMPLEMENTED: expression Set is not supported in v1").contains(&repo)
+    {
+        __xlate_raise(
+            "SnsError",
+            format!(
+                "{}",
+                "リポジトリ名の形式が正しくありません（例: deshihito/BOT）。"
+            ),
+        );
     }
     format!("{}/{}", owner, repo)
 }
 
-// UNIMPLEMENTED: function github_items_from_pulls: parameter `pulls` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:85:0)
+// UNIMPLEMENTED: function `github_items_from_pulls` has unannotated parameter(s): pulls (core/support/sns.py:85:0)
 
-// UNIMPLEMENTED: function github_items_from_issues: parameter `issues` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:105:0)
+// UNIMPLEMENTED: function `github_items_from_issues` has unannotated parameter(s): issues (core/support/sns.py:105:0)
 
-// UNIMPLEMENTED: function github_items_from_commits: parameter `commits` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:125:0)
+// UNIMPLEMENTED: function `github_items_from_commits` has unannotated parameter(s): commits (core/support/sns.py:125:0)
 
-fn _sns_github_token() -> String {
-    os.getenv("GITHUB_TOKEN") || os.getenv("GH_TOKEN") || "".strip()
+pub fn _sns_github_token() -> String {
+    std::env::var(&"GITHUB_TOKEN").ok().is_some()
+        || std::env::var(&"GH_TOKEN").ok().is_some()
+        || !"".is_empty().strip()
 }
 
-// UNIMPLEMENTED: class SnsError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:155:0)
+// UNIMPLEMENTED: class SnsError: inheritance from Exception is not supported in v1 (core/support/sns.py:155:0)
 
-struct SnsMedia {
-}
-
+pub struct SnsMedia {}
 impl SnsMedia {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:161:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:163:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:164:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:165:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:163:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:164:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/sns.py:165:4)
 }
 
-struct SnsItem {
+pub struct SnsItem {
+    pub id: String,
+    pub title: String,
+    pub url: String,
+    pub author: String,
+    pub published: Option<String>,
+    pub thumbnail: Option<String>,
+    pub live: bool,
+    pub views: Option<i64>,
+    pub likes: Option<i64>,
+    pub reposts: Option<i64>,
 }
-
 impl SnsItem {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:170:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:171:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:172:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:173:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:174:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:175:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:176:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:178:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:179:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:180:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:181:4)
+    pub fn new(
+        id: String,
+        title: String,
+        url: String,
+        author: String,
+        published: Option<String>,
+        thumbnail: Option<String>,
+        live: bool,
+        views: Option<i64>,
+        likes: Option<i64>,
+        reposts: Option<i64>,
+    ) -> Self {
+        Self {
+            id,
+            title,
+            url,
+            author,
+            published,
+            thumbnail,
+            live,
+            views,
+            likes,
+            reposts,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/sns.py:181:4)
 }
 
-fn _sns_text(value: Option<String>) -> String {
-    let mut text = re::sub("<br\\s*/?>", "\n", value || "");
-    text = re::sub("<[^>]+>", "", text);
+pub fn _sns_text(value: Option<String>) -> String {
+    let mut text = regex::Regex::new(&"<br\\s*/?>")
+        .unwrap()
+        .replace_all(&value.is_some() || !"".is_empty(), "\n".as_str())
+        .into_owned();
+    text = regex::Regex::new(&"<[^>]+>")
+        .unwrap()
+        .replace_all(&text, "".as_str())
+        .into_owned();
     _html.unescape(text).strip()
 }
 
-fn sns_epoch(value: Option<String>) -> Option<i64> {
-    "ISO8601 / RFC822 の日時文字列をUNIX秒にする。解釈できなければNone。";
-    if !value {
+pub fn sns_epoch(value: Option<String>) -> Option<i64> {
+    if !(value.is_some()) {
         return None;
     }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:194:4)
-    let mut parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"));
-    if parsed.tzinfo == () {
-        parsed = parsed.replace();
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/sns.py:194:4)
+    if parsed.tzinfo.is_none() {
+        let mut parsed = parsed.replace();
     }
     Some((parsed.timestamp() as i64))
 }
 
-fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:207:4)
-    let mut root = ET.fromstring(data);
+pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:207:4)
     let mut name = root.findtext("a:author/a:name") || root.findtext("a:title").strip();
     let mut items: Vec<SnsItem> = vec![];
     for entry in root.findall("a:entry", _SNS_NS) {
-        let mut video_id = entry.findtext("yt:videoId") || "".strip();
-        if !video_id {
+        let mut video_id = entry.findtext("yt:videoId") || !"".is_empty().strip();
+        if !(video_id) {
             continue;
         }
         let mut link = entry.find("a:link[@rel='alternate']", _SNS_NS);
         let mut thumb = entry.find("media:group/media:thumbnail", _SNS_NS);
-        let mut thumb_url = if thumb != () { thumb.get("url") } else { () } || "";
+        let mut thumb_url = if thumb.is_some() {
+            thumb.get("url")
+        } else {
+            ()
+        } || !"".is_empty();
         let mut star = entry.find("media:group/media:community/media:starRating", _SNS_NS);
-        let mut is_live = thumb_url.contains(&"_live") || star == ();
-        items.push(SnsItem::new());
+        let mut is_live = thumb_url.contains(&"_live") || star.is_none();
+        items.push(SnsItem::new(
+            video_id,
+            entry.findtext("a:title") || !"".is_empty().strip(),
+            if link.is_some() { link.get("href") } else { () }
+                || !format!("https://www.youtube.com/watch?v={}", video_id).is_empty(),
+            name,
+            entry.findtext("a:published"),
+            thumb_url || !format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id).is_empty(),
+            is_live,
+            (),
+            (),
+            (),
+        ));
     }
     (name, items)
 }
 
-// UNIMPLEMENTED: function sns_youtube_kind_allowed: parameter `settings` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:241:0)
+// UNIMPLEMENTED: function `sns_youtube_kind_allowed` has unannotated parameter(s): settings (core/support/sns.py:241:0)
 
-fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    "RSS 2.0フィードを解析する（クエスト等のRSS取得で共用）。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:250:4)
-    let mut root = ET.fromstring(data);
-    let mut channel_title = _sns_text(Some(root.findtext("channel/title")));
+pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:250:4)
+    let mut channel_title = _sns_text(root.findtext("channel/title"));
     let mut items: Vec<SnsItem> = vec![];
     for node in root.iter("item") {
-        let mut link = node.findtext("link") || "".strip();
+        let mut link = node.findtext("link") || !"".is_empty().strip();
         let mut guid = node.findtext("guid") || link.strip();
-        let mut r#match = regex::Regex::new("/status/(\\d+)").unwrap().is_match(link) || regex::Regex::new("/status/(\\d+)").unwrap().is_match(guid);
+        let mut r#match = regex::Regex::new(&"/status/(\\d+)")
+            .unwrap()
+            .is_match(&link)
+            || regex::Regex::new(&"/status/(\\d+)")
+                .unwrap()
+                .is_match(&guid);
         let mut item_id = if r#match { r#match.group(1) } else { guid };
-        if !item_id {
+        if !(item_id) {
             continue;
         }
-        let mut text = _sns_text(Some(node.findtext("description"))) || _sns_text(Some(node.findtext("title")));
-        items.push(SnsItem::new());
+        let mut text = !_sns_text(node.findtext("description")).is_empty()
+            || !_sns_text(node.findtext("title")).is_empty();
+        items.push(SnsItem::new(
+            item_id,
+            text,
+            link,
+            channel_title,
+            node.findtext("pubDate"),
+            (),
+            false,
+            (),
+            (),
+            (),
+        ));
     }
     (channel_title, items)
 }
 
-fn normalize_rss_url(raw: String) -> String {
-    "汎用RSSのフィードURLを検証して返す (http/https のみ)。";
-    let mut text = raw || "".strip();
+pub fn normalize_rss_url(raw: String) -> String {
+    let mut text = !raw.is_empty() || !"".is_empty().strip();
     if (text.len() as i64) > 500 {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:281:8)
-        panic!("raise");
+        __xlate_raise("SnsError", format!("{}", "URLが長すぎます。"));
     }
     let mut parsed = urlparse(text);
-    if !("http", "https").contains(&parsed.scheme) || !parsed.hostname {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:284:8)
-        panic!("raise");
+    if !("http", "https").contains(&parsed.scheme) || !(parsed.hostname) {
+        __xlate_raise(
+            "SnsError",
+            format!("{}", "フィードのURL (http/https) を入力してください。"),
+        );
     }
     text
 }
 
-fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
-    "汎用RSS: RSS 2.0 と Atom の両形式を解析する。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:290:4)
-    let mut root = ET.fromstring(data);
+pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/sns.py:290:4)
     if root.tag.endswith("}feed") || root.tag == "feed" {
-        let mut title = root.findtext("a:title") || "".strip();
+        let mut title = root.findtext("a:title") || !"".is_empty().strip();
         let mut items: Vec<SnsItem> = vec![];
         for entry in root.findall("a:entry", _SNS_NS) {
             let mut link_el = entry.find("a:link[@rel='alternate']", _SNS_NS);
-            if link_el == () {
+            if link_el.is_none() {
                 link_el = entry.find("a:link", _SNS_NS);
             }
-            let mut link = if link_el != () { link_el.get("href") } else { "" } || "";
+            let mut link = if link_el.is_some() {
+                link_el.get("href")
+            } else {
+                ""
+            } || !"".is_empty();
             let mut item_id = entry.findtext("a:id") || link.strip();
-            if !item_id {
+            if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new());
+            items.push(SnsItem::new(
+                item_id[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
+                !__xlate_str_index(
+                    &_sns_text(entry.findtext("a:title")),
+                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+                )
+                .is_empty()
+                    || !__xlate_str_index(
+                        &_sns_text(entry.findtext("a:summary")),
+                        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+                    )
+                    .is_empty(),
+                link,
+                title,
+                entry.findtext("a:published") || entry.findtext("a:updated"),
+                (),
+                false,
+                (),
+                (),
+                (),
+            ));
         }
         return (title, items);
     }
-    let mut channel_title = _sns_text(Some(root.findtext("channel/title")));
-    items = vec![];
+    let mut channel_title = _sns_text(root.findtext("channel/title"));
+    let mut items: Vec<SnsItem> = Vec::new();
     for node in root.iter("item") {
-        link = node.findtext("link") || "".strip();
+        let mut link = node.findtext("link") || !"".is_empty().strip();
         let mut guid = node.findtext("guid") || link.strip();
-        if !guid {
+        if !(guid) {
             continue;
         }
-        let mut item_title = _sns_text(Some(node.findtext("title"))) || _sns_text(Some(node.findtext("description")));
-        items.push(SnsItem::new());
+        let mut item_title = !_sns_text(node.findtext("title")).is_empty()
+            || !_sns_text(node.findtext("description")).is_empty();
+        items.push(SnsItem::new(
+            guid[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
+            item_title[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
+            link,
+            channel_title,
+            node.findtext("pubDate"),
+            (),
+            false,
+            (),
+            (),
+            (),
+        ));
     }
     (channel_title, items)
 }
 
-fn parse_x_username(raw: String) -> String {
-    raw = raw || "".strip();
-    let mut r#match = re::match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
-    let mut name = if r#match { r#match.group(1) } else { raw.trim_start().to_string() };
-    if !_X_USER_RE.fullmatch(name) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:350:8)
-        panic!("raise");
+pub fn parse_x_username(raw: String) -> String {
+    raw = !raw.is_empty() || !"".is_empty().strip();
+    let mut r#match = re.r#match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
+    let mut name = if r#match {
+        r#match.group(1)
+    } else {
+        raw.lstrip("@")
+    };
+    if !(_X_USER_RE.fullmatch(name)) {
+        __xlate_raise(
+            "SnsError",
+            format!(
+                "{}",
+                "Xのユーザー名（@名前）またはプロフィールURLを入力してください。"
+            ),
+        );
     }
     name
 }
 
-fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
+pub fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
     let mut ids = seen.iter().filter(|s| **s.isdigit()).map(|s| *s).collect();
     Some(if ids { max(ids) } else { () })
 }
 
-fn _sns_fx_base() -> String {
-    os.getenv("FXTWITTER_API_BASE") || "https://api.fxtwitter.com".strip().rstrip("/")
+pub fn _sns_fx_base() -> String {
+    std::env::var(&"FXTWITTER_API_BASE").ok().is_some()
+        || !"https://api.fxtwitter.com".is_empty().strip().rstrip("/")
 }
 
-// UNIMPLEMENTED: function parse_fx_profile: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:364:0)
+// UNIMPLEMENTED: function `parse_fx_profile` has unannotated parameter(s): payload (core/support/sns.py:364:0)
 
-// UNIMPLEMENTED: function _fx_count: parameter `row` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:378:0)
+// UNIMPLEMENTED: function `_fx_count` has unannotated parameter(s): row (core/support/sns.py:378:0)
 
-// UNIMPLEMENTED: function _fx_media: parameter `row` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:386:0)
+// UNIMPLEMENTED: function `_fx_media` has unannotated parameter(s): row (core/support/sns.py:386:0)
 
-fn sns_metrics_text(item: SnsItem) -> Option<String> {
-    "X ポストの指標行（👁 インプレッション / ❤️ ライク / 🔁 リポスト）。\n\n    指標が未取得、または全部 0（投稿直後で未集計）のときは行自体を出さない。\n    数値が取れている指標は 0 を含めてそのまま出す。\n    ";
-    let mut parts = (("👁", item.views), ("❤️", item.likes), ("🔁", item.reposts)).iter().filter(|(emoji, value)| value != ()).map(|(emoji, value)| unimplemented!()).collect();
-    if !parts || !item.views || item.likes || item.reposts {
+pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
+    let mut parts = (("👁", item.views), ("❤️", item.likes), ("🔁", item.reposts))
+        .into_iter()
+        .filter(|emoji, value| value.is_some())
+        .map(|emoji, value| {
+            todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1")
+        })
+        .collect();
+    if !(parts) || !(item.views.is_some() || item.likes.is_some() || item.reposts.is_some()) {
         return None;
     }
     Some(format!("{}{}", "-# ", parts.join(" · ")))
 }
 
-// UNIMPLEMENTED: function parse_fx_statuses: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:435:0)
+// UNIMPLEMENTED: function `parse_fx_statuses` has unannotated parameter(s): payload (core/support/sns.py:435:0)
 
-// UNIMPLEMENTED: class SnsFetcher: field `session` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:487:0)
+// UNIMPLEMENTED: class SnsFetcher: field `session` has no usable type annotation (from the __init__ parameter) (core/support/sns.py:487:0)
 
-// UNIMPLEMENTED: function get_sns_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:686:0)
+// UNIMPLEMENTED: function `get_sns_settings` has unannotated parameter(s): store (core/support/sns.py:686:0)
 
-// UNIMPLEMENTED: class SnsNotifyMessage: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:726:0)
+// UNIMPLEMENTED: class SnsNotifyMessage: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/sns.py:726:0)
 
-// UNIMPLEMENTED: class SnsChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:776:0)
+// UNIMPLEMENTED: class SnsChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/sns.py:776:0)
 
-// UNIMPLEMENTED: class SnsRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:796:0)
+// UNIMPLEMENTED: class SnsRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (core/support/sns.py:796:0)
 
-// UNIMPLEMENTED: class SnsLiveRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:825:0)
+// UNIMPLEMENTED: class SnsLiveRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (core/support/sns.py:825:0)
 
-// UNIMPLEMENTED: class SnsKindToggleButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:854:0)
+// UNIMPLEMENTED: class SnsKindToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/sns.py:854:0)
 
-// UNIMPLEMENTED: class SnsAddButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:879:0)
+// UNIMPLEMENTED: class SnsAddButton: inheritance from discord.ui.Button is not supported in v1 (core/support/sns.py:879:0)
 
-// UNIMPLEMENTED: class SnsToggleButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:894:0)
+// UNIMPLEMENTED: class SnsToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/sns.py:894:0)
 
-// UNIMPLEMENTED: class SnsRemoveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:918:0)
+// UNIMPLEMENTED: class SnsRemoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/sns.py:918:0)
 
-// UNIMPLEMENTED: class SnsGithubKindSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:944:0)
+// UNIMPLEMENTED: class SnsGithubKindSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/sns.py:944:0)
 
-// UNIMPLEMENTED: class SnsAddModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:981:0)
+// UNIMPLEMENTED: class SnsAddModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/sns.py:981:0)
 
-// UNIMPLEMENTED: class SnsNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1027:0)
+// UNIMPLEMENTED: class SnsNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/sns.py:1027:0)
 
-struct SnsSupportMixin {
-}
-
+pub struct SnsSupportMixin {}
 impl SnsSupportMixin {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1190:4)
-
-    // UNIMPLEMENTED: function sns_lock: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1192:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1196:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1219:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1252:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1264:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1286:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1305:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1310:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1314:4)
+    // UNIMPLEMENTED: function sns_lock: return type annotation has no Rust equivalent in v1 (core/support/sns.py:1192:4)
+    // UNIMPLEMENTED: function `show_sns_notify_settings` has unannotated parameter(s): interaction (core/support/sns.py:1196:4)
+    pub async fn sns_add_subscription(
+        &self,
+        guild_id: i64,
+        platform: String,
+        raw: String,
+    ) -> String {
+        if self._sns.is_none() {
+            __xlate_raise(
+                "SnsError",
+                format!(
+                    "{}",
+                    "通知機能の準備ができていません。少し待ってからやり直してください。"
+                ),
+            );
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1223:8)
+        format!(
+            "{}「{}」を追加しました。",
+            __xlate_str_index(
+                &SNS_PLATFORMS
+                    .iter()
+                    .find(|(__k, _)| *__k == platform)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", platform))),
+                "label" as i64
+            ),
+            found["name"]
+        )
+    }
+    pub async fn sns_remove_subscription(&self, guild_id: i64, value: String) -> String {
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1253:8)
+        "登録を解除しました。".to_string()
+    }
+    pub async fn sns_toggle_github_option(
+        &self,
+        guild_id: i64,
+        key: String,
+        kind: String,
+    ) -> String {
+        if !SNS_GITHUB_KINDS
+            .iter()
+            .any(|(__k, _)| *__k == kind.as_str())
+        {
+            __xlate_raise("SnsError", format!("{}", "通知の種類が正しくありません。"));
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/sns.py:1267:8)
+        let mut state = if options[kind] { "オン" } else { "オフ" };
+        format!(
+            "GitHub「{}」の{}通知を{}にしました。",
+            key,
+            SNS_GITHUB_KINDS
+                .iter()
+                .find(|(__k, _)| *__k == kind)
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", kind))),
+            state
+        )
+    }
+    // UNIMPLEMENTED: decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default (core/support/sns.py:1286:4)
+    pub async fn sns_poll(&self) {
+        let mut store = guild_settings.get_store();
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/sns.py:1288:8)
+        // UNIMPLEMENTED: annotated assignment `cache` has an unsupported type annotation (core/support/sns.py:1295:8)
+        for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/sns.py:1298:12)
+        }
+    }
+    // UNIMPLEMENTED: decorator `@sns_poll.before_loop` is unsupported by default (core/support/sns.py:1305:4)
+    pub async fn _sns_poll_before(&self) {
+        (self.bot.wait_until_ready()).await;
+    }
+    // UNIMPLEMENTED: decorator `@sns_poll.error` is unsupported by default (core/support/sns.py:1310:4)
+    pub async fn _sns_poll_error(&self, error: BaseException) {
+        logger.error("SNS通知の巡回ループが異常終了しました");
+    }
+    // UNIMPLEMENTED: function `_sns_poll_guild` has unannotated parameter(s): guild, store, cache (core/support/sns.py:1314:4)
 }
 
-fn main() {
-    let mut SNS_POLL_SECONDS = _sns_env_int("SNS_POLL_SECONDS".to_string(), 300, 60);
-    let mut _YT_ID_RE = re::compile("UC[0-9A-Za-z_-]{22}");
-    let mut _X_USER_RE = re::compile("[A-Za-z0-9_]{1,15}");
-    let mut _GH_OWNER_RE = re::compile("[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?");
-    let mut _GH_REPO_RE = re::compile("[A-Za-z0-9._-]{1,100}");
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut SNS_POLL_SECONDS = _sns_env_int("SNS_POLL_SECONDS".to_string(), 300, 60);
+        let mut _YT_ID_RE = re.compile("UC[0-9A-Za-z_-]{22}");
+        let mut _X_USER_RE = re.compile("[A-Za-z0-9_]{1,15}");
+        let mut _GH_OWNER_RE = re.compile("[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?");
+        let mut _GH_REPO_RE = re.compile("[A-Za-z0-9._-]{1,100}");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

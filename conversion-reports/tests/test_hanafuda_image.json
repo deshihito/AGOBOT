@@ -1,126 +1,113 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py",
+ "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 30,
- "converted": 13,
- "coverage_percent": 43.3,
- "full": 11,
- "partial": 2,
- "unsupported_count": 17,
+ "total": 29,
+ "full": 13,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:12:0",
+   "src": "tests/test_hanafuda_image.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `inspect` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `inspect` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:13:0",
+   "src": "tests/test_hanafuda_image.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:14:0",
+   "src": "tests/test_hanafuda_image.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:15:0",
+   "src": "tests/test_hanafuda_image.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_hanafuda, render_hanafuda_hand, render_hanafuda_rows"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:17:0",
+   "src": "tests/test_hanafuda_image.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, KoikoiMatch"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.koikoi.koikoi` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.koikoi` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:25:0",
+   "src": "tests/test_hanafuda_image.py:25:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `png` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:29:0",
+   "src": "tests/test_hanafuda_image.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `card_pixel` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:36:0",
+   "src": "tests/test_hanafuda_image.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `tag` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `by_tag` has unannotated parameter(s): tag"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:40:0",
+   "src": "tests/test_hanafuda_image.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:108:0",
+   "src": "tests/test_hanafuda_image.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:131:0",
+   "src": "tests/test_hanafuda_image.py:131:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `display_name` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:141:0",
+   "src": "tests/test_hanafuda_image.py:141:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:196:4",
+   "src": "tests/test_hanafuda_image.py:196:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hanafuda_image.py:137:0",
+   "src": "tests/test_hanafuda_image.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:137:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_members` inferred as `Value`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

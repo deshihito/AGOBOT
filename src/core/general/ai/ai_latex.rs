@@ -13,244 +13,872 @@
 //! コードブロック・インラインコードの中身は一切変換しない。
 //! 依存: matplotlib（無い場合は画像化せずコードブロック表示にフォールバック）。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:16:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:18:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:19:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:20:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:22:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:23:0)
-
-const MAX_IMAGES: i64 = 8;
-
-const MAX_FORMULA_CHARS: i64 = 1500;
-
-const MAX_FORMULA_ROWS: i64 = 12;
-
-const FONT_SIZE: i64 = 12;
-
-const DPI: i64 = 150;
-
-const PAD_PX: i64 = 14;
-
-const ROW_GAP_RATIO: f64 = 0.4;
-
-const FG_COLOR: &str = "#111111";
-
-const BG_COLOR: &str = "#ffffff";
-
-const SYSTEM_HINT: &str = "数式はLaTeX記法で書いてください。独立した数式は $$...$$、文中の数式は $...$ を使います。数式の中に日本語は入れず、\\frac, \\sqrt, \\sum, \\int, 上付き・下付き、ギリシャ文字などの基本的なコマンドだけを使い、\\begin{pmatrix} や \\begin{cases} などの環境は避けてください。複数行になる式は行ごとに別々の $$...$$ に分けてください。ドル記号そのものは \\$ と書いてください。";
-
-// UNIMPLEMENTED: class LatexRenderError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:46:0)
-
-struct MathImage {
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: String,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().to_string(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let st = s.as_ref();
+        let n = st.chars().count() as i64;
+        if self.pos >= self.buf.len() {
+            self.buf.push_str(st);
+            self.pos = self.buf.len();
+        } else {
+            self.buf.insert_str(self.pos, st);
+            self.pos += st.len();
+        }
+        n
+    }
+    fn getvalue(&self) -> String {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> String {
+        let out = self.buf[self.pos..].to_string();
+        self.pos = self.buf.len();
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        self.buf.extend_from_slice(b);
+        self.pos = self.buf.len();
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
 }
 
+// from __future__ import annotations (compile-time only)
+
+// import asyncio (mapped)
+
+// import io (mapped)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// import threading (mapped)
+
+// import dataclasses (mapped)
+
+pub const MAX_IMAGES: i64 = 8;
+
+pub const MAX_FORMULA_CHARS: i64 = 1500;
+
+pub const MAX_FORMULA_ROWS: i64 = 12;
+
+pub const FONT_SIZE: i64 = 12;
+
+pub const DPI: i64 = 150;
+
+pub const PAD_PX: i64 = 14;
+
+pub const ROW_GAP_RATIO: f64 = 0.4;
+
+pub const FG_COLOR: &str = "#111111";
+
+pub const BG_COLOR: &str = "#ffffff";
+
+pub const SYSTEM_HINT: &str = "数式はLaTeX記法で書いてください。独立した数式は $$...$$、文中の数式は $...$ を使います。数式の中に日本語は入れず、\\frac, \\sqrt, \\sum, \\int, 上付き・下付き、ギリシャ文字などの基本的なコマンドだけを使い、\\begin{pmatrix} や \\begin{cases} などの環境は避けてください。複数行になる式は行ごとに別々の $$...$$ に分けてください。ドル記号そのものは \\$ と書いてください。";
+
+// UNIMPLEMENTED: class LatexRenderError: inheritance from Exception is not supported in v1 (core/general/ai/ai_latex.py:46:0)
+
+pub struct MathImage {
+    pub number: i64,
+    pub marker: String,
+    pub filename: String,
+    pub data: Vec<u8>,
+    pub alt: String,
+}
 impl MathImage {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:52:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:53:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:54:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:55:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:56:4)
+    pub fn new(number: i64, marker: String, filename: String, data: Vec<u8>, alt: String) -> Self {
+        Self {
+            number,
+            marker,
+            filename,
+            data,
+            alt,
+        }
+    }
 }
 
-struct LatexResult {
+pub struct LatexResult {
+    pub text: String,
 }
-
 impl LatexResult {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:61:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:62:4)
+    pub fn new(text: String) -> Self {
+        Self { text }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/ai/ai_latex.py:62:4)
 }
 
-struct _Formula {
+pub struct _Formula {
+    pub src: String,
+    pub display: bool,
+    pub text: String,
 }
-
 impl _Formula {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:80:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:81:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:82:4)
+    pub fn new(src: String, display: bool, text: String) -> Self {
+        Self { src, display, text }
+    }
 }
 
-fn _prepare_rows(src: String) -> Vec<String> {
+pub fn _prepare_rows(src: String) -> Vec<String> {
     let mut s = src.trim().to_string();
     if _WIDE_CHAR_RE.search(s) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:115:8)
-        panic!("raise");
+        __xlate_raise(
+            "LatexRenderError",
+            format!("{}", "日本語など描画できない文字を含む"),
+        );
     }
-    if (s.len() as i64) > MAX_FORMULA_CHARS {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:117:8)
-        panic!("raise");
+    if (s.chars().count() as i64) > MAX_FORMULA_CHARS {
+        __xlate_raise("LatexRenderError", format!("{}", "式が長すぎる"));
     }
     for (pattern, repl) in _PREPARE_SUBS {
         s = pattern.sub(repl, s);
     }
-    s = _TEXT_RE.sub(|m| format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")) + "}", s);
-    s = re::sub("\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}", "", s);
-    s = s.replace("&", " ");
-    let mut rows = _ROW_SPLIT_RE.split(s).iter().map(|r| *r.strip()).collect();
-    rows = rows.iter().filter(|r| **r).map(|r| *r).collect();
-    if !rows {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:127:8)
-        panic!("raise");
+    s = _TEXT_RE.sub(
+        |m| {
+            format!(
+                "{}{}",
+                format!("{}{}", "\\text{", m.group(1).replace(" ", "\\ ")),
+                "}"
+            )
+        },
+        s,
+    );
+    s = regex::Regex::new(&"\\\\begin\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}|\\\\end\\{(?:align|aligned|gather|equation|eqnarray)\\*?\\}").unwrap().replace_all(&s, "".as_str()).into_owned();
+    s = s.replace(&"&", &" ");
+    let mut rows = _ROW_SPLIT_RE
+        .split(s)
+        .into_iter()
+        .map(|r| r.strip())
+        .collect();
+    rows = rows.into_iter().filter(|r| r).map(|r| r).collect();
+    if !(rows) {
+        __xlate_raise("LatexRenderError", format!("{}", "空の式"));
     }
     if (rows.len() as i64) > MAX_FORMULA_ROWS {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:129:8)
-        panic!("raise");
+        __xlate_raise("LatexRenderError", format!("{}", "行数が多すぎる"));
     }
     rows
 }
 
-fn _render_png(src: String) -> Vec<u8> {
+pub fn _render_png(src: String) -> Vec<u8> {
     let mut rows = _prepare_rows(src);
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:139:4)
-    // UNIMPLEMENTED: import matplotlib (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:140:8)
-    // UNIMPLEMENTED: import matplotlib.backends.backend_agg (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:141:8)
-    // UNIMPLEMENTED: import matplotlib.figure (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:142:8)
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:146:4)
-    _RENDER_LOCK;
-    mpl.rc_context(HashMap::from([("mathtext.fontset", "cm")]));
-    let mut fig = Figure();
-    let mut canvas = FigureCanvasAgg(fig);
-    let mut renderer = canvas.get_renderer();
-    let mut texts = vec![];
-    let mut sizes = vec![];
-    for row in rows {
-        let mut t = fig.text(0, 0, format!("${}$", row));
-        let mut bb = t.get_window_extent(renderer);
-        texts.push(t);
-        sizes.push((bb.width, bb.height));
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Vec<u8>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<u8>> {
+                // UNIMPLEMENTED: import `matplotlib` has no Rust mapping (core/general/ai/ai_latex.py:140:8)
+                // UNIMPLEMENTED: import `matplotlib.backends.backend_agg` has no Rust mapping (core/general/ai/ai_latex.py:141:8)
+                // UNIMPLEMENTED: import `matplotlib.figure` has no Rust mapping (core/general/ai/ai_latex.py:142:8)
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ImportError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<u8>> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise(
+                                    "LatexRenderError",
+                                    format!("{}", "matplotlibが未インストール"),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
     }
-    let mut gap = (FONT_SIZE * DPI / 72 as f64) * ROW_GAP_RATIO;
-    let mut width = max(sizes.iter().map(|(w, _)| w).collect()) + PAD_PX * 2;
-    let mut height = sizes.iter().map(|(_, h)| h).sum::<i64>() + gap * (sizes.len() as i64) - 1 + PAD_PX * 2;
-    fig.set_size_inches(width / DPI, height / DPI);
-    let mut y = height - PAD_PX;
-    for (t, (w, h)) in zip(texts, sizes) {
-        y -= h;
-        t.set_position((width - w / 2 / width, y / height));
-        y -= gap;
-    }
-    let mut buf = io::BytesIO();
-    fig.savefig(buf);
-    return buf.getvalue();
+    // UNIMPLEMENTED: except handler for unmodeled exception `LatexRenderError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_latex.py:146:4)
+    unreachable!();
 }
 
-const _GREEK: &[(&str, &str)] = &[("alpha", "α"), ("beta", "β"), ("gamma", "γ"), ("delta", "δ"), ("epsilon", "ϵ"), ("varepsilon", "ε"), ("zeta", "ζ"), ("eta", "η"), ("theta", "θ"), ("vartheta", "ϑ"), ("iota", "ι"), ("kappa", "κ"), ("lambda", "λ"), ("mu", "μ"), ("nu", "ν"), ("xi", "ξ"), ("pi", "π"), ("varpi", "ϖ"), ("rho", "ρ"), ("varrho", "ϱ"), ("sigma", "σ"), ("varsigma", "ς"), ("tau", "τ"), ("upsilon", "υ"), ("phi", "ϕ"), ("varphi", "φ"), ("chi", "χ"), ("psi", "ψ"), ("omega", "ω"), ("Gamma", "Γ"), ("Delta", "Δ"), ("Theta", "Θ"), ("Lambda", "Λ"), ("Xi", "Ξ"), ("Pi", "Π"), ("Sigma", "Σ"), ("Upsilon", "Υ"), ("Phi", "Φ"), ("Psi", "Ψ"), ("Omega", "Ω")];
+pub const _GREEK: &[(&str, &str)] = &[
+    ("alpha", "α"),
+    ("beta", "β"),
+    ("gamma", "γ"),
+    ("delta", "δ"),
+    ("epsilon", "ϵ"),
+    ("varepsilon", "ε"),
+    ("zeta", "ζ"),
+    ("eta", "η"),
+    ("theta", "θ"),
+    ("vartheta", "ϑ"),
+    ("iota", "ι"),
+    ("kappa", "κ"),
+    ("lambda", "λ"),
+    ("mu", "μ"),
+    ("nu", "ν"),
+    ("xi", "ξ"),
+    ("pi", "π"),
+    ("varpi", "ϖ"),
+    ("rho", "ρ"),
+    ("varrho", "ϱ"),
+    ("sigma", "σ"),
+    ("varsigma", "ς"),
+    ("tau", "τ"),
+    ("upsilon", "υ"),
+    ("phi", "ϕ"),
+    ("varphi", "φ"),
+    ("chi", "χ"),
+    ("psi", "ψ"),
+    ("omega", "ω"),
+    ("Gamma", "Γ"),
+    ("Delta", "Δ"),
+    ("Theta", "Θ"),
+    ("Lambda", "Λ"),
+    ("Xi", "Ξ"),
+    ("Pi", "Π"),
+    ("Sigma", "Σ"),
+    ("Upsilon", "Υ"),
+    ("Phi", "Φ"),
+    ("Psi", "Ψ"),
+    ("Omega", "Ω"),
+];
 
-const _SYMBOLS: &[(&str, &str)] = &[("times", "×"), ("cdot", "·"), ("div", "÷"), ("pm", "±"), ("mp", "∓"), ("leq", "≤"), ("le", "≤"), ("leqslant", "≤"), ("geq", "≥"), ("ge", "≥"), ("geqslant", "≥"), ("neq", "≠"), ("ne", "≠"), ("approx", "≈"), ("equiv", "≡"), ("sim", "∼"), ("simeq", "≃"), ("propto", "∝"), ("infty", "∞"), ("partial", "∂"), ("nabla", "∇"), ("in", "∈"), ("notin", "∉"), ("ni", "∋"), ("subset", "⊂"), ("subseteq", "⊆"), ("supset", "⊃"), ("supseteq", "⊇"), ("cup", "∪"), ("cap", "∩"), ("emptyset", "∅"), ("varnothing", "∅"), ("setminus", "∖"), ("forall", "∀"), ("exists", "∃"), ("neg", "¬"), ("lnot", "¬"), ("wedge", "∧"), ("land", "∧"), ("vee", "∨"), ("lor", "∨"), ("to", "→"), ("rightarrow", "→"), ("leftarrow", "←"), ("leftrightarrow", "↔"), ("Rightarrow", "⇒"), ("Leftarrow", "⇐"), ("Leftrightarrow", "⇔"), ("implies", "⇒"), ("iff", "⇔"), ("mapsto", "↦"), ("uparrow", "↑"), ("downarrow", "↓"), ("sum", "∑"), ("prod", "∏"), ("int", "∫"), ("oint", "∮"), ("ldots", "…"), ("dots", "…"), ("cdots", "⋯"), ("circ", "∘"), ("degree", "°"), ("angle", "∠"), ("perp", "⊥"), ("parallel", "∥"), ("hbar", "ℏ"), ("ell", "ℓ"), ("Re", "ℜ"), ("Im", "ℑ"), ("aleph", "ℵ"), ("therefore", "∴"), ("because", "∵"), ("ll", "≪"), ("gg", "≫"), ("star", "⋆"), ("ast", "∗"), ("dagger", "†"), ("prime", "′"), ("langle", "⟨"), ("rangle", "⟩"), ("lfloor", "⌊"), ("rfloor", "⌋"), ("lceil", "⌈"), ("rceil", "⌉"), ("mid", "∣"), ("oplus", "⊕"), ("otimes", "⊗"), ("triangle", "△"), ("square", "□"), ("quad", " "), ("qquad", "  "), ("lbrace", "{"), ("rbrace", "}"), ("vert", "|"), ("lvert", "|"), ("rvert", "|"), ("Vert", "‖")];
+pub const _SYMBOLS: &[(&str, &str)] = &[
+    ("times", "×"),
+    ("cdot", "·"),
+    ("div", "÷"),
+    ("pm", "±"),
+    ("mp", "∓"),
+    ("leq", "≤"),
+    ("le", "≤"),
+    ("leqslant", "≤"),
+    ("geq", "≥"),
+    ("ge", "≥"),
+    ("geqslant", "≥"),
+    ("neq", "≠"),
+    ("ne", "≠"),
+    ("approx", "≈"),
+    ("equiv", "≡"),
+    ("sim", "∼"),
+    ("simeq", "≃"),
+    ("propto", "∝"),
+    ("infty", "∞"),
+    ("partial", "∂"),
+    ("nabla", "∇"),
+    ("in", "∈"),
+    ("notin", "∉"),
+    ("ni", "∋"),
+    ("subset", "⊂"),
+    ("subseteq", "⊆"),
+    ("supset", "⊃"),
+    ("supseteq", "⊇"),
+    ("cup", "∪"),
+    ("cap", "∩"),
+    ("emptyset", "∅"),
+    ("varnothing", "∅"),
+    ("setminus", "∖"),
+    ("forall", "∀"),
+    ("exists", "∃"),
+    ("neg", "¬"),
+    ("lnot", "¬"),
+    ("wedge", "∧"),
+    ("land", "∧"),
+    ("vee", "∨"),
+    ("lor", "∨"),
+    ("to", "→"),
+    ("rightarrow", "→"),
+    ("leftarrow", "←"),
+    ("leftrightarrow", "↔"),
+    ("Rightarrow", "⇒"),
+    ("Leftarrow", "⇐"),
+    ("Leftrightarrow", "⇔"),
+    ("implies", "⇒"),
+    ("iff", "⇔"),
+    ("mapsto", "↦"),
+    ("uparrow", "↑"),
+    ("downarrow", "↓"),
+    ("sum", "∑"),
+    ("prod", "∏"),
+    ("int", "∫"),
+    ("oint", "∮"),
+    ("ldots", "…"),
+    ("dots", "…"),
+    ("cdots", "⋯"),
+    ("circ", "∘"),
+    ("degree", "°"),
+    ("angle", "∠"),
+    ("perp", "⊥"),
+    ("parallel", "∥"),
+    ("hbar", "ℏ"),
+    ("ell", "ℓ"),
+    ("Re", "ℜ"),
+    ("Im", "ℑ"),
+    ("aleph", "ℵ"),
+    ("therefore", "∴"),
+    ("because", "∵"),
+    ("ll", "≪"),
+    ("gg", "≫"),
+    ("star", "⋆"),
+    ("ast", "∗"),
+    ("dagger", "†"),
+    ("prime", "′"),
+    ("langle", "⟨"),
+    ("rangle", "⟩"),
+    ("lfloor", "⌊"),
+    ("rfloor", "⌋"),
+    ("lceil", "⌈"),
+    ("rceil", "⌉"),
+    ("mid", "∣"),
+    ("oplus", "⊕"),
+    ("otimes", "⊗"),
+    ("triangle", "△"),
+    ("square", "□"),
+    ("quad", " "),
+    ("qquad", "  "),
+    ("lbrace", "{"),
+    ("rbrace", "}"),
+    ("vert", "|"),
+    ("lvert", "|"),
+    ("rvert", "|"),
+    ("Vert", "‖"),
+];
 
-const _BLACKBOARD: &[(&str, &str)] = &[("R", "ℝ"), ("N", "ℕ"), ("Z", "ℤ"), ("Q", "ℚ"), ("C", "ℂ"), ("P", "ℙ"), ("H", "ℍ")];
+pub const _BLACKBOARD: &[(&str, &str)] = &[
+    ("R", "ℝ"),
+    ("N", "ℕ"),
+    ("Z", "ℤ"),
+    ("Q", "ℚ"),
+    ("C", "ℂ"),
+    ("P", "ℙ"),
+    ("H", "ℍ"),
+];
 
-fn _paren(text: String) -> String {
+pub fn _paren(text: String) -> String {
     text = text.trim().to_string();
-    if re::fullmatch("[\\w.·]+", text) { text } else { format!("({})", text) }
+    if re.fullmatch("[\\w.·]+", text) {
+        text
+    } else {
+        format!("({})", text)
+    }
 }
 
-fn _script(kind: String, body: String) -> String {
+pub fn _script(kind: String, body: String) -> String {
     body = body.trim().to_string();
-    if body.starts_with("{") && body.ends_with("}") {
-        body = body[unimplemented!()];
+    if body.starts_with(&"{") && body.ends_with(&"}") {
+        body = __xlate_str_index(
+            &body,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        );
     }
-    let mut table = if kind == "^" { _SUP } else { _SUB };
-    if body && body.iter().all(|ch| table.contains(&*ch)) {
-        return body.iter().map(|ch| table[(*ch) as usize]).collect().join("");
+    let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
+    if !body.is_empty()
+        && body
+            .chars()
+            .map(|__c| __c.to_string())
+            .all(|ch| table.contains(&*ch))
+    {
+        return body
+            .chars()
+            .map(|__c| __c.to_string())
+            .map(|ch| table[ch])
+            .join("");
     }
-    if (body.len() as i64) == 1 { format!("{}{}", kind, body) } else { format!("{}({})", kind, body) }
+    if (body.chars().count() as i64) == 1 {
+        format!("{}{}", kind, body)
+    } else {
+        format!("{}({})", kind, body)
+    }
 }
 
-// UNIMPLEMENTED: function _command: parameter `match` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:237:0)
+// UNIMPLEMENTED: function `_command` has unannotated parameter(s): match (core/general/ai/ai_latex.py:237:0)
 
-fn to_unicode(src: String) -> Option<String> {
-    "文中数式をUnicode文字列にする。変換しきれない場合は None。";
+pub fn to_unicode(src: String) -> Option<String> {
     let mut s = src.trim().to_string();
-    s = s.replace("\\{", "\u0000L").replace("\\}", "\u0000R").replace("\\$", "$").replace("\\%", "%").replace("\\&", "&");
-    s = re::sub("\\\\(?:left|right)\\s*\\.", "", s);
-    s = re::sub("\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])", "", s);
-    s = _BB_RE.sub(|m| m.group(1).iter().map(|c| _BLACKBOARD.iter().find(|(k, _)| *k == *c).map(|(_, v)| *v).unwrap_or(*c)).collect().join(""), s);
+    s = s
+        .replace(&"\\{", &"\0L")
+        .replace(&"\\}", &"\0R")
+        .replace(&"\\$", &"$")
+        .replace(&"\\%", &"%")
+        .replace(&"\\&", &"&");
+    s = regex::Regex::new(&"\\\\(?:left|right)\\s*\\.")
+        .unwrap()
+        .replace_all(&s, "".as_str())
+        .into_owned();
+    s = regex::Regex::new(
+        &"\\\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle)[lrm]?(?![a-zA-Z])",
+    )
+    .unwrap()
+    .replace_all(&s, "".as_str())
+    .into_owned();
+    s = _BB_RE.sub(
+        |m| {
+            m.group(1)
+                .into_iter()
+                .map(|c| {
+                    _BLACKBOARD
+                        .iter()
+                        .find(|(__k, _)| *__k == c)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or(c)
+                })
+                .join("")
+        },
+        s,
+    );
     for _ in 0..6 {
         let mut before = s;
         s = _WRAP_RE.sub("\\1", s);
         s = _SQRT_RE.sub(|m| format!("{}{}", "√", _paren(m.group(1))), s);
-        s = _FRAC_RE.sub(|m| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))), s);
+        s = _FRAC_RE.sub(
+            |m| format!("{}/{}", _paren(m.group(1)), _paren(m.group(2))),
+            s,
+        );
         if s == before {
             break;
         }
     }
     s = _CMD_RE.sub(_command, s);
     s = _SCRIPT_RE.sub(|m| _script(m.group(1), m.group(2)), s);
-    s = s.replace("{", "").replace("}", "");
-    s = s.replace("\u0000L", "{").replace("\u0000R", "}");
+    s = s.replace(&"{", &"").replace(&"}", &"");
+    s = s.replace(&"\0L", &"{").replace(&"\0R", &"}");
     if s.contains("\\") {
         return None;
     }
-    s = re::sub("[ \\t]{2,}", " ", s).strip();
-    Some(if s { re::sub("([*_~|`])", "\\\\\\1", s) } else { () })
+    s = regex::Regex::new(&"[ \\t]{2,}")
+        .unwrap()
+        .replace_all(&s, " ".as_str())
+        .into_owned()
+        .trim()
+        .to_string();
+    Some(if !s.is_empty() {
+        regex::Regex::new(&"([*_~|`])")
+            .unwrap()
+            .replace_all(&s, "\\\\\\1".as_str())
+            .into_owned()
+    } else {
+        ()
+    })
 }
 
-fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
-    if (images.len() as i64) == 1 {
-        return (images[0].data, images[0].alt);
+pub async fn process(answer: String) -> LatexResult {
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:279:4)
+    unreachable!();
+}
+
+pub async fn _process(answer: String) -> LatexResult {
+    if !answer.contains("$")
+        && !answer.contains("\\[")
+        && !answer.contains("\\(")
+        && !answer.contains("\\begin")
+    {
+        return LatexResult::new(answer);
     }
-    // UNIMPLEMENTED: import matplotlib (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:345:4)
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:346:4)
-    let mut font_path = format!("{}{}", mpl.get_data_path(), "/fonts/ttf/DejaVuSans.ttf");
+    // UNIMPLEMENTED: annotated assignment `parts` has an unsupported type annotation (core/general/ai/ai_latex.py:290:4)
+    for segment in _CODE_RE.split(answer) {
+        if !(segment) {
+            continue;
+        }
+        if _CODE_RE.fullmatch(segment) {
+            parts.push(segment);
+            continue;
+        }
+        let mut pos = 0;
+        for m in _MATH_RE.finditer(segment) {
+            if m.start() > pos {
+                parts
+                    .push(segment[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
+            }
+            let mut body = m.group("d1")
+                || m.group("d2")
+                || m.group("d3")
+                || m.group("i1")
+                || m.group("i2")
+                || !"".is_empty();
+            let mut display = m.group("d1") || m.group("d2") || m.group("d3");
+            parts.push(_Formula::new(body.strip(), display, "".to_string()));
+            pos = m.end();
+        }
+        if pos < (segment.len() as i64) {
+            parts.push(segment[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]);
+        }
+    }
+    let mut images: Vec<MathImage> = vec![];
+    for part in parts {
+        if !(isinstance(part, _Formula)) {
+            continue;
+        }
+        part.text = (_resolve(part, images)).await;
+    }
+    let mut text = parts
+        .into_iter()
+        .map(|p| if p.is_string() { p } else { p.text })
+        .join("");
+    text = regex::Regex::new(&"\\n{3,}")
+        .unwrap()
+        .replace_all(&text, "\n\n".as_str())
+        .into_owned();
+    LatexResult::new(text, images)
+}
+
+// UNIMPLEMENTED: function `_resolve` has unannotated parameter(s): formula (core/general/ai/ai_latex.py:319:0)
+
+pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
+    if (images.len() as i64) == 1 {
+        return (
+            __xlate_index(&images, 0 as i64).data,
+            __xlate_index(&images, 0 as i64).alt,
+        );
+    }
+    // UNIMPLEMENTED: import `matplotlib` has no Rust mapping (core/general/ai/ai_latex.py:345:4)
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/ai/ai_latex.py:346:4)
+    let mut font_path = mpl.get_data_path() + "/fonts/ttf/DejaVuSans.ttf";
     let mut font = ImageFont.truetype(font_path, 18);
-    let mut rows = images.iter().map(|img| Image.open(io::BytesIO((*img).data)).convert("RGB")).collect();
-    let mut labels = images.iter().map(|img| format!("({})", (*img).number)).collect();
-    let mut label_w = (max(labels.iter().map(|t| font.getlength(*t)).collect()) as i64) + 16;
-    let mut width = label_w + max(rows.iter().map(|r| (*r).width).collect());
-    let mut height = rows.iter().map(|r| (*r).height).sum::<i64>() + (rows.len() as i64) - 1;
+    let mut rows = images
+        .iter()
+        .map(|img| Image.open(io.BytesIO((*img).data)).convert("RGB"))
+        .collect();
+    let mut labels = images
+        .iter()
+        .map(|img| format!("({})", (*img).number))
+        .collect();
+    let mut label_w = (max(labels.iter().cloned().map(|t| font.getlength(t))) as i64) + 16;
+    let mut width = label_w + max(rows.into_iter().map(|r| r.width));
+    let mut height = rows.into_iter().map(|r| r.height).sum::<i64>() + (rows.len() as i64) - 1;
     let mut canvas = Image.new("RGB", (width, height), BG_COLOR);
     let mut draw = ImageDraw.Draw(canvas);
     let mut y = 0;
-    for (i, (row, label)) in enumerate(zip(rows, labels)) {
-        canvas.paste(row, (label_w + width - label_w - row.width / 2, y));
-        draw.text((8, y + row.height / 2), label);
+    for (i, (row, label)) in zip(rows, labels)
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        canvas.paste(
+            row,
+            (label_w + __floordiv(width - label_w - row.width, 2), y),
+        );
+        draw.text((8, y + __floordiv(row.height, 2)), label);
         y += row.height;
         if i < (rows.len() as i64) - 1 {
             draw.line(vec![(0, y), (width, y)]);
             y += 1;
         }
     }
-    let mut buf = io::BytesIO();
+    let mut buf = __XlateBytesIO::new(Vec::new());
     canvas.save(buf);
-    let mut alt = images.iter().map(|img| format!("({}) {}", (*img).number, (*img).alt)).collect().join("\n");
-    (buf.getvalue(), alt[unimplemented!()])
+    let mut alt = images
+        .iter()
+        .cloned()
+        .map(|img| format!("({}) {}", img.number, img.alt))
+        .join("\n");
+    (
+        buf.getvalue(),
+        __xlate_str_index(
+            &alt,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        ),
+    )
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _CODE_RE = re::compile("(```.*?```|`[^`\\n]+`)", re.DOTALL);
-    let mut _MATH_RE = re::compile("\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])", re.DOTALL);
-    let mut _WIDE_CHAR_RE = re::compile("[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]");
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:86:0)
-    let mut _TEXT_RE = re::compile("\\\\text\\{([^{}]*)\\}");
-    let mut _ROW_SPLIT_RE = re::compile("\\\\\\\\(?:\\[[^\\]]*\\])?");
-    let mut _RENDER_LOCK = threading::Lock();
-    let mut _FUNCS = unimplemented!();
-    let mut _SUP = dict(zip("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ"));
-    let mut _SUB = dict(zip("0123456789+-=()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"));
-    let mut _WRAP_RE = re::compile("\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}");
-    let mut _BB_RE = re::compile("\\\\mathbb\\{([^{}]*)\\}");
-    let mut _FRAC_RE = re::compile("\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}");
-    let mut _SQRT_RE = re::compile("\\\\sqrt\\{([^{}]*)\\}");
-    let mut _CMD_RE = re::compile("\\\\([a-zA-Z]+|[,;:! |])");
-    let mut _SCRIPT_RE = re::compile("([\\^_])(\\{[^{}]*\\}|[^\\s{}])");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:277:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:286:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:319:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/ai/ai_latex.py:371:0)
+pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
+    if !(!images.is_empty()) {
+        return None;
+    }
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:375:4)
+    unreachable!();
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.ai.ai_latex");
+        let mut _CODE_RE = re.compile("(```.*?```|`[^`\\n]+`)", re.DOTALL);
+        let mut _MATH_RE = re.compile("\\$\\$(?P<d1>.+?)\\$\\$|\\\\\\[(?P<d2>.+?)\\\\\\]|\\\\begin\\{(?P<env>align\\*?|aligned\\*?|equation\\*?|gather\\*?|eqnarray\\*?)\\}(?P<d3>.+?)\\\\end\\{(?P=env)\\}|\\\\\\((?P<i1>.+?)\\\\\\)|(?<![\\\\$])\\$(?![\\s$])(?P<i2>[^$\\n]+?)(?<![\\s\\\\])\\$(?![\\d$])", re.DOTALL);
+        let mut _WIDE_CHAR_RE = re.compile("[\\u3000-\\u9fff\\uff00-\\uffef\\uac00-\\ud7af]");
+        // UNIMPLEMENTED: annotated assignment `_PREPARE_SUBS` has an unsupported type annotation (core/general/ai/ai_latex.py:86:0)
+        let mut _TEXT_RE = re.compile("\\\\text\\{([^{}]*)\\}");
+        let mut _ROW_SPLIT_RE = re.compile("\\\\\\\\(?:\\[[^\\]]*\\])?");
+        let mut _RENDER_LOCK = __XlateLock::new();
+        let mut _FUNCS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+        let mut _SUP = dict(zip("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ"));
+        let mut _SUB = dict(zip(
+            "0123456789+-=()aehijklmnoprstuvx",
+            "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ",
+        ));
+        let mut _WRAP_RE = re.compile("\\\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathscr|mathfrak|operatorname|boldsymbol|bm)\\{([^{}]*)\\}");
+        let mut _BB_RE = re.compile("\\\\mathbb\\{([^{}]*)\\}");
+        let mut _FRAC_RE = re.compile("\\\\[dt]?frac\\{([^{}]*)\\}\\{([^{}]*)\\}");
+        let mut _SQRT_RE = re.compile("\\\\sqrt\\{([^{}]*)\\}");
+        let mut _CMD_RE = re.compile("\\\\([a-zA-Z]+|[,;:! |])");
+        let mut _SCRIPT_RE = re.compile("([\\^_])(\\{[^{}]*\\}|[^\\s{}])");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

@@ -7,46 +7,56 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:10:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:11:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:21:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_command_control.py:10:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:22:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_command_control.py:11:0)
 
-// UNIMPLEMENTED: import core.support.command_control (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:23:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class FakeKV: field `data` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:40:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: function make_store: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:57:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: function fake_user: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:61:0)
+pub use crate::core::support::command_control::COMMAND_CONTROL_SECTION;
+pub use crate::core::support::command_control::COMMENTGACHA_ACTION_ID;
+pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
+pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
+// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, RateCounter, check, get_settings, guard, guard_message, is_manager, mode_blocks, normalize_settings (tests/test_command_control.py:23:0)
 
-// UNIMPLEMENTED: class SettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:69:0)
+// UNIMPLEMENTED: class FakeKV: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:40:0)
 
-// UNIMPLEMENTED: class ModeTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:98:0)
+// UNIMPLEMENTED: return type of `make_store` cannot be determined uniquely from its return statements (tests/test_command_control.py:57:0)
 
-// UNIMPLEMENTED: class CheckTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:119:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_command_control.py:61:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:170:0)
+// UNIMPLEMENTED: class SettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_command_control.py:69:0)
 
-// UNIMPLEMENTED: class FakeInteraction: field `guild_id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:181:0)
+// UNIMPLEMENTED: class ModeTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_command_control.py:98:0)
 
-// UNIMPLEMENTED: class GuardTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:188:0)
+// UNIMPLEMENTED: class CheckTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_command_control.py:119:0)
 
-// UNIMPLEMENTED: function fake_message: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:222:0)
+// UNIMPLEMENTED: class FakeResponse: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:170:0)
 
-// UNIMPLEMENTED: class GuardMessageTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:230:0)
+// UNIMPLEMENTED: class FakeInteraction: field `guild_id` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:181:0)
 
-// UNIMPLEMENTED: class PanelTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:277:0)
+// UNIMPLEMENTED: class GuardTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_command_control.py:188:0)
 
-// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_command_control.py:313:0)
+// UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): guild_id, user (tests/test_command_control.py:222:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class GuardMessageTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_command_control.py:230:0)
+
+// UNIMPLEMENTED: class PanelTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_command_control.py:277:0)
+
+// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_command_control.py:313:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -58,5 +68,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

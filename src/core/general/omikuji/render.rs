@@ -16,91 +16,332 @@
 //! 差し色は合成時に付ける。これにより GIF では土台を1回だけ描き、
 //! フレームごとに差し色だけを差し替える。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:20:0)
-
-// UNIMPLEMENTED: import colorsys (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:22:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:23:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:24:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:25:0)
-
-// UNIMPLEMENTED: import core.general.miq.miq (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:27:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:28:0)
-
-// UNIMPLEMENTED: import fortunes (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:30:0)
-
-const CANVAS_W: i64 = 920;
-
-const CANVAS_H: i64 = 1980;
-
-struct _Theme {}
-
-impl _Theme {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:40:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:41:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:42:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:43:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:44:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:45:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:46:4)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+fn __pymod_f64(__a: f64, __b: f64) -> f64 {
+    if __b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "float modulo".to_string());
+    }
+    let __r = __a % __b;
+    if __r != 0.0 && ((__r < 0.0) != (__b < 0.0)) {
+        __r + __b
+    } else {
+        __r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateStringIO {
+    buf: String,
+    pos: usize,
+}
+impl __XlateStringIO {
+    fn new(init: impl AsRef<str>) -> Self {
+        Self {
+            buf: init.as_ref().to_string(),
+            pos: 0,
+        }
+    }
+    fn write(&mut self, s: impl AsRef<str>) -> i64 {
+        let st = s.as_ref();
+        let n = st.chars().count() as i64;
+        if self.pos >= self.buf.len() {
+            self.buf.push_str(st);
+            self.pos = self.buf.len();
+        } else {
+            self.buf.insert_str(self.pos, st);
+            self.pos += st.len();
+        }
+        n
+    }
+    fn getvalue(&self) -> String {
+        self.buf.clone()
+    }
+    fn read(&mut self) -> String {
+        let out = self.buf[self.pos..].to_string();
+        self.pos = self.buf.len();
+        out
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
+}
+#[derive(Clone, Debug, Default)]
+struct __XlateBytesIO {
+    buf: Vec<u8>,
+    pos: usize,
+}
+impl __XlateBytesIO {
+    fn new(init: Vec<u8>) -> Self {
+        Self { buf: init, pos: 0 }
+    }
+    fn write(&mut self, b: &[u8]) -> i64 {
+        self.buf.extend_from_slice(b);
+        self.pos = self.buf.len();
+        b.len() as i64
+    }
+    fn getvalue(&self) -> Vec<u8> {
+        self.buf.clone()
+    }
+    fn seek(&mut self, pos: i64) -> i64 {
+        if pos < 0 {
+            __xlate_raise("ValueError", "negative seek position".to_string());
+        }
+        self.pos = (pos as usize).min(self.buf.len());
+        self.pos as i64
+    }
 }
 
-fn _rainbow_color(phase: f64) -> (i64, i64, i64) {
-    "色相環上の色（ゲーミングの枠色）。phase 0.0 が赤。";
-    (r, g, b) = colorsys::hsv_to_rgb(phase % 1.0, 0.78, 0.88);
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `colorsys` has no Rust mapping (core/general/omikuji/render.py:22:0)
+
+// import io (mapped)
+
+// import logging (mapped)
+
+// import dataclasses (mapped)
+
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font (core/general/omikuji/render.py:27:0)
+
+// project import `core.support` resolved via crate::
+
+pub use crate::core::general::omikuji::fortunes::Fortune;
+
+pub const CANVAS_W: i64 = 920;
+
+pub const CANVAS_H: i64 = 1980;
+
+pub struct _Theme {}
+impl _Theme {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:40:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:41:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:42:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:43:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:44:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:45:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/omikuji/render.py:46:4)
+}
+
+pub fn _rainbow_color(phase: f64) -> (i64, i64, i64) {
+    let (mut r, mut g, mut b) = colorsys.hsv_to_rgb(__pymod_f64(phase, 1.0), 0.78, 0.88);
     ((r * 255 as i64), (g * 255 as i64), (b * 255 as i64))
 }
 
-const GAMING_FRAMES: i64 = 16;
+pub const GAMING_FRAMES: i64 = 16;
 
-const GAMING_FRAME_MS: i64 = 100;
+pub const GAMING_FRAME_MS: i64 = 100;
 
-const _GIF_COLORS: i64 = 128;
+pub const _GIF_COLORS: i64 = 128;
 
-const _WATERMARK_SIZE: i64 = 680;
+pub const _WATERMARK_SIZE: i64 = 680;
 
-const _WATERMARK_OPACITY: f64 = 0.15;
+pub const _WATERMARK_OPACITY: f64 = 0.15;
 
-const _FRAME_OUTER: i64 = 26;
+pub const _FRAME_OUTER: i64 = 26;
 
-const _FRAME_INNER: i64 = 46;
+pub const _FRAME_INNER: i64 = 46;
 
-const _PUNCT: (&str, &str, &str, &str) = ("、", "。", "，", "．");
+pub const _PUNCT: (&str, &str, &str, &str) = ("、", "。", "，", "．");
 
-const _SMALL_KANA: &str = "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
+pub const _SMALL_KANA: &str = "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ";
 
-const _KANJI_DIGITS: &str = "一二三四五六七八九";
+pub const _KANJI_DIGITS: &str = "一二三四五六七八九";
 
-fn _font_path() -> Option<String> {
-    let mut path = _MIQ_ASSET_FONTS / "ZenOldMincho-Regular.ttf";
+pub fn _font_path() -> Option<String> {
+    let mut path = __truediv(
+        (_MIQ_ASSET_FONTS as f64),
+        ("ZenOldMincho-Regular.ttf" as f64),
+    );
     Some(if path.exists() {
-        (path.to_string())
+        format!("{}", path)
     } else {
         ()
     })
 }
 
-fn kanji_number(number: i64) -> String {
-    "1〜100 を漢数字にする（十一・二十三・百）。札の「第○番」用。";
+pub fn kanji_number(number: i64) -> String {
     if number == 100 {
         return "百".to_string();
     }
-    (tens, ones) = divmod(number, 10);
+    let (mut tens, mut ones) = divmod(number, 10);
     let mut out = "";
     if tens {
         out += format!(
             "{}{}",
             if tens > 1 {
-                _KANJI_DIGITS[(tens - 1) as usize]
+                __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64)
             } else {
                 ""
             },
@@ -108,74 +349,95 @@ fn kanji_number(number: i64) -> String {
         );
     }
     if ones {
-        out += _KANJI_DIGITS[(ones - 1) as usize];
+        out += __xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64);
     }
     out.to_string()
 }
 
-// UNIMPLEMENTED: function _draw_vertical: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:124:0)
+// UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): draw, font, fill (core/general/omikuji/render.py:124:0)
 
-fn _split_columns(text: String, max_columns: i64) -> Vec<String> {
-    "縦書き用に文字列を最大 max_columns 列へ均等に分割する。";
-    text = text.replace(" ", "").replace("　", "");
-    if text.is_empty() {
+pub fn _split_columns(text: String, max_columns: i64) -> Vec<String> {
+    text = text.replace(&" ", &"").replace(&"　", &"");
+    if !(!text.is_empty()) {
         return vec![];
     }
-    let mut chunk = --(text.len() as i64) / max_columns;
-    (0..(text.len() as i64))
-        .step_by(chunk as usize)
-        .iter()
-        .map(|i| text[unimplemented!()])
+    let mut chunk = -(__floordiv(-(text.chars().count() as i64), max_columns));
+    range(0, (text.chars().count() as i64), chunk)
+        .into_iter()
+        .map(|i| {
+            __xlate_str_index(
+                &text,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            )
+        })
         .collect()
 }
 
-// UNIMPLEMENTED: function _apply_watermark: parameter `img` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:151:0)
+// UNIMPLEMENTED: function `_apply_watermark` has unannotated parameter(s): img, tint_color (core/general/omikuji/render.py:151:0)
 
-// UNIMPLEMENTED: function _font_loader: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:169:0)
+// UNIMPLEMENTED: return type of `_font_loader` cannot be determined uniquely from its return statements (core/general/omikuji/render.py:169:0)
 
-// UNIMPLEMENTED: function _draw_base: parameter `theme` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:178:0)
+// UNIMPLEMENTED: function `_draw_base` has unannotated parameter(s): theme (core/general/omikuji/render.py:178:0)
 
-// UNIMPLEMENTED: function _accent_layer: parameter `theme` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:218:0)
+// UNIMPLEMENTED: function `_accent_layer` has unannotated parameter(s): theme (core/general/omikuji/render.py:218:0)
 
-// UNIMPLEMENTED: function _compose: parameter `base` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:262:0)
+// UNIMPLEMENTED: function `_compose` has unannotated parameter(s): base, layer, accent (core/general/omikuji/render.py:262:0)
 
-fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
-    "おみくじの結果を縦型の札画像 (PNG) にして返す。\n\n    見た目は fortune.format のテーマで切り替わる（未知の値は通常）。\n    ゲーミングも静止画としてはこの関数で描ける（開始色の枠）。\n    ";
+pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
     let mut theme = _THEMES.get(fortune.format, _THEMES["normal"]);
     let mut img = _compose(
         _draw_base(fortune, theme),
         _accent_layer(fortune, theme),
         theme.accent,
     );
-    let mut buf = io::BytesIO();
+    let mut buf = __XlateBytesIO::new(Vec::new());
     img.save(buf, "PNG");
     buf.getvalue()
 }
 
-fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
-    "ゲーミング用：枠まわりの差し色が虹色に遷移するアニメーション GIF。\n\n    土台と差し色レイヤーは1回だけ描き、フレームごとに差し色の\n    色相を回して合成する。本文の配色は通常系のまま変えない。\n    ";
-    // UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:292:4)
+pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
+    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/omikuji/render.py:292:4)
     let mut theme = _THEMES["gaming"];
     let mut base = _draw_base(fortune, theme);
     let mut layer = _accent_layer(fortune, theme);
     let mut frames = (0..GAMING_FRAMES)
-        .iter()
-        .map(|i| _compose(base, layer, _rainbow_color(*i / GAMING_FRAMES)).quantize())
+        .collect::<Vec<i64>>()
+        .into_iter()
+        .map(|i| {
+            _compose(
+                base,
+                layer,
+                _rainbow_color(__truediv((i as f64), (GAMING_FRAMES as f64))),
+            )
+            .quantize()
+        })
         .collect();
-    let mut buf = io::BytesIO();
-    frames[0].save(buf, "GIF");
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    frames[0 as usize].save(buf, "GIF");
     buf.getvalue()
 }
 
-fn render_omikuji_image(fortune: Fortune) -> (Vec<u8>, String) {
-    "投稿用に (画像バイト列, ファイル名) を返す。ゲーミングだけ GIF。";
+pub fn render_omikuji_image(fortune: Fortune) -> (Vec<u8>, String) {
     if fortune.format == "gaming" {
-        return (render_omikuji_gif(fortune), "omikuji.gif".to_string());
+        return (render_omikuji_gif(fortune), "omikuji.gif");
     }
-    (render_omikuji_png(fortune), "omikuji.png".to_string())
+    (render_omikuji_png(fortune), "omikuji.png")
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/render.py:62:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.omikuji.render");
+        // UNIMPLEMENTED: annotated assignment `_THEMES` has an unsupported type annotation (core/general/omikuji/render.py:62:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

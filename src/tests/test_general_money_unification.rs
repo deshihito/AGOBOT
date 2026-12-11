@@ -8,59 +8,76 @@
 //! - ショートカット作成モードではカタログ全体（13ジャンル・75件）を出し、
 //!   個別アクションへの新規登録を残す。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:14:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:15:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:16:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_general_money_unification.py:15:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:18:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_general_money_unification.py:16:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:19:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:23:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_general_money_unification.py:18:0)
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:25:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_general_money_unification.py:19:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_general_money_unification.py:23:0)
 
-// UNIMPLEMENTED: import core.general.common (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:27:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog (tests/test_general_money_unification.py:25:0)
 
-// UNIMPLEMENTED: import core.general.panel (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:32:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.money_panel (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:40:0)
+pub use crate::core::general::common::GENERAL_ACTIONS;
+pub use crate::core::general::common::GENERAL_GENRES;
+pub use crate::core::general::common::MONEY_PANEL_CATEGORY_VALUES;
 
-// UNIMPLEMENTED: import core.general.money_panel (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:41:0)
+// UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): MONEY_PANEL_ENTRIES, GeneralActionSelect, GeneralGenreSelect, GeneralPanel, general_panel_actions, general_panel_genres (tests/test_general_money_unification.py:32:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:42:0)
+// project import `core.general.money_panel` resolved via crate::
 
-// UNIMPLEMENTED: function _genre_select: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:45:0)
+// project import `core.general.money_panel` resolved via crate::
 
-// UNIMPLEMENTED: function _action_select: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:49:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: class MoneyGenreDisplayTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:60:0)
+// UNIMPLEMENTED: function `_genre_select` has unannotated parameter(s): panel (tests/test_general_money_unification.py:45:0)
 
-// UNIMPLEMENTED: class ShortcutModeCatalogTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:125:0)
+// UNIMPLEMENTED: function `_action_select` has unannotated parameter(s): panel (tests/test_general_money_unification.py:49:0)
 
-// UNIMPLEMENTED: class MoneyCategoryDispatchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:147:0)
+pub async fn _drain_background_records() {
+    let mut tasks = action_usage
+        ._background_tasks
+        .into_iter()
+        .collect::<Vec<_>>();
+    if tasks {
+        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
-// UNIMPLEMENTED: class ShowPanelCategoryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:183:0)
+// UNIMPLEMENTED: class MoneyGenreDisplayTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_general_money_unification.py:60:0)
 
-fn main() {
+// UNIMPLEMENTED: class ShortcutModeCatalogTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_general_money_unification.py:125:0)
+
+// UNIMPLEMENTED: class MoneyCategoryDispatchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_general_money_unification.py:147:0)
+
+// UNIMPLEMENTED: class ShowPanelCategoryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_general_money_unification.py:183:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_general_money_unification.py:53:0)
-    unittest::main();
+    unittest.main();
 }

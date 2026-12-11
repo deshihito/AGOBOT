@@ -1,103 +1,273 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:1:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import functools (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:3:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:4:0)
+// UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/transcription/dsp.py:3:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:5:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:7:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:8:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:9:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:11:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:12:0)
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/transcription/dsp.py:9:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:13:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:14:0)
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/transcription/dsp.py:11:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:15:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/transcription/dsp.py:12:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/transcription/dsp.py:13:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:17:0)
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/transcription/dsp.py:14:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:18:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/transcription/dsp.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:19:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/transcription/dsp.py:16:0)
 
-// UNIMPLEMENTED: import core.vc.voice_recv_patch (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:20:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/transcription/dsp.py:17:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:21:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:22:0)
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/transcription/dsp.py:19:0)
 
-// UNIMPLEMENTED: import core.vc.transcription.speech_vad (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:23:0)
+pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:24:0)
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): voice_connection_failed (core/vc/transcription/dsp.py:21:0)
 
-// UNIMPLEMENTED: import core.vc.transcription.common (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink (core/vc/transcription/dsp.py:22:0)
 
-// UNIMPLEMENTED: import core.vc.transcription.common (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.speech_vad` has unresolved symbol(s): SpeechDetector (core/vc/transcription/dsp.py:23:0)
 
-// UNIMPLEMENTED: function _lowpass_taps: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:39:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::LOADING;
+pub use crate::core::support::emojis::LOUPE;
+pub use crate::core::support::emojis::PAUSE;
 
-// UNIMPLEMENTED: decorator @functools.lru_cache(maxsize=8) (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:50:0)
-// UNIMPLEMENTED: function _spectrum_masks: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:50:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): * (core/vc/transcription/dsp.py:30:0)
 
-fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
-    "1フレーム(20ms, 48kHzステレオ)の (RMS, 声の帯域に入っているエネルギー割合) を返す";
+pub use crate::core::vc::transcription::common::CHANNELS;
+pub use crate::core::vc::transcription::common::DISCORD_SAMPLE_RATE;
+pub use crate::core::vc::transcription::common::HIGHPASS_HZ;
+pub use crate::core::vc::transcription::common::MAX_GAIN;
+pub use crate::core::vc::transcription::common::TARGET_PEAK;
+pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
+pub use crate::core::vc::transcription::common::VOICE_BAND_HZ;
+
+// UNIMPLEMENTED: function _lowpass_taps: return type annotation has no Rust equivalent in v1 (core/vc/transcription/dsp.py:39:0)
+
+// UNIMPLEMENTED: decorator `@functools.lru_cache(maxsize=8)` is unsupported by default (core/vc/transcription/dsp.py:50:0)
+// UNIMPLEMENTED: function _spectrum_masks: return type annotation has no Rust equivalent in v1 (core/vc/transcription/dsp.py:50:0)
+
+pub fn _frame_features(pcm_data: Vec<u8>) -> (f64, f64) {
     let mut x = np.frombuffer(pcm_data);
-    let mut usable = (x.len() as i64) - (x.len() as i64) % CHANNELS;
+    let mut usable = (x.len() as i64) - __pymod((x.len() as i64), CHANNELS);
     if usable <= 0 {
         return (0.0, 0.0);
     }
-    let mut mono = x[unimplemented!()]
+    let mut mono = x[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
         .reshape(-1, CHANNELS)
         .astype(np.float32)
         .mean();
     let mut rms = (np.sqrt(np.mean(mono * mono)) as f64);
-    (window, full_mask, band_mask) = _spectrum_masks((mono.len() as i64));
-    let mut power = (np.abs(np.fft.rfft(mono * window))).pow(2 as u32);
-    let mut total = (power[(full_mask) as usize].sum() as f64);
+    let (mut window, mut full_mask, mut band_mask) = _spectrum_masks((mono.len() as i64));
+    let mut power = todo!("UNIMPLEMENTED: `**` with untyped operands is unsupported in Rust");
+    let mut total = (power[full_mask].sum() as f64);
     if total <= 0.0 {
         return (rms, 0.0);
     }
-    (rms, (power[(band_mask) as usize].sum() as f64) / total)
+    (rms, __truediv((power[band_mask].sum() as f64), total))
 }
 
-// UNIMPLEMENTED: function _highpass: parameter `x` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:77:0)
+// UNIMPLEMENTED: function `_highpass` has unannotated parameter(s): x (core/vc/transcription/dsp.py:77:0)
 
-fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
-    "48kHz ステレオ 16bit PCM -> 16kHz モノラル 16bit PCM（ローパス付き + 音量補正）";
+pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     let mut audio_16bit = np.frombuffer(pcm_data);
-    let mut usable = (audio_16bit.len() as i64) - (audio_16bit.len() as i64) % CHANNELS;
+    let mut usable = (audio_16bit.len() as i64) - __pymod((audio_16bit.len() as i64), CHANNELS);
     if usable <= 0 {
-        return unimplemented!();
+        return todo!("UNIMPLEMENTED: literal of type bytes is not supported in v1");
     }
-    let mut mono = audio_16bit[unimplemented!()]
+    let mut mono = audio_16bit[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
         .reshape(-1, CHANNELS)
         .astype(np.float32)
         .mean();
-    if resample_poly != () {
+    if resample_poly.is_some() {
         let mut audio_16k = resample_poly(mono, 1, 3).astype(np.float32);
     } else {
-        audio_16k = np.convolve(mono, _LPF_TAPS)[unimplemented!()];
+        let mut audio_16k = np.convolve(mono, _LPF_TAPS)
+            [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
     }
-    audio_16k = _highpass(audio_16k);
+    let mut audio_16k = _highpass(audio_16k);
     let mut peak = if audio_16k.size {
         (np.max(np.abs(audio_16k)) as f64)
     } else {
         0.0
     };
     if peak > 0.0 {
-        let mut gain = std::cmp::min(MAX_GAIN, TARGET_PEAK * 32767.0 / peak);
+        let mut gain = std::cmp::min(MAX_GAIN, __truediv((TARGET_PEAK * 32767.0 as f64), peak));
         if gain > 1.0 {
             audio_16k = audio_16k * gain;
         }
@@ -105,10 +275,70 @@ fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
     np.clip(audio_16k, -32768, 32767).astype(np.int16).tobytes()
 }
 
-fn main() {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:25:0)
-    // UNIMPLEMENTED: import scipy.signal (/home/hatch/workspace/BOT-xlate-src/core/vc/transcription/dsp.py:26:4)
-    let mut logger = logging::getLogger("cogs.sio_transcription");
-    patch_voice_recv_client();
-    let mut _LPF_TAPS = _lowpass_taps();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `scipy.signal` has no Rust mapping (core/vc/transcription/dsp.py:26:4)
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut resample_poly = ();
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_transcription"));
+        patch_voice_recv_client();
+        let mut _LPF_TAPS = _lowpass_taps();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

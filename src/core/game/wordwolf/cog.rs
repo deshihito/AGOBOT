@@ -6,42 +6,94 @@
 //! - 募集の 60 秒待ちと本編タイマー（1 分ごとの経過報告）はセッション側が担う。
 //! - ルール・お題・勝利数記録（core/game/hub/party_ranking.py）の挙動は従来どおり。
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:10:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:11:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/wordwolf/cog.py:10:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:12:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:13:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete (core/game/wordwolf/cog.py:12:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:15:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/wordwolf/cog.py:13:0)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:18:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:19:0)
+// import logging (mapped)
 
-const RECRUIT_SECONDS: i64 = 60;
+// import random (mapped)
 
-const CHAT_MINUTES: i64 = 5;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-const LIST_NAMES: &[(&str, &str)] = &[
+pub const CHAT_MINUTES: i64 = 5;
+
+pub const LIST_NAMES: &[(&str, &str)] = &[
     ("standard", "標準"),
     ("starail", "崩壊：スターレイル"),
     ("genshin", "原神"),
 ];
 
-// UNIMPLEMENTED: class WordWolfSession: field `cog` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:32:0)
+// UNIMPLEMENTED: class WordWolfSession: field `cog` has no usable type annotation (from the __init__ parameter) (core/game/wordwolf/cog.py:32:0)
 
-// UNIMPLEMENTED: class CustomWordWolf: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:164:0)
+// UNIMPLEMENTED: class CustomWordWolf: inheritance from commands.Cog is not supported in v1 (core/game/wordwolf/cog.py:164:0)
 
-// UNIMPLEMENTED: class CheckWordPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:323:0)
+// UNIMPLEMENTED: class CheckWordPanel: inheritance from GamePanelView is not supported in v1 (core/game/wordwolf/cog.py:323:0)
 
-fn main() {
-    party_ranking.register("wordwolf");
-    let mut logger = logging::getLogger(__name__);
-    let mut _RNG = random::SystemRandom();
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/wordwolf/cog.py:350:0)
+
+pub fn main() {
+    crate::core::game::hub::party_ranking::register("wordwolf".to_string());
+    let mut logger = __XlateLogger::new("core.game.wordwolf.cog");
+    let mut _RNG = random.SystemRandom();
     let mut CheckWordView = CheckWordPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/wordwolf/cog.py:350:0)
 }

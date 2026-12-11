@@ -1,967 +1,924 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py",
+ "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 697,
- "converted": 539,
- "coverage_percent": 77.3,
- "full": 507,
- "partial": 32,
- "unsupported_count": 158,
+ "total": 848,
+ "full": 689,
+ "partial": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:3:0",
+   "src": "core/support/sns.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:5:0",
+   "src": "core/support/sns.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): _html, _support_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:19:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:20:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:50:0",
+   "src": "core/support/sns.py:50:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function default_github_options: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:54:0",
+   "src": "core/support/sns.py:54:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `raw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `normalize_github_options` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:66:11",
+   "src": "core/support/sns.py:66:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:67:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.match` has no rule"
+   "src": "core/support/sns.py:67:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `match` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:73:22",
+   "src": "core/support/sns.py:73:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:73:38",
+   "src": "core/support/sns.py:73:38",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:75:16",
+   "src": "core/support/sns.py:75:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:77:12",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:79:11",
+   "src": "core/support/sns.py:79:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `removesuffix` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:80:11",
+   "src": "core/support/sns.py:80:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:80:48",
+   "src": "core/support/sns.py:80:48",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:80:87",
+   "src": "core/support/sns.py:80:87",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:81:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:85:0",
+   "src": "core/support/sns.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `pulls` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `github_items_from_pulls` has unannotated parameter(s): pulls"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:105:0",
+   "src": "core/support/sns.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `issues` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `github_items_from_issues` has unannotated parameter(s): issues"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:125:0",
+   "src": "core/support/sns.py:125:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `commits` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `github_items_from_commits` has unannotated parameter(s): commits"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:152:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:152:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:152:11",
+   "src": "core/support/sns.py:152:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:155:0",
+   "src": "core/support/sns.py:155:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:161:4",
-   "node": "Expr",
+   "src": "core/support/sns.py:163:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:163:4",
+   "src": "core/support/sns.py:164:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:165:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:181:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:164:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:165:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:170:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:171:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:172:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:173:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:174:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:175:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:176:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:178:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:179:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:180:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:181:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:185:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:186:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.sub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:187:11",
+   "src": "core/support/sns.py:187:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `unescape` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:187:11",
+   "src": "core/support/sns.py:187:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:194:4",
+   "src": "core/support/sns.py:194:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:195:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:195:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:195:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromisoformat` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:202:17",
+   "src": "core/support/sns.py:202:17",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:202:17",
+   "src": "core/support/sns.py:202:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:203:15",
+   "src": "core/support/sns.py:203:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `timestamp` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:207:4",
+   "src": "core/support/sns.py:207:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:208:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromstring` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:212:12",
+   "src": "core/support/sns.py:212:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:212:12",
+   "src": "core/support/sns.py:212:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:213:15",
+   "src": "core/support/sns.py:213:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:213:15",
+   "src": "core/support/sns.py:213:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:212:11",
+   "src": "core/support/sns.py:212:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:216:17",
+   "src": "core/support/sns.py:216:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findall` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:217:20",
+   "src": "core/support/sns.py:217:20",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:217:20",
+   "src": "core/support/sns.py:217:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:217:19",
+   "src": "core/support/sns.py:217:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:220:15",
+   "src": "core/support/sns.py:220:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:221:16",
+   "src": "core/support/sns.py:221:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:222:21",
+   "src": "core/support/sns.py:222:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:225:15",
+   "src": "core/support/sns.py:225:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:228:12",
+   "src": "core/support/sns.py:230:23",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:241:0",
+   "src": "core/support/sns.py:230:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:230:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:231:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:233:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:233:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:241:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `settings` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `sns_youtube_kind_allowed` has unannotated parameter(s): settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:250:4",
+   "src": "core/support/sns.py:250:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:251:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromstring` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:255:30",
+   "src": "core/support/sns.py:255:30",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:255:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findtext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:257:16",
+   "src": "core/support/sns.py:257:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `iter` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:258:16",
+   "src": "core/support/sns.py:258:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:258:15",
+   "src": "core/support/sns.py:258:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:259:16",
+   "src": "core/support/sns.py:259:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:259:15",
+   "src": "core/support/sns.py:259:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:261:18",
+   "src": "core/support/sns.py:261:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:264:25",
+   "src": "core/support/sns.py:264:25",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:264:25",
+   "src": "core/support/sns.py:264:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:264:68",
+   "src": "core/support/sns.py:271:26",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:264:68",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findtext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:266:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:279:11",
+   "src": "core/support/sns.py:279:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:281:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:282:13",
+   "src": "core/support/sns.py:282:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlparse` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:284:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:290:4",
+   "src": "core/support/sns.py:290:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:291:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromstring` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:296:7",
+   "src": "core/support/sns.py:296:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `endswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:297:17",
+   "src": "core/support/sns.py:297:17",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:297:17",
+   "src": "core/support/sns.py:297:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:297:16",
+   "src": "core/support/sns.py:297:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:299:21",
+   "src": "core/support/sns.py:299:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findall` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:300:22",
+   "src": "core/support/sns.py:300:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:302:26",
+   "src": "core/support/sns.py:302:26",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:303:20",
+   "src": "core/support/sns.py:303:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:304:23",
+   "src": "core/support/sns.py:304:23",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:304:23",
+   "src": "core/support/sns.py:304:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:304:22",
+   "src": "core/support/sns.py:304:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:308:16",
+   "src": "core/support/sns.py:309:31",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:310:36",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:321:30",
+   "src": "core/support/sns.py:310:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:321:30",
+   "src": "core/support/sns.py:310:95",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:311:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:311:33",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:323:16",
+   "src": "core/support/sns.py:311:94",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:314:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:314:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:315:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:315:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:321:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `findtext` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:323:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `iter` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:324:16",
+   "src": "core/support/sns.py:324:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:324:15",
+   "src": "core/support/sns.py:324:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:325:16",
+   "src": "core/support/sns.py:325:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:325:15",
+   "src": "core/support/sns.py:325:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:328:31",
+   "src": "core/support/sns.py:328:31",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:328:31",
+   "src": "core/support/sns.py:328:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:328:68",
+   "src": "core/support/sns.py:331:24",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:332:33",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/support/sns.py:335:26",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:328:68",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `findtext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:330:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:342:10",
+   "src": "core/support/sns.py:342:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:343:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.match` has no rule"
+   "src": "core/support/sns.py:343:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `match` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:348:11",
+   "src": "core/support/sns.py:348:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:349:11",
+   "src": "core/support/sns.py:348:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lstrip` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:349:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:350:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:355:30",
+   "src": "core/support/sns.py:355:30",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdigit` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:356:11",
+   "src": "core/support/sns.py:356:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:356:11",
+   "src": "core/support/sns.py:356:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:361:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:361:11",
+   "src": "core/support/sns.py:361:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:361:11",
+   "src": "core/support/sns.py:361:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rstrip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:364:0",
+   "src": "core/support/sns.py:364:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_fx_profile` has unannotated parameter(s): payload"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:378:0",
+   "src": "core/support/sns.py:378:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fx_count` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:386:0",
+   "src": "core/support/sns.py:386:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `row` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fx_media` has unannotated parameter(s): row"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:426:8",
+   "src": "core/support/sns.py:426:8",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:435:0",
+   "src": "core/support/sns.py:435:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `payload` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_fx_statuses` has unannotated parameter(s): payload"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:487:0",
+   "src": "core/support/sns.py:487:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `session` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:686:0",
+   "src": "core/support/sns.py:686:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `get_sns_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:726:0",
+   "src": "core/support/sns.py:726:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:776:0",
+   "src": "core/support/sns.py:776:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:796:0",
+   "src": "core/support/sns.py:796:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:825:0",
+   "src": "core/support/sns.py:825:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:854:0",
+   "src": "core/support/sns.py:854:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:879:0",
+   "src": "core/support/sns.py:879:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:894:0",
+   "src": "core/support/sns.py:894:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:918:0",
+   "src": "core/support/sns.py:918:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:944:0",
+   "src": "core/support/sns.py:944:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:981:0",
+   "src": "core/support/sns.py:981:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1027:0",
+   "src": "core/support/sns.py:1027:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1190:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1192:4",
+   "src": "core/support/sns.py:1192:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function sns_lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1196:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/support/sns.py:1196:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_sns_notify_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/sns.py:1223:8",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1219:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/support/sns.py:1253:8",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1252:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/support/sns.py:1267:8",
+   "node": "AsyncWith",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1264:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/support/sns.py:1286:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default"
+  },
+  {
+   "src": "core/support/sns.py:1287:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `get_store` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1286:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/support/sns.py:1288:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/sns.py:1295:8",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `cache` has an unsupported type annotation"
+  },
+  {
+   "src": "core/support/sns.py:1298:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/sns.py:1305:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@sns_poll.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/support/sns.py:1306:14",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `wait_until_ready` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1305:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/sns.py:1310:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@sns_poll.error` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1310:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:1314:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:43:12",
+   "src": "core/support/sns.py:1311:8",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:44:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "src": "core/support/sns.py:1311:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:45:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "src": "core/support/sns.py:1314:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_sns_poll_guild` has unannotated parameter(s): guild, store, cache"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/sns.py:46:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
+   "src": "core/support/sns.py:43:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:44:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:45:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:46:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/sns.py:216:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:257:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:299:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:323:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:355:10",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/sns.py:425:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/sns.py:1297:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "regex = \"1\""
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

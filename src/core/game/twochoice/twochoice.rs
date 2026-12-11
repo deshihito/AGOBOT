@@ -4,13 +4,13 @@
 //! 前提のため v1 では無し）。1 セッション 5 題、参加者の少数派回数などを
 //! core/game/hub/game_records.py の twochoice 区分に残す。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:10:0)
+// import random (mapped)
 
-const QUESTIONS_PER_SESSION: i64 = 5;
+pub const QUESTIONS_PER_SESSION: i64 = 5;
 
-const QUESTIONS: &[(&str, &str)] = &[
+pub const QUESTIONS: &[(&str, &str)] = &[
     ("一生ゲームし放題", "一生美味しいもの食べ放題"),
     ("空を飛べる", "透明人間になれる"),
     ("過去に戻れる", "未来に行ける"),
@@ -48,10 +48,10 @@ const QUESTIONS: &[(&str, &str)] = &[
     ("冬はこたつでみかん", "冬は暖炉でホットミルク"),
 ];
 
-// UNIMPLEMENTED: function pick_questions: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:54:0)
+// UNIMPLEMENTED: function `pick_questions` has unannotated parameter(s): rng (core/game/twochoice/twochoice.py:54:0)
 
-// UNIMPLEMENTED: function tally: parameter `votes` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:58:0)
+// UNIMPLEMENTED: function `tally` has unannotated parameter(s): votes (core/game/twochoice/twochoice.py:58:0)
 
-// UNIMPLEMENTED: function minority_side: parameter `votes` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/twochoice.py:64:0)
+// UNIMPLEMENTED: function `minority_side` has unannotated parameter(s): votes (core/game/twochoice/twochoice.py:64:0)
 
 fn main() {}

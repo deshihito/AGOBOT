@@ -1,118 +1,110 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py",
+ "source": "core/game/sudoku/sudoku.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 39,
- "converted": 22,
- "coverage_percent": 56.4,
- "full": 21,
+ "total": 39,
+ "full": 23,
  "partial": 1,
- "unsupported_count": 17,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:10:0",
+   "src": "core/game/sudoku/sudoku.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:24:0",
+   "src": "core/game/sudoku/sudoku.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_candidates` has unannotated parameter(s): grid, r, c"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:31:0",
+   "src": "core/game/sudoku/sudoku.py:31:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_find_empty_mrv` has unannotated parameter(s): grid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:45:0",
+   "src": "core/game/sudoku/sudoku.py:45:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `count_solutions` has unannotated parameter(s): grid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:68:0",
+   "src": "core/game/sudoku/sudoku.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `grid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `solve` has unannotated parameter(s): grid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:87:0",
+   "src": "core/game/sudoku/sudoku.py:87:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_full_solution` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:108:0",
+   "src": "core/game/sudoku/sudoku.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `generate` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hexdigest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:79",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:129:11",
+   "src": "core/game/sudoku/sudoku.py:129:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `int` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:132:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "src": "core/game/sudoku/sudoku.py:129:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `hashlib.sha256` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:136:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "core/game/sudoku/sudoku.py:129:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/sudoku/sudoku.py:152:0",
+   "src": "core/game/sudoku/sudoku.py:129:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hexdigest` has no rule"
+  },
+  {
+   "src": "core/game/sudoku/sudoku.py:129:79",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/game/sudoku/sudoku.py:132:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "return type of `daily_puzzle` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/sudoku/sudoku.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_complete_and_valid` has unannotated parameter(s): board"
+  },
+  {
+   "src": "core/game/sudoku/sudoku.py:152:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `board_text` has unannotated parameter(s): board, givens"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/sudoku/sudoku.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

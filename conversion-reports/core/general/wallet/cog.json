@@ -1,179 +1,131 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py",
+ "source": "core/general/wallet/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 69,
- "converted": 42,
- "coverage_percent": 60.9,
- "full": 41,
- "partial": 1,
- "unsupported_count": 27,
+ "total": 60,
+ "full": 36,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:1:0",
+   "src": "core/general/wallet/cog.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:2:0",
+   "src": "core/general/wallet/cog.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:3:0",
+   "src": "core/general/wallet/cog.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:4:0",
+   "src": "core/general/wallet/cog.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_client` has unresolved symbol(s): APIError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:5:0",
+   "src": "core/general/wallet/cog.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:6:0",
+   "src": "core/general/wallet/cog.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:7:0",
+   "src": "core/general/wallet/cog.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, fmt_int, render_leaderboard_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_client` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:37:0",
+   "src": "core/general/wallet/cog.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function fetch_all_balances: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:53:0",
+   "src": "core/general/wallet/cog.py:53:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `balances` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `compute_asset_ranking` has unannotated parameter(s): balances, token_balances"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:77:0",
+   "src": "core/general/wallet/cog.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function coin_embed: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:107:0",
+   "src": "core/general/wallet/cog.py:89:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/general/wallet/cog.py:107:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:23:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/wallet/cog.py:466:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:29:15",
+   "src": "core/general/wallet/cog.py:29:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:89",
+   "src": "core/general/wallet/cog.py:32:89",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:73",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:32:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:89:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/wallet/cog.py:466:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/wallet/cog.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/wallet/cog.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/wallet/cog.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/wallet/cog.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

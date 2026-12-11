@@ -1,6 +1,4 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "gomoku.rs"]
 pub mod gomoku;
+
+fn main() {}

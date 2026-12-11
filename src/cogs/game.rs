@@ -77,15 +77,70 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:79:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import importlib (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:81:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:82:0)
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (cogs/game.py:81:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:84:0)
+// import logging (mapped)
 
-const _FEATURE_MODULES: (
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (cogs/game.py:84:0)
+
+pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
+    static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::new())
+}
+
+pub const _FEATURE_MODULES: (
     (&str, &str),
     (&str, &str),
     (&str, &str),
@@ -203,7 +258,9 @@ const _FEATURE_MODULES: (
     ("zetamodoki", "core.game.zeta.entry"),
 );
 
-const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (cogs/game.py:156:0)
+
+pub const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[
     ("ACTION_CHOICES", "core.game.rta.entry"),
     ("AHO_FAKE_CANDIDATES", "core.game.jinrou.entry"),
     ("ALLOWED_CHANNEL_TYPES", "core.game.rta.entry"),
@@ -858,10 +915,8 @@ const _LAZY_FEATURE_MODULES: &[(&str, &str)] = &[
     ("we", "core.game.doubt.cog"),
 ];
 
-// UNIMPLEMENTED: function __getattr__: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:825:0)
+// UNIMPLEMENTED: return type of `__getattr__` cannot be determined uniquely from its return statements (cogs/game.py:825:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.game");
-    let mut FAILED_FEATURES: HashMap<String, String> = HashMap::new();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/cogs/game.py:156:0)
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.game"));
 }

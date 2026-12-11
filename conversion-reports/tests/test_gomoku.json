@@ -1,48 +1,45 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py",
+ "source": "tests/test_gomoku.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 15,
- "converted": 9,
- "coverage_percent": 60.0,
- "full": 9,
+ "total": 13,
+ "full": 7,
  "partial": 0,
- "unsupported_count": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:3:0",
+   "src": "tests/test_gomoku.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:5:0",
+   "src": "tests/test_gomoku.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gomoku.gomoku` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.gomoku.gomoku` has unresolved symbol(s): BLACK, WHITE, choose_ai_move, is_full, is_win_at, new_board, winner"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:10:0",
+   "src": "tests/test_gomoku.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `place` has unannotated parameter(s): board, player, cells"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:16:0",
+   "src": "tests/test_gomoku.py:16:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:43:0",
+   "src": "tests/test_gomoku.py:43:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gomoku.py:67:4",
+   "src": "tests/test_gomoku.py:67:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

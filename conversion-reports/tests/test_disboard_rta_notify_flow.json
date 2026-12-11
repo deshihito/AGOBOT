@@ -1,124 +1,122 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py",
+ "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 43,
- "converted": 25,
- "coverage_percent": 58.1,
- "full": 25,
- "partial": 0,
- "unsupported_count": 18,
+ "total": 44,
+ "full": 26,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:15:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:16:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:17:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:18:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.entry` has unresolved symbol(s): BumpRta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:20:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _snowflake_ts"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.helpers` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:40:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `dt` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_snowflake` has unannotated parameter(s): dt"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:44:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `title` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_embed` has unannotated parameter(s): title, description, url, footer, fields"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:55:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `kind` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_service_message` has unannotated parameter(s): kind, at, channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:108:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_db` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:212:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:212:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `tables` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:231:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:231:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:247:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:247:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeChannel is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:253:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:253:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:326:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:326:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:374:0",
+   "src": "tests/test_disboard_rta_notify_flow.py:374:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:462:4",
+   "src": "tests/test_disboard_rta_notify_flow.py:462:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

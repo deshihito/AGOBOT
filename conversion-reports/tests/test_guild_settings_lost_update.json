@@ -1,106 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py",
+ "source": "tests/test_guild_settings_lost_update.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 36,
- "converted": 21,
- "coverage_percent": 58.3,
- "full": 18,
- "partial": 3,
- "unsupported_count": 15,
+ "total": 35,
+ "full": 19,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:7:0",
+   "src": "tests/test_guild_settings_lost_update.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:9:0",
+   "src": "tests/test_guild_settings_lost_update.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:12:0",
+   "src": "tests/test_guild_settings_lost_update.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.guild_settings` has unresolved symbol(s): GuildSettings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:13:0",
+   "src": "tests/test_guild_settings_lost_update.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:19:0",
+   "src": "tests/test_guild_settings_lost_update.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:24:0",
+   "src": "tests/test_guild_settings_lost_update.py:24:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `remote` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:49:0",
+   "src": "tests/test_guild_settings_lost_update.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:111:0",
+   "src": "tests/test_guild_settings_lost_update.py:111:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:15:39",
+   "src": "tests/test_guild_settings_lost_update.py:15:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:15:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:15:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:17:4",
+   "src": "tests/test_guild_settings_lost_update.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_guild_settings_lost_update.py:159:4",
+   "src": "tests/test_guild_settings_lost_update.py:159:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_guild_settings_lost_update.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_settings_lost_update.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_guild_settings_lost_update.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

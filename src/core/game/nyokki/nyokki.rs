@@ -20,30 +20,32 @@
 //!
 //! 時刻は呼び出し側が単調時計の秒で渡す前提（テストで差し替え可能にする）。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:24:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:26:0)
+// import re (mapped)
 
-const MIN_PLAYERS: i64 = 2;
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/nyokki/nyokki.py:26:0)
 
-const MAX_PLAYERS: i64 = 8;
+pub const MIN_PLAYERS: i64 = 2;
 
-const MAX_OUTS: i64 = 3;
+pub const MAX_PLAYERS: i64 = 8;
 
-const MAX_ROUNDS: i64 = 10;
+pub const MAX_OUTS: i64 = 3;
 
-const WINDOW_SECONDS: f64 = 10.0;
+pub const MAX_ROUNDS: i64 = 10;
 
-const GRACE_SECONDS: f64 = 2.0;
+pub const WINDOW_SECONDS: f64 = 10.0;
 
-const CPU_DECLARE_CHANCE: f64 = 0.8;
+pub const GRACE_SECONDS: f64 = 2.0;
 
-const CPU_WRONG_CHANCE: f64 = 0.1;
+pub const CPU_DECLARE_CHANCE: f64 = 0.8;
 
-// UNIMPLEMENTED: function parse_declaration: parameter `text` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:42:0)
+pub const CPU_WRONG_CHANCE: f64 = 0.1;
 
-// UNIMPLEMENTED: class NyokkiSession: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:58:0)
+// UNIMPLEMENTED: function `parse_declaration` has unannotated parameter(s): text (core/game/nyokki/nyokki.py:42:0)
 
-fn main() {
-    let mut _DECLARATION_RE = re::compile("^(\\d{1,2})\\s*(?:ニョッキ|にょっき)[!。.…ー~]*$");
+// UNIMPLEMENTED: class NyokkiSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/nyokki/nyokki.py:58:0)
+
+pub fn main() {
+    let mut _DECLARATION_RE = re.compile("^(\\d{1,2})\\s*(?:ニョッキ|にょっき)[!。.…ー~]*$");
 }

@@ -1,102 +1,99 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py",
+ "source": "tests/test_voicechanger.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 2,
- "coverage_percent": 11.8,
- "full": 2,
+ "total": 18,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:8:0",
+   "src": "tests/test_voicechanger.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:9:0",
+   "src": "tests/test_voicechanger.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:10:0",
+   "src": "tests/test_voicechanger.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:11:0",
+   "src": "tests/test_voicechanger.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:13:0",
+   "src": "tests/test_voicechanger.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:15:0",
+   "src": "tests/test_voicechanger.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.vc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.vc` has unresolved symbol(s): CHUNK_BYTES, FRAME_SIZE, AdaptiveWSOLAPitchShifter, VoiceChangerCog, WaitAndConnectAudioSource"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:24:0",
+   "src": "tests/test_voicechanger.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `frames` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_pcm` has unannotated parameter(s): frames, value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:28:0",
+   "src": "tests/test_voicechanger.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:61:0",
+   "src": "tests/test_voicechanger.py:61:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:119:0",
+   "src": "tests/test_voicechanger.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:143:0",
+   "src": "tests/test_voicechanger.py:143:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:159:0",
+   "src": "tests/test_voicechanger.py:159:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:176:0",
+   "src": "tests/test_voicechanger.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `sessions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_cog` has unannotated parameter(s): sessions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:184:0",
+   "src": "tests/test_voicechanger.py:184:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_voicechanger.py:231:4",
+   "src": "tests/test_voicechanger.py:231:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

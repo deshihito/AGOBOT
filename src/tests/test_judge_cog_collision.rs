@@ -11,35 +11,46 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import importlib (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:13:0)
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (tests/test_judge_cog_collision.py:13:0)
 
-// UNIMPLEMENTED: import importlib.util (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:14:0)
+// UNIMPLEMENTED: import `importlib.util` has no Rust mapping (tests/test_judge_cog_collision.py:14:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:17:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:18:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:33:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_judge_cog_collision.py:17:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:34:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_judge_cog_collision.py:18:0)
 
-fn _install_needle_stub() -> bool {
-    "needle が無い環境向けに import 用スタブを差し込む。差し込んだら True。";
-    if importlib.util.find_spec("needle") != () {
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_judge_cog_collision.py:33:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_judge_cog_collision.py:34:0)
+
+pub fn _install_needle_stub() -> bool {
+    if importlib.util.find_spec("needle").is_some() {
         return false;
     }
-    let mut stub = types::ModuleType("needle");
+    let mut stub = todo!("UNIMPLEMENTED: `types.ModuleType()` has no Rust equivalent");
     stub.extract = || ();
-    sys.modules["needle"] = stub;
+    // UNIMPLEMENTED: assignment target is unsupported (tests/test_judge_cog_collision.py:43:4)
     true
 }
 
-// UNIMPLEMENTED: class JudgeCogCollisionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:47:0)
+// UNIMPLEMENTED: class JudgeCogCollisionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_judge_cog_collision.py:47:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
@@ -55,5 +66,5 @@ fn main() {
     {
         os.environ.setdefault(name, value);
     }
-    unittest::main();
+    unittest.main();
 }

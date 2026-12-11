@@ -1,311 +1,564 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py",
+ "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 75,
- "converted": 26,
- "coverage_percent": 34.7,
- "full": 21,
- "partial": 5,
- "unsupported_count": 49,
+ "total": 332,
+ "full": 241,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:1:0",
+   "src": "core/vc/music/autoplay.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:2:0",
+   "src": "core/vc/music/autoplay.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2, wrap_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:3:0",
+   "src": "core/vc/music/autoplay.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:4:0",
+   "src": "core/vc/music/autoplay.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:5:0",
+   "src": "core/vc/music/autoplay.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `string` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:6:0",
+   "src": "core/vc/music/autoplay.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shlex` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:7:0",
+   "src": "core/vc/music/autoplay.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `yt_dlp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:8:0",
+   "src": "core/vc/music/autoplay.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:9:0",
+   "src": "core/vc/music/autoplay.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `string` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:10:0",
+   "src": "core/vc/music/autoplay.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:12:0",
+   "src": "core/vc/music/autoplay.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `scipy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:14:0",
+   "src": "core/vc/music/autoplay.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shlex` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:15:0",
+   "src": "core/vc/music/autoplay.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `wave` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:16:0",
+   "src": "core/vc/music/autoplay.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `yt_dlp` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.opus` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:17:0",
+   "src": "core/vc/music/autoplay.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:18:0",
+   "src": "core/vc/music/autoplay.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:19:0",
+   "src": "core/vc/music/autoplay.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:20:0",
+   "src": "core/vc/music/autoplay.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:21:0",
+   "src": "core/vc/music/autoplay.py:35:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `scipy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `wave` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.opus` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_session` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.voice_media` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.music_activity` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:50:12",
+   "src": "core/vc/music/autoplay.py:50:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `search` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:51:11",
+   "src": "core/vc/music/autoplay.py:51:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:55:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:60:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:94:4",
+   "src": "core/vc/music/autoplay.py:60:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:108:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:130:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:153:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:166:4",
+   "src": "core/vc/music/autoplay.py:94:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:180:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/vc/music/autoplay.py:108:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_autoplay_toggle_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:137:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): AutoplayHistoryView"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:139:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `get_state` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:196:4",
-   "node": "AsyncFunctionDef",
+   "src": "core/vc/music/autoplay.py:140:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async methods are not supported in v1"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:263:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:280:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:299:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:363:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:38:9",
+   "src": "core/vc/music/autoplay.py:141:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/autoplay.py:46:12",
+   "src": "core/vc/music/autoplay.py:141:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "unknown function `we` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:150:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AutoplayHistoryView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:151:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:151:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:153:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_history_clear_impl` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:166:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_autoplay_exclude_keys` has unannotated parameter(s): state"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:181:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:182:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:184:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:185:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:185:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:187:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:187:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_send_message` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:194:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update_panel` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:198:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_state` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:199:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:199:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:201:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:202:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_notify_autoplay_capped` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:204:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_guild` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:206:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_connected` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:208:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:209:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:209:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:210:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:213:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `full` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:217:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_flush` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:218:20",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:219:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_fetch_related_tracks` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:220:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all_tracks` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:221:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_autoplay_exclude_keys` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:222:23",
+   "node": "DictComp",
+   "rule": null,
+   "reason": "expression DictComp is not supported in v1"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:228:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:228:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select_autoplay_candidate` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:239:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_candidate_to_queue_track` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:242:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:242:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:245:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:245:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:250:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:250:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `enqueue_track` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:257:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:257:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:258:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:259:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:263:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_candidate_to_queue_track` has unannotated parameter(s): candidate"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:282:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:299:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_fetch_related_tracks` has unannotated parameter(s): state"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:363:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _extract_flat_entries: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:46:12",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/music/autoplay.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:209:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

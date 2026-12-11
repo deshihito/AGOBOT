@@ -1,126 +1,113 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py",
+ "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 70,
- "converted": 53,
- "coverage_percent": 75.7,
- "full": 44,
- "partial": 9,
- "unsupported_count": 17,
+ "total": 67,
+ "full": 47,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:6:0",
+   "src": "tests/test_cog_loading.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib.util` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:7:0",
+   "src": "tests/test_cog_loading.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib.util` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:10:0",
+   "src": "tests/test_cog_loading.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:25:0",
+   "src": "tests/test_cog_loading.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:38:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `join` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:38:20",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.listdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:39:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:39:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:37:21",
+   "src": "tests/test_cog_loading.py:37:21",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:43:0",
+   "src": "tests/test_cog_loading.py:43:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:12:39",
+   "src": "tests/test_cog_loading.py:12:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:12:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:12:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:14:4",
+   "src": "tests/test_cog_loading.py:14:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:23:4",
+   "src": "tests/test_cog_loading.py:23:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:91:4",
+   "src": "tests/test_cog_loading.py:91:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_cog_loading.py:34:0",
+   "src": "tests/test_cog_loading.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_cog_loading.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_cog_loading.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_cog_loading.py:34:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Vec<String> from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_cog_modules` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_cog_loading.py:17:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_cog_loading.py:17:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

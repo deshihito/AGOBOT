@@ -5,9 +5,9 @@
 //! まで（曖昧なマッチはしない）。得点は同じ答えの人数（自分を含む）で、
 //! 1人だけの答えは 0 点。
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:9:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/majority/majority.py:9:0)
 
-const TOPICS: &[&str] = &[
+pub const TOPICS: &[&str] = &[
     "赤い食べ物といえば？",
     "コンビニで買う飲み物といえば？",
     "動物園で一番人気の動物といえば？",
@@ -35,13 +35,13 @@ const TOPICS: &[&str] = &[
     "寿司のネタといえば？",
 ];
 
-fn normalize_answer(text: String) -> String {
-    "表記ゆれの正規化（NFKC＋前後空白除去＋小文字化）。";
-    unicodedata::normalize("NFKC", (text.to_string()))
+pub fn normalize_answer(text: String) -> String {
+    unicodedata
+        .normalize("NFKC", format!("{}", text))
         .strip()
         .lower()
 }
 
-// UNIMPLEMENTED: class MajoritySession: field `topics` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/majority/majority.py:45:0)
+// UNIMPLEMENTED: class MajoritySession: field `topics` has no usable type annotation (from the __init__ parameter) (core/game/majority/majority.py:45:0)
 
 fn main() {}

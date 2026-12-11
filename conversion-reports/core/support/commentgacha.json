@@ -1,79 +1,52 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py",
+ "source": "core/support/commentgacha.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 16,
- "converted": 5,
- "coverage_percent": 31.2,
- "full": 4,
- "partial": 1,
- "unsupported_count": 11,
+ "total": 14,
+ "full": 7,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:8:0",
+   "src": "core/support/commentgacha.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.commentgacha` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:17:0",
+   "src": "core/support/commentgacha.py:17:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `channel_ids` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_channel_mentions` has unannotated parameter(s): channel_ids"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:26:0",
+   "src": "core/support/commentgacha.py:26:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:49:0",
+   "src": "core/support/commentgacha.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:72:0",
+   "src": "core/support/commentgacha.py:72:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:99:0",
+   "src": "core/support/commentgacha.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:172:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/commentgacha.py:174:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/commentgacha.py:174:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_commentgacha_settings` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [],

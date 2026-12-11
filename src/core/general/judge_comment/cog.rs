@@ -1,13 +1,13 @@
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:1:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/judge_comment/cog.py:1:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:2:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/judge_comment/cog.py:2:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:3:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/judge_comment/cog.py:3:0)
 
-// UNIMPLEMENTED: import core.game.hub.autoplay (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:4:0)
+pub use crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT;
 
-// UNIMPLEMENTED: class JudgeCommentCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:6:0)
+// UNIMPLEMENTED: class JudgeCommentCog: inheritance from commands.Cog is not supported in v1 (core/general/judge_comment/cog.py:6:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/judge_comment/cog.py:121:0)
-}
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/judge_comment/cog.py:121:0)
+
+fn main() {}

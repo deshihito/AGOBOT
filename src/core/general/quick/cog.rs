@@ -13,47 +13,100 @@
 //!   持つアクションは現状ない（ActionSpec.permission は全件 None）ため、
 //!   autocomplete での権限フィルタは行わず dispatch 任せとする
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:17:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:19:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:22:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:23:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/quick/cog.py:22:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/quick/cog.py:23:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:26:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/quick/cog.py:24:0)
 
-// UNIMPLEMENTED: import core.general.prompt_view (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:27:0)
+// project import `core.general` resolved via crate::
 
-const AUTOCOMPLETE_LIMIT: i64 = 25;
+// UNIMPLEMENTED: project import `core.general.prompt_view` has unresolved symbol(s): OwnerPromptView (core/general/quick/cog.py:27:0)
 
-// UNIMPLEMENTED: class QuickError: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:34:0)
+pub const AUTOCOMPLETE_LIMIT: i64 = 25;
 
-// UNIMPLEMENTED: function palette_actions: parameter `registry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:42:0)
+// UNIMPLEMENTED: class QuickError: inheritance from RuntimeError is not supported in v1 (core/general/quick/cog.py:34:0)
 
-// UNIMPLEMENTED: function _matches: parameter `spec` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:50:0)
+// UNIMPLEMENTED: function `palette_actions` has unannotated parameter(s): registry (core/general/quick/cog.py:42:0)
 
-// UNIMPLEMENTED: function filter_palette_actions: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:59:0)
+// UNIMPLEMENTED: function `_matches` has unannotated parameter(s): spec (core/general/quick/cog.py:50:0)
 
-// UNIMPLEMENTED: function autocomplete_choices: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:71:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:59:0)
 
-// UNIMPLEMENTED: function missing_required_params: parameter `spec` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:138:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:71:0)
 
-// UNIMPLEMENTED: function _convert_param_input: parameter `param` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:147:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/quick/cog.py:87:0)
 
-// UNIMPLEMENTED: class QuickParamModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:152:0)
+// UNIMPLEMENTED: function `dispatch_action` has unannotated parameter(s): bot, interaction, spec, params (core/general/quick/cog.py:94:0)
 
-// UNIMPLEMENTED: class QuickParamPromptView: inheritance from OwnerPromptView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:186:0)
+// UNIMPLEMENTED: function `missing_required_params` has unannotated parameter(s): spec (core/general/quick/cog.py:138:0)
 
-// UNIMPLEMENTED: class QuickCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:223:0)
+// UNIMPLEMENTED: function `_convert_param_input` has unannotated parameter(s): param (core/general/quick/cog.py:147:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:87:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:94:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/quick/cog.py:257:0)
+// UNIMPLEMENTED: class QuickParamModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/quick/cog.py:152:0)
+
+// UNIMPLEMENTED: class QuickParamPromptView: inheritance from OwnerPromptView is not supported in v1 (core/general/quick/cog.py:186:0)
+
+// UNIMPLEMENTED: class QuickCog: inheritance from commands.Cog is not supported in v1 (core/general/quick/cog.py:223:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/quick/cog.py:257:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.quick.cog");
 }

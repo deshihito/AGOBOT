@@ -7,9 +7,9 @@
 //!
 //! お題・ヒントのデータは全て自作バンク（商業作品のお題は使わない）。
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:11:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/justone/justone.py:11:0)
 
-const WORDS: &[&str] = &[
+pub const WORDS: &[&str] = &[
     "りんご",
     "バナナ",
     "みかん",
@@ -172,19 +172,27 @@ const WORDS: &[&str] = &[
     "宝物",
 ];
 
-const ROUNDS_DEFAULT: i64 = 5;
+pub const ROUNDS_DEFAULT: i64 = 5;
 
-fn normalize(text: String) -> String {
-    "ヒント・回答の同一判定用正規化（NFKC＋空白除去＋小文字化）。";
-    unicodedata::normalize("NFKC", (text || "".to_string()))
+pub fn normalize(text: String) -> String {
+    unicodedata
+        .normalize(
+            "NFKC",
+            (if !text.is_empty() || !"".is_empty() {
+                "True"
+            } else {
+                "False"
+            })
+            .to_string(),
+        )
         .replace(" ", "")
         .replace("　", "")
         .strip()
         .lower()
 }
 
-// UNIMPLEMENTED: function eliminate_duplicates: parameter `hints` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:40:0)
+// UNIMPLEMENTED: function `eliminate_duplicates` has unannotated parameter(s): hints (core/game/justone/justone.py:40:0)
 
-// UNIMPLEMENTED: class JustOneSession: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:54:0)
+// UNIMPLEMENTED: class JustOneSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/justone/justone.py:54:0)
 
 fn main() {}

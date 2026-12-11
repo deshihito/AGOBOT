@@ -14,9 +14,11 @@
 //! - 引き取ったカードは表向きで自分の前に置く。同じ用事が4枚溜まった人の負け。
 //!   チェーン開始時に手札が無い人も負け。敗者以外は全員勝ち。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/mendou.py:18:0)
+// import random (mapped)
 
-const KINDS: &[&str] = &[
+// import collections (mapped)
+
+pub const KINDS: &[&str] = &[
     "宿題",
     "残業",
     "掃除当番",
@@ -27,12 +29,12 @@ const KINDS: &[&str] = &[
     "洗濯",
 ];
 
-const COPIES: i64 = 4;
+pub const COPIES: i64 = 4;
 
-const LOSE_COUNT: i64 = 4;
+pub const LOSE_COUNT: i64 = 4;
 
-const DEAL_PER_PLAYER: i64 = 5;
+pub const DEAL_PER_PLAYER: i64 = 5;
 
-// UNIMPLEMENTED: class MendouGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/mendou/mendou.py:27:0)
+// UNIMPLEMENTED: class MendouGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/mendou/mendou.py:27:0)
 
 fn main() {}

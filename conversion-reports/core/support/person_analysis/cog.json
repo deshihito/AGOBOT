@@ -1,185 +1,137 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py",
+ "source": "core/support/person_analysis/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 36,
- "converted": 8,
- "coverage_percent": 22.2,
- "full": 8,
- "partial": 0,
- "unsupported_count": 28,
+ "total": 42,
+ "full": 22,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:11:0",
+   "src": "core/support/person_analysis/cog.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:13:0",
+   "src": "core/support/person_analysis/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:14:0",
+   "src": "core/support/person_analysis/cog.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:15:0",
+   "src": "core/support/person_analysis/cog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:16:0",
+   "src": "core/support/person_analysis/cog.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:18:0",
+   "src": "core/support/person_analysis/cog.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auto_defer` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.person_analysis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.person_analysis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:36:0",
+   "src": "core/support/person_analysis/cog.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `message` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `message_targets` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:64:0",
+   "src": "core/support/person_analysis/cog.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `interaction` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_can_manage` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:73:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "src": "core/support/person_analysis/cog.py:74:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fromisoformat` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:74:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.fromisoformat` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:74:15",
+   "src": "core/support/person_analysis/cog.py:74:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `date` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:74:15",
+   "src": "core/support/person_analysis/cog.py:74:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:79:0",
+   "src": "core/support/person_analysis/cog.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.UserSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:94:0",
+   "src": "core/support/person_analysis/cog.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:119:0",
+   "src": "core/support/person_analysis/cog.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:360:0",
+   "src": "core/support/person_analysis/cog.py:360:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:31:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/cog.py:417:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/person_analysis/cog.py:417:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/person_analysis/cog.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/cog.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

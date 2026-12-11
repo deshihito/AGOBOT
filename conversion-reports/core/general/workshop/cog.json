@@ -1,227 +1,161 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py",
+ "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 95,
- "converted": 60,
- "coverage_percent": 63.2,
- "full": 54,
+ "total": 91,
+ "full": 67,
  "partial": 6,
- "unsupported_count": 35,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:15:0",
+   "src": "core/general/workshop/cog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:16:0",
+   "src": "core/general/workshop/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:18:0",
+   "src": "core/general/workshop/cog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.economy_image` has unresolved symbol(s): render_panel_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:19:0",
+   "src": "core/general/workshop/cog.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.messages` has unresolved symbol(s): craft_action_failed, workshop_action_failed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:20:0",
+   "src": "core/general/workshop/cog.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_view, wrap_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.economy_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.clan` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:67:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:70:20",
+   "src": "core/general/workshop/cog.py:70:20",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:71:26",
+   "src": "core/general/workshop/cog.py:71:26",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:70:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PanelRow` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:86:0",
+   "src": "core/general/workshop/cog.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `workshop_panel_content` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:136:0",
+   "src": "core/general/workshop/cog.py:136:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `workshop_panel_png` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:144:0",
+   "src": "core/general/workshop/cog.py:144:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `craft_panel_rows` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:155:0",
+   "src": "core/general/workshop/cog.py:155:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `craft_panel_png` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:164:0",
+   "src": "core/general/workshop/cog.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:197:0",
+   "src": "core/general/workshop/cog.py:197:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:219:0",
+   "src": "core/general/workshop/cog.py:219:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:250:0",
+   "src": "core/general/workshop/cog.py:250:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:318:0",
+   "src": "core/general/workshop/cog.py:318:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:420:0",
+   "src": "core/general/workshop/cog.py:420:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:44:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/cog.py:678:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/workshop/cog.py:678:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/workshop/cog.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/cog.py:67:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/workshop/cog.py:83:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,250 +1,200 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py",
+ "source": "tests/test_fine_fixes.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 58,
- "converted": 19,
- "coverage_percent": 32.8,
- "full": 12,
- "partial": 7,
- "unsupported_count": 39,
+ "total": 65,
+ "full": 32,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:14:0",
+   "src": "tests/test_fine_fixes.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:16:0",
+   "src": "tests/test_fine_fixes.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:17:0",
+   "src": "tests/test_fine_fixes.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:19:0",
+   "src": "tests/test_fine_fixes.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:20:0",
+   "src": "tests/test_fine_fixes.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): BuyLotteryView, CirculationCog, MiningView, StealView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:21:0",
+   "src": "tests/test_fine_fixes.py:38:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog, SlotView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:24:0",
+   "src": "tests/test_fine_fixes.py:39:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): ItemsCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:28:0",
+   "src": "tests/test_fine_fixes.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): MarketCog, MarketView, _market_embed, _render_chart"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:29:0",
+   "src": "tests/test_fine_fixes.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): status_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:30:0",
+   "src": "tests/test_fine_fixes.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): BuyMachineView, CraftView, WorkshopCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.market` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:45:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.workshop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:49:0",
+   "src": "tests/test_fine_fixes.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:60:0",
+   "src": "tests/test_fine_fixes.py:60:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:76:0",
+   "src": "tests/test_fine_fixes.py:76:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:84:0",
+   "src": "tests/test_fine_fixes.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `wallet` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:104:0",
+   "src": "tests/test_fine_fixes.py:104:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:142:0",
+   "src": "tests/test_fine_fixes.py:142:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:184:0",
+   "src": "tests/test_fine_fixes.py:184:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:302:0",
+   "src": "tests/test_fine_fixes.py:302:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:411:0",
+   "src": "tests/test_fine_fixes.py:411:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:455:0",
+   "src": "tests/test_fine_fixes.py:455:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:507:0",
+   "src": "tests/test_fine_fixes.py:507:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:26:0",
+   "src": "tests/test_fine_fixes.py:26:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:46:5",
+   "src": "tests/test_fine_fixes.py:46:5",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:46:5",
+   "src": "tests/test_fine_fixes.py:46:5",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_fine_fixes.py:548:4",
+   "src": "tests/test_fine_fixes.py:548:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_fine_fixes.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_fine_fixes.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

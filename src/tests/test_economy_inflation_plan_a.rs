@@ -13,78 +13,86 @@
 //! - tools/economy_reset の dry-run 非書込・apply 後の状態・冪等性・
 //!   バックアップ/リストアの往復。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:18:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:20:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:22:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:23:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:28:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:29:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_economy_inflation_plan_a.py:23:0)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:30:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:31:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:32:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.game (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:33:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.gambling.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:34:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import tools (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:35:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:42:0)
+// UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_economy_inflation_plan_a.py:33:0)
 
-// UNIMPLEMENTED: class _CreditFailWallet: inheritance from _FakeWallet is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:58:0)
+// UNIMPLEMENTED: project import `core.game.gambling.cog` has unresolved symbol(s): _double_status_text (tests/test_economy_inflation_plan_a.py:34:0)
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:70:0)
+// project import `tools` resolved via crate::
 
-// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:78:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_economy_inflation_plan_a.py:42:0)
 
-// UNIMPLEMENTED: function _economy: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:108:0)
+// UNIMPLEMENTED: class _CreditFailWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_economy_inflation_plan_a.py:58:0)
 
-// UNIMPLEMENTED: function _cog: parameter `wallet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:115:0)
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_economy_inflation_plan_a.py:70:0)
 
-// UNIMPLEMENTED: function _total: parameter `wallet` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:126:0)
+// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_economy_inflation_plan_a.py:78:0)
 
-// UNIMPLEMENTED: class PayHouseTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:135:0)
+// UNIMPLEMENTED: function _economy: return type annotation has no Rust equivalent in v1 (tests/test_economy_inflation_plan_a.py:108:0)
 
-// UNIMPLEMENTED: class _JackpotRng: field `_randoms` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:193:0)
+// UNIMPLEMENTED: function `_cog` has unannotated parameter(s): wallet, economy, rng, item_store (tests/test_economy_inflation_plan_a.py:115:0)
 
-// UNIMPLEMENTED: class JackpotCapTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:210:0)
+// UNIMPLEMENTED: function `_total` has unannotated parameter(s): wallet, economy (tests/test_economy_inflation_plan_a.py:126:0)
 
-// UNIMPLEMENTED: class DoubleMultiplierTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:237:0)
+// UNIMPLEMENTED: class PayHouseTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:135:0)
 
-// UNIMPLEMENTED: class BankrollPayoutTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:254:0)
+// UNIMPLEMENTED: class _JackpotRng: field `_randoms` has no usable type annotation (from the __init__ parameter) (tests/test_economy_inflation_plan_a.py:193:0)
 
-// UNIMPLEMENTED: class ConservationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:362:0)
+// UNIMPLEMENTED: class JackpotCapTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:210:0)
 
-// UNIMPLEMENTED: class NewUserBalanceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:410:0)
+// UNIMPLEMENTED: class DoubleMultiplierTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:237:0)
 
-// UNIMPLEMENTED: class _FakeUsersIO: field `rows` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:419:0)
+// UNIMPLEMENTED: class BankrollPayoutTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:254:0)
 
-// UNIMPLEMENTED: function _reset_fixture: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:435:0)
+// UNIMPLEMENTED: class ConservationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:362:0)
 
-// UNIMPLEMENTED: class EconomyResetTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_inflation_plan_a.py:456:0)
+// UNIMPLEMENTED: class NewUserBalanceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:410:0)
 
-fn main() {
+// UNIMPLEMENTED: class _FakeUsersIO: field `rows` has no usable type annotation (from the __init__ parameter) (tests/test_economy_inflation_plan_a.py:419:0)
+
+// UNIMPLEMENTED: return type of `_reset_fixture` cannot be determined uniquely from its return statements (tests/test_economy_inflation_plan_a.py:435:0)
+
+// UNIMPLEMENTED: class EconomyResetTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:456:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    unittest::main();
+    unittest.main();
 }

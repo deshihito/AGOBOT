@@ -1,178 +1,170 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py",
+ "source": "tools/worldbox_backup.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 151,
- "converted": 124,
- "coverage_percent": 82.1,
- "full": 101,
- "partial": 23,
- "unsupported_count": 27,
+ "total": 158,
+ "full": 122,
+ "partial": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:14:0",
+   "src": "tools/worldbox_backup.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `argparse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:16:0",
+   "src": "tools/worldbox_backup.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `argparse` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "src": "tools/worldbox_backup.py:75:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function dump_all: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
+   "src": "tools/worldbox_backup.py:84:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:22:0",
+   "src": "tools/worldbox_backup.py:22:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:75:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:84:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:103:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:104:10",
+   "src": "tools/worldbox_backup.py:103:13",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:104:10",
+   "src": "tools/worldbox_backup.py:103:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `argparse.ArgumentParser` has no rule"
+  },
+  {
+   "src": "tools/worldbox_backup.py:104:10",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tools/worldbox_backup.py:104:10",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_subparsers` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:105:13",
+   "src": "tools/worldbox_backup.py:105:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_parser` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:106:4",
+   "src": "tools/worldbox_backup.py:106:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:106:4",
+   "src": "tools/worldbox_backup.py:106:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_argument` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:107:16",
+   "src": "tools/worldbox_backup.py:107:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_parser` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:108:4",
+   "src": "tools/worldbox_backup.py:108:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:108:4",
+   "src": "tools/worldbox_backup.py:108:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_argument` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:109:4",
+   "src": "tools/worldbox_backup.py:109:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:109:4",
+   "src": "tools/worldbox_backup.py:109:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add_argument` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:110:11",
+   "src": "tools/worldbox_backup.py:110:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_args` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:113:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dump_all` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:113:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.run` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:115:36",
+   "src": "tools/worldbox_backup.py:115:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:119:29",
+   "src": "tools/worldbox_backup.py:115:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tools/worldbox_backup.py:119:29",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:119:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `restore_all` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:119:17",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.run` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:120:20",
+   "src": "tools/worldbox_backup.py:120:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:120:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tools/worldbox_backup.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/worldbox_backup.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/worldbox_backup.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/worldbox_backup.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

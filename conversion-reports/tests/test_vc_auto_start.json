@@ -1,178 +1,194 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py",
+ "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 60,
- "converted": 33,
- "coverage_percent": 55.0,
- "full": 23,
- "partial": 10,
- "unsupported_count": 27,
+ "total": 63,
+ "full": 31,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:8:0",
+   "src": "tests/test_vc_auto_start.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:11:0",
+   "src": "tests/test_vc_auto_start.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:12:0",
+   "src": "tests/test_vc_auto_start.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings, plan_auto_start"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.auto_start` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:31:0",
+   "src": "tests/test_vc_auto_start.py:31:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:48:0",
+   "src": "tests/test_vc_auto_start.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `make_store` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:52:0",
+   "src": "tests/test_vc_auto_start.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:78:0",
+   "src": "tests/test_vc_auto_start.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:111:0",
+   "src": "tests/test_vc_auto_start.py:111:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:119:0",
+   "src": "tests/test_vc_auto_start.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:127:0",
+   "src": "tests/test_vc_auto_start.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:143:0",
+   "src": "tests/test_vc_auto_start.py:143:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:164:0",
+   "src": "tests/test_vc_auto_start.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:175:0",
+   "src": "tests/test_vc_auto_start.py:175:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:184:0",
+   "src": "tests/test_vc_auto_start.py:184:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `read_channels` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:197:0",
+   "src": "tests/test_vc_auto_start.py:197:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `sessions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:207:0",
+   "src": "tests/test_vc_auto_start.py:207:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `state` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:220:0",
+   "src": "tests/test_vc_auto_start.py:220:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `manager` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:232:0",
+   "src": "tests/test_vc_auto_start.py:232:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_session` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:240:0",
+   "src": "tests/test_vc_auto_start.py:240:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:249:0",
+   "src": "tests/test_vc_auto_start.py:249:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:351:0",
+   "src": "tests/test_vc_auto_start.py:351:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:17:4",
+   "src": "tests/test_vc_auto_start.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:20:4",
+   "src": "tests/test_vc_auto_start.py:20:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_vc_auto_start.py:390:4",
+   "src": "tests/test_vc_auto_start.py:390:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_vc_auto_start.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:19:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:19:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

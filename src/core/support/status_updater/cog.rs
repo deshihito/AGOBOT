@@ -13,59 +13,226 @@
 //! - on_ready は何度も呼ばれうるので、その中では change_presence を呼ばない（FAQ 推奨）
 //!   → Bot 準備完了後に tasks.loop で更新する
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:17:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:19:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:22:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/status_updater/cog.py:22:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:23:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/status_updater/cog.py:23:0)
 
-fn _ensure_log_output() {
-    "\n    ログ設定が一切無いときだけ、このモジュールのログをコンソールに出す。\n\n    discord.py のログは bot.run() を使ったときだけ自動設定される。\n    bot.start() / async with bot: で起動している場合は、設定しない限り\n    INFO ログはどこにも出力されない。\n    ";
-    if logging::getLogger().handlers || logging::getLogger("discord").handlers {
+pub fn _ensure_log_output() {
+    if __XlateLogger::new("root").handlers || __XlateLogger::new(&format!("{}", "discord")).handlers
+    {
         return;
     }
-    let mut handler = logging::StreamHandler();
-    handler.setFormatter(logging::Formatter(
-        "%(asctime)s %(levelname)s %(name)s: %(message)s",
-    ));
+    let mut handler = logging.StreamHandler();
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"));
     logger.addHandler(handler);
-    logger.setLevel(logging.INFO);
+    logger.setLevel(20i64);
 }
 
-const STATUS_MODE: &str = "playing";
+pub const STATUS_MODE: &str = "playing";
 
-const STATUS_SOURCE: &str = "total";
+pub const STATUS_SOURCE: &str = "total";
 
-const UPDATE_MINUTES: i64 = 10;
+pub const UPDATE_MINUTES: i64 = 10;
 
-const TEXT_TEMPLATE: &str = "メンバー数: {count}人";
+pub const TEXT_TEMPLATE: &str = "メンバー数: {count}人";
 
-fn truncate_text(text: String, limit: i64) -> String {
-    "DiscordのActivity名/ステータス用に長さを制限する。";
-    text = (text || "".to_string());
-    if (text.len() as i64) <= limit {
+pub fn truncate_text(text: String, limit: i64) -> String {
+    text = (if !text.is_empty() || !"".is_empty() {
+        "True"
+    } else {
+        "False"
+    })
+    .to_string();
+    if (text.chars().count() as i64) <= limit {
         text
     } else {
-        format!("{}{}", text[unimplemented!()], "…")
+        format!(
+            "{}{}",
+            __xlate_str_index(
+                &text,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
+            ),
+            "…"
+        )
     }
 }
 
-// UNIMPLEMENTED: class StatusUpdater: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:99:0)
+// UNIMPLEMENTED: class StatusUpdater: inheritance from commands.Cog is not supported in v1 (core/support/status_updater/cog.py:99:0)
 
-fn main() {
-    let mut logger = logging::getLogger("discord.status_updater");
-    let mut TARGET_GUILD_ID = ();
-    let mut UPDATE_MINUTES = std::cmp::max(5.0, (UPDATE_MINUTES as f64));
-    let mut _ACTIVITY_TYPES = HashMap::from([
-        ("watching", discord.ActivityType.watching),
-        ("listening", discord.ActivityType.listening),
-        ("competing", discord.ActivityType.competing),
-    ]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/status_updater/cog.py:251:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/status_updater/cog.py:251:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "discord.status_updater"));
+        let mut TARGET_GUILD_ID = ();
+        let mut UPDATE_MINUTES = (5.0).max((UPDATE_MINUTES as f64));
+        let mut _ACTIVITY_TYPES = serde_json::json!({ "watching": discord.ActivityType.watching, "listening": discord.ActivityType.listening, "competing": discord.ActivityType.competing });
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

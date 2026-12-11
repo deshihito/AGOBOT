@@ -1,533 +1,288 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py",
+ "source": "core/support/server_assist/features/timed.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 357,
- "converted": 271,
- "coverage_percent": 75.9,
- "full": 243,
- "partial": 28,
- "unsupported_count": 86,
+ "total": 97,
+ "full": 52,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:2:0",
+   "src": "core/support/server_assist/features/timed.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `uuid` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:4:0",
+   "src": "core/support/server_assist/features/timed.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `zoneinfo` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:5:0",
+   "src": "core/support/server_assist/features/timed.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:8:0",
+   "src": "core/support/server_assist/features/timed.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `uuid` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:9:0",
+   "src": "core/support/server_assist/features/timed.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:10:0",
+   "src": "core/support/server_assist/features/timed.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:11:0",
+   "src": "core/support/server_assist/features/timed.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `zoneinfo` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:47:30",
+   "src": "core/support/server_assist/features/timed.py:47:30",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:47:12",
+   "src": "core/support/server_assist/features/timed.py:47:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `fullmatch` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:50:15",
+   "src": "core/support/server_assist/features/timed.py:50:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:50:36",
+   "src": "core/support/server_assist/features/timed.py:50:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:54:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:56:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:59:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:63:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:63:35",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `uuid.uuid4` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:63:52",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `zfill` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:65:27",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:66:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:70:0",
+   "src": "core/support/server_assist/features/timed.py:53:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `_normalize` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:83:0",
+   "src": "core/support/server_assist/features/timed.py:70:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function parse_relative_time: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:94:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:96:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:97:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:97:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:98:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:99:41",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:102:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:102:35",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `uuid.uuid4` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:102:52",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:104:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:104:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:104:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:105:27",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:106:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:106:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:111:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:113:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:117:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:122:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:125:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `set` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:126:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:129:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:133:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:133:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:134:58",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:134:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:134:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:135:28",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:136:31",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:148:0",
+   "src": "core/support/server_assist/features/timed.py:83:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_parse_due_at` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:197:0",
+   "src": "core/support/server_assist/features/timed.py:93:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_normalize_reminder` has unannotated parameter(s): raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:264:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_runner` (no rule; not defined in this module)"
+   "src": "core/support/server_assist/features/timed.py:110:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:264:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.create_task` has no rule"
+   "src": "core/support/server_assist/features/timed.py:140:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save` has unannotated parameter(s): schedules"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:265:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/support/server_assist/features/timed.py:144:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_reminders` has unannotated parameter(s): reminders"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:268:0",
+   "src": "core/support/server_assist/features/timed.py:148:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `due_schedules` has unannotated parameter(s): current, now"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:162:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send_due` has unannotated parameter(s): guild, current, now"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:197:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `due_reminders` has unannotated parameter(s): current, now"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:206:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send_due_reminders` has unannotated parameter(s): guild, current, now"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:250:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_runner` has unannotated parameter(s): cog"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:263:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_tasks` has unannotated parameter(s): cog"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:268:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:291:0",
+   "src": "core/support/server_assist/features/timed.py:291:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:308:0",
+   "src": "core/support/server_assist/features/timed.py:308:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:324:0",
+   "src": "core/support/server_assist/features/timed.py:324:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:345:0",
+   "src": "core/support/server_assist/features/timed.py:345:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:409:0",
+   "src": "core/support/server_assist/features/timed.py:409:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:460:0",
+   "src": "core/support/server_assist/features/timed.py:460:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:475:0",
+   "src": "core/support/server_assist/features/timed.py:475:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:507:0",
+   "src": "core/support/server_assist/features/timed.py:507:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:513:0",
+   "src": "core/support/server_assist/features/timed.py:513:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:529:0",
+   "src": "core/support/server_assist/features/timed.py:529:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:21:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/server_assist/features/timed.py:588:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:26:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:27:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `re.compile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:32:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:33:24",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:33:15",
+   "src": "core/support/server_assist/features/timed.py:26:10",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `ZoneInfo` (no rule; not defined in this module)"
+   "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:37:10",
+   "src": "core/support/server_assist/features/timed.py:27:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `re.compile` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:32:0",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:37:10",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:37:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Feature` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:140:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:144:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:162:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:206:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/timed.py:250:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/server_assist/features/timed.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

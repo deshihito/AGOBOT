@@ -44,27 +44,203 @@
 //!     seizon（大規模 RPG で別途設計対象）、guess / flash / dice
 //!     （セッション自体が無い一発勝負）。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:48:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:50:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/game_restore.py:50:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:52:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:54:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:55:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:56:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:58:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:60:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (core/game/hub/game_restore.py:56:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:61:0)
+// import pathlib (mapped)
 
-const GAME_IDS: (
+// typing import (Any) (erased)
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+// project import `core.support` resolved via crate::
+
+pub const GAME_IDS: (
     &str,
     &str,
     &str,
@@ -94,108 +270,174 @@ const GAME_IDS: (
     "trpg",
 );
 
-const FLUSH_EVERY_EVENTS: i64 = 5;
+pub const FLUSH_EVERY_EVENTS: i64 = 5;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
+pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("GAME_RESTORE_DATA_PATH") || _DEFAULT_PATH)
 }
 
-fn _empty_data() -> HashMap<String, HashMap<String, Any>> {
-    unimplemented!()
+// UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/game/hub/game_restore.py:84:0)
+
+// UNIMPLEMENTED: class GameRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/hub/game_restore.py:88:0)
+
+pub fn get_store() -> GameRestoreStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/game_restore.py:202:4)
+    // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/game_restore.py:203:4)
 }
 
-// UNIMPLEMENTED: class GameRestoreStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:88:0)
+// UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/hub/game_restore.py:209:0)
 
-fn get_store() -> GameRestoreStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:202:4)
-    _store_lock;
-    if _store == () {
-        let mut _store = GameRestoreStore::new();
-    }
-    return _store;
-}
+// UNIMPLEMENTED: function `save_session` has unannotated parameter(s): state (core/game/hub/game_restore.py:221:0)
 
-// UNIMPLEMENTED: function reset_store: parameter `path` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:209:0)
-
-fn save_session(
-    game_id: String,
-    channel_id: i64,
-    guild_id: Option<i64>,
-    state: HashMap<String, Any>,
-) -> bool {
-    "対局のチェックポイントを保存する。成否を返す（失敗は握るが warning で残す）。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:224:4)
-    let mut entry = HashMap::from([
-        ("game", game_id),
-        ("channel_id", (channel_id as i64)),
-        (
-            "guild_id",
-            if guild_id != () {
-                (guild_id as i64)
-            } else {
-                ()
-            },
-        ),
-        ("saved_at", time::time()),
-        ("state", copy::deepcopy(state)),
-    ]);
-    let mut store = get_store();
-    store.set_entry(game_id, (channel_id as i64), entry);
-    store.maybe_flush();
-    return true;
-}
-
-fn clear_session(game_id: String, channel_id: i64) -> bool {
-    "対局終了時・復旧できなかったときの掃除。成否を返す。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:244:4)
-    let mut store = get_store();
-    store.set_entry(game_id, (channel_id as i64), ());
-    store.maybe_flush();
-    return true;
-}
-
-fn session_entries(game_id: String) -> HashMap<i64, HashMap<String, Any>> {
-    "保存済みエントリを ``{channel_id: entry}`` で返す（壊れたキーは読み飛ばす）。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:257:4)
-    let mut section = get_store().section(game_id);
-    let mut entries: HashMap<i64, HashMap<String, Any>> = HashMap::new();
-    for (key, value) in section.items() {
-        if !isinstance(value, dict) {
-            continue;
+pub fn clear_session(game_id: String, channel_id: i64) -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                let mut store = get_store();
+                store.set_entry(game_id, (channel_id as i64), ());
+                store.maybe_flush();
+                return Some(true);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                logger.warning("game_restore: %s (channel %s) のスナップショット削除に失敗しました", game_id, channel_id);
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
         }
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:267:8)
-        let mut channel_id = (key as i64);
-        entries.insert(channel_id, value);
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
     }
-    entries
+    unreachable!();
 }
 
-fn flush_store() -> bool {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:276:4)
-    return bool(get_store().flush());
+// UNIMPLEMENTED: function session_entries: return type annotation has no Rust equivalent in v1 (core/game/hub/game_restore.py:255:0)
+
+pub fn flush_store() -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<bool> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                return Some(get_store().flush());
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                logger
+                                    .warning("game_restore: スナップショットの保存に失敗しました");
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
 }
 
-// UNIMPLEMENTED: function member_ref: parameter `member` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:283:0)
+// UNIMPLEMENTED: function `member_ref` has unannotated parameter(s): member (core/game/hub/game_restore.py:283:0)
 
-// UNIMPLEMENTED: function resolve_member: parameter `guild` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_restore.py:291:0)
+// UNIMPLEMENTED: function `resolve_member` has unannotated parameter(s): guild, user_id (core/game/hub/game_restore.py:291:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("game_restore.json");
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .join("game_restore.py"),
-        "game_restore.json",
-    );
-    let mut _store: Option<GameRestoreStore> = None;
-    let mut _store_lock = threading::Lock();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.hub.game_restore");
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("game_restore.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("game_restore.py"),
+            "game_restore.json",
+        );
+        let mut _store: Option<GameRestoreStore> = ();
+        let mut _store_lock = __XlateLock::new();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

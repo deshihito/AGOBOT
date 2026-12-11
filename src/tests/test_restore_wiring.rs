@@ -18,34 +18,40 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import ast (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:20:0)
+// UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_restore_wiring.py:20:0)
 
-// UNIMPLEMENTED: import importlib (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:21:0)
+// UNIMPLEMENTED: import `importlib` has no Rust mapping (tests/test_restore_wiring.py:21:0)
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:22:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_restore_wiring.py:22:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:25:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:41:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import cogs.game (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:43:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_restore_wiring.py:25:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:44:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: function _main_tree: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:47:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_restore_wiring.py:41:0)
 
-// UNIMPLEMENTED: function dispatch_cog_names: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:51:0)
+// project import `cogs.game` resolved via crate::
 
-// UNIMPLEMENTED: function logged_game_cog_ids: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:64:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: function restore_capable_game_cogs: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:77:0)
+// UNIMPLEMENTED: return type of `_main_tree` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:47:0)
 
-// UNIMPLEMENTED: class RestoreWiringTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_restore_wiring.py:92:0)
+// UNIMPLEMENTED: return type of `dispatch_cog_names` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:51:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: return type of `logged_game_cog_ids` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:64:0)
+
+// UNIMPLEMENTED: return type of `restore_capable_game_cogs` cannot be determined uniquely from its return statements (tests/test_restore_wiring.py:77:0)
+
+// UNIMPLEMENTED: class RestoreWiringTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_restore_wiring.py:92:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -59,5 +65,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

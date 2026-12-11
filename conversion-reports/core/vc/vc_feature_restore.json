@@ -1,245 +1,125 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py",
+ "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 184,
- "converted": 146,
- "coverage_percent": 79.3,
- "full": 136,
- "partial": 10,
- "unsupported_count": 38,
+ "total": 72,
+ "full": 54,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:16:0",
+   "src": "core/vc/vc_feature_restore.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "src": "core/vc/vc_feature_restore.py:37:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `save_feature` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "src": "core/vc/vc_feature_restore.py:53:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `update_settings` has unannotated parameter(s): settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:41:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:42:16",
+   "src": "core/vc/vc_feature_restore.py:76:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_store` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:43:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:45:30",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:46:8",
+   "src": "core/vc/vc_feature_restore.py:77:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:47:8",
+   "src": "core/vc/vc_feature_restore.py:78:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `maybe_flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:57:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:58:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:59:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:62:28",
+   "src": "core/vc/vc_feature_restore.py:80:8",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:63:28",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:64:8",
+   "src": "core/vc/vc_feature_restore.py:80:8",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `set_entry` has no rule"
+   "reason": "method `debug` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
+   "src": "core/vc/vc_feature_restore.py:84:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function feature_entries: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:75:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:76:16",
+   "src": "core/vc/vc_feature_restore.py:110:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_store` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:77:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:88:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:89:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:89:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `section` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:95:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:96:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:98:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:99:36",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:109:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:110:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:110:8",
+   "src": "core/vc/vc_feature_restore.py:110:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `flush` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:115:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `channel` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "core/vc/vc_feature_restore.py:112:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:121:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "core/vc/vc_feature_restore.py:112:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `debug` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:133:0",
+   "src": "core/vc/vc_feature_restore.py:115:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `has_humans` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:121:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `resolve_user` has unannotated parameter(s): guild, snapshot"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:23:0",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:24:4",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/vc_feature_restore.py:28:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/vc_feature_restore.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,31 +1,22 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/embeds.py",
+ "source": "core/support/embeds.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 6,
- "converted": 3,
- "coverage_percent": 50.0,
- "full": 3,
+ "total": 6,
+ "full": 4,
  "partial": 0,
- "unsupported_count": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/embeds.py:8:0",
+   "src": "core/support/embeds.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/embeds.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/embeds.py:15:0",
+   "src": "core/support/embeds.py:15:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function we: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [],

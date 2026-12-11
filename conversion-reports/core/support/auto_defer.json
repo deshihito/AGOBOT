@@ -1,113 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py",
+ "source": "core/support/auto_defer.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 56,
- "converted": 40,
- "coverage_percent": 71.4,
- "full": 40,
- "partial": 0,
- "unsupported_count": 16,
+ "total": 55,
+ "full": 41,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:34:0",
+   "src": "core/support/auto_defer.py:39:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:36:0",
+   "src": "core/support/auto_defer.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ui.modal` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:37:0",
+   "src": "core/support/auto_defer.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ui.view` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ui.modal` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ui.view` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:62:0",
+   "src": "core/support/auto_defer.py:62:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `func` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `auto_defer_exempt` has unannotated parameter(s): func"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:100:0",
+   "src": "core/support/auto_defer.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:157:4",
+   "src": "core/support/auto_defer.py:88:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
+  },
+  {
+   "src": "core/support/auto_defer.py:100:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_is_exempt` has unannotated parameter(s): view, item"
+  },
+  {
+   "src": "core/support/auto_defer.py:111:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_watchdog` has unannotated parameter(s): view, item, interaction"
+  },
+  {
+   "src": "core/support/auto_defer.py:126:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_scheduled_task_with_auto_defer` has unannotated parameter(s): self, item, interaction"
+  },
+  {
+   "src": "core/support/auto_defer.py:138:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_modal_scheduled_task_with_auto_defer` has unannotated parameter(s): self, interaction, components, namespace"
+  },
+  {
+   "src": "core/support/auto_defer.py:157:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:163:4",
+   "src": "core/support/auto_defer.py:163:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `info` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:43:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:68:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:88:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:111:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:126:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/auto_defer.py:138:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/auto_defer.py:36:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/auto_defer.py:37:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

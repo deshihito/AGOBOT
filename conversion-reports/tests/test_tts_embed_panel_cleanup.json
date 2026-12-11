@@ -1,120 +1,99 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py",
+ "source": "tests/test_tts_embed_panel_cleanup.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 20,
- "converted": 2,
- "coverage_percent": 10.0,
- "full": 2,
+ "total": 21,
+ "full": 6,
  "partial": 0,
- "unsupported_count": 18,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:8:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:9:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:10:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:12:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:14:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.legacy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:15:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.tts` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.vc.tts` has unresolved symbol(s): TTSCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.search` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.music.state` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:21:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `send_result` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_ctx` has unannotated parameter(s): send_result"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:30:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_tts_cog` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:42:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:58:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:58:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:98:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:98:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StateMixin, SearchMixin, PanelMixin is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:102:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:102:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `events` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_panel_cog` has unannotated parameter(s): events"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:115:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `mid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_panel_message` has unannotated parameter(s): mid, events, fail"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:125:0",
+   "src": "tests/test_tts_embed_panel_cleanup.py:125:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_tts_embed_panel_cleanup.py:172:4",
+   "src": "tests/test_tts_embed_panel_cleanup.py:172:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

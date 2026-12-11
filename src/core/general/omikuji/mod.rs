@@ -1,10 +1,6 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "cog.rs"]
 pub mod cog;
-#[path = "fortunes.rs"]
 pub mod fortunes;
-#[path = "render.rs"]
 pub mod render;
-#[path = "store.rs"]
 pub mod store;
+
+fn main() {}

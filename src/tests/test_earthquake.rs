@@ -4,33 +4,37 @@
 //! 基づく。静的サンプルは 2026/11/10 06:16 橘湾の地震（DetailScale、
 //! 実 API から取得した実データの一部）を使う。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:8:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:10:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:11:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:12:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_earthquake.py:11:0)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:13:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_earthquake.py:12:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:15:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:21:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:23:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_earthquake.py:15:0)
 
-// UNIMPLEMENTED: import core.support.earthquake (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:24:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_earthquake.py:21:0)
 
-// UNIMPLEMENTED: import core.support.earthquake (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:25:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.earthquake.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:26:0)
+// project import `core.support.earthquake` resolved via crate::
 
-// UNIMPLEMENTED: function _fmt: parameter `dt` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:31:0)
+// project import `core.support.earthquake` resolved via crate::
 
-// UNIMPLEMENTED: function make_report: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:35:0)
+// UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (tests/test_earthquake.py:26:0)
 
-const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
+// UNIMPLEMENTED: function `_fmt` has unannotated parameter(s): dt (tests/test_earthquake.py:31:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_earthquake.py:35:0)
+
+pub const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
     ("code", 551),
     ("id", "6af238e5e88ee598246bf4a0"),
     (
@@ -87,43 +91,39 @@ const REAL_DETAIL_SCALE: &[(&str, i64)] = &[
     ("time", "2026/11/10 06:19:33.299"),
 ];
 
-// UNIMPLEMENTED: class ParseTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:85:0)
+// UNIMPLEMENTED: class ParseTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:85:0)
 
-// UNIMPLEMENTED: class ScaleAndTsunamiTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:124:0)
+// UNIMPLEMENTED: class ScaleAndTsunamiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:124:0)
 
-// UNIMPLEMENTED: class PlanPostsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:144:0)
+// UNIMPLEMENTED: class PlanPostsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:144:0)
 
-// UNIMPLEMENTED: class GroupPointsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:205:0)
+// UNIMPLEMENTED: class GroupPointsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:205:0)
 
-// UNIMPLEMENTED: class SettingsStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:229:0)
+// UNIMPLEMENTED: class SettingsStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:229:0)
 
-// UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:266:0)
+// UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_earthquake.py:266:0)
 
-struct FakeSettingsStore {}
-
+pub struct FakeSettingsStore {}
 impl FakeSettingsStore {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:301:4)
-
-    fn new() -> Self {
+    pub fn new() -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_earthquake.py:304:8)
         Self {}
     }
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:306:4)
-
-    // UNIMPLEMENTED: function get: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:309:4)
-
-    // UNIMPLEMENTED: function all_sections: parameter `section` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:312:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:317:4)
+    pub async fn ensure_loaded(&self) {
+        ()
+    }
+    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_earthquake.py:309:4)
+    // UNIMPLEMENTED: function `all_sections` has unannotated parameter(s): section (tests/test_earthquake.py:312:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_earthquake.py:317:4)
 }
 
-// UNIMPLEMENTED: class CogPollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_earthquake.py:328:0)
+// UNIMPLEMENTED: class CogPollTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_earthquake.py:328:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     let mut JST = feed.JST;
-    unittest::main();
+    unittest.main();
 }

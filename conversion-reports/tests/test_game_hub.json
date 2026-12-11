@@ -1,172 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py",
+ "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 28,
- "converted": 2,
- "coverage_percent": 7.1,
- "full": 2,
- "partial": 0,
- "unsupported_count": 26,
+ "total": 29,
+ "full": 19,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:3:0",
+   "src": "tests/test_game_hub.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:4:0",
+   "src": "tests/test_game_hub.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:6:0",
+   "src": "tests/test_game_hub.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:8:0",
+   "src": "tests/test_game_hub.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:10:0",
+   "src": "tests/test_game_hub.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.babanuki.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.daifugo.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.doubt.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.flash.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.guess.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.janken.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shiritori.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.shinkei.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.uno.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.wordle.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.wordwolf.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.ngword` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_guides` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:30:0",
+   "src": "tests/test_game_hub.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeBot is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:44:0",
+   "src": "tests/test_game_hub.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `testcase` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `embed_size_ok` has unannotated parameter(s): testcase, embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:52:0",
+   "src": "tests/test_game_hub.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_hub.py:310:4",
+   "src": "tests/test_game_hub.py:310:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_hub.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -1,90 +1,89 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py",
+ "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 153,
- "converted": 142,
- "coverage_percent": 92.8,
- "full": 133,
- "partial": 9,
- "unsupported_count": 11,
+ "total": 153,
+ "full": 141,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:60:0",
+   "src": "core/game/trpg/system.py:60:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `roll_d100` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:64:0",
+   "src": "core/game/trpg/system.py:64:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `roll_dice` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:69:0",
+   "src": "core/game/trpg/system.py:69:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:90:0",
+   "src": "core/game/trpg/system.py:90:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `roll_abilities` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:104:0",
+   "src": "core/game/trpg/system.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `pack` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `skill_table_for_pack` has unannotated parameter(s): pack"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:114:0",
+   "src": "core/game/trpg/system.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:155:0",
+   "src": "core/game/trpg/system.py:155:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `abilities` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `abilities_text` has unannotated parameter(s): abilities"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:160:0",
+   "src": "core/game/trpg/system.py:160:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `character` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `full_sheet_text` has unannotated parameter(s): character"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:190:0",
+   "src": "core/game/trpg/system.py:190:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `character` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `sheet_text` has unannotated parameter(s): character"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/trpg/system.py:16:0",
+   "src": "core/game/trpg/system.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/trpg/system.py:16:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `CORE_SKILLS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/trpg/system.py:16:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

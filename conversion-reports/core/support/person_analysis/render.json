@@ -1,208 +1,116 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py",
+ "source": "core/support/person_analysis/render.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 59,
- "converted": 27,
- "coverage_percent": 45.8,
- "full": 25,
+ "total": 73,
+ "full": 56,
  "partial": 2,
- "unsupported_count": 32,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:15:0",
+   "src": "core/support/person_analysis/render.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:17:0",
+   "src": "core/support/person_analysis/render.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:18:0",
+   "src": "core/support/person_analysis/render.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:19:0",
+   "src": "core/support/person_analysis/render.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): board_safe_name, circle_avatar, fit_text, fmt_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:21:0",
+   "src": "core/support/person_analysis/render.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:53:4",
+   "src": "core/support/person_analysis/render.py:72:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:54:4",
+   "src": "core/support/person_analysis/render.py:73:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:55:4",
+   "src": "core/support/person_analysis/render.py:74:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:56:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:61:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:63:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:64:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:65:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:66:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:67:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:68:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:69:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:70:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:71:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:72:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:73:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:74:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:77:0",
+   "src": "core/support/person_analysis/render.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `avatars` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_version_of` has unannotated parameter(s): avatars"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:92:0",
+   "src": "core/support/person_analysis/render.py:92:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `avatars` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `render_person_card_png` has unannotated parameter(s): avatars"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:100:0",
+   "src": "core/support/person_analysis/render.py:100:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `avatars` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_card` has unannotated parameter(s): avatars"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:121:0",
+   "src": "core/support/person_analysis/render.py:121:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_header` has unannotated parameter(s): draw, img, avatars"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:148:0",
+   "src": "core/support/person_analysis/render.py:148:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_tiles` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:169:0",
+   "src": "core/support/person_analysis/render.py:169:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_hours` has unannotated parameter(s): draw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/render.py:212:0",
+   "src": "core/support/person_analysis/render.py:212:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `draw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_draw_partners` has unannotated parameter(s): draw, img, avatars"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/person_analysis/render.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/render.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

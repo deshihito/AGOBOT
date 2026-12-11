@@ -1,239 +1,240 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py",
+ "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 110,
- "converted": 73,
- "coverage_percent": 66.4,
- "full": 57,
- "partial": 16,
- "unsupported_count": 37,
+ "total": 122,
+ "full": 81,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:22:0",
+   "src": "code-harness/harness/web/app.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:27:0",
+   "src": "code-harness/harness/web/app.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:28:0",
+   "src": "code-harness/harness/web/app.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shutil` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:29:0",
+   "src": "code-harness/harness/web/app.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.request` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:31:0",
+   "src": "code-harness/harness/web/app.py:36:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `http.server` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:32:0",
+   "src": "code-harness/harness/web/app.py:41:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `deepai` has unresolved symbol(s): DeepAIError"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:33:0",
+   "src": "code-harness/harness/web/app.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.parse` has no rule"
+   "rule": "project-import",
+   "reason": "project import `gateway` has unresolved symbol(s): ModelGateway"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:34:0",
+   "src": "code-harness/harness/web/app.py:44:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.request` has no rule"
+   "rule": "project-import",
+   "reason": "project import `store` has unresolved symbol(s): Store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `http.server` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `agent` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `deepai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `gateway` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `pages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `store` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:55:0",
+   "src": "code-harness/harness/web/app.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `project` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `project_repos` has unannotated parameter(s): project"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:68:0",
+   "src": "code-harness/harness/web/app.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `project` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `project_json` has unannotated parameter(s): project"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:75:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:76:19",
+   "src": "code-harness/harness/web/app.py:76:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:81:0",
+   "src": "code-harness/harness/web/app.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:106:0",
+   "src": "code-harness/harness/web/app.py:106:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:112:0",
+   "src": "code-harness/harness/web/app.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:486:0",
+   "src": "code-harness/harness/web/app.py:486:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `make_handler` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:804:4",
+   "src": "code-harness/harness/web/app.py:804:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:804:4",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `threading.Thread` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:804:4",
+   "src": "code-harness/harness/web/app.py:804:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `start` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:805:13",
+   "src": "code-harness/harness/web/app.py:805:13",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ThreadingHTTPServer` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:807:44",
+   "src": "code-harness/harness/web/app.py:807:44",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:808:40",
+   "src": "code-harness/harness/web/app.py:808:40",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:810:36",
+   "src": "code-harness/harness/web/app.py:810:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:811:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:812:8",
+   "src": "code-harness/harness/web/app.py:812:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `serve_forever` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:817:0",
+   "src": "code-harness/harness/web/app.py:817:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_create_project_impl` has unannotated parameter(s): user, body"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:48:4",
+   "src": "code-harness/harness/web/app.py:48:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:49:4",
+   "src": "code-harness/harness/web/app.py:49:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:50:4",
+   "src": "code-harness/harness/web/app.py:50:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/app.py:51:4",
+   "src": "code-harness/harness/web/app.py:51:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/web/app.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:32:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:35:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:37:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

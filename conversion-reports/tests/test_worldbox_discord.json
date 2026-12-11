@@ -1,568 +1,716 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py",
+ "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 500,
- "converted": 408,
- "coverage_percent": 81.6,
- "full": 315,
- "partial": 93,
- "unsupported_count": 92,
+ "total": 861,
+ "full": 724,
+ "partial": 68,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:3:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:15:0",
+   "src": "tests/test_worldbox_discord.py:15:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `records` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:26:0",
+   "src": "tests/test_worldbox_discord.py:26:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:45:0",
+   "src": "tests/test_worldbox_discord.py:45:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:64:24",
+   "src": "tests/test_worldbox_discord.py:64:24",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:65:47",
+   "src": "tests/test_worldbox_discord.py:65:47",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:65:12",
+   "src": "tests/test_worldbox_discord.py:65:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_directory_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:66:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:67:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:68:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:70:48",
+   "src": "tests/test_worldbox_discord.py:70:48",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:70:13",
+   "src": "tests/test_worldbox_discord.py:70:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_directory_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:71:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:73:95",
+   "src": "tests/test_worldbox_discord.py:73:95",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:73:13",
+   "src": "tests/test_worldbox_discord.py:73:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_directory_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:74:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:79:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_nation_guild_ids` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:79:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:79:45",
+   "node": "Set",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:80:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:80:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_nation_guild_ids` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:81:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:80:46",
+   "node": "Call",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:82:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:81:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_nation_guild_ids` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:91:18",
+   "src": "tests/test_worldbox_discord.py:81:52",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:82:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_nation_guild_ids` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:82:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `set` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:91:18",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:92:28",
+   "src": "tests/test_worldbox_discord.py:92:28",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `publish_directory_once` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:92:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.run` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:93:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:103:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:95:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:104:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:96:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:105:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:97:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:106:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:103:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:108:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:104:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:109:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:105:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:110:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:106:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:111:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `parse_union_link` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:108:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:116:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `resolve_receive_channel_id` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:109:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:117:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `resolve_receive_channel_id` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:110:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:118:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `resolve_receive_channel_id` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:111:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:119:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `resolve_receive_channel_id` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:116:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:117:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:118:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:119:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:125:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:126:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:127:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:128:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:129:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:133:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:134:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:135:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:139:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:142:12",
+   "src": "tests/test_worldbox_discord.py:142:12",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:142:12",
+   "src": "tests/test_worldbox_discord.py:142:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_board_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:143:12",
+   "src": "tests/test_worldbox_discord.py:143:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `append_board_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:144:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:146:13",
+   "src": "tests/test_worldbox_discord.py:146:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `append_board_entry` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:147:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:148:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:156:18",
+   "src": "tests/test_worldbox_discord.py:156:18",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:157:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:157:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:159:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:160:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:161:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:162:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:168:18",
+   "src": "tests/test_worldbox_discord.py:168:18",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:170:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:171:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:173:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:175:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:177:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:178:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:185:18",
+   "src": "tests/test_worldbox_discord.py:170:45",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:187:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:170:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:188:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:190:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:195:18",
+   "src": "tests/test_worldbox_discord.py:171:45",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:196:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:171:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `handle_message` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:199:0",
+   "src": "tests/test_worldbox_discord.py:173:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:173:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:175:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:175:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:177:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:177:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:185:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:187:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:187:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:188:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:188:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:195:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:196:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_message` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:199:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeKV is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:216:13",
+   "src": "tests/test_worldbox_discord.py:216:13",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:216:13",
+   "src": "tests/test_worldbox_discord.py:216:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `WorldBoxDiscordWorker` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:225:4",
-   "node": "AsyncFunctionDef",
+   "src": "tests/test_worldbox_discord.py:225:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `run` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:232:23",
+   "node": "Call",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "unknown function `run` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:232:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:234:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:250:8",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:252:13",
+   "src": "tests/test_worldbox_discord.py:252:13",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:252:13",
+   "src": "tests/test_worldbox_discord.py:252:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `WorldBoxDiscordWorker` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:260:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:260:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `publish_directory_once` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:271:4",
+   "src": "tests/test_worldbox_discord.py:271:4",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeKV is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:278:21",
+   "src": "tests/test_worldbox_discord.py:278:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `FlakyDirectoryKV` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:283:13",
+   "src": "tests/test_worldbox_discord.py:283:13",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:283:13",
+   "src": "tests/test_worldbox_discord.py:283:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `WorldBoxDiscordWorker` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:291:4",
-   "node": "Assert",
+   "src": "tests/test_worldbox_discord.py:291:23",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Assert is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_worldbox_discord.py:292:4",
-   "node": "Assert",
-   "rule": null,
-   "reason": "statement Assert is not supported in v1"
+   "reason": "method `publish_directory_once` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_worldbox_discord.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:63:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:63:48",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:64:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:73:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:73:67",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:74:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:78:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:78:70",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:86:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:86:63",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:88:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:88:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:89:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:96:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:103:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:104:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:105:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:106:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:108:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:109:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:111:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:144:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:154:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:154:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:155:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:166:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:166:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:167:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:182:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:182:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:183:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:183:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:184:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:194:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:214:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:214:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:215:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:241:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:241:63",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:242:10",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:265:14",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:265:63",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:265:87",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:267:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:268:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

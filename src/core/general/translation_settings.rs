@@ -1,43 +1,37 @@
 //! User-scoped automatic message translation settings.
 
-use std::collections::HashMap;
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:2:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:4:0)
+// project import `core.support.localization` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:6:0)
+pub use crate::core::support::guild_settings::get_store as get_guild_store;
 
-// UNIMPLEMENTED: import core.support.guild_settings (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:7:0)
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (core/general/translation_settings.py:8:0)
 
-// UNIMPLEMENTED: import core.general.libretranslate (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:8:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/translation_settings.py:9:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:9:0)
+pub const TRANSLATION_NAMESPACE: &str = "translation_preferences";
 
-const TRANSLATION_NAMESPACE: &str = "translation_preferences";
-
-fn normalize_source_locale(value: Any) -> String {
-    value = (value || "auto".to_string())
-        .to_lowercase()
-        .replace("-", "_")
-        .split("_")
-        .map(|__s| __s.to_string())
-        .collect::<Vec<String>>()[0];
-    if SOURCE_LOCALES.contains(&value) {
-        value
-    } else {
-        "auto".to_string()
-    }
+pub async fn ensure_loaded() {
+    (_store.load_all()).await;
 }
 
-// UNIMPLEMENTED: function translation_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:29:0)
+// UNIMPLEMENTED: function `normalize_source_locale` has unannotated parameter(s): value (core/general/translation_settings.py:24:0)
 
-fn main() {
-    let mut SOURCE_LOCALES = ("auto",) + localization.SUPPORTED_LOCALES;
-    let mut SOURCE_LOCALE_LABELS = HashMap::from([("auto", "自動検出")]);
-    let mut SOURCE_LOCALE_FLAGS = HashMap::from([("auto", "🌐")]);
+// UNIMPLEMENTED: function `translation_settings` has unannotated parameter(s): store (core/general/translation_settings.py:29:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/translation_settings.py:52:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/translation_settings.py:70:0)
+
+pub fn main() {
+    let mut SOURCE_LOCALES =
+        ("auto",) + crate::core::support::localization::localization::SUPPORTED_LOCALES;
+    let mut SOURCE_LOCALE_LABELS =
+        todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+    let mut SOURCE_LOCALE_FLAGS =
+        todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
     let mut _store = KVStore(TRANSLATION_NAMESPACE);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:19:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:52:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/translation_settings.py:70:0)
 }

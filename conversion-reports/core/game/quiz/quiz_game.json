@@ -1,16 +1,13 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/quiz/quiz_game.py",
+ "source": "core/game/quiz/quiz_game.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 41,
- "converted": 40,
- "coverage_percent": 97.6,
- "full": 35,
- "partial": 5,
- "unsupported_count": 1,
+ "total": 41,
+ "full": 40,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/quiz/quiz_game.py:23:0",
+   "src": "core/game/quiz/quiz_game.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `questions` has no usable type annotation (from the __init__ parameter)"

@@ -1,167 +1,155 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py",
+ "source": "core/help/help/command_catalog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 154,
- "converted": 129,
- "coverage_percent": 83.8,
- "full": 123,
- "partial": 6,
- "unsupported_count": 25,
+ "total": 154,
+ "full": 131,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:25:0",
+   "src": "core/help/help/command_catalog.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `inspect` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:27:0",
+   "src": "core/help/help/command_catalog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `inspect` has no rule"
+   "rule": "py-import-typing",
+   "reason": "import `typing` has runtime use (typing) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:28:0",
+   "src": "core/help/help/command_catalog.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:29:0",
+   "src": "core/help/help/command_catalog.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:31:0",
+   "src": "core/help/help/command_catalog.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.help.help` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:93:0",
+   "src": "core/help/help/command_catalog.py:93:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `permissions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_flag_names` has unannotated parameter(s): permissions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:99:0",
+   "src": "core/help/help/command_catalog.py:99:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `check` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_check_info` has unannotated parameter(s): check"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:116:0",
+   "src": "core/help/help/command_catalog.py:116:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:126:0",
+   "src": "core/help/help/command_catalog.py:126:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `command` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_slash_root` has unannotated parameter(s): command"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:134:11",
+   "src": "core/help/help/command_catalog.py:134:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:138:0",
+   "src": "core/help/help/command_catalog.py:138:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `parameter` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_slash_option` has unannotated parameter(s): parameter"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:158:0",
+   "src": "core/help/help/command_catalog.py:158:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `options` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_slash_usage` has unannotated parameter(s): options"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:166:0",
+   "src": "core/help/help/command_catalog.py:166:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `command` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_slash_entry` has unannotated parameter(s): command"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:195:0",
+   "src": "core/help/help/command_catalog.py:195:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `annotation` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_annotation_type` has unannotated parameter(s): annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:222:0",
+   "src": "core/help/help/command_catalog.py:222:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `command` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_prefix_summary` has unannotated parameter(s): command"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:230:0",
+   "src": "core/help/help/command_catalog.py:230:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `command` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_prefix_entry` has unannotated parameter(s): command"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:266:0",
+   "src": "core/help/help/command_catalog.py:266:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `registered_commands` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:277:0",
+   "src": "core/help/help/command_catalog.py:277:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_apply_meta` has unannotated parameter(s): entry, meta"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:294:0",
+   "src": "core/help/help/command_catalog.py:294:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:329:0",
+   "src": "core/help/help/command_catalog.py:329:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `visible_commands` has unannotated parameter(s): catalog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:334:0",
+   "src": "core/help/help/command_catalog.py:334:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/help/help/command_catalog.py:357:0",
+   "src": "core/help/help/command_catalog.py:357:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `catalog` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `validate_catalog` has unannotated parameter(s): catalog"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/help/help/command_catalog.py:29:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

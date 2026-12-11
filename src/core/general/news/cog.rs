@@ -17,58 +17,109 @@
 //!   （custom_feeds）。投稿は見出しとリンクのみで、本文は取得しない。
 //!   フィードごとの初回取得もシードのみ（遡って投稿しない）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:21:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:23:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:24:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:25:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:26:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:28:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:29:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/news/cog.py:28:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:30:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/news/cog.py:29:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:32:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/news/cog.py:30:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:33:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:34:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:35:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/general/news/cog.py:34:0)
 
-// UNIMPLEMENTED: import feeds (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:37:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/news/cog.py:35:0)
 
-// UNIMPLEMENTED: import feeds (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:38:0)
+// project import `` resolved via crate::
 
-const POLL_MINUTES: i64 = 15;
+pub use crate::core::general::news::feeds::NewsItem;
+pub use crate::core::general::news::feeds::SITE_URL;
+// UNIMPLEMENTED: project import `feeds` has unresolved symbol(s): TOPICS (core/general/news/cog.py:38:0)
 
-const MAX_POSTS_PER_POLL: i64 = 5;
+pub const POLL_MINUTES: i64 = 15;
 
-const FETCH_SPACING_SECONDS: i64 = 6;
+pub const MAX_POSTS_PER_POLL: i64 = 5;
 
-const RATE_LIMIT_BACKOFF_SECONDS: i64 = 1800;
+pub const FETCH_SPACING_SECONDS: i64 = 6;
 
-const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
+pub const RATE_LIMIT_BACKOFF_SECONDS: i64 = 1800;
 
-fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
-    "新着記事を1メッセージ分のテキストに整形する。\n\n    末尾の出典表記は GDELT の利用条件（出典明記＋リンク）。\n    ";
+pub const CUSTOM_FETCH_SPACING_SECONDS: i64 = 2;
+
+pub fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
     let mut labels = topic_keys
         .iter()
-        .filter(|key| TOPICS.contains(&**key))
-        .map(|key| TOPICS[(*key) as usize][0])
-        .collect()
+        .cloned()
+        .filter(|key| TOPICS.contains(&key))
+        .map(|key| TOPICS[key][0 as usize])
         .join("・");
     let mut lines = vec![format!("📰 **ニュース（{}）**", labels)];
     for item in items {
         let mut title = item.title.replace("[", "［").replace("]", "］");
         let mut when = "";
-        if item.published != () {
-            when = unimplemented!();
+        if item.published.is_some() {
+            when = todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1");
         }
         lines.push(format!("・[{}]({}){}", title, item.link, when));
     }
@@ -76,34 +127,34 @@ fn format_post(items: Vec<NewsItem>, topic_keys: Vec<String>) -> String {
     lines.join("\n")
 }
 
-fn format_custom_post(items: Vec<NewsItem>, feed_name: String) -> String {
-    "カスタムフィードの新着を1メッセージ分に整形する（見出し+リンクのみ）。";
-    let mut name = feed_name.replace("[", "［").replace("]", "］");
+pub fn format_custom_post(items: Vec<NewsItem>, feed_name: String) -> String {
+    let mut name = feed_name.replace(&"[", &"［").replace(&"]", &"］");
     let mut lines = vec![format!("📡 **{}**", name)];
     for item in items {
         let mut title = item.title.replace("[", "［").replace("]", "］");
         let mut when = "";
-        if item.published != () {
-            when = unimplemented!();
+        if item.published.is_some() {
+            when = todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1");
         }
         lines.push(format!("・[{}]({}){}", title, item.link, when));
     }
     lines.join("\n")
 }
 
-// UNIMPLEMENTED: class NewsCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:79:0)
+// UNIMPLEMENTED: class NewsCog: inheritance from commands.Cog is not supported in v1 (core/general/news/cog.py:79:0)
 
-// UNIMPLEMENTED: class NewsSettingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:321:0)
+// UNIMPLEMENTED: class NewsSettingsView: inheritance from discord.ui.View is not supported in v1 (core/general/news/cog.py:321:0)
 
-// UNIMPLEMENTED: class _NewsChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:420:0)
+// UNIMPLEMENTED: class _NewsChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/general/news/cog.py:420:0)
 
-// UNIMPLEMENTED: class _NewsTopicSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:434:0)
+// UNIMPLEMENTED: class _NewsTopicSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/news/cog.py:434:0)
 
-// UNIMPLEMENTED: class _CustomFeedRemoveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:454:0)
+// UNIMPLEMENTED: class _CustomFeedRemoveSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/news/cog.py:454:0)
 
-// UNIMPLEMENTED: class _CustomFeedModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:481:0)
+// UNIMPLEMENTED: class _CustomFeedModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/news/cog.py:481:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.news");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/news/cog.py:516:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/news/cog.py:516:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.news"));
 }

@@ -1,143 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py",
+ "source": "core/game/jinrou/helpers.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 25,
- "converted": 4,
- "coverage_percent": 16.0,
- "full": 2,
- "partial": 2,
- "unsupported_count": 21,
+ "total": 25,
+ "full": 11,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:1:0",
+   "src": "core/game/jinrou/helpers.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:2:0",
+   "src": "core/game/jinrou/helpers.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:3:0",
+   "src": "core/game/jinrou/helpers.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:4:0",
+   "src": "core/game/jinrou/helpers.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:7:0",
+   "src": "core/game/jinrou/helpers.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): URA_YAKUSHOKU"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `config` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:25:0",
+   "src": "core/game/jinrou/helpers.py:25:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_guide_role_lookup` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:30:0",
+   "src": "core/game/jinrou/helpers.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_get_display_role` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:59:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/jinrou/helpers.py:59:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_check_and_reveal_ura_yakushoku` has unannotated parameter(s): game"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/jinrou/helpers.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

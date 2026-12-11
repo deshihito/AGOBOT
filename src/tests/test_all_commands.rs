@@ -13,44 +13,50 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:15:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import contextlib (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:16:0)
+// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_all_commands.py:16:0)
 
-// UNIMPLEMENTED: import shutil (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:18:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import socket (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:19:0)
+// UNIMPLEMENTED: import `shutil` has no Rust mapping (tests/test_all_commands.py:18:0)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:20:0)
+// UNIMPLEMENTED: import `socket` has no Rust mapping (tests/test_all_commands.py:19:0)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:22:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:23:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:24:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:25:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_all_commands.py:23:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:27:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_all_commands.py:24:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:40:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:41:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:42:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_all_commands.py:27:0)
 
-const COMMAND_TIMEOUT: i64 = 15;
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_all_commands.py:40:0)
 
-const USER_ID: i64 = 4242;
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_all_commands.py:41:0)
 
-const OPTIONAL_COGS: &[(&str, &str)] = &[("judgement", "needle")];
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_all_commands.py:42:0)
 
-fn __data_KNOWN_ISSUES() -> &'static HashMap<String, String> {
+pub const COMMAND_TIMEOUT: i64 = 15;
+
+pub const USER_ID: i64 = 4242;
+
+pub const OPTIONAL_COGS: &[(&str, &str)] = &[("judgement", "needle")];
+
+pub fn __data_KNOWN_ISSUES() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-const SILENT_BY_DESIGN: &[(&str, &str)] = &[
+pub const SILENT_BY_DESIGN: &[(&str, &str)] = &[
     (
         "!terminal",
         "許可されたユーザー以外には反応しない（存在を知らせないため）",
@@ -77,81 +83,55 @@ const SILENT_BY_DESIGN: &[(&str, &str)] = &[
     ),
 ];
 
-struct FakeResponse {}
-
+pub struct FakeResponse {}
 impl FakeResponse {
-    // UNIMPLEMENTED: __init__ parameter `data` has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:91:4)
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): data, count (tests/test_all_commands.py:91:4)
 }
 
-struct FakeQuery {}
-
+pub struct FakeQuery {}
 impl FakeQuery {
-    // UNIMPLEMENTED: __init__ parameter `db` has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:96:4)
-
-    // UNIMPLEMENTED: function select: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:102:4)
-
-    // UNIMPLEMENTED: function insert: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:106:4)
-
-    // UNIMPLEMENTED: function upsert: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:110:4)
-
-    // UNIMPLEMENTED: function update: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:114:4)
-
-    // UNIMPLEMENTED: function delete: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:118:4)
-
-    // UNIMPLEMENTED: function _add: parameter `column` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:123:4)
-
-    // UNIMPLEMENTED: function eq: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:128:4)
-
-    // UNIMPLEMENTED: function neq: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:129:4)
-
-    // UNIMPLEMENTED: function gt: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:130:4)
-
-    // UNIMPLEMENTED: function gte: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:131:4)
-
-    // UNIMPLEMENTED: function lt: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:132:4)
-
-    // UNIMPLEMENTED: function lte: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:133:4)
-
-    // UNIMPLEMENTED: function in_: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:134:4)
-
-    // UNIMPLEMENTED: function is_: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:135:4)
-
-    // UNIMPLEMENTED: function like: parameter `c` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:136:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:137:4)
-
-    // UNIMPLEMENTED: decorator @property (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:140:4)
-    fn not_(&mut self) -> Self {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): db, table (tests/test_all_commands.py:96:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:102:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:106:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:110:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:114:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:118:4)
+    // UNIMPLEMENTED: function `_add` has unannotated parameter(s): column, test (tests/test_all_commands.py:123:4)
+    // UNIMPLEMENTED: function `eq` has unannotated parameter(s): c, v (tests/test_all_commands.py:128:4)
+    // UNIMPLEMENTED: function `neq` has unannotated parameter(s): c, v (tests/test_all_commands.py:129:4)
+    // UNIMPLEMENTED: function `gt` has unannotated parameter(s): c, v (tests/test_all_commands.py:130:4)
+    // UNIMPLEMENTED: function `gte` has unannotated parameter(s): c, v (tests/test_all_commands.py:131:4)
+    // UNIMPLEMENTED: function `lt` has unannotated parameter(s): c, v (tests/test_all_commands.py:132:4)
+    // UNIMPLEMENTED: function `lte` has unannotated parameter(s): c, v (tests/test_all_commands.py:133:4)
+    // UNIMPLEMENTED: function `in_` has unannotated parameter(s): c, values (tests/test_all_commands.py:134:4)
+    // UNIMPLEMENTED: function `is_` has unannotated parameter(s): c, v (tests/test_all_commands.py:135:4)
+    // UNIMPLEMENTED: function `like` has unannotated parameter(s): c, v (tests/test_all_commands.py:136:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:137:4)
+    // UNIMPLEMENTED: decorator `@property` is unsupported by default (tests/test_all_commands.py:140:4)
+    pub fn not_(&self) -> FakeQuery {
         self.negate = true;
         self
     }
-
-    // UNIMPLEMENTED: function order: parameter `column` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:144:4)
-
-    // UNIMPLEMENTED: function limit: parameter `n` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:148:4)
-
-    // UNIMPLEMENTED: function range: parameter `start` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:152:4)
-
-    fn single(&mut self) -> Self {
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:144:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:148:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:152:4)
+    pub fn single(&self) -> FakeQuery {
         self._single = true;
         self
     }
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:159:4)
-
-    // UNIMPLEMENTED: function _match: parameter `row` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:161:4)
-
-    fn execute(&self) -> FakeResponse {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:159:4)
+    // UNIMPLEMENTED: function `_match` has unannotated parameter(s): row (tests/test_all_commands.py:161:4)
+    pub fn execute(&self) -> FakeResponse {
         let mut rows = self.db.tables.setdefault(self.table, vec![]);
         if ("insert", "upsert").contains(&self.action) {
-            let mut payloads = if isinstance(self.payload, list) {
+            let mut payloads = if self.payload.is_array() {
                 self.payload
             } else {
                 vec![self.payload]
             };
             let mut out = vec![];
             let mut keys = if self.on_conflict {
-                self.on_conflict || "".split(",")
+                self.on_conflict || !"".is_empty().split(",")
             } else {
                 ()
             };
@@ -160,177 +140,134 @@ impl FakeQuery {
                 if self.action == "upsert" {
                     let mut match_keys = keys
                         || ("id", "user_id", "guild_id", "name")
-                            .iter()
-                            .filter(|k| payload.contains(&**k))
-                            .map(|k| *k)
-                            .collect()[unimplemented!()];
+                            .into_iter()
+                            .filter(|k| payload.contains(&k))
+                            .map(|k| k)
+                            .collect()
+                            [todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
                     existing = next(
-                        rows.iter()
+                        rows.into_iter()
                             .filter(|r| {
                                 match_keys
-                                    && match_keys.iter().all(|k| **r.get(*k) == payload.get(*k))
+                                    && match_keys.into_iter().all(|k| r.get(*k) == payload.get(*k))
                             })
-                            .map(|r| *r)
-                            .collect(),
+                            .map(|r| r),
                         (),
                     );
                 }
-                if existing != () {
+                if existing.is_some() {
                     existing.update(payload);
                     out.push(dict(existing));
                 } else {
-                    let mut row = HashMap::from([("id", (rows.len() as i64) + 1)]);
+                    let mut row =
+                        todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
                     rows.push(row);
                     out.push(dict(row));
                 }
             }
-            return FakeResponse::new(out);
+            return FakeResponse::new(out, ());
         }
         let mut matched = rows
-            .iter()
-            .filter(|r| self._match(**r))
-            .map(|r| *r)
+            .into_iter()
+            .filter(|r| self._match(r))
+            .map(|r| r)
             .collect();
         if self.action == "update" {
             for row in matched {
                 row.update(self.payload);
             }
-            return FakeResponse::new(matched.iter().map(|r| dict(*r)).collect());
+            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect(), ());
         }
         if self.action == "delete" {
             for row in matched {
                 rows.remove(row);
             }
-            return FakeResponse::new(matched.iter().map(|r| dict(*r)).collect());
+            return FakeResponse::new(matched.into_iter().map(|r| dict(r)).collect(), ());
         }
         if self._order {
-            (column, desc) = self._order;
-            matched = sorted(matched);
+            let (mut column, mut desc) = self._order;
+            matched = {
+                let mut __v = matched.clone();
+                __v.sort();
+                __v
+            };
         }
-        if self._limit != () {
-            matched = matched[unimplemented!()];
+        if self._limit.is_some() {
+            matched = matched[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
         }
-        let mut data = matched.iter().map(|r| dict(*r)).collect();
+        let mut data = matched.into_iter().map(|r| dict(r)).collect();
         if self._single {
-            return FakeResponse::new(if data { data[0] } else { () }, (data.len() as i64));
+            return FakeResponse::new(
+                if data { data[0 as usize] } else { () },
+                (data.len() as i64),
+            );
         }
-        FakeResponse::new(data)
+        FakeResponse::new(data, ())
     }
 }
 
-struct FakeDBAPI {}
-
+pub struct FakeDBAPI {}
 impl FakeDBAPI {
-    fn new() -> Self {
+    pub fn new() -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_all_commands.py:205:8)
         Self {}
     }
-
-    // UNIMPLEMENTED: function table: parameter `name` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:207:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:210:4)
-
-    // UNIMPLEMENTED: function rpc: parameter `name` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:212:4)
+    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_all_commands.py:207:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:210:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:212:4)
 }
 
-// UNIMPLEMENTED: class Recorder: field `replies` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:217:0)
+// UNIMPLEMENTED: class Recorder: field `replies` has no usable type annotation (from the __init__ parameter) (tests/test_all_commands.py:217:0)
 
-// UNIMPLEMENTED: function fake_message: parameter `recorder` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:236:0)
+// UNIMPLEMENTED: function `fake_message` has unannotated parameter(s): recorder (tests/test_all_commands.py:236:0)
 
-// UNIMPLEMENTED: function fake_member: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:253:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:248:0)
 
-// UNIMPLEMENTED: function fake_env: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:275:0)
+// UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): user_id, guild, recorder, name (tests/test_all_commands.py:253:0)
 
-struct AsyncCM {}
+// UNIMPLEMENTED: function `fake_env` has unannotated parameter(s): bot (tests/test_all_commands.py:275:0)
 
+pub struct AsyncCM {}
 impl AsyncCM {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:322:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:325:4)
-}
-
-// UNIMPLEMENTED: function fake_interaction: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:329:0)
-
-// UNIMPLEMENTED: function fake_context: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:359:0)
-
-// UNIMPLEMENTED: function _blocked: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:378:0)
-
-struct _FailedProcess {}
-
-impl _FailedProcess {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:383:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:384:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:385:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:387:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:390:4)
-
-    fn kill(&self) {}
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:396:4)
-}
-
-// UNIMPLEMENTED: class AllCommandsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:405:0)
-
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+    pub async fn __aenter__(&self) -> AsyncCM {
+        self
     }
-    for (_name, _value) in HashMap::from([
-        ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
-        ("BOT_API_KEY", "dummy-key"),
-        ("GROQ_API_KEY", "dummy-key"),
-        ("GEMINI_API_KEY", "dummy-key"),
-        (
-            "USAGE_STATS_PATH",
-            os.path
-                .join(tempfile::gettempdir(), "ago_test_usage_stats.json"),
-        ),
-        (
-            "VOICE_RESTORE_DATA_PATH",
-            os.path
-                .join(tempfile::gettempdir(), "ago_test_voice_restore.json"),
-        ),
-    ])
-    .as_object()
-    .unwrap()
-    .iter()
-    {
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:325:4)
+}
+
+// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): bot (tests/test_all_commands.py:329:0)
+
+// UNIMPLEMENTED: function `fake_context` has unannotated parameter(s): bot, command (tests/test_all_commands.py:359:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:378:0)
+
+pub struct _FailedProcess {}
+impl _FailedProcess {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:383:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:384:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:385:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:387:4)
+    pub async fn wait(&self) -> i64 {
+        1
+    }
+    pub fn kill(&self) {}
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_all_commands.py:396:4)
+}
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_all_commands.py:399:0)
+
+// UNIMPLEMENTED: class AllCommandsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_all_commands.py:405:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
+    }
+    for (_name, _value) in serde_json::json!({ "BOT_API_BASE_URL": "http://127.0.0.1:8787", "BOT_API_KEY": "dummy-key", "GROQ_API_KEY": "dummy-key", "GEMINI_API_KEY": "dummy-key", "USAGE_STATS_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_usage_stats.json").to_string_lossy().into_owned(), "VOICE_RESTORE_DATA_PATH": std::path::PathBuf::from(&std::env::temp_dir().to_string_lossy().into_owned()).join(&"ago_test_voice_restore.json").to_string_lossy().into_owned() }).as_object().unwrap().iter() {
         os.environ.setdefault(_name, _value);
     }
-    let mut SLASH_ARGUMENTS = HashMap::from([
-        ("general", HashMap::new()),
-        ("vc", HashMap::new()),
-        ("support", HashMap::new()),
-        ("game", HashMap::new()),
-        ("help", HashMap::new()),
-        ("quick", HashMap::from([("action", "存在しない機能")])),
-    ]);
-    let mut PREFIX_ARGUMENTS = HashMap::from([
-        ("all_stats", HashMap::new()),
-        ("mood", HashMap::new()),
-        ("doubt", HashMap::new()),
-        ("terminal", HashMap::new()),
-        ("guild", HashMap::new()),
-        ("d1ping", HashMap::new()),
-        ("check_api", HashMap::new()),
-        ("ggrks", HashMap::from([("keyword", "discord")])),
-        ("coin", HashMap::from([("amount", 1)])),
-        ("ffversion", HashMap::new()),
-        ("ai", HashMap::new()),
-        ("gvcperm", HashMap::from([("room_name", "room")])),
-        ("logs", HashMap::new()),
-        ("usage_stats", HashMap::new()),
-        (
-            "wbstate",
-            HashMap::from([("user_id", "123456789012345678")]),
-        ),
-    ]);
-    let mut BUILTIN_PREFIX = unimplemented!();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:248:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_all_commands.py:399:0)
-    unittest::main();
+    let mut SLASH_ARGUMENTS = serde_json::json!({ "general": serde_json::json!({  }), "vc": serde_json::json!({  }), "support": serde_json::json!({  }), "game": serde_json::json!({  }), "help": serde_json::json!({  }), "quick": HashMap::from([("action", "存在しない機能")]) });
+    let mut PREFIX_ARGUMENTS = serde_json::json!({ "all_stats": serde_json::json!({  }), "mood": serde_json::json!({  }), "doubt": serde_json::json!({  }), "terminal": serde_json::json!({  }), "guild": serde_json::json!({  }), "d1ping": serde_json::json!({  }), "check_api": serde_json::json!({  }), "ggrks": HashMap::from([("keyword", "discord")]), "coin": HashMap::from([("amount", 1)]), "ffversion": serde_json::json!({  }), "ai": serde_json::json!({  }), "gvcperm": HashMap::from([("room_name", "room")]), "logs": serde_json::json!({  }), "usage_stats": serde_json::json!({  }), "wbstate": HashMap::from([("user_id", "123456789012345678")]) });
+    let mut BUILTIN_PREFIX = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    unittest.main();
 }

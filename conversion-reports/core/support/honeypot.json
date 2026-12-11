@@ -1,85 +1,64 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py",
+ "source": "core/support/honeypot.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 14,
- "converted": 2,
- "coverage_percent": 14.3,
- "full": 1,
- "partial": 1,
- "unsupported_count": 12,
+ "total": 13,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:3:0",
+   "src": "core/support/honeypot.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:9:0",
+   "src": "core/support/honeypot.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `get_honeypot_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:28:0",
+   "src": "core/support/honeypot.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:45:0",
+   "src": "core/support/honeypot.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:106:0",
+   "src": "core/support/honeypot.py:106:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:144:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/support/honeypot.py:146:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_honeypot_settings` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:146:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/honeypot.py:163:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_honeypot_channel` has unannotated parameter(s): guild"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:163:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/honeypot.py:187:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:187:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/honeypot.py:226:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/honeypot.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_handle_honeypot_message` has unannotated parameter(s): message"
   }
  ],
  "partial_notes": [],

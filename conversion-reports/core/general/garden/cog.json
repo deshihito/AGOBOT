@@ -1,119 +1,95 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py",
+ "source": "core/general/garden/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 27,
- "converted": 10,
- "coverage_percent": 37.0,
- "full": 9,
- "partial": 1,
- "unsupported_count": 17,
+ "total": 27,
+ "full": 14,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:8:0",
+   "src": "core/general/garden/cog.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:10:0",
+   "src": "core/general/garden/cog.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:11:0",
+   "src": "core/general/garden/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.garden.render` has unresolved symbol(s): render_garden_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:12:0",
+   "src": "core/general/garden/cog.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:13:0",
+   "src": "core/general/garden/cog.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.garden` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.garden.render` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auto_defer` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:30:15",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:33:0",
+   "src": "core/general/garden/cog.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `plant` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_pot_line` has unannotated parameter(s): plant"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:55:0",
+   "src": "core/general/garden/cog.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:242:0",
+   "src": "core/general/garden/cog.py:242:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:23:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/garden/cog.py:261:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/garden/cog.py:261:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/garden/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/cog.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/cog.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/garden/cog.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

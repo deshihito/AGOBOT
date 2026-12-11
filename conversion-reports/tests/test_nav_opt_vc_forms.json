@@ -1,36 +1,33 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_vc_forms.py",
+ "source": "tests/test_nav_opt_vc_forms.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 6,
- "converted": 2,
- "coverage_percent": 33.3,
- "full": 2,
+ "total": 7,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_vc_forms.py:3:0",
+   "src": "tests/test_nav_opt_vc_forms.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_vc_forms.py:6:0",
+   "src": "tests/test_nav_opt_vc_forms.py:6:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_vc_forms.py:57:0",
+   "src": "tests/test_nav_opt_vc_forms.py:57:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_nav_opt_vc_forms.py:85:4",
+   "src": "tests/test_nav_opt_vc_forms.py:85:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

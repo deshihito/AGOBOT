@@ -1,107 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py",
+ "source": "tests/test_gvc_theme_i18n.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 52,
- "converted": 37,
- "coverage_percent": 71.2,
- "full": 27,
- "partial": 10,
- "unsupported_count": 15,
+ "total": 55,
+ "full": 39,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:9:0",
+   "src": "tests/test_gvc_theme_i18n.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.lang` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.vc.globalvc.rooms` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:32:0",
+   "src": "tests/test_gvc_theme_i18n.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:47:0",
+   "src": "tests/test_gvc_theme_i18n.py:47:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:71:0",
+   "src": "tests/test_gvc_theme_i18n.py:71:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:18:4",
+   "src": "tests/test_gvc_theme_i18n.py:18:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:21:4",
+   "src": "tests/test_gvc_theme_i18n.py:21:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:29:6",
+   "src": "tests/test_gvc_theme_i18n.py:98:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.date` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_theme_i18n.py:98:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_gvc_theme_i18n.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:20:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gvc_theme_i18n.py:20:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

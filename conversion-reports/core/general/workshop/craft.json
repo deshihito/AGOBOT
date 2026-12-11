@@ -1,106 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py",
+ "source": "core/general/workshop/craft.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 55,
- "converted": 40,
- "coverage_percent": 72.7,
- "full": 36,
- "partial": 4,
- "unsupported_count": 15,
+ "total": 32,
+ "full": 18,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:31:0",
+   "src": "core/general/workshop/craft.py:37:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, ItemError, ItemStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:152:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:155:0",
+   "src": "core/general/workshop/craft.py:150:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function find_recipe: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:164:0",
+   "src": "core/general/workshop/craft.py:155:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function public_recipes: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:168:0",
+   "src": "core/general/workshop/craft.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function hidden_recipes: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:181:0",
+   "src": "core/general/workshop/craft.py:168:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function craftable_item_ids: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/general/workshop/craft.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:197:0",
+   "src": "core/general/workshop/craft.py:189:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `outcome_weights` has unannotated parameter(s): recipe"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:212:0",
+   "src": "core/general/workshop/craft.py:197:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `now` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `roll_outcome` has unannotated parameter(s): recipe, rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:234:0",
+   "src": "core/general/workshop/craft.py:212:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `consume_inputs` has unannotated parameter(s): now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:47:0",
+   "src": "core/general/workshop/craft.py:234:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `execute_craft` has unannotated parameter(s): rng, now"
+  },
+  {
+   "src": "core/general/workshop/craft.py:47:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `RECIPES` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/workshop/craft.py:145:57",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
+   "src": "core/general/workshop/craft.py:145:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_RECIPES_BY_KEY` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/workshop/craft.py:33:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/workshop/craft.py:34:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

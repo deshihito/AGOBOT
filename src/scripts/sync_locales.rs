@@ -5,65 +5,308 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:7:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
+    use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+    unsafe fn clone(_: *const ()) -> RawWaker {
+        raw()
+    }
+    unsafe fn wake(_: *const ()) {}
+    unsafe fn wake_by_ref(_: *const ()) {}
+    unsafe fn drop(_: *const ()) {}
+    fn raw() -> RawWaker {
+        static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop);
+        RawWaker::new(std::ptr::null(), &VTABLE)
+    }
+    let waker = unsafe { Waker::from_raw(raw()) };
+    let mut cx = Context::from_waker(&waker);
+    let mut f = std::pin::pin!(f);
+    loop {
+        match f.as_mut().poll(&mut cx) {
+            Poll::Ready(v) => return v,
+            Poll::Pending => std::thread::yield_now(),
+        }
+    }
+}
 
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:10:0)
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (scripts/sync_locales.py:9:0)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:14:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import core.general.libretranslate (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:22:0)
+// import json (mapped)
 
-fn protect(text: String) -> (String, HashMap<String, String>) {
+// import os (mapped)
+
+// import re (mapped)
+
+// import subprocess (mapped)
+
+// import sys (mapped)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient, LibreTranslateError (scripts/sync_locales.py:22:0)
+
+pub fn protect(text: String) -> (String, HashMap<String, String>) {
     let mut tokens: HashMap<String, String> = HashMap::new();
-    // UNIMPLEMENTED: function replace: parameter `match` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:29:4)
+    // UNIMPLEMENTED: function `replace` has unannotated parameter(s): match (scripts/sync_locales.py:29:4)
     (TOKEN_RE.sub(replace, text), tokens)
 }
 
-fn restore(text: String, tokens: HashMap<String, String>) -> String {
+pub fn restore(text: String, tokens: HashMap<String, String>) -> String {
     for (placeholder, original) in tokens.iter() {
-        text = text.replace(placeholder, original);
+        text = text.replace(&placeholder, &original);
     }
     text
 }
 
-fn load_json(path: Path) -> HashMap<String, String> {
-    if !path.exists() {
+pub fn load_json(path: Path) -> HashMap<String, String> {
+    if !(path.exists()) {
         return HashMap::new();
     }
     let mut data = serde_json::from_str::<serde_json::Value>(&path.read_text()).unwrap();
-    if !data.is_object() {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:47:8)
-        panic!("raise");
+    if !(data.is_object()) {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("Expected an object: {}", path)),
+        );
     }
-    unimplemented!()
+    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1")
 }
 
-fn save_json(path: Path, data: HashMap<String, String>) {
+pub fn save_json(path: Path, data: HashMap<String, String>) {
     path.parent.mkdir();
-    let mut temporary = path.with_suffix(format!("{}{}", path.suffix, ".tmp"));
-    temporary.write_text(serde_json::to_string(&dict(sorted(data.iter()))).unwrap() + "\n");
+    let mut temporary = path.with_suffix(path.suffix + ".tmp");
+    temporary.write_text(format!(
+        "{}{}",
+        serde_json::to_string(&dict({
+            let mut __v = data.items().clone();
+            __v.sort();
+            __v
+        }))
+        .unwrap(),
+        "\n"
+    ));
     temporary.replace(path);
 }
 
-// UNIMPLEMENTED: function git: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:79:0)
+pub async fn sync_target(
+    client: LibreTranslateClient,
+    source: HashMap<String, String>,
+    target: String,
+    output_dir: Path,
+    overwrite: bool,
+) -> Option<Path> {
+    let mut path = __truediv((output_dir as f64), (format!("{}.json", target) as f64));
+    let mut existing = load_json(path);
+    let mut pending = source
+        .into_iter()
+        .filter(|key| overwrite || !existing.contains_key(&key))
+        .map(|key| key)
+        .collect();
+    if !(pending) {
+        println!("{}: up to date ({} keys)", target, (existing.len() as i64));
+        return None;
+    }
+    println!("{}: translating {} key(s)", target, (pending.len() as i64));
+    for (index, key) in pending
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 1, __x))
+    {
+        let (mut protected, mut tokens) = protect(
+            source
+                .get(&key)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
+                .clone(),
+        );
+        let mut translated = (client.translate(protected)).await;
+        translated = restore(translated, tokens).trim().to_string();
+        if !(!translated.is_empty()) {
+            __xlate_raise(
+                "LibreTranslateError",
+                format!("{}", format!("Empty translation for key {}", key)),
+            );
+        }
+        existing.insert(key, translated);
+        println!("  [{}/{}] {}", index, (pending.len() as i64), key);
+    }
+    save_json(path, existing);
+    Some(path)
+}
 
-fn commit_and_push(paths: Vec<Path>, message: String, push: bool, remote: String) {
-    if paths.is_empty() {
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (scripts/sync_locales.py:79:0)
+
+pub fn commit_and_push(paths: Vec<Path>, message: String, push: bool, remote: String) {
+    if !(!paths.is_empty()) {
         println!("{}", "No locale files changed; nothing to commit");
         return;
     }
     if git("diff", "--cached", "--quiet").returncode != 0 {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:88:8)
-        panic!("raise");
+        __xlate_raise(
+            "RuntimeError",
+            format!(
+                "{}",
+                "Refusing to commit: the Git index already contains staged changes"
+            ),
+        );
     }
     let mut relative_paths: Vec<String> = vec![];
     for path in paths {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:91:8)
-        relative_paths.push((path.resolve().relative_to(ROOT.resolve()).to_string()));
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    relative_paths.push(format!("{}", path.resolve().relative_to(ROOT.resolve())));
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let exc: String = __exc.msg.clone();
+                                    __xlate_raise("RuntimeError", format!("{}", format!("Refusing to commit a file outside the repository: {}", path)));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
     }
-    git("add", "--", relative_paths);
+    git(
+        "add",
+        "--",
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+    );
     if git("diff", "--cached", "--quiet").returncode == 0 {
         println!("{}", "No locale changes detected; nothing to commit");
         return;
@@ -72,23 +315,102 @@ fn commit_and_push(paths: Vec<Path>, message: String, push: bool, remote: String
     println!("Committed {}", relative_paths.join(", "));
     if push {
         let mut branch = git("branch", "--show-current").stdout.strip();
-        if !branch {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:104:12)
-            panic!("raise");
+        if !(branch) {
+            __xlate_raise(
+                "RuntimeError",
+                format!("{}", "Refusing to push from a detached HEAD"),
+            );
         }
         git("push", remote, branch);
         println!("Pushed {}/{}", remote, branch);
     }
 }
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub async fn __py_main() -> i64 {
+    let mut parser = argparse.ArgumentParser();
+    parser.add_argument("--source");
+    parser.add_argument("--output-dir");
+    parser.add_argument("--targets");
+    parser.add_argument("--url");
+    parser.add_argument("--api-key");
+    parser.add_argument("--overwrite");
+    parser.add_argument("--check-only");
+    parser.add_argument("--git-commit");
+    parser.add_argument("--git-push");
+    parser.add_argument("--git-remote");
+    parser.add_argument("--commit-message");
+    let mut args = parser.parse_args();
+    let mut source = load_json(std::path::PathBuf::from(args.source));
+    if !(source) {
+        eprintln!("No source keys found in {}", args.source);
+        return 2;
     }
-    let mut TOKEN_RE = re::compile("\\{[^{}]+\\}|`[^`]+`|https?://[^\\s)]+");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:58:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:109:0)
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/scripts/sync_locales.py:166:4)
-    panic!("raise");
+    let mut targets = args
+        .targets
+        .split(",")
+        .into_iter()
+        .filter(|value| value.strip() && value.strip() != "ja")
+        .map(|value| value.strip())
+        .collect();
+    let mut missing: HashMap<String, Vec<String>> = HashMap::new();
+    for target in targets {
+        let mut existing =
+            load_json(std::path::PathBuf::from(args.output_dir).join(format!("{}.json", target)));
+        let mut keys = source
+            .into_iter()
+            .filter(|key| !existing.contains_key(&key))
+            .map(|key| key)
+            .collect();
+        if keys {
+            missing.insert(target, keys);
+        }
+    }
+    if args.check_only {
+        if !(missing) {
+            println!("{}", "Locale catalogs are complete");
+            return 0;
+        }
+        for (target, keys) in missing.iter() {
+            println!("{}: {} missing key(s)", target, (keys.len() as i64));
+            for key in keys {
+                println!("  - {}", key);
+            }
+        }
+        return 1;
+    }
+    if args.git_commit || args.git_push {
+        if git("diff", "--cached", "--quiet").returncode != 0 {
+            eprintln!(
+                "{}",
+                "Locale sync stopped: staged Git changes already exist"
+            );
+            return 2;
+        }
+    }
+    let mut client = LibreTranslateClient(args.url, args.api_key);
+    let mut changed_paths: Vec<Path> = vec![];
+    // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (scripts/sync_locales.py:152:4)
+    0
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
+        }
+        let mut TOKEN_RE = re.compile("\\{[^{}]+\\}|`[^`]+`|https?://[^\\s)]+");
+        __xlate_raise("SystemExit", format!("{}", __xlate_block_on(__py_main())));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

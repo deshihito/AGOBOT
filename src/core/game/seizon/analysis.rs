@@ -15,59 +15,55 @@
 //! - 集計は純関数（``average_hourly_profile``）。描画も bytes を返す純関数で、
 //!   フォントは盤面画像と同じリポジトリ同梱 font.ttf 基盤を使う。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:19:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:21:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:22:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:23:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:25:0)
+// import pathlib (mapped)
 
-const ANALYSIS_WINDOW_DAYS: i64 = 30;
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/seizon/analysis.py:25:0)
 
-const ANALYSIS_MIN_DAYS: i64 = 3;
+pub const ANALYSIS_WINDOW_DAYS: i64 = 30;
 
-const _BG: (i64, i64, i64) = (24, 26, 32);
+pub const ANALYSIS_MIN_DAYS: i64 = 3;
 
-const _FG: (i64, i64, i64) = (245, 245, 245);
+pub const _BG: (i64, i64, i64) = (24, 26, 32);
 
-const _SUB: (i64, i64, i64) = (170, 178, 190);
+pub const _FG: (i64, i64, i64) = (245, 245, 245);
 
-const _GRID: (i64, i64, i64) = (58, 63, 74);
+pub const _SUB: (i64, i64, i64) = (170, 178, 190);
 
-const _BAR: (i64, i64, i64) = (46, 160, 113);
+pub const _GRID: (i64, i64, i64) = (58, 63, 74);
 
-const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
+pub const _BAR: (i64, i64, i64) = (46, 160, 113);
 
-// UNIMPLEMENTED: function _record_dt: parameter `record` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:42:0)
+pub const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
 
-// UNIMPLEMENTED: function analysis_window: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:55:0)
+// UNIMPLEMENTED: function `_record_dt` has unannotated parameter(s): record (core/game/seizon/analysis.py:42:0)
 
-struct HourlyProfile {}
+// UNIMPLEMENTED: function `analysis_window` has unannotated parameter(s): now (core/game/seizon/analysis.py:55:0)
 
+pub struct HourlyProfile {}
 impl HourlyProfile {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:65:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:66:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:67:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:68:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:69:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:70:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:65:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:66:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:67:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:68:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:69:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/seizon/analysis.py:70:4)
 }
 
-// UNIMPLEMENTED: function average_hourly_profile: parameter `records` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:73:0)
+// UNIMPLEMENTED: function `average_hourly_profile` has unannotated parameter(s): records, now (core/game/seizon/analysis.py:73:0)
 
-// UNIMPLEMENTED: function _font: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:111:0)
+// UNIMPLEMENTED: return type of `_font` cannot be determined uniquely from its return statements (core/game/seizon/analysis.py:111:0)
 
-// UNIMPLEMENTED: function render_hourly_chart: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/seizon/analysis.py:120:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/seizon/analysis.py:120:0)
 
-fn main() {
+pub fn main() {
     let mut JST = timezone(timedelta());
     let mut _FONT_PATH = DEFAULT_FONT_PATH;
 }

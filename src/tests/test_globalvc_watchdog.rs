@@ -7,22 +7,28 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:11:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:22:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_globalvc_watchdog.py:11:0)
 
-// UNIMPLEMENTED: import tests.test_voice_session (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:23:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class IntervalDecisionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:26:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_globalvc_watchdog.py:13:0)
 
-// UNIMPLEMENTED: class WatchdogSyncTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_globalvc_watchdog.py:50:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot (tests/test_globalvc_watchdog.py:23:0)
+
+// UNIMPLEMENTED: class IntervalDecisionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_globalvc_watchdog.py:26:0)
+
+// UNIMPLEMENTED: class WatchdogSyncTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_globalvc_watchdog.py:50:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -34,5 +40,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

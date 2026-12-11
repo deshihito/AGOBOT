@@ -10,11 +10,11 @@
 //!
 //! お題は全て自作バンク。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:14:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unicodedata (/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:15:0)
+// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/insider/insider.py:15:0)
 
-const TOPICS: &[&str] = &[
+pub const TOPICS: &[&str] = &[
     "りんご",
     "自転車",
     "飛行機",
@@ -105,16 +105,25 @@ const TOPICS: &[&str] = &[
     "橋",
 ];
 
-const QUESTION_LIMIT: i64 = 40;
+pub const QUESTION_LIMIT: i64 = 40;
 
-fn normalize(text: String) -> String {
-    unicodedata::normalize("NFKC", (text || "".to_string()))
+pub fn normalize(text: String) -> String {
+    unicodedata
+        .normalize(
+            "NFKC",
+            (if !text.is_empty() || !"".is_empty() {
+                "True"
+            } else {
+                "False"
+            })
+            .to_string(),
+        )
         .replace(" ", "")
         .replace("　", "")
         .strip()
         .lower()
 }
 
-// UNIMPLEMENTED: class InsiderGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/insider/insider.py:38:0)
+// UNIMPLEMENTED: class InsiderGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/insider/insider.py:38:0)
 
 fn main() {}

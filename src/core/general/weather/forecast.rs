@@ -17,87 +17,216 @@ fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| default.to_string())
 }
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:15:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:16:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:17:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:18:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:20:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/weather/forecast.py:20:0)
 
-const FORECAST_URL: &str = "https://www.jma.go.jp/bosai/forecast/data/forecast/{code}.json";
+pub const FORECAST_URL: &str = "https://www.jma.go.jp/bosai/forecast/data/forecast/{code}.json";
 
-const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
+pub const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
 
-// UNIMPLEMENTED: class WeatherFetchError: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:32:0)
+// UNIMPLEMENTED: class WeatherFetchError: inheritance from RuntimeError is not supported in v1 (core/general/weather/forecast.py:32:0)
 
-struct DayForecast {}
-
+pub struct DayForecast {}
 impl DayForecast {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:38:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:40:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:41:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:42:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:43:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:44:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:45:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:40:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:41:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:42:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:43:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:44:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:45:4)
 }
 
-struct WeeklyDay {}
-
+pub struct WeeklyDay {}
 impl WeeklyDay {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:50:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:52:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:53:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:54:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:55:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:56:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:57:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:52:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:53:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:54:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:55:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:56:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:57:4)
 }
 
-struct AreaForecast {}
-
+pub struct AreaForecast {}
 impl AreaForecast {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:62:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:64:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:65:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:66:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:67:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:68:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:69:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:70:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:71:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:64:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:65:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:66:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:67:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:68:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:69:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:70:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/general/weather/forecast.py:71:4)
 }
 
-fn weather_kind(weather_code: Option<String>) -> String {
-    "気象庁の天気コード（3桁）を大分類に寄せる。\n\n    1xx=晴れ系 / 2xx=くもり系 / 3xx=雨系 / 4xx=雪系。先頭桁が\n    その日の主たる天気を表す（313「雨のち晴れ」等も雨系に寄せる）。\n    ";
-    let mut code = (weather_code || "".to_string()).trim().to_string();
-    if code.is_empty() {
+pub fn weather_kind(weather_code: Option<String>) -> String {
+    let mut code = (if weather_code.is_some() || !"".is_empty() {
+        "True"
+    } else {
+        "False"
+    })
+    .to_string()
+    .trim()
+    .to_string();
+    if !(!code.is_empty()) {
         return "unknown".to_string();
     }
     __get_str(
@@ -107,40 +236,51 @@ fn weather_kind(weather_code: Option<String>) -> String {
             ("3", "rain"),
             ("4", "snow"),
         ]),
-        code[0],
+        __xlate_str_index(&code, 0 as i64),
         "unknown",
     )
 }
 
-fn _to_int(value: Any) -> Option<i64> {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:88:4)
-    if value == () || value == "" {
-        return None;
+// UNIMPLEMENTED: function `_to_int` has unannotated parameter(s): value (core/general/weather/forecast.py:87:0)
+
+pub fn _date_of(iso: String) -> String {
+    __xlate_str_index(
+        &format!("{}", iso),
+        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+    )
+}
+
+// UNIMPLEMENTED: function `_parse_dt` has unannotated parameter(s): iso (core/general/weather/forecast.py:100:0)
+
+// UNIMPLEMENTED: function `_series_with` has unannotated parameter(s): report (core/general/weather/forecast.py:107:0)
+
+// UNIMPLEMENTED: function `_area_by_code` has unannotated parameter(s): series (core/general/weather/forecast.py:115:0)
+
+// UNIMPLEMENTED: function `_daily_temps` has unannotated parameter(s): series (core/general/weather/forecast.py:124:0)
+
+// UNIMPLEMENTED: function `_daily_pops` has unannotated parameter(s): series (core/general/weather/forecast.py:162:0)
+
+// UNIMPLEMENTED: function `parse_forecast` has unannotated parameter(s): payload, fetched_at (core/general/weather/forecast.py:177:0)
+
+// UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/weather/forecast.py:285:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.weather.forecast");
+        let mut JST = timezone(timedelta());
+        let mut TIMEOUT = aiohttp.ClientTimeout();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    return Some(((value as f64) as i64));
-}
-
-fn _date_of(iso: String) -> String {
-    (iso.to_string())[unimplemented!()]
-}
-
-// UNIMPLEMENTED: function _parse_dt: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:100:0)
-
-// UNIMPLEMENTED: function _series_with: parameter `report` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:107:0)
-
-// UNIMPLEMENTED: function _area_by_code: parameter `series` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:115:0)
-
-// UNIMPLEMENTED: function _daily_temps: parameter `series` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:124:0)
-
-// UNIMPLEMENTED: function _daily_pops: parameter `series` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:162:0)
-
-// UNIMPLEMENTED: function parse_forecast: parameter `fetched_at` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:177:0)
-
-// UNIMPLEMENTED: function _parse_weekly: parameter `report` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:254:0)
-
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut JST = timezone(timedelta());
-    let mut TIMEOUT = aiohttp::ClientTimeout();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/weather/forecast.py:285:0)
 }

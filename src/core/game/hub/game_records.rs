@@ -11,365 +11,171 @@
 //! ごとにまとめて書き出す。記録の失敗でゲーム本体を壊さないよう、呼び出し側では
 //! ``*_safely`` 系を使う。
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:16:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/game_records.py:16:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:18:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:20:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:21:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:23:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:25:0)
+// import time (mapped)
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+// import pathlib (mapped)
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+// typing import (Any) (erased)
 
-fn default_path() -> Path {
+// project import `core.support` resolved via crate::
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("GAME_RECORDS_PATH") || _DEFAULT_PATH)
 }
 
-fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
-    "フラッシュ暗算の設定を 1 つのキーにする（個数・桁数・間隔）。";
-    unimplemented!()
+pub fn flash_setting_key(count: i64, digits: i64, interval: f64) -> String {
+    todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1")
 }
 
-fn _clean_flash(raw: Any) -> HashMap<String, HashMap<String, HashMap<String, i64>>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, HashMap<String, i64>>> = HashMap::new();
-    for (user_id, settings) in raw.items() {
-        if !isinstance(settings, dict) {
-            continue;
-        }
-        let mut cleaned = HashMap::new();
-        for (key, entry) in settings.items() {
-            if isinstance(entry, dict) {
-                cleaned[(key.to_string())] = HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("correct", (entry.get("correct") || 0 as i64)),
-                    ("best_streak", (entry.get("best_streak") || 0 as i64)),
-                    ("streak", (entry.get("streak") || 0 as i64)),
-                ]);
-            }
-        }
-        out.insert((user_id.to_string()), cleaned);
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_flash` has unannotated parameter(s): raw (core/game/hub/game_records.py:47:0)
 
-fn _clean_wordle_daily(raw: Any) -> HashMap<String, HashMap<String, HashMap<String, Any>>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, HashMap<String, Any>>> = HashMap::new();
-    for (date_key, users) in raw.items() {
-        if !isinstance(users, dict) {
-            continue;
-        }
-        let mut cleaned = HashMap::new();
-        for (user_id, entry) in users.items() {
-            if isinstance(entry, dict) {
-                cleaned[(user_id.to_string())] = HashMap::from([
-                    ("guild_id", (entry.get("guild_id") || 0 as i64)),
-                    ("attempts", (entry.get("attempts") || 0 as i64)),
-                    ("won", bool(entry.get("won"))),
-                    ("winning_guess", bool(entry.get("winning_guess"))),
-                ]);
-            }
-        }
-        out.insert((date_key.to_string()), cleaned);
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_wordle_daily` has unannotated parameter(s): raw (core/game/hub/game_records.py:67:0)
 
-fn _clean_sweeper(raw: Any) -> HashMap<String, HashMap<String, HashMap<String, Any>>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, HashMap<String, Any>>> = HashMap::new();
-    for (user_id, difficulties) in raw.items() {
-        if !isinstance(difficulties, dict) {
-            continue;
-        }
-        let mut cleaned = HashMap::new();
-        for (key, entry) in difficulties.items() {
-            if isinstance(entry, dict) {
-                let mut best = entry.get("best_seconds");
-                cleaned[(key.to_string())] = HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("clears", (entry.get("clears") || 0 as i64)),
-                    ("best_seconds", if best { (best as f64) } else { () }),
-                ]);
-            }
-        }
-        out.insert((user_id.to_string()), cleaned);
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_sweeper` has unannotated parameter(s): raw (core/game/hub/game_records.py:87:0)
 
-fn _clean_highlow(raw: Any) -> HashMap<String, HashMap<String, i64>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    for (user_id, entry) in raw.items() {
-        if isinstance(entry, dict) {
-            out.insert(
-                (user_id.to_string()),
-                HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("best_streak", (entry.get("best_streak") || 0 as i64)),
-                    ("total_correct", (entry.get("total_correct") || 0 as i64)),
-                ]),
-            );
-        }
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_highlow` has unannotated parameter(s): raw (core/game/hub/game_records.py:107:0)
 
-fn _clean_g2048(raw: Any) -> HashMap<String, HashMap<String, i64>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    for (user_id, entry) in raw.items() {
-        if isinstance(entry, dict) {
-            out.insert(
-                (user_id.to_string()),
-                HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("best_score", (entry.get("best_score") || 0 as i64)),
-                    ("best_tile", (entry.get("best_tile") || 0 as i64)),
-                    ("clears", (entry.get("clears") || 0 as i64)),
-                ]),
-            );
-        }
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_g2048` has unannotated parameter(s): raw (core/game/hub/game_records.py:121:0)
 
-fn _clean_sudoku(raw: Any) -> HashMap<String, HashMap<String, HashMap<String, Any>>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, HashMap<String, Any>>> = HashMap::new();
-    for (user_id, difficulties) in raw.items() {
-        if !isinstance(difficulties, dict) {
-            continue;
-        }
-        let mut cleaned = HashMap::new();
-        for (key, entry) in difficulties.items() {
-            if isinstance(entry, dict) {
-                let mut best = entry.get("best_seconds");
-                cleaned[(key.to_string())] = HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("clears", (entry.get("clears") || 0 as i64)),
-                    ("best_seconds", if best { (best as f64) } else { () }),
-                ]);
-            }
-        }
-        out.insert((user_id.to_string()), cleaned);
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_sudoku` has unannotated parameter(s): raw (core/game/hub/game_records.py:136:0)
 
-fn _clean_twochoice(raw: Any) -> HashMap<String, HashMap<String, i64>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    for (user_id, entry) in raw.items() {
-        if isinstance(entry, dict) {
-            out.insert(
-                (user_id.to_string()),
-                HashMap::from([
-                    ("sessions", (entry.get("sessions") || 0 as i64)),
-                    ("votes", (entry.get("votes") || 0 as i64)),
-                    ("minority", (entry.get("minority") || 0 as i64)),
-                ]),
-            );
-        }
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_twochoice` has unannotated parameter(s): raw (core/game/hub/game_records.py:156:0)
 
-// UNIMPLEMENTED: function _clean_coop: parameter `fields` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:170:0)
+// UNIMPLEMENTED: function `_clean_coop` has unannotated parameter(s): raw, fields (core/game/hub/game_records.py:170:0)
 
-fn _clean_guess(raw: Any) -> HashMap<String, HashMap<String, i64>> {
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut out: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    for (user_id, entry) in raw.items() {
-        if isinstance(entry, dict) {
-            out.insert(
-                (user_id.to_string()),
-                HashMap::from([
-                    ("plays", (entry.get("plays") || 0 as i64)),
-                    ("wins", (entry.get("wins") || 0 as i64)),
-                    ("total_bet", (entry.get("total_bet") || 0 as i64)),
-                    ("net", (entry.get("net") || 0 as i64)),
-                ]),
-            );
-        }
-    }
-    out
-}
+// UNIMPLEMENTED: function `_clean_guess` has unannotated parameter(s): raw (core/game/hub/game_records.py:181:0)
 
-// UNIMPLEMENTED: class GameRecordsStore: field `_path` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:196:0)
+// UNIMPLEMENTED: class GameRecordsStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/hub/game_records.py:196:0)
 
-fn format_flash_line(
-    entry: HashMap<String, Any>,
-    count: i64,
-    digits: i64,
-    interval: f64,
-) -> String {
-    "フラッシュ暗算の結果に付ける、自分の記録の 1 行。";
-    let mut plays = (entry.get(&"plays").cloned() || 0 as i64);
-    let mut correct = (entry.get(&"correct").cloned() || 0 as i64);
-    let mut rate = if plays {
-        (correct as f64) * 100.0 / plays
-    } else {
-        0.0
-    };
-    let mut line = unimplemented!();
-    if entry.get(&"best_updated").cloned() {
-        line += " 🎉 連続正解の自己ベスト更新！";
-    }
-    line
-}
+// UNIMPLEMENTED: function `format_flash_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:571:0)
 
-fn format_guess_stats(entry: HashMap<String, Any>) -> String {
-    "数字当ての結果に付ける、自分の通算成績の 1 行。";
-    let mut plays = (entry.get(&"plays").cloned() || 0 as i64);
-    let mut wins = (entry.get(&"wins").cloned() || 0 as i64);
-    let mut rate = if plays {
-        (wins as f64) * 100.0 / plays
-    } else {
-        0.0
-    };
-    unimplemented!()
-}
+// UNIMPLEMENTED: function `format_guess_stats` has unannotated parameter(s): entry (core/game/hub/game_records.py:585:0)
 
-fn shared() -> GameRecordsStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:601:4)
-    if _shared == () {
+pub fn shared() -> GameRecordsStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/game/hub/game_records.py:601:4)
+    if _shared.is_none() {
         let mut _shared = GameRecordsStore::new();
     }
     _shared
 }
 
-// UNIMPLEMENTED: function record_flash_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:607:0)
+// UNIMPLEMENTED: function `record_flash_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:607:0)
 
-// UNIMPLEMENTED: function record_sweeper_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:616:0)
+// UNIMPLEMENTED: function `record_sweeper_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:616:0)
 
-fn format_sweeper_line(entry: HashMap<String, Any>, difficulty_label: String) -> String {
-    "マインスイーパーの結果に付ける、自分の記録の 1 行。";
-    let mut plays = (entry.get(&"plays").cloned() || 0 as i64);
-    let mut clears = (entry.get(&"clears").cloned() || 0 as i64);
-    let mut best = entry.get(&"best_seconds").cloned();
-    let mut best_text = if best { unimplemented!() } else { "―" };
-    let mut line = format!(
-        "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
-        difficulty_label, plays, clears, best_text
-    );
-    if entry.get(&"best_updated").cloned() {
-        line += " 🎉 ベストタイム更新！";
-    }
-    line
-}
+// UNIMPLEMENTED: function `format_sweeper_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:625:0)
 
-// UNIMPLEMENTED: function record_wordle_daily_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:637:0)
+// UNIMPLEMENTED: function `record_wordle_daily_safely` has unannotated parameter(s): user_id, guild_id (core/game/hub/game_records.py:637:0)
 
-// UNIMPLEMENTED: function record_highlow_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:647:0)
+// UNIMPLEMENTED: function `record_highlow_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:647:0)
 
-fn format_highlow_line(entry: HashMap<String, Any>, streak: i64) -> String {
-    "ハイ＆ローの結果に付ける、自分の記録の 1 行。";
-    let mut line = format!(
-        "📊 今回: 連続{}回正解／通算 {}プレイ・連続正解ベスト {}回",
-        streak,
-        (entry.get(&"plays").cloned() || 0 as i64),
-        (entry.get(&"best_streak").cloned() || 0 as i64)
-    );
-    if entry.get(&"best_updated").cloned() {
-        line += " 🎉 連続正解の自己ベスト更新！";
-    }
-    line
-}
+// UNIMPLEMENTED: function `format_highlow_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:656:0)
 
-// UNIMPLEMENTED: function record_2048_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:665:0)
+// UNIMPLEMENTED: function `record_2048_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:665:0)
 
-fn format_2048_line(entry: HashMap<String, Any>, score: i64, max_tile: i64) -> String {
-    let mut line = format!(
-        "📊 今回: スコア {}・最大タイル {}／ベストスコア {}・最大タイル記録 {}（{}プレイ）",
-        score,
-        max_tile,
-        (entry.get(&"best_score").cloned() || 0 as i64),
-        (entry.get(&"best_tile").cloned() || 0 as i64),
-        (entry.get(&"plays").cloned() || 0 as i64)
-    );
-    if entry.get(&"best_updated").cloned() {
-        line += " 🎉 スコアの自己ベスト更新！";
-    }
-    line
-}
+// UNIMPLEMENTED: function `format_2048_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:673:0)
 
-// UNIMPLEMENTED: function record_sudoku_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:682:0)
+// UNIMPLEMENTED: function `record_sudoku_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:682:0)
 
-// UNIMPLEMENTED: function record_nonogram_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:690:0)
+// UNIMPLEMENTED: function `record_nonogram_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:690:0)
 
-fn format_timed_line(entry: HashMap<String, Any>, label: String) -> String {
-    "数独・ノノグラムの結果に付ける、自分の記録の 1 行。";
-    let mut plays = (entry.get(&"plays").cloned() || 0 as i64);
-    let mut clears = (entry.get(&"clears").cloned() || 0 as i64);
-    let mut best = entry.get(&"best_seconds").cloned();
-    let mut best_text = if best { unimplemented!() } else { "―" };
-    let mut line = format!(
-        "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
-        label, plays, clears, best_text
-    );
-    if entry.get(&"best_updated").cloned() {
-        line += " 🎉 ベストタイム更新！";
-    }
-    line
-}
+// UNIMPLEMENTED: function `format_timed_line` has unannotated parameter(s): entry (core/game/hub/game_records.py:698:0)
 
-// UNIMPLEMENTED: function record_twochoice_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:710:0)
+// UNIMPLEMENTED: function `record_twochoice_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:710:0)
 
-// UNIMPLEMENTED: function record_justone_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:718:0)
+// UNIMPLEMENTED: function `record_justone_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:718:0)
 
-// UNIMPLEMENTED: function record_ito_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:726:0)
+// UNIMPLEMENTED: function `record_ito_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:726:0)
 
-// UNIMPLEMENTED: function record_hanabi_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:734:0)
+// UNIMPLEMENTED: function `record_hanabi_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:734:0)
 
-// UNIMPLEMENTED: function record_wirecut_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:742:0)
+// UNIMPLEMENTED: function `record_wirecut_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:742:0)
 
-// UNIMPLEMENTED: function record_yotsuba_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:750:0)
+// UNIMPLEMENTED: function `record_yotsuba_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:750:0)
 
-// UNIMPLEMENTED: function record_guess_safely: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/game_records.py:758:0)
+// UNIMPLEMENTED: function `record_guess_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:758:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("game_records.json");
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.hub.game_records");
+    let mut _DEFAULT_PATH =
+        crate::core::support::data_paths::data_path("game_records.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(
         std::env::current_exe()
             .unwrap()
             .parent()
-            .unwrap()
+            .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
             .parent()
-            .unwrap()
+            .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
             .join("game_records.py"),
         "game_records.json",
     );
-    let mut _shared: Option<GameRecordsStore> = None;
+    let mut _shared: Option<GameRecordsStore> = ();
 }

@@ -13,51 +13,52 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:15:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:18:0)
+// import collections (mapped)
 
-const DAMPING: f64 = 0.85;
+// import dataclasses (mapped)
 
-const BETWEENNESS_MAX_NODES: i64 = 2000;
+pub const DAMPING: f64 = 0.85;
 
-// UNIMPLEMENTED: function nodes_of: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:24:0)
+pub const BETWEENNESS_MAX_NODES: i64 = 2000;
 
-fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
-    "送った（全期間）= 対象者の外向き辺の合計。";
-    sum(edges
+// UNIMPLEMENTED: function nodes_of: return type annotation has no Rust equivalent in v1 (core/support/person_analysis/metrics.py:24:0)
+
+pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
+    edges
         .get(&user_id)
         .cloned()
-        .unwrap_or(HashMap::new())
-        .values())
-}
-
-fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
-    "受け取った（全期間）= 対象者への内向き辺の合計。";
-    edges
+        .unwrap_or(serde_json::json!({}))
         .values()
-        .iter()
-        .map(|outs| *outs.get(user_id, 0))
+        .into_iter()
         .sum::<i64>()
 }
 
-// UNIMPLEMENTED: function pagerank: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:41:0)
+pub fn in_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
+    edges
+        .values()
+        .into_iter()
+        .map(|outs| outs.get(user_id, 0))
+        .sum::<i64>()
+}
 
-// UNIMPLEMENTED: function betweenness: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:68:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/person_analysis/metrics.py:41:0)
 
-fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
-    "弱連結成分を規模順に C1, C2, … とラベルし {user: (ラベル, 人数)} を返す。";
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:113:4)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/person_analysis/metrics.py:68:0)
+
+pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i64)> {
+    // UNIMPLEMENTED: annotated assignment `undirected` has an unsupported type annotation (core/support/person_analysis/metrics.py:113:4)
     for (src, outs) in edges.iter() {
         undirected.setdefault(src, set());
         for dst in outs {
             undirected.setdefault(dst, set());
-            undirected[(src) as usize].add(dst);
-            undirected[(dst) as usize].add(src);
+            undirected[src].add(dst);
+            undirected[dst].add(src);
         }
     }
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:120:4)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:121:4)
+    // UNIMPLEMENTED: annotated assignment `seen` has an unsupported type annotation (core/support/person_analysis/metrics.py:120:4)
+    // UNIMPLEMENTED: annotated assignment `groups` has an unsupported type annotation (core/support/person_analysis/metrics.py:121:4)
     for start in {
         let mut __v = undirected.clone();
         __v.sort();
@@ -66,13 +67,13 @@ fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i
         if seen.contains(&start) {
             continue;
         }
-        // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:125:8)
+        // UNIMPLEMENTED: annotated assignment `group` has an unsupported type annotation (core/support/person_analysis/metrics.py:125:8)
         let mut stack = vec![start];
         seen.add(start);
         while stack {
             let mut current = stack.pop();
             group.add(current);
-            for neighbor in undirected[(current) as usize] {
+            for neighbor in undirected[current] {
                 if !seen.contains(&neighbor) {
                     seen.add(neighbor);
                     stack.push(neighbor);
@@ -83,7 +84,11 @@ fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i
     }
     groups.sort();
     let mut result: HashMap<i64, (String, i64)> = HashMap::new();
-    for (index, group) in enumerate(groups) {
+    for (index, group) in groups
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         for user_id in group {
             result.insert(user_id, (format!("C{}", index), (group.len() as i64)));
         }
@@ -91,21 +96,20 @@ fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (String, i
     result
 }
 
-fn top_partners(
+pub fn top_partners(
     edges: HashMap<i64, HashMap<i64, i64>>,
     user_id: i64,
     limit: i64,
 ) -> Vec<(i64, i64, i64)> {
-    "よく絡む相手を [(相手ID, 送った, 受けた), ...] で返す。\n\n    双方向合計の多い順、同数なら送った数が多い順、最後は ID 順で安定させる。\n    ";
     let mut partners: HashMap<i64, Vec<i64>> = HashMap::new();
     for (other, sent) in edges
         .get(&user_id)
         .cloned()
-        .unwrap_or(HashMap::new())
-        .items()
+        .unwrap_or(serde_json::json!({}))
+        .iter()
     {
         if other != user_id {
-            partners.setdefault(other, vec![0, 0])[0] = sent;
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:153:12)
         }
     }
     for (other, outs) in edges.iter() {
@@ -114,58 +118,65 @@ fn top_partners(
         }
         let mut received = outs.get(user_id, 0);
         if received {
-            partners.setdefault(other, vec![0, 0])[1] = received;
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:159:12)
         }
     }
     let mut rows = partners
-        .iter()
-        .iter()
-        .map(|(other, counts)| (other, counts[0], counts[1]))
+        .items()
+        .into_iter()
+        .map(|other, counts| (other, counts[0 as usize], counts[1 as usize]))
         .collect();
     rows.sort();
-    rows[unimplemented!()]
+    rows[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
 }
 
-fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
-    "ヒストグラムから発言の多い時間帯を順に最大 limit 個返す。";
-    let mut indexed = enumerate(hist || vec![])
-        .iter()
-        .filter(|(hour, count)| count > 0)
-        .map(|(hour, count)| (count, hour))
+pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
+    let mut indexed = enumerate(hist.is_some() || !vec![].is_empty())
+        .into_iter()
+        .filter(|hour, count| count > 0)
+        .map(|hour, count| (count, hour))
         .collect();
     indexed.sort();
-    indexed[unimplemented!()]
-        .iter()
-        .map(|(_count, hour)| hour)
+    indexed[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+        .into_iter()
+        .map(|_count, hour| hour)
         .collect()
 }
 
-struct PersonMetrics {}
-
+pub struct PersonMetrics {
+    pub sent: i64,
+    pub received: i64,
+    pub pagerank: f64,
+    pub betweenness: Option<f64>,
+    pub cluster_label: Option<String>,
+    pub cluster_size: i64,
+}
 impl PersonMetrics {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:176:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:178:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:179:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:180:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:181:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:182:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:183:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:184:4)
+    pub fn new(
+        sent: i64,
+        received: i64,
+        pagerank: f64,
+        betweenness: Option<f64>,
+        cluster_label: Option<String>,
+        cluster_size: i64,
+    ) -> Self {
+        Self {
+            sent,
+            received,
+            pagerank,
+            betweenness,
+            cluster_label,
+            cluster_size,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/metrics.py:184:4)
 }
 
-fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMetrics {
-    "対象者1人分の指標をまとめて計算する（グラフ全体の計算を含む）。";
+pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMetrics {
     let mut ranks = pagerank(edges);
     let mut centrality = betweenness(edges);
     let mut clusters = components(edges);
-    (label, size) = clusters.get(&user_id).cloned().unwrap_or(((), 0));
+    let (mut label, mut size) = clusters.get(&user_id).cloned().unwrap_or(((), 0));
     PersonMetrics::new()
 }
 

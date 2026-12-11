@@ -1,239 +1,258 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py",
+ "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 149,
- "converted": 112,
- "coverage_percent": 75.2,
- "full": 108,
- "partial": 4,
- "unsupported_count": 37,
+ "total": 178,
+ "full": 138,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:67:0",
+   "src": "core/game/jinrou/ai_fill.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `bot` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:93:0",
+   "src": "core/game/jinrou/ai_fill.py:93:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `is_ai` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:97:0",
+   "src": "core/game/jinrou/ai_fill.py:97:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `ai_seat_ids` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:101:0",
+   "src": "core/game/jinrou/ai_fill.py:101:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `has_ai_seats` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:105:0",
+   "src": "core/game/jinrou/ai_fill.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `player_name` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:112:0",
+   "src": "core/game/jinrou/ai_fill.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_alive` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:116:0",
+   "src": "core/game/jinrou/ai_fill.py:116:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_name_map` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:128:0",
+   "src": "core/game/jinrou/ai_fill.py:128:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fill_seats` has unannotated parameter(s): game, rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:162:0",
+   "src": "core/game/jinrou/ai_fill.py:162:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `assign_preset_roles` has unannotated parameter(s): game, rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:176:0",
+   "src": "core/game/jinrou/ai_fill.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `build_context` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:235:0",
+   "src": "core/game/jinrou/ai_fill.py:235:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `build_messages` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:260:0",
+   "src": "core/game/jinrou/ai_fill.py:260:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _global_semaphore: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:298:0",
+   "src": "core/game/jinrou/ai_fill.py:270:4",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:277:53",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:277:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:284:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `legal_names` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_chat` has unannotated parameter(s): messages"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:347:0",
+   "src": "core/game/jinrou/ai_fill.py:298:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_response` has unannotated parameter(s): legal_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:359:0",
+   "src": "core/game/jinrou/ai_fill.py:336:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `call_ai` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:370:0",
+   "src": "core/game/jinrou/ai_fill.py:347:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `suspicion_counts` has unannotated parameter(s): game, exclude_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:409:0",
+   "src": "core/game/jinrou/ai_fill.py:359:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_claimed_seer_ids` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:417:0",
+   "src": "core/game/jinrou/ai_fill.py:370:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fallback_target` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:425:0",
+   "src": "core/game/jinrou/ai_fill.py:409:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fallback_speech` has unannotated parameter(s): game, player_id, rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:436:0",
+   "src": "core/game/jinrou/ai_fill.py:417:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_record_fallback` has unannotated parameter(s): game, player_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:448:0",
+   "src": "core/game/jinrou/ai_fill.py:425:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_save_memo` has unannotated parameter(s): game, player_id, memo"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:456:0",
+   "src": "core/game/jinrou/ai_fill.py:436:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_set_seer_action` has unannotated parameter(s): game, seer_id, target_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:574:0",
+   "src": "core/game/jinrou/ai_fill.py:448:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `game` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_set_knight_action` has unannotated parameter(s): game, knight_id, target_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:32:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/jinrou/ai_fill.py:456:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_night_fallbacks` has unannotated parameter(s): game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:256:0",
+   "src": "core/game/jinrou/ai_fill.py:487:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ai_night_actions` has unannotated parameter(s): game"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:533:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ai_discussion_round` has unannotated parameter(s): game"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:574:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_vote_fallbacks` has unannotated parameter(s): game"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:585:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ai_votes` has unannotated parameter(s): game"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:256:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:269:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:284:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:336:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:487:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:533:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/ai_fill.py:585:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_semaphore` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/jinrou/ai_fill.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:277:10",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:278:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

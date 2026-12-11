@@ -19,9 +19,9 @@ fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde
     v.get(k).cloned().unwrap_or(default)
 }
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/gauge/gauge.py:17:0)
+// import random (mapped)
 
-const AXES: &[(&str, &str)] = &[
+pub const AXES: &[(&str, &str)] = &[
     ("冷たい", "熱い"),
     ("まずい", "おいしい"),
     ("安い", "高い"),
@@ -84,17 +84,21 @@ const AXES: &[(&str, &str)] = &[
     ("静かな場所", "賑やかな場所"),
 ];
 
-const SCALE: i64 = 10;
+pub const SCALE: i64 = 10;
 
-const TARGET_SCORE: i64 = 10;
+pub const TARGET_SCORE: i64 = 10;
 
-const MAX_ROUNDS: i64 = 12;
+pub const MAX_ROUNDS: i64 = 12;
 
-fn points_for(center: i64, guess: i64) -> i64 {
-    let mut d = (center - guess.abs());
-    __get_or(&HashMap::from([(0, 4), (1, 3), (2, 2)]), d, 0)
+pub fn points_for(center: i64, guess: i64) -> i64 {
+    let mut d = (center - guess).abs();
+    __get_or(
+        &HashMap::from([(0, 4), (1, 3), (2, 2)]),
+        d,
+        serde_json::json!(0),
+    )
 }
 
-// UNIMPLEMENTED: class GaugeGame: field `teams` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/general/gauge/gauge.py:47:0)
+// UNIMPLEMENTED: class GaugeGame: field `teams` has no usable type annotation (from the __init__ parameter) (core/general/gauge/gauge.py:47:0)
 
 fn main() {}

@@ -1,5 +1,5 @@
-#[path = "__init__.rs"]
-pub mod __init__;
+//! Game category package.
+
 pub mod babanuki;
 pub mod bingo;
 pub mod chess;
@@ -29,13 +29,11 @@ pub mod justone;
 pub mod koikoi;
 pub mod liardice;
 pub mod liequiz;
-#[path = "lottery.rs"]
 pub mod lottery;
 pub mod loveletter;
 pub mod majority;
 pub mod mendou;
 pub mod minesweeper;
-#[path = "mining.rs"]
 pub mod mining;
 pub mod nonogram;
 pub mod nurupo_rta;
@@ -61,3 +59,5 @@ pub mod wordle;
 pub mod wordwolf;
 pub mod yotsuba;
 pub mod zeta;
+
+fn main() {}

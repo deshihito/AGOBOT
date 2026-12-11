@@ -1,83 +1,95 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py",
+ "source": "core/support/allstats/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 18,
- "coverage_percent": 62.1,
- "full": 14,
+ "total": 29,
+ "full": 16,
  "partial": 4,
- "unsupported_count": 11,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:1:0",
+   "src": "core/support/allstats/cog.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `platform` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:3:0",
+   "src": "core/support/allstats/cog.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `platform` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:4:0",
+   "src": "core/support/allstats/cog.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:6:0",
+   "src": "core/support/allstats/cog.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `psutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:7:0",
+   "src": "core/support/allstats/cog.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `psutil` has no rule"
+   "src": "core/support/allstats/cog.py:18:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_all_stats_allowed` has unannotated parameter(s): ctx"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.terminal.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:27:17",
+   "src": "core/support/allstats/cog.py:27:17",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:30:0",
+   "src": "core/support/allstats/cog.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:18:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/allstats/cog.py:235:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/allstats/cog.py:235:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/allstats/cog.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/allstats/cog.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/allstats/cog.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/allstats/cog.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

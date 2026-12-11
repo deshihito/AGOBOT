@@ -4,13 +4,13 @@
 //! ③ パターン評価（連の長さと両端の空き）で攻撃＋防御を最大化するマス。
 //! 同点は中央に近い順→座標順で選ぶ。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-const SIZE: i64 = 15;
+pub const SIZE: i64 = 15;
 
-// UNIMPLEMENTED: function new_board: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:15:0)
+// UNIMPLEMENTED: return type of `new_board` cannot be determined uniquely from its return statements (core/game/gomoku/gomoku.py:15:0)
 
-fn opponent(player: String) -> String {
+pub fn opponent(player: String) -> String {
     if player == BLACK {
         WHITE
     } else {
@@ -18,25 +18,25 @@ fn opponent(player: String) -> String {
     }
 }
 
-// UNIMPLEMENTED: function _in: parameter `r` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:23:0)
+// UNIMPLEMENTED: function `_in` has unannotated parameter(s): r, c (core/game/gomoku/gomoku.py:23:0)
 
-// UNIMPLEMENTED: function line_run: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:27:0)
+// UNIMPLEMENTED: function `line_run` has unannotated parameter(s): board, player, r, c, dr, dc (core/game/gomoku/gomoku.py:27:0)
 
-// UNIMPLEMENTED: function is_win_at: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:38:0)
+// UNIMPLEMENTED: function `is_win_at` has unannotated parameter(s): board, player, r, c (core/game/gomoku/gomoku.py:38:0)
 
-// UNIMPLEMENTED: function winner: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:50:0)
+// UNIMPLEMENTED: function `winner` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:50:0)
 
-// UNIMPLEMENTED: function legal_moves: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:59:0)
+// UNIMPLEMENTED: function `legal_moves` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:59:0)
 
-// UNIMPLEMENTED: function is_full: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:63:0)
+// UNIMPLEMENTED: function `is_full` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:63:0)
 
-// UNIMPLEMENTED: function _pattern_score: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:67:0)
+// UNIMPLEMENTED: function `_pattern_score` has unannotated parameter(s): board, player, r, c (core/game/gomoku/gomoku.py:67:0)
 
-// UNIMPLEMENTED: function candidates: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:91:0)
+// UNIMPLEMENTED: function `candidates` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:91:0)
 
-// UNIMPLEMENTED: function choose_ai_move: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gomoku/gomoku.py:106:0)
+// UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:106:0)
 
-fn main() {
-    (EMPTY, BLACK, WHITE) = (".", "●", "○");
+pub fn main() {
+    let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
     let mut DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1));
 }

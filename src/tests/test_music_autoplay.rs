@@ -6,48 +6,51 @@
 //! - スナップショットへの autoplay_enabled の含有
 //! - パネル末尾の自動再生トグル行
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:9:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:10:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:11:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:12:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_music_autoplay.py:12:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:13:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_music_autoplay.py:13:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:15:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:17:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_music_autoplay.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.music (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:19:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_music_autoplay.py:17:0)
 
-// UNIMPLEMENTED: import core.vc.music.autoplay (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:20:0)
+// project import `core.vc.music` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.music.loader (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:21:0)
+pub use crate::core::vc::music::autoplay::AutoplayMixin;
+pub use crate::core::vc::music::autoplay::MAX_CONSECUTIVE_AUTO;
 
-// UNIMPLEMENTED: import core.vc.music.restore (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:22:0)
+pub use crate::core::vc::music::loader::LoaderMixin;
 
-// UNIMPLEMENTED: import core.vc.music.ui (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:23:0)
+pub use crate::core::vc::music::restore::RestoreMixin;
 
-// UNIMPLEMENTED: function _track: parameter `key` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:26:0)
+// UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, build_music_panel_layout (tests/test_music_autoplay.py:23:0)
 
-// UNIMPLEMENTED: class TrackKeyTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:43:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_autoplay.py:26:0)
 
-// UNIMPLEMENTED: class HistoryStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:60:0)
+// UNIMPLEMENTED: class TrackKeyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:43:0)
 
-// UNIMPLEMENTED: class SelectCandidateTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:130:0)
+// UNIMPLEMENTED: class HistoryStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:60:0)
 
-// UNIMPLEMENTED: function _member: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:180:0)
+// UNIMPLEMENTED: class SelectCandidateTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:130:0)
 
-// UNIMPLEMENTED: class _RefillCog: inheritance from AutoplayMixin, LoaderMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:187:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_music_autoplay.py:180:0)
 
-// UNIMPLEMENTED: class AutoplayRefillTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:222:0)
+// UNIMPLEMENTED: class _RefillCog: inheritance from AutoplayMixin, LoaderMixin is not supported in v1 (tests/test_music_autoplay.py:187:0)
 
-// UNIMPLEMENTED: class SnapshotAutoplayTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:286:0)
+// UNIMPLEMENTED: class AutoplayRefillTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_music_autoplay.py:222:0)
 
-// UNIMPLEMENTED: class AutoplayPanelRowTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_autoplay.py:318:0)
+// UNIMPLEMENTED: class SnapshotAutoplayTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:286:0)
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: class AutoplayPanelRowTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_music_autoplay.py:318:0)
+
+pub fn main() {
+    unittest.main();
 }

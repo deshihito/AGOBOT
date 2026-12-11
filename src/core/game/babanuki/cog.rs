@@ -11,51 +11,202 @@
 //!   ランダムに引く）。
 //! - 最初に手札がなくなった人の勝ち。勝利数は core/game/hub/party_ranking.py に記録する（人間 2 人以上のときだけ）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:15:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:17:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:18:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:20:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:21:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/babanuki/cog.py:20:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:22:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card_hand (core/game/babanuki/cog.py:22:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:24:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/babanuki/cog.py:23:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:25:0)
+pub use crate::core::support::emojis::strip_leading_clock;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:26:0)
+pub use crate::core::support::messages::recruit_join_prompt;
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:28:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/babanuki/cog.py:26:0)
 
-const GAME_ID: &str = "babanuki";
+// project import `core.game.hub` resolved via crate::
 
-const COLOR: i64 = 16777215;
+pub const GAME_ID: &str = "babanuki";
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const COLOR: i64 = 16777215;
 
-const TURN_SECONDS: i64 = 30;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const BOT_SECONDS: i64 = 1;
+pub const TURN_SECONDS: i64 = 30;
 
-const MIN_PLAYERS: i64 = 2;
+pub const BOT_SECONDS: i64 = 1;
 
-const MAX_PLAYERS: i64 = 6;
+pub const MIN_PLAYERS: i64 = 2;
 
-const BOT_ID: i64 = 0;
+pub const MAX_PLAYERS: i64 = 6;
 
-const JOKER: &str = "JOKER";
+pub const BOT_ID: i64 = 0;
 
-const SUITS: &str = "SHDC";
+pub const JOKER: &str = "JOKER";
 
-const RANKS: (
+pub const SUITS: &str = "SHDC";
+
+pub const RANKS: (
     &str,
     &str,
     &str,
@@ -73,41 +224,58 @@ const RANKS: (
     "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K",
 );
 
-// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:46:0)
+// UNIMPLEMENTED: function make_deck: return type annotation has no Rust equivalent in v1 (core/game/babanuki/cog.py:46:0)
 
-fn rank(card: String) -> String {
-    if card == JOKER {
-        JOKER.to_string()
+pub fn rank(card: String) -> String {
+    if card.as_str() == JOKER {
+        JOKER
     } else {
-        card[unimplemented!()]
+        __xlate_str_index(
+            &card,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        )
     }
     .to_string()
 }
 
-// UNIMPLEMENTED: function card_spec_of: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:55:0)
+// UNIMPLEMENTED: return type of `card_spec_of` cannot be determined uniquely from its return statements (core/game/babanuki/cog.py:55:0)
 
-// UNIMPLEMENTED: function hand_file: parameter `cards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:60:0)
+// UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): cards, filename (core/game/babanuki/cog.py:60:0)
 
-// UNIMPLEMENTED: function backs_file: parameter `filename` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:65:0)
+// UNIMPLEMENTED: function `backs_file` has unannotated parameter(s): filename (core/game/babanuki/cog.py:65:0)
 
-// UNIMPLEMENTED: function discard_pairs: parameter `hand` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:72:0)
+// UNIMPLEMENTED: function `discard_pairs` has unannotated parameter(s): hand (core/game/babanuki/cog.py:72:0)
 
-// UNIMPLEMENTED: function deal: parameter `player_ids` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:91:0)
+// UNIMPLEMENTED: function `deal` has unannotated parameter(s): player_ids, rng (core/game/babanuki/cog.py:91:0)
 
-// UNIMPLEMENTED: class BabanukiGame: field `loser` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:100:0)
+// UNIMPLEMENTED: class BabanukiGame: field `loser` has no usable type annotation (from the __init__ parameter) (core/game/babanuki/cog.py:100:0)
 
-// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:169:0)
+// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/babanuki/cog.py:169:0)
 
-// UNIMPLEMENTED: class PickButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:191:0)
+// UNIMPLEMENTED: class PickButton: inheritance from discord.ui.Button is not supported in v1 (core/game/babanuki/cog.py:191:0)
 
-// UNIMPLEMENTED: class HandButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:200:0)
+// UNIMPLEMENTED: class HandButton: inheritance from discord.ui.Button is not supported in v1 (core/game/babanuki/cog.py:200:0)
 
-// UNIMPLEMENTED: class TurnView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:209:0)
+// UNIMPLEMENTED: class TurnView: inheritance from GamePanelView is not supported in v1 (core/game/babanuki/cog.py:209:0)
 
-// UNIMPLEMENTED: class Babanuki: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:237:0)
+// UNIMPLEMENTED: class Babanuki: inheritance from commands.Cog is not supported in v1 (core/game/babanuki/cog.py:237:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/babanuki/cog.py:469:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/babanuki/cog.py:469:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.babanuki.cog");
+        crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

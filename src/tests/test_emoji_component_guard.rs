@@ -12,41 +12,45 @@
 //! 対象は修正済みモジュール群。入力書式の例示 placeholder や Embed の
 //! title は描画・用途が異なるため対象外 (監査で個別に disposition 済み)。
 
-// UNIMPLEMENTED: import ast (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:15:0)
+// UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_emoji_component_guard.py:15:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:17:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:18:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_emoji_component_guard.py:17:0)
 
-// UNIMPLEMENTED: function _emoji_names: parameter `tree` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:33:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_emoji_component_guard.py:18:0)
 
-// UNIMPLEMENTED: function _value_uses_emoji: parameter `node` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:52:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: function _violations: parameter `path` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:63:0)
+// UNIMPLEMENTED: function `_emoji_names` has unannotated parameter(s): tree (tests/test_emoji_component_guard.py:33:0)
 
-// UNIMPLEMENTED: class EmojiComponentGuardTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:103:0)
+// UNIMPLEMENTED: function `_value_uses_emoji` has unannotated parameter(s): node, emoji_names (tests/test_emoji_component_guard.py:52:0)
 
-// UNIMPLEMENTED: class ChessShogiPageOptionsEmojiTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:111:0)
+// UNIMPLEMENTED: function `_violations` has unannotated parameter(s): path (tests/test_emoji_component_guard.py:63:0)
 
-// UNIMPLEMENTED: class BinjouViewEmojiTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:124:0)
+// UNIMPLEMENTED: class EmojiComponentGuardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emoji_component_guard.py:103:0)
 
-// UNIMPLEMENTED: class SpatialControlViewEmojiTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_emoji_component_guard.py:139:0)
+// UNIMPLEMENTED: class ChessShogiPageOptionsEmojiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emoji_component_guard.py:111:0)
 
-fn main() {
+// UNIMPLEMENTED: class BinjouViewEmojiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emoji_component_guard.py:124:0)
+
+// UNIMPLEMENTED: class SpatialControlViewEmojiTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_emoji_component_guard.py:139:0)
+
+pub fn main() {
     let mut REPO_ROOT = std::env::current_exe()
         .unwrap()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf();
     let mut TARGET_FILES = vec![
-        sorted(REPO_ROOT.join("core/vc/music").glob("*.py")),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         REPO_ROOT.join("core/support/binjou.py"),
         REPO_ROOT.join("core/game/chess/cog.py"),
         REPO_ROOT.join("core/game/shogi/cog.py"),
     ];
-    let mut _SINGLE_BRACE = re::compile("(?<!\\{)\\{([A-Za-z_][A-Za-z0-9_]*)\\}(?!\\})");
-    unittest::main();
+    let mut _SINGLE_BRACE = re.compile("(?<!\\{)\\{([A-Za-z_][A-Za-z0-9_]*)\\}(?!\\})");
+    unittest.main();
 }

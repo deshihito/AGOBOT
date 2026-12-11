@@ -1,305 +1,245 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py",
+ "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 68,
- "converted": 20,
- "coverage_percent": 29.4,
- "full": 12,
- "partial": 8,
- "unsupported_count": 48,
+ "total": 75,
+ "full": 35,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:18:0",
+   "src": "tests/test_next_impl.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:20:0",
+   "src": "tests/test_next_impl.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:22:0",
+   "src": "tests/test_next_impl.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): compute_asset_ranking"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:24:0",
+   "src": "tests/test_next_impl.py:44:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): CirculationCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:25:0",
+   "src": "tests/test_next_impl.py:45:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): ClanCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:26:0",
+   "src": "tests/test_next_impl.py:46:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): collection_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:28:0",
+   "src": "tests/test_next_impl.py:47:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:32:0",
+   "src": "tests/test_next_impl.py:48:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog, status_embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.clan` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gacha` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.money_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.gambling` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.circulation` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.wallet.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:45:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:46:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:47:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:48:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:49:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tools` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:54:0",
+   "src": "tests/test_next_impl.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_ints` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:78:0",
+   "src": "tests/test_next_impl.py:78:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:97:0",
+   "src": "tests/test_next_impl.py:97:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:105:0",
+   "src": "tests/test_next_impl.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `tmp` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:128:0",
+   "src": "tests/test_next_impl.py:128:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:172:0",
+   "src": "tests/test_next_impl.py:172:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:255:0",
+   "src": "tests/test_next_impl.py:255:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:367:0",
+   "src": "tests/test_next_impl.py:367:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:387:0",
+   "src": "tests/test_next_impl.py:387:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:445:0",
+   "src": "tests/test_next_impl.py:445:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:503:0",
+   "src": "tests/test_next_impl.py:503:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `rarity` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:516:0",
+   "src": "tests/test_next_impl.py:516:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:557:0",
+   "src": "tests/test_next_impl.py:557:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:623:0",
+   "src": "tests/test_next_impl.py:623:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from _StubRng is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:634:0",
+   "src": "tests/test_next_impl.py:634:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:688:0",
+   "src": "tests/test_next_impl.py:688:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:802:0",
+   "src": "tests/test_next_impl.py:802:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:860:0",
+   "src": "tests/test_next_impl.py:860:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:882:0",
+   "src": "tests/test_next_impl.py:882:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:30:0",
+   "src": "tests/test_next_impl.py:30:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:51:5",
+   "src": "tests/test_next_impl.py:51:5",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:51:5",
+   "src": "tests/test_next_impl.py:51:5",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_next_impl.py:902:4",
+   "src": "tests/test_next_impl.py:902:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_next_impl.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_next_impl.py:27:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

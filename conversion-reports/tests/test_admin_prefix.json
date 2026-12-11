@@ -1,94 +1,92 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py",
+ "source": "tests/test_admin_prefix.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 37,
- "converted": 24,
- "coverage_percent": 64.9,
- "full": 17,
- "partial": 7,
- "unsupported_count": 13,
+ "total": 39,
+ "full": 24,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:3:0",
+   "src": "tests/test_admin_prefix.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:5:0",
+   "src": "tests/test_admin_prefix.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:6:0",
+   "src": "tests/test_admin_prefix.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:8:0",
+   "src": "tests/test_admin_prefix.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.d1_test` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.stat` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:21:0",
+   "src": "tests/test_admin_prefix.py:21:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `author_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `ctx` has unannotated parameter(s): author_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:25:0",
+   "src": "tests/test_admin_prefix.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:12:4",
+   "src": "tests/test_admin_prefix.py:12:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:18:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:18:8",
+   "src": "tests/test_admin_prefix.py:18:8",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `next` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_admin_prefix.py:46:4",
+   "src": "tests/test_admin_prefix.py:18:13",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "unknown function `iter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_admin_prefix.py:46:4",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_admin_prefix.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_admin_prefix.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_admin_prefix.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -20,49 +20,57 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:22:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_music_group.py:22:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:26:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:27:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:29:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:38:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_music_group.py:26:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:40:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_music_group.py:27:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:41:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:42:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_music_group.py:29:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:43:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_music_group.py:38:0)
 
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:44:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.music (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:45:0)
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (tests/test_music_group.py:41:0)
 
-// UNIMPLEMENTED: import tests.test_all_commands (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:46:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): embed_text (tests/test_music_group.py:42:0)
 
-// UNIMPLEMENTED: import tests.test_voice_session (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:47:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: function _view_text: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:50:0)
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE (tests/test_music_group.py:44:0)
 
-// UNIMPLEMENTED: function sent_text: parameter `content` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:66:0)
+// project import `core.vc.music` resolved via crate::
 
-// UNIMPLEMENTED: class FakeResponse: field `interaction` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:80:0)
+pub use crate::tests::test_all_commands::FakeDBAPI;
 
-// UNIMPLEMENTED: class FakeInteraction: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:100:0)
+// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world (tests/test_music_group.py:47:0)
 
-// UNIMPLEMENTED: class FakeCtx: field `message` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:120:0)
+// UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_music_group.py:50:0)
 
-// UNIMPLEMENTED: function choice: parameter `value` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:138:0)
+// UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): content, kwargs (tests/test_music_group.py:66:0)
 
-// UNIMPLEMENTED: class Base: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:142:0)
+// UNIMPLEMENTED: class FakeResponse: field `interaction` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:80:0)
 
-// UNIMPLEMENTED: class SubcommandImplementationTest: inheritance from Base is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:169:0)
+// UNIMPLEMENTED: class FakeInteraction: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:100:0)
 
-const REMOVED_SLASH: &[&str] = &[
+// UNIMPLEMENTED: class FakeCtx: field `message` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:120:0)
+
+// UNIMPLEMENTED: function `choice` has unannotated parameter(s): value (tests/test_music_group.py:138:0)
+
+// UNIMPLEMENTED: class Base: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_music_group.py:142:0)
+
+// UNIMPLEMENTED: class SubcommandImplementationTest: inheritance from Base is not supported in v1 (tests/test_music_group.py:169:0)
+
+pub const REMOVED_SLASH: &[&str] = &[
     "join",
     "leave",
     "play",
@@ -81,7 +89,7 @@ const REMOVED_SLASH: &[&str] = &[
     "spotify_playlists",
 ];
 
-const REMOVED_PREFIX: &[&str] = &[
+pub const REMOVED_PREFIX: &[&str] = &[
     "panel",
     "search",
     "list",
@@ -97,16 +105,16 @@ const REMOVED_PREFIX: &[&str] = &[
     "rres",
 ];
 
-// UNIMPLEMENTED: class LegacyRemovedTest: inheritance from Base is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:271:0)
+// UNIMPLEMENTED: class LegacyRemovedTest: inheritance from Base is not supported in v1 (tests/test_music_group.py:271:0)
 
-// UNIMPLEMENTED: class PlaylistScopeTest: inheritance from Base is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:290:0)
+// UNIMPLEMENTED: class PlaylistScopeTest: inheritance from Base is not supported in v1 (tests/test_music_group.py:290:0)
 
-// UNIMPLEMENTED: class PlayAutoJoinTest: inheritance from Base is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_music_group.py:391:0)
+// UNIMPLEMENTED: class PlayAutoJoinTest: inheritance from Base is not supported in v1 (tests/test_music_group.py:391:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -118,5 +126,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

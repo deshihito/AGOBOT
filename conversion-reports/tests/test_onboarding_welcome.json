@@ -1,154 +1,152 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py",
+ "source": "tests/test_onboarding_welcome.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 46,
- "converted": 23,
- "coverage_percent": 50.0,
- "full": 15,
- "partial": 8,
- "unsupported_count": 23,
+ "total": 48,
+ "full": 23,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:5:0",
+   "src": "tests/test_onboarding_welcome.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:6:0",
+   "src": "tests/test_onboarding_welcome.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:7:0",
+   "src": "tests/test_onboarding_welcome.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:8:0",
+   "src": "tests/test_onboarding_welcome.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:10:0",
+   "src": "tests/test_onboarding_welcome.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:16:0",
+   "src": "tests/test_onboarding_welcome.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.localization` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_setup` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:25:0",
+   "src": "tests/test_onboarding_welcome.py:25:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `view_texts` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:39:0",
+   "src": "tests/test_onboarding_welcome.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `find_select` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:53:0",
+   "src": "tests/test_onboarding_welcome.py:53:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:94:0",
+   "src": "tests/test_onboarding_welcome.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:114:0",
+   "src": "tests/test_onboarding_welcome.py:114:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:125:0",
+   "src": "tests/test_onboarding_welcome.py:125:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:134:0",
+   "src": "tests/test_onboarding_welcome.py:134:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `guild_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fake_interaction` has unannotated parameter(s): guild_id, custom_id, values, admin, guild, channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:147:0",
+   "src": "tests/test_onboarding_welcome.py:147:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `guild_perms` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fake_guild` has unannotated parameter(s): guild_perms, channel_perms"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:155:0",
+   "src": "tests/test_onboarding_welcome.py:155:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:193:0",
+   "src": "tests/test_onboarding_welcome.py:193:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:14:4",
+   "src": "tests/test_onboarding_welcome.py:14:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:294:4",
+   "src": "tests/test_onboarding_welcome.py:294:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_onboarding_welcome.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onboarding_welcome.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

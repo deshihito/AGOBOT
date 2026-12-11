@@ -4,35 +4,38 @@
 //! 割合と少数派とあわせて表示される。勝敗はなく、参加記録だけが
 //! core/game/hub/game_records.py の twochoice に残る。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:8:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:9:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:10:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:12:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/twochoice/cog.py:12:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:13:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/twochoice/cog.py:13:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:15:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:16:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bars, render_cached (core/game/twochoice/cog.py:16:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:17:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/twochoice/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.game.twochoice.twochoice (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:18:0)
+pub use crate::core::game::twochoice::twochoice::QUESTIONS_PER_SESSION;
+// UNIMPLEMENTED: project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally (core/game/twochoice/cog.py:18:0)
 
-const GAME_ID: &str = "twochoice";
+pub const GAME_ID: &str = "twochoice";
 
-const VOTE_SECONDS: i64 = 20;
+pub const VOTE_SECONDS: i64 = 20;
 
-const COLOR: i64 = 16777215;
+pub const COLOR: i64 = 16777215;
 
-// UNIMPLEMENTED: class VotePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:25:0)
+// UNIMPLEMENTED: class VotePanel: inheritance from GamePanelView is not supported in v1 (core/game/twochoice/cog.py:25:0)
 
-// UNIMPLEMENTED: class TwoChoice: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:54:0)
+// UNIMPLEMENTED: class TwoChoice: inheritance from commands.Cog is not supported in v1 (core/game/twochoice/cog.py:54:0)
 
-fn main() {
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/twochoice/cog.py:118:0)
+
+pub fn main() {
     let mut VoteView = VotePanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/twochoice/cog.py:118:0)
 }

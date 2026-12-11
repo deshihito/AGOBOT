@@ -1,106 +1,104 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py",
+ "source": "tests/test_karaoke.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 2,
- "coverage_percent": 11.8,
- "full": 2,
- "partial": 0,
- "unsupported_count": 15,
+ "total": 18,
+ "full": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:7:0",
+   "src": "tests/test_karaoke.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:8:0",
+   "src": "tests/test_karaoke.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:9:0",
+   "src": "tests/test_karaoke.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:10:0",
+   "src": "tests/test_karaoke.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:12:0",
+   "src": "tests/test_karaoke.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `numpy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.vc` has unresolved symbol(s): KaraokeCog, clean_text, resample_48k_to_16k"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.vc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:17:0",
+   "src": "tests/test_karaoke.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:36:0",
+   "src": "tests/test_karaoke.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:51:0",
+   "src": "tests/test_karaoke.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:67:0",
+   "src": "tests/test_karaoke.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:84:0",
+   "src": "tests/test_karaoke.py:84:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `sessions` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_cog` has unannotated parameter(s): sessions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:93:0",
+   "src": "tests/test_karaoke.py:93:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_buffers` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fake_sink` has unannotated parameter(s): user_buffers"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:97:0",
+   "src": "tests/test_karaoke.py:97:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:127:0",
+   "src": "tests/test_karaoke.py:127:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_karaoke.py:176:4",
+   "src": "tests/test_karaoke.py:176:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_karaoke.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

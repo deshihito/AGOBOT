@@ -20,116 +20,129 @@
 //! 環境変数 STEAL_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:24:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:26:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/circulation/steal.py:26:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:28:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:30:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:31:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:32:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:33:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:35:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:37:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:38:0)
+// import pathlib (mapped)
 
-const SUCCESS_RATE: f64 = 0.4;
+// typing import (Any) (erased)
 
-const STEAL_BALANCE_RATE: f64 = 0.05;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST, ItemError (core/general/circulation/steal.py:37:0)
 
-const STEAL_MAX_AMOUNT: i64 = 500;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const TARGET_MIN_BALANCE: i64 = 1000;
+pub const SUCCESS_RATE: f64 = 0.4;
 
-const FINE_AMOUNT: i64 = 100;
+pub const STEAL_BALANCE_RATE: f64 = 0.05;
 
-const ACTOR_COOLDOWN_SECONDS: i64 = 3600;
+pub const STEAL_MAX_AMOUNT: i64 = 500;
 
-const DAILY_ACTOR_LIMIT: i64 = 3;
+pub const TARGET_MIN_BALANCE: i64 = 1000;
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+pub const FINE_AMOUNT: i64 = 100;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+pub const ACTOR_COOLDOWN_SECONDS: i64 = 3600;
 
-// UNIMPLEMENTED: function steal_amount: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:76:0)
+pub const DAILY_ACTOR_LIMIT: i64 = 3;
 
-fn fine_amount(actor_balance: i64) -> i64 {
-    "失敗時の罰金額（実行者の残高が上限。残高0なら罰金も0）。";
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/circulation/steal.py:76:0)
+
+pub fn fine_amount(actor_balance: i64) -> i64 {
     std::cmp::min(FINE_AMOUNT, std::cmp::max(0, (actor_balance as i64)))
 }
 
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("actors", HashMap::new()), ("targets", HashMap::new())])
-}
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/general/circulation/steal.py:96:0)
 
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut actors = raw.get("actors");
-    if isinstance(actors, dict) {
-        for (uid, entry) in actors.items() {
-            if !isinstance(entry, dict) {
-                continue;
-            }
-            let mut last = entry.get("last");
-            let mut day = entry.get("day");
-            let mut count = entry.get("count");
-            state["actors"][(uid.to_string()) as usize] = HashMap::from([
-                ("last", if isinstance(last, str) { last } else { () }),
-                ("day", if isinstance(day, str) { day } else { () }),
-                (
-                    "count",
-                    if isinstance(count, int) && count > 0 {
-                        (count as i64)
-                    } else {
-                        0
-                    },
-                ),
-            ]);
-        }
-    }
-    let mut targets = raw.get("targets");
-    if isinstance(targets, dict) {
-        for (uid, entry) in targets.items() {
-            if isinstance(entry, dict) && isinstance(entry.get("last"), str) {
-                state["targets"][(uid.to_string()) as usize] =
-                    HashMap::from([("last", entry["last"])]);
-            }
-        }
-    }
-    state
-}
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/general/circulation/steal.py:100:0)
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("STEAL_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class StealStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/steal.py:132:0)
+// UNIMPLEMENTED: class StealStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/circulation/steal.py:132:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.circulation.steal");
     let mut TARGET_COOLDOWN_SECONDS = 6 * 3600;
     let mut _DEFAULT_PATH = std::env::current_exe()
         .unwrap()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .join("data")
         .join("steal.json");

@@ -17,76 +17,271 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:19:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:21:0)
-
-// UNIMPLEMENTED: import contextlib (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:22:0)
-
-// UNIMPLEMENTED: import contextvars (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:23:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:24:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:25:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:26:0)
-
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:28:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:29:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:30:0)
-
-const VC_AUTO_START_SECTION: &str = "vc_auto_start";
-
-// UNIMPLEMENTED: decorator @contextlib.contextmanager (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:53:0)
-fn restore_suppression() {
-    "この範囲で作られた VC セッションでは自動開始を発動しない。";
-    let mut token = _RESTORING.set(true);
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:56:4)
-    // UNIMPLEMENTED: expression Yield is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:57:8)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn is_restoring() -> bool {
+// from __future__ import annotations (compile-time only)
+
+// import asyncio (mapped)
+
+// UNIMPLEMENTED: import `contextlib` has no Rust mapping (core/vc/auto_start.py:22:0)
+
+// UNIMPLEMENTED: import `contextvars` has no Rust mapping (core/vc/auto_start.py:23:0)
+
+// import logging (mapped)
+
+// import time (mapped)
+
+// typing import (Any, Optional) (erased)
+
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/auto_start.py:28:0)
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/auto_start.py:29:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/auto_start.py:30:0)
+
+pub const VC_AUTO_START_SECTION: &str = "vc_auto_start";
+
+// UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (core/vc/auto_start.py:53:0)
+pub fn restore_suppression() {
+    let mut token = _RESTORING.set(true);
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                // UNIMPLEMENTED: expression Yield is not supported in v1 (core/vc/auto_start.py:57:8)
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                __try_pend_2 = Some(__payload);
+            }
+        }
+        _RESTORING.reset(token);
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
+}
+
+pub fn is_restoring() -> bool {
     _RESTORING.get()
 }
 
-fn __data__SELF_STARTED() -> &'static HashMap<i64, (String, f64)> {
+pub fn __data__SELF_STARTED() -> &'static HashMap<i64, (String, f64)> {
     static DATA: std::sync::OnceLock<HashMap<i64, (String, f64)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-const _SELF_STARTED_TTL: f64 = 60.0;
+pub const _SELF_STARTED_TTL: f64 = 60.0;
 
-fn note_self_started(guild_id: i64, key: String) {
-    "その機能を開始した側が自分で表示まで済ませたことを記録する。";
-    __data__SELF_STARTED().insert(guild_id, (key, time::monotonic()));
+pub fn note_self_started(guild_id: i64, key: String) {
+    __data__SELF_STARTED().insert(guild_id, (key, __xlate_monotonic()));
 }
 
-fn _consume_self_started(guild_id: i64, key: String) -> bool {
-    let mut entry = __data__SELF_STARTED().get(&guild_id).cloned();
-    if entry == () {
+pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
+    let mut entry = __data__SELF_STARTED().get(guild_id);
+    if entry.is_none() {
         return false;
     }
-    (noted_key, noted_at) = entry;
-    if noted_key != key || time::monotonic() - noted_at > _SELF_STARTED_TTL {
+    let (mut noted_key, mut noted_at) = entry;
+    if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
         return false;
     }
     __data__SELF_STARTED().pop(guild_id, ());
     true
 }
 
-// UNIMPLEMENTED: function get_vc_auto_start_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:88:0)
+// UNIMPLEMENTED: function `get_vc_auto_start_settings` has unannotated parameter(s): store (core/vc/auto_start.py:88:0)
 
-// UNIMPLEMENTED: function plan_auto_start: parameter `settings` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:103:0)
+// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings, active_session_features (core/vc/auto_start.py:103:0)
 
-// UNIMPLEMENTED: function _flatten_send: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:125:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/vc/auto_start.py:125:0)
 
-// UNIMPLEMENTED: class _CaptureContext: field `guild` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:134:0)
+// UNIMPLEMENTED: class _CaptureContext: field `guild` has no usable type annotation (from the __init__ parameter) (core/vc/auto_start.py:134:0)
 
-// UNIMPLEMENTED: class _PostingContext: inheritance from _CaptureContext is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:154:0)
+// UNIMPLEMENTED: class _PostingContext: inheritance from _CaptureContext is not supported in v1 (core/vc/auto_start.py:154:0)
 
-const __all__: &[&str] = &[
+// UNIMPLEMENTED: function `_start_tts` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:164:0)
+
+// UNIMPLEMENTED: function `_start_transcribe` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:172:0)
+
+// UNIMPLEMENTED: function `_start_music_panel` has unannotated parameter(s): bot, ctx (core/vc/auto_start.py:185:0)
+
+// UNIMPLEMENTED: function `_start_global` has unannotated parameter(s): bot, ctx, settings (core/vc/auto_start.py:194:0)
+
+// UNIMPLEMENTED: function `_run_one` has unannotated parameter(s): bot, guild, text_channel, user, settings (core/vc/auto_start.py:215:0)
+
+// UNIMPLEMENTED: function `on_fresh_session` has unannotated parameter(s): bot, session, user, text_channel (core/vc/auto_start.py:236:0)
+
+// UNIMPLEMENTED: function `run_auto_start_now` has unannotated parameter(s): bot, session, user, text_channel (core/vc/auto_start.py:290:0)
+
+pub const __all__: &[&str] = &[
     "VC_AUTO_START_SECTION",
     "AUTO_START_FEATURES",
     "FEATURE_LABELS",
@@ -99,22 +294,25 @@ const __all__: &[&str] = &[
     "run_auto_start_now",
 ];
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:37:0)
-    let mut FEATURE_LABELS = unimplemented!();
-    let mut SESSION_FEATURE_OF = unimplemented!();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:47:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:164:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:172:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:185:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:194:0)
-    let mut _STARTERS = HashMap::from([
-        ("tts", _start_tts),
-        ("transcribe", _start_transcribe),
-        ("music_panel", _start_music_panel),
-    ]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:215:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:236:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/auto_start.py:290:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.vc.auto_start");
+        // UNIMPLEMENTED: annotated assignment `AUTO_START_FEATURES` has an unsupported type annotation (core/vc/auto_start.py:37:0)
+        let mut FEATURE_LABELS = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        let mut SESSION_FEATURE_OF =
+            todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+        // UNIMPLEMENTED: annotated assignment `_RESTORING` has an unsupported type annotation (core/vc/auto_start.py:47:0)
+        let mut _STARTERS = serde_json::json!({ "tts": _start_tts, "transcribe": _start_transcribe, "music_panel": _start_music_panel });
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

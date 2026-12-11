@@ -1,43 +1,40 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py",
+ "source": "core/general/ggrks/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 5,
- "converted": 0,
- "coverage_percent": 0.0,
+ "total": 5,
  "full": 0,
  "partial": 0,
- "unsupported_count": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py:1:0",
+   "src": "core/general/ggrks/cog.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py:2:0",
+   "src": "core/general/ggrks/cog.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py:3:0",
+   "src": "core/general/ggrks/cog.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.parse` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py:5:0",
+   "src": "core/general/ggrks/cog.py:5:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ggrks/cog.py:25:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/ggrks/cog.py:25:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [],

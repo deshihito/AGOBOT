@@ -1,70 +1,68 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py",
+ "source": "tests/test_koikoi.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 11,
- "converted": 2,
- "coverage_percent": 18.2,
- "full": 2,
- "partial": 0,
- "unsupported_count": 9,
+ "total": 12,
+ "full": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:3:0",
+   "src": "tests/test_koikoi.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:4:0",
+   "src": "tests/test_koikoi.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, KoikoiMatch, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.koikoi.koikoi` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:10:0",
+   "src": "tests/test_koikoi.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `tag` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `by_tag` has unannotated parameter(s): tag"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:14:0",
+   "src": "tests/test_koikoi.py:14:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `kind` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `by_kind` has unannotated parameter(s): kind, skip"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:19:0",
+   "src": "tests/test_koikoi.py:19:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:27:0",
+   "src": "tests/test_koikoi.py:27:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:94:0",
+   "src": "tests/test_koikoi.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_koikoi.py:147:4",
+   "src": "tests/test_koikoi.py:147:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_koikoi.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

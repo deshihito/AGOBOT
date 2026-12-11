@@ -1,34 +1,32 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py",
+ "source": "core/game/yotsuba/yotsuba.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 229,
- "converted": 226,
- "coverage_percent": 98.7,
+ "total": 229,
  "full": 226,
- "partial": 0,
- "unsupported_count": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:44:0",
+   "src": "core/game/yotsuba/yotsuba.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `card_words` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `placed_words` has unannotated parameter(s): card_words"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/yotsuba/yotsuba.py:52:0",
+   "src": "core/game/yotsuba/yotsuba.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/yotsuba/yotsuba.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

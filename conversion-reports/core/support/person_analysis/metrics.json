@@ -1,293 +1,341 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py",
+ "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 249,
- "converted": 203,
- "coverage_percent": 81.5,
- "full": 172,
- "partial": 31,
- "unsupported_count": 46,
+ "total": 248,
+ "full": 194,
+ "partial": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:24:0",
+   "src": "core/support/person_analysis/metrics.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function nodes_of: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:33:15",
+   "src": "core/support/person_analysis/metrics.py:33:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:33:11",
-   "node": "Call",
+   "src": "core/support/person_analysis/metrics.py:38:48",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `sum` (no rule; not defined in this module)"
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:38:15",
+   "src": "core/support/person_analysis/metrics.py:38:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:38:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:41:0",
+   "src": "core/support/person_analysis/metrics.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:68:0",
+   "src": "core/support/person_analysis/metrics.py:68:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:113:4",
+   "src": "core/support/person_analysis/metrics.py:113:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `undirected` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:115:35",
+   "src": "core/support/person_analysis/metrics.py:115:35",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:115:8",
+   "src": "core/support/person_analysis/metrics.py:115:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:117:39",
+   "src": "core/support/person_analysis/metrics.py:117:39",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:117:12",
+   "src": "core/support/person_analysis/metrics.py:117:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:118:12",
+   "src": "core/support/person_analysis/metrics.py:118:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:119:12",
+   "src": "core/support/person_analysis/metrics.py:119:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:120:4",
+   "src": "core/support/person_analysis/metrics.py:120:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `seen` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:121:4",
+   "src": "core/support/person_analysis/metrics.py:121:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `groups` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:125:8",
+   "src": "core/support/person_analysis/metrics.py:125:8",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `group` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:127:8",
+   "src": "core/support/person_analysis/metrics.py:127:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:129:22",
+   "src": "core/support/person_analysis/metrics.py:129:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:130:12",
+   "src": "core/support/person_analysis/metrics.py:130:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:133:20",
+   "src": "core/support/person_analysis/metrics.py:133:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:136:4",
+   "src": "core/support/person_analysis/metrics.py:136:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:136:4",
+   "src": "core/support/person_analysis/metrics.py:136:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:138:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "core/support/person_analysis/metrics.py:153:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:138:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:151:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:153:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:157:19",
+   "src": "core/support/person_analysis/metrics.py:157:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:159:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
+   "src": "core/support/person_analysis/metrics.py:159:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:162:4",
+   "src": "core/support/person_analysis/metrics.py:161:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:161:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:162:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:162:4",
+   "src": "core/support/person_analysis/metrics.py:162:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:163:16",
+   "src": "core/support/person_analysis/metrics.py:163:16",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:168:48",
+   "src": "core/support/person_analysis/metrics.py:168:48",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `enumerate` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:170:4",
+   "src": "core/support/person_analysis/metrics.py:168:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:170:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:170:4",
+   "src": "core/support/person_analysis/metrics.py:170:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:171:45",
+   "src": "core/support/person_analysis/metrics.py:171:45",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:176:4",
-   "node": "Expr",
+   "src": "core/support/person_analysis/metrics.py:171:45",
+   "node": "Slice",
    "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:178:4",
+   "src": "core/support/person_analysis/metrics.py:184:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:179:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:180:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:181:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:182:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:183:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:184:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/person_analysis/metrics.py:193:11",
+   "src": "core/support/person_analysis/metrics.py:193:11",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/person_analysis/metrics.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:114:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:116:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:122:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:131:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:137:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:138:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:139:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:150:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:151:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:154:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:160:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:168:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:171:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

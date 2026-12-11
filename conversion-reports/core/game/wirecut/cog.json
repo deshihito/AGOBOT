@@ -1,185 +1,191 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py",
+ "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 152,
- "converted": 124,
- "coverage_percent": 81.6,
- "full": 107,
- "partial": 17,
- "unsupported_count": 28,
+ "total": 158,
+ "full": 129,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:14:0",
+   "src": "core/game/wirecut/cog.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:15:0",
+   "src": "core/game/wirecut/cog.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:16:0",
+   "src": "core/game/wirecut/cog.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_wirecut_board"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:18:0",
+   "src": "core/game/wirecut/cog.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:19:0",
+   "src": "core/game/wirecut/cog.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:21:0",
+   "src": "core/game/wirecut/cog.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.board_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.wirecut.wirecut` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:36:11",
+   "src": "core/game/wirecut/cog.py:36:11",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:39:0",
+   "src": "core/game/wirecut/cog.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function board_slots: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:61:30",
+   "src": "core/game/wirecut/cog.py:61:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:61:11",
+   "src": "core/game/wirecut/cog.py:61:30",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `tuple` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:62:11",
+   "src": "core/game/wirecut/cog.py:62:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `remaining_numbers` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:63:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:63:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_wirecut_board` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:63:11",
+   "src": "core/game/wirecut/cog.py:63:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:68:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "src": "core/game/wirecut/cog.py:63:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:74:44",
+   "src": "core/game/wirecut/cog.py:63:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_wirecut_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:68:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function board_file: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:74:44",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `remaining_numbers` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:76:45",
+   "src": "core/game/wirecut/cog.py:76:45",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `rack` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:76:65",
+   "src": "core/game/wirecut/cog.py:76:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:76:65",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_cut` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:84:0",
+   "src": "core/game/wirecut/cog.py:84:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:99:0",
+   "src": "core/game/wirecut/cog.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:112:0",
+   "src": "core/game/wirecut/cog.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:151:0",
+   "src": "core/game/wirecut/cog.py:151:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:27:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/wirecut/cog.py:339:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/wirecut/cog.py:339:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/wirecut/cog.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:57:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:75:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

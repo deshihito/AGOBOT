@@ -2,24 +2,72 @@
 //!
 //! モデル（`model` フォルダ）が無いときは、VC に入る前にわかりやすく断るために使う。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/vosk_model.py:5:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/vosk_model.py:6:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/vosk_model.py:8:0)
+pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/vosk_model.py:9:0)
+// import asyncio (mapped)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut MODEL_MISSING_MESSAGE = format!("{}{}", FAILED, " 音声認識モデルが入っていません。Bot のフォルダに Vosk の日本語モデル（`model` フォルダ）を置いてから、もう一度試してください。");
-    let mut VOSK_MISSING_MESSAGE = format!(
-        "{}{}",
-        FAILED, " 音声認識ライブラリ（vosk）が入っていません。"
-    );
-    let mut MODEL_LOAD_FAILED_MESSAGE = format!(
-        "{}{}",
-        FAILED, " 音声認識モデルを読み込めませんでした。`model` フォルダの中身を確認してください。"
-    );
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/vosk_model.py:21:0)
+// import logging (mapped)
+
+// import os (mapped)
+
+// UNIMPLEMENTED: function `ensure_model` has unannotated parameter(s): holder, model_cls (core/vc/vosk_model.py:21:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.vc.vosk_model");
+    let mut MODEL_MISSING_MESSAGE = FAILED + " 音声認識モデルが入っていません。Bot のフォルダに Vosk の日本語モデル（`model` フォルダ）を置いてから、もう一度試してください。";
+    let mut VOSK_MISSING_MESSAGE = FAILED + " 音声認識ライブラリ（vosk）が入っていません。";
+    let mut MODEL_LOAD_FAILED_MESSAGE = FAILED
+        + " 音声認識モデルを読み込めませんでした。`model` フォルダの中身を確認してください。";
 }

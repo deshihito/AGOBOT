@@ -8,29 +8,35 @@
 //! - ParamSpec / ActionSpec の整合性検証が効くこと
 //! を確かめる。
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:20:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_action_registry.py:13:0)
 
-// UNIMPLEMENTED: import core.general.action_registry (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:21:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class RegistryConsistencyTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:35:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: class ShortcutRootsGenerationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:96:0)
+pub use crate::core::general::action_registry::ActionRegistry;
+pub use crate::core::general::action_registry::ActionSpec;
+pub use crate::core::general::action_registry::ParamSpec;
 
-// UNIMPLEMENTED: function _action_candidates: parameter `registry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:159:0)
+// UNIMPLEMENTED: class RegistryConsistencyTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:35:0)
 
-// UNIMPLEMENTED: class AICandidatesTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:183:0)
+// UNIMPLEMENTED: class ShortcutRootsGenerationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:96:0)
 
-// UNIMPLEMENTED: class ConfirmTierTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:223:0)
+// UNIMPLEMENTED: function `_action_candidates` has unannotated parameter(s): registry (tests/test_action_registry.py:159:0)
 
-// UNIMPLEMENTED: class SpecValidationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:293:0)
+// UNIMPLEMENTED: class AICandidatesTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:183:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class ConfirmTierTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:223:0)
+
+// UNIMPLEMENTED: class SpecValidationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_action_registry.py:293:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    let mut MISSING_SUPPORT_VALUES = unimplemented!();
-    unittest::main();
+    let mut MISSING_SUPPORT_VALUES = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    unittest.main();
 }

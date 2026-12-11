@@ -1,51 +1,57 @@
 //! 導入メッセージ v2（welcome_stats / WelcomeView / welcome:* リスナー）のテスト。
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:5:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:6:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:7:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:8:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_onboarding_welcome.py:6:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:10:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_onboarding_welcome.py:7:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:16:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:18:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:19:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_onboarding_welcome.py:10:0)
 
-// UNIMPLEMENTED: import core.support.localization (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_onboarding_welcome.py:16:0)
 
-// UNIMPLEMENTED: import core.support.server_setup (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:21:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import tests.fake_kv_supabase (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:22:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_onboarding_welcome.py:19:0)
 
-// UNIMPLEMENTED: function view_texts: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:25:0)
+// project import `core.support.localization` resolved via crate::
 
-// UNIMPLEMENTED: function find_select: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:39:0)
+// project import `core.support.server_setup` resolved via crate::
 
-// UNIMPLEMENTED: class WelcomeStatsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:53:0)
+// UNIMPLEMENTED: project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase (tests/test_onboarding_welcome.py:22:0)
 
-// UNIMPLEMENTED: class WelcomeViewTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:94:0)
+// UNIMPLEMENTED: function `view_texts` has unannotated parameter(s): view (tests/test_onboarding_welcome.py:25:0)
 
-// UNIMPLEMENTED: class ResendGuardTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:114:0)
+// UNIMPLEMENTED: function `find_select` has unannotated parameter(s): view (tests/test_onboarding_welcome.py:39:0)
 
-// UNIMPLEMENTED: class FakePanel: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:125:0)
+// UNIMPLEMENTED: class WelcomeStatsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_onboarding_welcome.py:53:0)
 
-// UNIMPLEMENTED: function fake_interaction: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:134:0)
+// UNIMPLEMENTED: class WelcomeViewTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_onboarding_welcome.py:94:0)
 
-// UNIMPLEMENTED: function fake_guild: parameter `guild_perms` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:147:0)
+// UNIMPLEMENTED: class ResendGuardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_onboarding_welcome.py:114:0)
 
-// UNIMPLEMENTED: class OnboardingPermissionsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:155:0)
+// UNIMPLEMENTED: class FakePanel: inheritance from discord.ui.View is not supported in v1 (tests/test_onboarding_welcome.py:125:0)
 
-// UNIMPLEMENTED: class WelcomeListenerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_onboarding_welcome.py:193:0)
+// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): guild_id, custom_id, values, admin, guild, channel (tests/test_onboarding_welcome.py:134:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_perms, channel_perms (tests/test_onboarding_welcome.py:147:0)
+
+// UNIMPLEMENTED: class OnboardingPermissionsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_onboarding_welcome.py:155:0)
+
+// UNIMPLEMENTED: class WelcomeListenerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_onboarding_welcome.py:193:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    unittest::main();
+    unittest.main();
 }

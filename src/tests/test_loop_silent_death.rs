@@ -7,51 +7,65 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:13:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:14:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:15:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_loop_silent_death.py:13:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:16:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_loop_silent_death.py:14:0)
 
-// UNIMPLEMENTED: import cogs.support (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:23:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_loop_silent_death.py:15:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:24:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_loop_silent_death.py:16:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:25:0)
+// project import `cogs.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.quest (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:26:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.sns (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:27:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:28:0)
+pub use crate::core::support::quest::QuestSupportMixin;
 
-// UNIMPLEMENTED: import core.vc.radio (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:29:0)
+pub use crate::core::support::sns::SnsSupportMixin;
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:30:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import tests.test_radio (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog, save_radio_settings (tests/test_loop_silent_death.py:29:0)
 
-// UNIMPLEMENTED: import tests.test_voice_session (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:32:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: function failing_store: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:35:0)
+// UNIMPLEMENTED: project import `tests.test_radio` has unresolved symbol(s): FakeGuild, use_temp_settings (tests/test_loop_silent_death.py:31:0)
 
-// UNIMPLEMENTED: class GlobalVCLoopSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:42:0)
+// UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot (tests/test_loop_silent_death.py:32:0)
 
-// UNIMPLEMENTED: class SnsPollSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:64:0)
+// UNIMPLEMENTED: return type of `failing_store` cannot be determined uniquely from its return statements (tests/test_loop_silent_death.py:35:0)
 
-// UNIMPLEMENTED: class QuestPollSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:78:0)
+// UNIMPLEMENTED: class GlobalVCLoopSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:42:0)
 
-// UNIMPLEMENTED: class RadioSupervisorSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:94:0)
+// UNIMPLEMENTED: class SnsPollSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:64:0)
 
-// UNIMPLEMENTED: class WorldBoxDiscordLoopSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_loop_silent_death.py:130:0)
+// UNIMPLEMENTED: class QuestPollSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:78:0)
 
-fn main() {
-    sys.path
-        .insert(0, os.path.join(os.path.dirname(__file__), ".."));
+// UNIMPLEMENTED: class RadioSupervisorSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:94:0)
+
+// UNIMPLEMENTED: class WorldBoxDiscordLoopSurvivalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_loop_silent_death.py:130:0)
+
+pub fn main() {
+    sys.path.insert(
+        0,
+        std::path::PathBuf::from(
+            &std::path::Path::new(&std::path::PathBuf::from(file!()))
+                .parent()
+                .map(|__s| __s.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        )
+        .join(&"..")
+        .to_string_lossy()
+        .into_owned(),
+    );
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
         ("BOT_API_KEY", "dummy-key"),
@@ -62,5 +76,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

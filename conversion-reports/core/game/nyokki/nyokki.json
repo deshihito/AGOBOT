@@ -1,47 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py",
+ "source": "core/game/nyokki/nyokki.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 25,
- "converted": 20,
- "coverage_percent": 80.0,
- "full": 19,
- "partial": 1,
- "unsupported_count": 5,
+ "total": 26,
+ "full": 20,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:24:0",
+   "src": "core/game/nyokki/nyokki.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:42:0",
+   "src": "core/game/nyokki/nyokki.py:42:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `text` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `parse_declaration` has unannotated parameter(s): text"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:58:0",
+   "src": "core/game/nyokki/nyokki.py:58:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/nyokki/nyokki.py:39:18",
+   "src": "core/game/nyokki/nyokki.py:39:18",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/nyokki/nyokki.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\""
+ ]
 }

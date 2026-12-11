@@ -22,81 +22,80 @@
 //!
 //! レートのカウンタはメモリ内（再起動でリセットされる）。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:26:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:28:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:29:0)
-
-// UNIMPLEMENTED: import core.support.command_control (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:31:0)
-
-const BOT_CONTROL_SECTION: &str = "bot_control";
-
-fn _clean_rate(rule: Any) -> Option<HashMap<String, i64>> {
-    if !isinstance(rule, dict) {
-        return None;
-    }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:43:4)
-    let mut count = (rule.get("count") as i64);
-    let mut window = (rule.get("window_seconds") as i64);
-    if 1 <= count && count <= RATE_MAX_COUNT && 1 <= window && window <= RATE_MAX_WINDOW_SECONDS {
-        return Some(HashMap::from([
-            ("count", count),
-            ("window_seconds", window),
-        ]));
-    }
-    None
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _clean_channel_ids(values: Any) -> Vec<i64> {
-    let mut cleaned: Vec<i64> = vec![];
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:55:4)
-    for value in values || vec![] {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:57:8)
-        let mut channel_id = (value as i64);
-        if channel_id > 0 && !seen.contains(&channel_id) {
-            seen.add(channel_id);
-            cleaned.push(channel_id);
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    cleaned
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn normalize_settings(raw: Any) -> HashMap<String, HashMap<String, Any>> {
-    "保存済みの生 dict を検証済み設定に整える。\n\n    許可チャンネルが空のエントリは落とす（全チャンネルで発言が消える\n    事故を防ぐため、そのようなエントリは存在できない）。\n    ";
-    if !isinstance(raw, dict) {
-        return HashMap::new();
-    }
-    let mut cleaned: HashMap<String, HashMap<String, Any>> = HashMap::new();
-    for (bot_id, entry) in raw.items() {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:77:8)
-        let mut bot_key = ((bot_id as i64).to_string());
-        if !isinstance(entry, dict) {
-            continue;
-        }
-        let mut channels = _clean_channel_ids(entry.get("allowed_channel_ids"));
-        if channels.is_empty() {
-            continue;
-        }
-        cleaned.insert(
-            bot_key,
-            HashMap::from([
-                ("allowed_channel_ids", channels),
-                ("rate", _clean_rate(entry.get("rate"))),
-            ]),
-        );
-    }
-    cleaned
-}
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: function get_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:93:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: function plan: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:98:0)
+// typing import (Any, Optional) (erased)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub use crate::core::support::command_control::RATE_MAX_COUNT;
+// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS, RateCounter (core/support/bot_control.py:31:0)
+
+pub const BOT_CONTROL_SECTION: &str = "bot_control";
+
+// UNIMPLEMENTED: function `_clean_rate` has unannotated parameter(s): rule (core/support/bot_control.py:40:0)
+
+// UNIMPLEMENTED: function `_clean_channel_ids` has unannotated parameter(s): values (core/support/bot_control.py:53:0)
+
+// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/support/bot_control.py:67:0)
+
+// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/support/bot_control.py:93:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/bot_control.py:98:0)
+
+// UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.bot_control");
     let mut _counter = RateCounter();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:117:0)
 }

@@ -1,76 +1,74 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py",
+ "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 2,
- "coverage_percent": 16.7,
- "full": 2,
- "partial": 0,
- "unsupported_count": 10,
+ "total": 13,
+ "full": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:3:0",
+   "src": "tests/test_bingo.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:4:0",
+   "src": "tests/test_bingo.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:5:0",
+   "src": "tests/test_bingo.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoCard, BingoSession"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.bingo.bingo` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:10:0",
+   "src": "tests/test_bingo.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:63:0",
+   "src": "tests/test_bingo.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:88:0",
+   "src": "tests/test_bingo.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:101:0",
+   "src": "tests/test_bingo.py:101:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:112:0",
+   "src": "tests/test_bingo.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_bingo.py:180:4",
+   "src": "tests/test_bingo.py:180:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_bingo.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

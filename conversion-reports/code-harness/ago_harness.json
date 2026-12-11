@@ -1,47 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py",
+ "source": "code-harness/ago_harness.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 12,
- "coverage_percent": 70.6,
- "full": 10,
- "partial": 2,
- "unsupported_count": 5,
+ "total": 18,
+ "full": 11,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py:8:0",
+   "src": "code-harness/ago_harness.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `harness.cli` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `harness.cli` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py:6:35",
+   "src": "code-harness/ago_harness.py:6:35",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py:6:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py:6:0",
+   "src": "code-harness/ago_harness.py:6:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/ago_harness.py:11:4",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "code-harness/ago_harness.py:11:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `main` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/ago_harness.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/ago_harness.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

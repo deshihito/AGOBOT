@@ -10,28 +10,133 @@
 //!
 //! 伝統ゲーム（パブリックドメイン）なのでルール自体の権利問題はない。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/liardice/liardice.py:14:0)
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-const DICE_START: i64 = 5;
+// import random (mapped)
 
-fn count_matching(all_dice: Vec<i64>, face: i64) -> i64 {
-    "場の全ダイスのうち、宣言 face に該当する数（1は face!=1 のときワイルド）。";
+pub const DICE_START: i64 = 5;
+
+pub fn count_matching(all_dice: Vec<i64>, face: i64) -> i64 {
     if face == 1 {
         return all_dice.iter().filter(|d| **d == 1).count() as i64;
     }
     all_dice.iter().filter(|d| **d == face || **d == 1).count() as i64
 }
 
-fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
-    "宣言 (個数, 値) が prev より強い正当な上げかどうか。\n\n    - 初回宣言（prev=None）は値2〜6・個数1以上。\n    - 値1以外同士: 個数を増やす、または個数同じで値を上げる。\n    - 値1へ移る: 個数は ceil(前個数/2) 以上。\n    - 値1から戻る: 個数は 前個数×2+1 以上で値2〜6。\n    ";
-    (count, face) = new;
+pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
+    let (mut count, mut face) = new;
     if count < 1 || face < 1 || face > 6 {
         return false;
     }
-    if prev == () {
+    if prev.is_none() {
         return face != 1;
     }
-    (pcount, pface) = prev;
+    let (mut pcount, mut pface) = prev;
     if pface == 1 {
         if face == 1 {
             return count > pcount;
@@ -39,11 +144,11 @@ fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
         return count >= pcount * 2 + 1;
     }
     if face == 1 {
-        return count >= pcount + 1 / 2;
+        return count >= __floordiv(pcount + 1, 2);
     }
-    count > pcount || count == pcount && face > pface
+    count > pcount || (count == pcount && face > pface)
 }
 
-// UNIMPLEMENTED: class LiarDiceGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/liardice/liardice.py:49:0)
+// UNIMPLEMENTED: class LiarDiceGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/liardice/liardice.py:49:0)
 
 fn main() {}

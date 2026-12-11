@@ -1,287 +1,173 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py",
+ "source": "core/support/entry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 110,
- "converted": 65,
- "coverage_percent": 59.1,
- "full": 65,
- "partial": 0,
- "unsupported_count": 45,
+ "total": 110,
+ "full": 84,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:8:0",
+   "src": "core/support/entry.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:10:0",
+   "src": "core/support/entry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:12:0",
+   "src": "core/support/entry.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:13:0",
+   "src": "core/support/entry.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, as_panel_v2, edit_panel_v2, track_panel_from_interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:14:0",
+   "src": "core/support/entry.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:16:0",
+   "src": "core/support/entry.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.auth_panel` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:17:0",
+   "src": "core/support/entry.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.roles` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:18:0",
+   "src": "core/support/entry.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.usage_stats` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.logs` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:19:0",
+   "src": "core/support/entry.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.sticky` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:20:0",
+   "src": "core/support/entry.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.honeypot` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:21:0",
+   "src": "core/support/entry.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auth_panel` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.binjou` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:22:0",
+   "src": "core/support/entry.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.roles` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:23:0",
+   "src": "core/support/entry.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.logs` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.autoreact` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:24:0",
+   "src": "core/support/entry.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.sticky` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.voice_trigger` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:25:0",
+   "src": "core/support/entry.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.honeypot` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.sns` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:26:0",
+   "src": "core/support/entry.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.binjou` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.quest` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:27:0",
+   "src": "core/support/entry.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.levelup` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:28:0",
+   "src": "core/support/entry.py:42:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.autoreact` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.vc_auto_start` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:29:0",
+   "src": "core/support/entry.py:50:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.voice_trigger` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `html` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:30:0",
+   "src": "core/support/entry.py:52:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.sns` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_actions, _support_int"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:31:0",
+   "src": "core/support/entry.py:53:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.quest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.quest` has unresolved symbol(s): _ORBS_RE, _QUEST_LANG_RE, _quest_country, _quest_from_discord, _quest_http_url"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:32:0",
+   "src": "core/support/entry.py:61:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.levelup` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.sns` has unresolved symbol(s): _GH_OWNER_RE, _GH_REPO_RE, _X_USER_RE, _YT_ID_RE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auth_panel` has no rule"
+   "src": "core/support/entry.py:126:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `edit_auth_panel_message` has unannotated parameter(s): interaction, panel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.roles` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:35:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.logs` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:36:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.sticky` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:37:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.honeypot` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:38:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.binjou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.sns` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.quest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:41:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.levelup` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:42:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.vc_auto_start` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:43:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.vc_auto_start` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:44:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.globalchat.globalchat_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:45:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.bot_fixer` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:46:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.commentgacha` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:47:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.worldbox.link_panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:50:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `html` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:52:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:53:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.quest` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:61:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.sns` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:143:0",
+   "src": "core/support/entry.py:143:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from SnsSupportMixin, QuestSupportMixin, LevelUpSupportMixin, AuthSupportMixin, RoleSupportMixin, LogSupportMixin, StickySupportMixin, HoneypotSupportMixin, BinjouSupportMixin, VcAutoStartSupportMixin, GlobalChatSupportMixin, BotFixerSupportMixin, CommentGachaSupportMixin, WorldBoxLinkSupportMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:72:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:126:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/entry.py:740:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/entry.py:740:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/entry.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

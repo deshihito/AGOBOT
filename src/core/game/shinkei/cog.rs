@@ -7,73 +7,232 @@
 //! - 全部そろったら、ペアの数が一番多い人の勝ち（同点は全員勝ち）。
 //!   勝利数は core/game/hub/party_ranking.py に記録する（2 人以上の勝負のときだけ。ひとり遊びは数えない）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:11:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:12:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:13:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:15:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/shinkei/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:18:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/shinkei/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:21:0)
+pub use crate::core::support::emojis::strip_leading_clock;
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:22:0)
+pub use crate::core::support::messages::recruit_join_prompt;
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:24:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/shinkei/cog.py:22:0)
 
-const GAME_ID: &str = "shinkei";
+// project import `core.game.hub` resolved via crate::
 
-const COLOR: i64 = 16777215;
+pub const GAME_ID: &str = "shinkei";
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const COLOR: i64 = 16777215;
 
-const TURN_SECONDS: i64 = 30;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-const REVEAL_SECONDS: i64 = 2;
+pub const TURN_SECONDS: i64 = 30;
 
-const MIN_PLAYERS: i64 = 1;
+pub const REVEAL_SECONDS: i64 = 2;
 
-const MAX_PLAYERS: i64 = 6;
+pub const MIN_PLAYERS: i64 = 1;
 
-const PAIRS: i64 = 12;
+pub const MAX_PLAYERS: i64 = 6;
 
-const ROW_SIZES: (i64, i64, i64, i64, i64) = (5, 5, 5, 5, 4);
+pub const PAIRS: i64 = 12;
 
-const BACK: &str = "?";
+pub const ROW_SIZES: (i64, i64, i64, i64, i64) = (5, 5, 5, 5, 4);
 
-// UNIMPLEMENTED: function deal: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:40:0)
+pub const BACK: &str = "?";
 
-fn row_of(index: i64) -> i64 {
+// UNIMPLEMENTED: function `deal` has unannotated parameter(s): rng (core/game/shinkei/cog.py:40:0)
+
+pub fn row_of(index: i64) -> i64 {
     let mut total = 0;
-    for (row, size) in enumerate(ROW_SIZES) {
+    for (row, size) in ROW_SIZES
+        .into_iter()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
         total += size;
         if index < total {
             return row;
         }
     }
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:52:4)
-    panic!("raise");
+    __xlate_raise("IndexError", format!("{}", index));
 }
 
-// UNIMPLEMENTED: class ShinkeiGame: field `cards` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:55:0)
+// UNIMPLEMENTED: class ShinkeiGame: field `cards` has no usable type annotation (from the __init__ parameter) (core/game/shinkei/cog.py:55:0)
 
-// UNIMPLEMENTED: class CardButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:115:0)
+// UNIMPLEMENTED: class CardButton: inheritance from discord.ui.Button is not supported in v1 (core/game/shinkei/cog.py:115:0)
 
-// UNIMPLEMENTED: class BoardView: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:131:0)
+// UNIMPLEMENTED: class BoardView: inheritance from GamePanelView is not supported in v1 (core/game/shinkei/cog.py:131:0)
 
-// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:153:0)
+// UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/shinkei/cog.py:153:0)
 
-// UNIMPLEMENTED: class Shinkei: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:177:0)
+// UNIMPLEMENTED: class Shinkei: inheritance from commands.Cog is not supported in v1 (core/game/shinkei/cog.py:177:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    let mut SYMBOLS = tuple("ABCDEFGHIJKL");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/shinkei/cog.py:442:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/shinkei/cog.py:442:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.shinkei.cog");
+        crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
+        let mut SYMBOLS = tuple("ABCDEFGHIJKL");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

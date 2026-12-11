@@ -1,203 +1,264 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py",
+ "source": "core/general/ai/coder_service.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 175,
- "converted": 144,
- "coverage_percent": 82.3,
- "full": 122,
- "partial": 22,
- "unsupported_count": 31,
+ "total": 275,
+ "full": 229,
+ "partial": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:8:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:36:4",
-   "node": "AnnAssign",
+   "src": "core/general/ai/coder_service.py:36:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:37:4",
-   "node": "AnnAssign",
+   "src": "core/general/ai/coder_service.py:37:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:38:4",
-   "node": "AnnAssign",
+   "src": "core/general/ai/coder_service.py:38:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:42:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:43:21",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:49:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:49:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:60:12",
+   "src": "core/general/ai/coder_service.py:60:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:61:21",
+   "src": "core/general/ai/coder_service.py:61:21",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:65:16",
+   "src": "core/general/ai/coder_service.py:65:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `splitlines` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:66:19",
+   "src": "core/general/ai/coder_service.py:66:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:67:11",
+   "src": "core/general/ai/coder_service.py:67:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:68:21",
+   "src": "core/general/ai/coder_service.py:68:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:68:21",
+   "src": "core/general/ai/coder_service.py:68:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:70:11",
+   "src": "core/general/ai/coder_service.py:70:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:70:45",
+   "src": "core/general/ai/coder_service.py:70:45",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:72:11",
+   "src": "core/general/ai/coder_service.py:72:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:73:22",
+   "src": "core/general/ai/coder_service.py:73:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `split` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:73:22",
+   "src": "core/general/ai/coder_service.py:73:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:79:12",
+   "src": "core/general/ai/coder_service.py:79:12",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:86:24",
+   "src": "core/general/ai/coder_service.py:86:24",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.search` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:88:27",
+   "src": "core/general/ai/coder_service.py:88:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:88:27",
+   "src": "core/general/ai/coder_service.py:88:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:18:9",
+   "src": "core/general/ai/coder_service.py:104:8",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:103:20",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:31:17",
+   "src": "core/general/ai/coder_service.py:108:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:116:13",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `asyncio.Semaphore` has no rule"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:94:0",
-   "node": "AsyncFunctionDef",
+   "src": "core/general/ai/coder_service.py:116:13",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "method `decode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai/coder_service.py:131:0",
-   "node": "AsyncFunctionDef",
+   "src": "core/general/ai/coder_service.py:119:18",
+   "node": "Call",
    "rule": null,
-   "reason": "async functions are not supported in v1"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:119:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:119:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:123:54",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:121:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `warning` has no rule"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:138:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:140:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:31:17",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Semaphore()` requires an async runtime (tokio/async-std) and is unsupported"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/ai/coder_service.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:65:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/coder_service.py:77:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

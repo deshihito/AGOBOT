@@ -1,178 +1,164 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py",
+ "source": "core/general/omikuji/fortunes.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 29,
- "converted": 2,
- "coverage_percent": 6.9,
- "full": 1,
- "partial": 1,
- "unsupported_count": 27,
+ "total": 28,
+ "full": 3,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:337:4",
-   "node": "Expr",
+   "src": "core/general/omikuji/fortunes.py:339:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:339:4",
-   "node": "AnnAssign",
+   "src": "core/general/omikuji/fortunes.py:340:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:340:4",
-   "node": "AnnAssign",
+   "src": "core/general/omikuji/fortunes.py:341:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:341:4",
-   "node": "AnnAssign",
+   "src": "core/general/omikuji/fortunes.py:342:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:342:4",
-   "node": "AnnAssign",
+   "src": "core/general/omikuji/fortunes.py:343:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:343:4",
-   "node": "AnnAssign",
+   "src": "core/general/omikuji/fortunes.py:345:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:345:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:347:4",
+   "src": "core/general/omikuji/fortunes.py:347:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function to_dict: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:358:4",
+   "src": "core/general/omikuji/fortunes.py:358:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@classmethod` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:358:4",
+   "src": "core/general/omikuji/fortunes.py:358:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `raw` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `from_dict` has unannotated parameter(s): cls, raw"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:374:0",
+   "src": "core/general/omikuji/fortunes.py:374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_weighted_pick` has unannotated parameter(s): rng, options, weights"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:385:0",
+   "src": "core/general/omikuji/fortunes.py:385:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `pick_format` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:390:0",
+   "src": "core/general/omikuji/fortunes.py:390:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `pick_rank` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:396:0",
+   "src": "core/general/omikuji/fortunes.py:396:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rng` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `draw_fortune` has unannotated parameter(s): rng"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:415:0",
+   "src": "core/general/omikuji/fortunes.py:415:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function seeded_rng: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:27:0",
+   "src": "core/general/omikuji/fortunes.py:27:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `RANKS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:33:0",
+   "src": "core/general/omikuji/fortunes.py:33:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `RANK_WEIGHTS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:36:0",
+   "src": "core/general/omikuji/fortunes.py:36:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `FORMATS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:40:0",
+   "src": "core/general/omikuji/fortunes.py:40:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `FORMAT_WEIGHTS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:45:0",
+   "src": "core/general/omikuji/fortunes.py:45:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `FORMAT_RANK_WEIGHTS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:53:0",
+   "src": "core/general/omikuji/fortunes.py:53:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `ITEMS` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:59:0",
+   "src": "core/general/omikuji/fortunes.py:59:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `WAKA` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:123:0",
+   "src": "core/general/omikuji/fortunes.py:123:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `SUMMARIES` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/omikuji/fortunes.py:187:0",
+   "src": "core/general/omikuji/fortunes.py:187:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `ITEM_FORTUNES` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/omikuji/fortunes.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/omikuji/fortunes.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

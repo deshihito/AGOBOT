@@ -1,215 +1,167 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py",
+ "source": "core/support/server_assist/features/suggestions.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 92,
- "converted": 59,
- "coverage_percent": 64.1,
- "full": 57,
- "partial": 2,
- "unsupported_count": 33,
+ "total": 52,
+ "full": 27,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:2:0",
+   "src": "core/support/server_assist/features/suggestions.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:4:0",
+   "src": "core/support/server_assist/features/suggestions.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): register_persistent_views, get_settings, update_settings"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:5:0",
+   "src": "core/support/server_assist/features/suggestions.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:7:0",
+   "src": "core/support/server_assist/features/suggestions.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:9:0",
+   "src": "core/support/server_assist/features/suggestions.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.ui` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:32:4",
+   "src": "core/support/server_assist/features/suggestions.py:32:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:38:4",
+   "src": "core/support/server_assist/features/suggestions.py:38:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:40:19",
+   "src": "core/support/server_assist/features/suggestions.py:40:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:59:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:60:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:62:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:62:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:63:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:63:72",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:67:0",
+   "src": "core/support/server_assist/features/suggestions.py:44:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _entries_cache: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:78:0",
+   "src": "core/support/server_assist/features/suggestions.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function `_put_entry` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:93:0",
+   "src": "core/support/server_assist/features/suggestions.py:58:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function build_panel_embed: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:78:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_embed` has unannotated parameter(s): entry"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:93:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:104:0",
+   "src": "core/support/server_assist/features/suggestions.py:104:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:123:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `register_persistent_views` (no rule; not defined in this module)"
+   "src": "core/support/server_assist/features/suggestions.py:122:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `register_views` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:126:0",
+   "src": "core/support/server_assist/features/suggestions.py:126:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:224:0",
+   "src": "core/support/server_assist/features/suggestions.py:180:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_create` has unannotated parameter(s): cog, interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:191:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_vote` has unannotated parameter(s): cog, interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:224:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:245:0",
+   "src": "core/support/server_assist/features/suggestions.py:245:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AssistFeatureView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:15:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/server_assist/features/suggestions.py:271:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:19:10",
+   "src": "core/support/server_assist/features/suggestions.py:19:10",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:19:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Feature` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:44:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:51:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:180:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/suggestions.py:191:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/support/server_assist/features/suggestions.py:28:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_cache` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/server_assist/features/suggestions.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

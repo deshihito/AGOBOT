@@ -13,143 +13,96 @@
 //! 構造の定期更新は公開ランキング Cog の1時間ループが sync_all を兼ねる。
 //! 書き込みはすべて background（失敗しても Bot の動作は止めない。次回起動時に直る）。
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:18:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:19:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:20:0)
+// typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:22:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/guild_registry.py:22:0)
 
-const NAMESPACE: &str = "guild_registry";
+pub const NAMESPACE: &str = "guild_registry";
 
-const HISTORY_NAMESPACE: &str = "guild_history";
+pub const HISTORY_NAMESPACE: &str = "guild_history";
 
-fn _now_iso() -> String {
+pub fn _now_iso() -> String {
     datetime.datetime.now(datetime.timezone.utc).isoformat()
 }
 
-// UNIMPLEMENTED: function count_recent_joins: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:34:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/guild_registry.py:34:0)
 
-fn _structure(guild: Any) -> HashMap<String, Any> {
-    "ダッシュボードのセレクタ用に、サーバー構造の最小スナップショットを作る。\n\n    載せるのは ID・名前・種別・並び順のみ（チャンネル種別は discord.py の\n    ChannelType の数値）。bots はメンバーキャッシュに居る bot アカウントの\n    ベストエフォート（キャッシュが不完全な環境では欠けることがある）。\n    ";
-    let mut channels: Vec<HashMap<String, Any>> = vec![];
-    for channel in getattr(guild, "channels", ()) || vec![] {
-        let mut channel_id = getattr(channel, "id", ());
-        if !isinstance(channel_id, int) || isinstance(channel_id, bool) {
-            continue;
-        }
-        let mut ctype = getattr(channel, "type", ());
-        channels.push(HashMap::from([
-            ("id", (channel_id.to_string())),
-            ("name", (getattr(channel, "name", "") || "".to_string())),
-            ("type", (getattr(ctype, "value", 0) || 0 as i64)),
-            ("position", (getattr(channel, "position", 0) || 0 as i64)),
-        ]));
-    }
-    channels.sort();
-    let mut roles: Vec<HashMap<String, Any>> = vec![];
-    for role in getattr(guild, "roles", ()) || vec![] {
-        let mut role_id = getattr(role, "id", ());
-        if !isinstance(role_id, int) || isinstance(role_id, bool) {
-            continue;
-        }
-        roles.push(HashMap::from([
-            ("id", (role_id.to_string())),
-            ("name", (getattr(role, "name", "") || "".to_string())),
-            ("position", (getattr(role, "position", 0) || 0 as i64)),
-        ]));
-    }
-    roles.sort();
-    let mut bots: Vec<HashMap<String, String>> = vec![];
-    for member in getattr(guild, "members", ()) || vec![] {
-        let mut member_id = getattr(member, "id", ());
-        if !getattr(member, "bot", false) {
-            continue;
-        }
-        if !isinstance(member_id, int) || isinstance(member_id, bool) {
-            continue;
-        }
-        bots.push(HashMap::from([
-            ("id", (member_id.to_string())),
-            (
-                "name",
-                (getattr(member, "display_name", ())
-                    || getattr(member, "name", "")
-                    || "".to_string()),
-            ),
-        ]));
-    }
-    bots.sort();
-    let mut me = getattr(guild, "me", ());
-    let mut me_id = if me != () { getattr(me, "id", ()) } else { () };
-    let mut bot_info = ();
-    if isinstance(me_id, int) && !isinstance(me_id, bool) {
-        bot_info = HashMap::from([
-            ("id", (me_id.to_string())),
-            (
-                "name",
-                (getattr(me, "display_name", ()) || getattr(me, "name", "") || "".to_string()),
-            ),
-        ]);
-    }
-    HashMap::from([
-        ("channels", channels),
-        ("roles", roles),
-        ("bots", bots),
-        ("bot", bot_info),
-    ])
-}
+// UNIMPLEMENTED: function `_structure` has unannotated parameter(s): guild (core/support/guild_registry.py:57:0)
 
-fn _guild_value(guild: Any) -> HashMap<String, Any> {
-    let mut icon = getattr(guild, "icon", ());
-    let mut icon_key = if icon != () {
-        getattr(icon, "key", ())
-    } else {
-        ()
-    };
-    HashMap::from([
-        ("name", (getattr(guild, "name", "") || "".to_string())),
-        (
-            "member_count",
-            (getattr(guild, "member_count", 0) || 0 as i64),
-        ),
-        (
-            "icon",
-            if isinstance(icon_key, str) {
-                icon_key
-            } else {
-                ()
-            },
-        ),
-        (
-            "updated_at",
-            datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        ),
-    ])
-}
+// UNIMPLEMENTED: function `_guild_value` has unannotated parameter(s): guild (core/support/guild_registry.py:115:0)
 
-// UNIMPLEMENTED: class GuildRegistry: field `kv` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:127:0)
+// UNIMPLEMENTED: class GuildRegistry: field `kv` has no usable type annotation (from the __init__ parameter) (core/support/guild_registry.py:127:0)
 
-fn get_registry() -> GuildRegistry {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:198:4)
-    if _registry == () {
-        let mut _registry = GuildRegistry::new();
+pub fn get_registry() -> GuildRegistry {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_registry.py:198:4)
+    if _registry.is_none() {
+        let mut _registry = GuildRegistry::new((), ());
     }
     _registry
 }
 
-fn set_registry(registry: Option<GuildRegistry>) {
-    "テスト用: 保存先を差し替える（None で既定に戻す）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/guild_registry.py:206:4)
+pub fn set_registry(registry: Option<GuildRegistry>) {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/guild_registry.py:206:4)
     let mut _registry = registry;
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _registry: Option<GuildRegistry> = None;
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.guild_registry");
+    let mut _registry: Option<GuildRegistry> = ();
 }

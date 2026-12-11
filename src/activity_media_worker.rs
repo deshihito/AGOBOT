@@ -6,298 +6,602 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:7:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import hmac (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:10:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (activity_media_worker.py:9:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:11:0)
+// UNIMPLEMENTED: import `hmac` has no Rust mapping (activity_media_worker.py:10:0)
 
-// UNIMPLEMENTED: import secrets (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:14:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import shutil (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:15:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:16:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:17:0)
+// UNIMPLEMENTED: import `secrets` has no Rust mapping (activity_media_worker.py:14:0)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:18:0)
+// UNIMPLEMENTED: import `shutil` has no Rust mapping (activity_media_worker.py:15:0)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:19:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import yt_dlp (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:23:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import flask (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:24:0)
+// import threading (mapped)
 
-const SIGNATURE_TTL_SECONDS: i64 = 60;
+// import time (mapped)
 
-const ERROR_COOLDOWN_SECONDS: i64 = 20;
+// import collections (mapped)
 
-const MANIFEST_WAIT_SECONDS: i64 = 25;
+// import pathlib (mapped)
 
-fn __data__status() -> &'static HashMap<String, String> {
+// UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (activity_media_worker.py:23:0)
+
+// UNIMPLEMENTED: import `flask` has no Rust mapping (activity_media_worker.py:24:0)
+
+pub const SIGNATURE_TTL_SECONDS: i64 = 60;
+
+pub const ERROR_COOLDOWN_SECONDS: i64 = 20;
+
+pub const MANIFEST_WAIT_SECONDS: i64 = 25;
+
+pub fn __data__status() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__last_access() -> &'static HashMap<String, f64> {
+pub fn __data__last_access() -> &'static HashMap<String, f64> {
     static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__used_nonces() -> &'static HashMap<String, f64> {
+pub fn __data__used_nonces() -> &'static HashMap<String, f64> {
     static DATA: std::sync::OnceLock<HashMap<String, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__errors() -> &'static HashMap<String, (f64, String)> {
+pub fn __data__errors() -> &'static HashMap<String, (f64, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (f64, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: class HlsFailed: inheritance from RuntimeError is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:48:0)
+// UNIMPLEMENTED: class HlsFailed: inheritance from RuntimeError is not supported in v1 (activity_media_worker.py:48:0)
 
-// UNIMPLEMENTED: function _pick_video_source: parameter `info` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:52:0)
+// UNIMPLEMENTED: function `_pick_video_source` has unannotated parameter(s): info (activity_media_worker.py:52:0)
 
-// UNIMPLEMENTED: function _video_lock: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:70:0)
+// UNIMPLEMENTED: function _video_lock: return type annotation has no Rust equivalent in v1 (activity_media_worker.py:70:0)
 
-fn _authorized() -> bool {
+pub fn _authorized() -> bool {
     if request.method != "POST" || request.path != "/v1/hls" {
         return false;
     }
-    if !SECRET {
+    if !(SECRET) {
         return false;
     }
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Media-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Media-Signature", "");
-    if !re::fullmatch("\\d{10,20}", timestamp) || !re::fullmatch("[0-9a-f]{48}", nonce) {
+    if !(re.fullmatch("\\d{10,20}", timestamp)) || !(re.fullmatch("[0-9a-f]{48}", nonce)) {
         return false;
     }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:85:4)
-    if (time::time() - (timestamp as i64).abs()) > SIGNATURE_TTL_SECONDS {
-        return false;
-    }
-    let mut body_hash = hashlib::sha256(request.get_data()).hexdigest();
-    let mut signed = format!(
-        "POST
-/v1/hls
-{}
-{}
-{}",
-        timestamp, nonce, body_hash
-    )
-    .encode();
-    let mut expected = hmac::new(SECRET.encode(), signed, hashlib.sha256).hexdigest();
-    if !hmac::compare_digest(signature, expected) {
-        return false;
-    }
-    let mut now = time::monotonic();
-    _state_lock;
-    for (old, expires) in list(__data__used_nonces().iter()) {
-        if expires <= now {
-            // UNIMPLEMENTED: statement Delete is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:99:16)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                if (std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_secs_f64()
+                    - ((timestamp as i64) as f64))
+                    .abs()
+                    > SIGNATURE_TTL_SECONDS
+                {
+                    return Some(false);
+                }
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
         }
     }
-    if __data__used_nonces().contains_key(&nonce) {
+    let mut body_hash = hashlib.sha256(request.get_data()).hexdigest();
+    let mut signed = format!("POST\n/v1/hls\n{}\n{}\n{}", timestamp, nonce, body_hash).encode();
+    let mut expected = hmac
+        .new(SECRET.encode(), signed, hashlib.sha256)
+        .hexdigest();
+    if !(hmac.compare_digest(signature, expected)) {
         return false;
     }
-    __data__used_nonces().insert(nonce, now + SIGNATURE_TTL_SECONDS);
+    let mut now = __xlate_monotonic();
+    // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:96:4)
     true
 }
 
-fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:107:4)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:108:4)
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:109:4)
-    let mut options = HashMap::from([
-        ("format", "bestvideo[height<=720]/best[height<=720]/best"),
-        ("noplaylist", true),
-        ("quiet", true),
-        ("no_warnings", true),
-        ("socket_timeout", 10),
-    ]);
-    let mut ydl = yt_dlp::YoutubeDL(options);
-    let mut info = ydl.extract_info(format!("https://www.youtube.com/watch?v={}", video_id));
-    (stream_url, headers) = _pick_video_source(info);
-    let mut header_value = headers
-        .items()
-        .iter()
-        .map(|(key, value)| {
-            format!(
-                "{}: {}
-",
-                key, value
-            )
-        })
-        .collect()
-        .join("");
-    let mut command = vec!["ffmpeg", "-hide_banner", "-loglevel", "error"];
-    if header_value {
-        command += vec!["-headers", header_value];
-    }
-    command += vec![
-        "-re",
-        "-i",
-        stream_url,
-        "-map",
-        "0:v:0",
-        "-an",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "ultrafast",
-        "-tune",
-        "zerolatency",
-        "-r",
-        "24",
-        "-pix_fmt",
-        "yuv420p",
-        "-g",
-        "48",
-        "-keyint_min",
-        "48",
-        "-sc_threshold",
-        "0",
-        "-force_key_frames",
-        "expr:gte(t,n_forced*2)",
-        "-f",
-        "hls",
-        "-hls_time",
-        "2",
-        "-hls_list_size",
-        "0",
-        "-hls_flags",
-        "independent_segments",
-        "-hls_segment_filename",
-        (directory / "seg-%06d.ts".to_string()),
-        (manifest.to_string()),
-    ];
-    let mut process = subprocess::Popen(command);
-    _state_lock;
-    _processes[(video_id) as usize] = process;
-    // UNIMPLEMENTED: function drain_errors: parameter `proc` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:146:8)
-    threading::Thread().start();
-    let mut deadline = time::monotonic() + MANIFEST_WAIT_SECONDS;
-    while !manifest.exists() && process.poll() == () && time::monotonic() < deadline {
-        time::sleep(0.25);
-    }
-    if !manifest.exists() {
-        if process.poll() == () {
-            process.terminate();
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:163:16)
-            panic!("raise");
+pub fn _run_ffmpeg(video_id: String, directory: Path, manifest: Path) {
+    // UNIMPLEMENTED: annotated assignment `process` has an unsupported type annotation (activity_media_worker.py:107:4)
+    // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (activity_media_worker.py:108:4)
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<()> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<()> {
+                let mut options = serde_json::json!({ "format": "bestvideo[height<=720]/best[height<=720]/best", "noplaylist": true, "quiet": true, "no_warnings": true, "socket_timeout": 10 });
+                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:119:8)
+                let (mut stream_url, mut headers) = _pick_video_source(info);
+                let mut header_value = headers
+                    .items()
+                    .into_iter()
+                    .map(|key, value| format!("{}: {}\r\n", key, value))
+                    .join("");
+                let mut command = vec![
+                    "ffmpeg".to_string(),
+                    "-hide_banner".to_string(),
+                    "-loglevel".to_string(),
+                    "error".to_string(),
+                ];
+                if !header_value.is_empty() {
+                    command += vec!["-headers".to_string(), header_value];
+                }
+                command += vec![
+                    "-re".to_string(),
+                    "-i".to_string(),
+                    stream_url,
+                    "-map".to_string(),
+                    "0:v:0".to_string(),
+                    "-an".to_string(),
+                    "-c:v".to_string(),
+                    "libx264".to_string(),
+                    "-preset".to_string(),
+                    "ultrafast".to_string(),
+                    "-tune".to_string(),
+                    "zerolatency".to_string(),
+                    "-r".to_string(),
+                    "24".to_string(),
+                    "-pix_fmt".to_string(),
+                    "yuv420p".to_string(),
+                    "-g".to_string(),
+                    "48".to_string(),
+                    "-keyint_min".to_string(),
+                    "48".to_string(),
+                    "-sc_threshold".to_string(),
+                    "0".to_string(),
+                    "-force_key_frames".to_string(),
+                    "expr:gte(t,n_forced*2)".to_string(),
+                    "-f".to_string(),
+                    "hls".to_string(),
+                    "-hls_time".to_string(),
+                    "2".to_string(),
+                    "-hls_list_size".to_string(),
+                    "0".to_string(),
+                    "-hls_flags".to_string(),
+                    "independent_segments".to_string(),
+                    "-hls_segment_filename".to_string(),
+                    format!("{}", __truediv((directory as f64), ("seg-%06d.ts" as f64))),
+                    format!("{}", manifest),
+                ];
+                let mut process = subprocess.Popen(command);
+                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:143:8)
+                // UNIMPLEMENTED: function `drain_errors` has unannotated parameter(s): proc (activity_media_worker.py:146:8)
+                threading.Thread().start();
+                let mut deadline = __xlate_monotonic() + (MANIFEST_WAIT_SECONDS as f64);
+                while !(manifest.exists())
+                    && process.poll().is_none()
+                    && __xlate_monotonic() < deadline
+                {
+                    __xlate_time_sleep(0.25);
+                }
+                if !(manifest.exists()) {
+                    if process.poll().is_none() {
+                        process.terminate();
+                        __xlate_raise(
+                            "RuntimeError",
+                            format!("{}", "FFmpeg did not create an HLS manifest in time"),
+                        );
+                    }
+                    __xlate_time_sleep(0.2);
+                    let mut reason = !stderr_tail.join(" / ").is_empty()
+                        || !format!("exit code {}", process.returncode).is_empty();
+                    __xlate_raise(
+                        "RuntimeError",
+                        format!(
+                            "{}",
+                            format!(
+                                "FFmpeg exited before creating a manifest: {}",
+                                if reason { "True" } else { "False" }
+                            )
+                        ),
+                    );
+                }
+                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:167:8)
+                None
+            },
+        ));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                let exc: String = __exc.msg.clone();
+                                let mut detail = __xlate_str_index(
+                                    &format!("{}", exc),
+                                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1")
+                                        as i64,
+                                );
+                                logger.error(
+                                    "Activity HLS worker failed for %s: %s",
+                                    video_id,
+                                    detail,
+                                );
+                                if process && process.poll().is_none() {
+                                    process.terminate();
+                                }
+                                // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:174:8)
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
         }
-        time::sleep(0.2);
-        let mut reason = stderr_tail.join(" / ") || format!("exit code {}", process.returncode);
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:166:12)
-        panic!("raise");
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return;
+        }
     }
-    _state_lock;
-    __data__status().insert(video_id, "ready");
 }
 
-fn _prepare(video_id: String) -> Option<Path> {
-    "生成済みならディレクトリを返す。生成中なら None。失敗なら HlsFailed。";
+pub fn _prepare(video_id: String) -> Option<Path> {
     CACHE_DIR.mkdir();
-    let mut directory = CACHE_DIR / video_id;
-    let mut manifest = directory / "index.m3u8";
-    _video_lock(video_id);
-    __data__last_access().insert(video_id, time::time());
-    _state_lock;
-    let mut status = __data__status().get(&video_id).cloned();
-    let mut process = _processes.get(video_id);
-    if status == "error" {
-        (failed_at, detail) = __data__errors()
-            .get(&video_id)
-            .cloned()
-            .unwrap_or((0.0, "unknown error"));
-        if time::monotonic() - failed_at < ERROR_COOLDOWN_SECONDS {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:194:20)
-            panic!("raise");
-        }
-        __data__status().pop(video_id, ());
-        __data__errors().pop(video_id, ());
-        status = ();
-    }
-    if status == "ready" && process != () && manifest.exists() {
-        let mut code = process.poll();
-        if code == () {
-            return Some(directory);
-        }
-        if code == 0 && time::time() - manifest.stat().st_mtime < 60 {
-            return Some(directory);
-        }
-    }
-    if status == "ready" {
-        if process != () && process.poll() == () {
-            process.terminate();
-        }
-        __data__status().pop(video_id, ());
-        _processes.pop(video_id, ());
-        status = ();
-    }
-    if status == () {
-        directory.mkdir();
-        for old in directory.iterdir() {
-            old.unlink();
-        }
-        __data__status().insert(video_id, "processing");
-        threading::Thread().start();
-    }
+    let mut directory = __truediv((CACHE_DIR as f64), (video_id as f64));
+    let mut manifest = __truediv((directory as f64), ("index.m3u8" as f64));
+    // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:184:4)
     None
 }
 
-// UNIMPLEMENTED: decorator @app.post('/v1/hls') (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:225:0)
-// UNIMPLEMENTED: function hls_asset: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:225:0)
+// UNIMPLEMENTED: decorator `@app.post("/v1/hls")` is unsupported by default (activity_media_worker.py:225:0)
+// UNIMPLEMENTED: return type of `hls_asset` cannot be determined uniquely from its return statements (activity_media_worker.py:225:0)
 
-fn _cleanup_worker() {
+pub fn _cleanup_worker() {
     while true {
-        time::sleep(60);
-        let mut now = time::time();
-        _state_lock;
-        for (video_id, process) in list(_processes.items()) {
-            if now - __data__last_access().get(&video_id).cloned().unwrap_or(0) <= CACHE_TTL_SECONDS
-            {
-                continue;
-            }
-            if process.poll() == () {
-                process.terminate();
-            }
-            _processes.pop(video_id, ());
-            __data__status().pop(video_id, ());
-            __data__errors().pop(video_id, ());
-        }
+        __xlate_time_sleep(60.0);
+        let mut now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64();
+        // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:265:8)
         if CACHE_DIR.exists() {
             for directory in CACHE_DIR.iterdir() {
-                // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:277:16)
-                if directory.is_dir() && now - directory.stat().st_mtime > CACHE_TTL_SECONDS {
-                    shutil::rmtree(directory);
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_9: Option<()> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            if directory.is_dir()
+                                && now - directory.stat().st_mtime > CACHE_TTL_SECONDS
+                            {
+                                shutil.rmtree(directory);
+                            }
+                            None
+                        }));
+                    match __try_res_8 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_9 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "OSError") {
+                                    let __h_res_11 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                    );
+                                    match __h_res_11 {
+                                        Ok(__hr) => {
+                                            __try_ret_9 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_10 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_10 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_10 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_9 {
+                        return;
+                    }
                 }
             }
         }
     }
 }
 
-fn main() {
-    let mut app = Flask(__name__);
-    app.config["MAX_CONTENT_LENGTH"] = 16 * 1024;
-    let mut logger = logging::getLogger(__name__);
-    let mut SECRET = os::getenv("ACTIVITY_MEDIA_WORKER_SECRET", "");
-    let mut CACHE_DIR = std::path::PathBuf::from(os::getenv(
-        "ACTIVITY_MEDIA_CACHE_DIR",
-        tempfile::gettempdir(),
-    ))
-    .join("agobot-activity-hls");
-    let mut CACHE_TTL_SECONDS =
-        (os::getenv("ACTIVITY_MEDIA_CACHE_TTL_SECONDS", (15 * 60.to_string())) as i64);
-    let mut VIDEO_ID = re::compile("^[A-Za-z0-9_-]{11}$");
-    let mut ASSET = re::compile("^(?:index\\.m3u8|seg-\\d{6}\\.ts)$");
-    let mut _state_lock = threading::RLock();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:40:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/activity_media_worker.py:41:0)
-    logging::basicConfig();
-    threading::Thread().start();
-    app.run();
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut app = Flask(__name__);
+        // UNIMPLEMENTED: assignment target is unsupported (activity_media_worker.py:27:0)
+        let mut logger = __XlateLogger::new("activity_media_worker");
+        let mut SECRET =
+            std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").unwrap_or_else(|_| "".to_string());
+        let mut CACHE_DIR = std::path::PathBuf::from(
+            std::env::var(&"ACTIVITY_MEDIA_CACHE_DIR").unwrap_or_else(|_| {
+                std::env::temp_dir()
+                    .to_string_lossy()
+                    .into_owned()
+                    .to_string()
+            }),
+        )
+        .join("agobot-activity-hls");
+        let mut CACHE_TTL_SECONDS = __xlate_parse_int(
+            &std::env::var(&"ACTIVITY_MEDIA_CACHE_TTL_SECONDS")
+                .unwrap_or_else(|_| format!("{}", 15 * 60).to_string()),
+        );
+        let mut VIDEO_ID = re.compile("^[A-Za-z0-9_-]{11}$");
+        let mut ASSET = re.compile("^(?:index\\.m3u8|seg-\\d{6}\\.ts)$");
+        let mut _state_lock = threading.RLock();
+        // UNIMPLEMENTED: annotated assignment `_video_locks` has an unsupported type annotation (activity_media_worker.py:40:0)
+        // UNIMPLEMENTED: annotated assignment `_processes` has an unsupported type annotation (activity_media_worker.py:41:0)
+        logging.basicConfig();
+        threading.Thread().start();
+        app.run();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

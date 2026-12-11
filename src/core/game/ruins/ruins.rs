@@ -14,20 +14,20 @@
 //!   道の秘宝も全て獲得する。
 //! - 5ラウンド行い、確定宝石の合計が多い人の勝ち。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:18:0)
+// import random (mapped)
 
-const TREASURES: &[i64] = &[1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17];
+pub const TREASURES: &[i64] = &[1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17];
 
-const HAZARDS: &[&str] = &["落石", "毒蛇", "大蜘蛛", "炎", "ミイラ"];
+pub const HAZARDS: &[&str] = &["落石", "毒蛇", "大蜘蛛", "炎", "ミイラ"];
 
-const HAZARD_COPIES: i64 = 3;
+pub const HAZARD_COPIES: i64 = 3;
 
-const ARTIFACT_VALUES: &[i64] = &[5, 5, 8, 10, 12];
+pub const ARTIFACT_VALUES: &[i64] = &[5, 5, 8, 10, 12];
 
-const TOTAL_ROUNDS: i64 = 5;
+pub const TOTAL_ROUNDS: i64 = 5;
 
-// UNIMPLEMENTED: function build_deck: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:27:0)
+// UNIMPLEMENTED: function `build_deck` has unannotated parameter(s): rng (core/game/ruins/ruins.py:27:0)
 
-// UNIMPLEMENTED: class RuinsGame: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/ruins/ruins.py:36:0)
+// UNIMPLEMENTED: class RuinsGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/ruins/ruins.py:36:0)
 
 fn main() {}

@@ -1,88 +1,269 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:1:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:2:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:3:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:4:0)
-
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:6:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:7:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:8:0)
-
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:9:0)
-
-// UNIMPLEMENTED: import ctypes.util (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:10:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:11:0)
-
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:12:0)
-
-// UNIMPLEMENTED: import scipy.signal (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:13:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:15:0)
-
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:16:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:17:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:18:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:19:0)
-
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:20:0)
-
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:21:0)
-
-// UNIMPLEMENTED: import core.vc.voice_recv_patch (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:22:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:23:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:24:0)
-
-// UNIMPLEMENTED: import core.vc.rec.common (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:26:0)
-
-// UNIMPLEMENTED: import core.vc.rec.common (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:27:0)
-
-// UNIMPLEMENTED: import core.vc.rec.sink (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:28:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:29:0)
-
-fn midi_to_freq(midi_num: i64) -> f64 {
-    440.0 * (2.0).pow(((midi_num - 69 as f64) / 12.0 as f64) as u32)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+fn __pypow_f64(__a: f64, __b: f64) -> f64 {
+    if __a == 0.0 && __b < 0.0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
+    }
+    __a.powf(__b)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
+// from __future__ import annotations (compile-time only)
+
+// import asyncio (mapped)
+
+// import io (mapped)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// import subprocess (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/rec/pitch.py:9:0)
+
+// UNIMPLEMENTED: import `ctypes.util` has no Rust mapping (core/vc/rec/pitch.py:10:0)
+
+// import math (mapped)
+
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/rec/pitch.py:12:0)
+
+// UNIMPLEMENTED: import `scipy.signal` has no Rust mapping (core/vc/rec/pitch.py:13:0)
+
+// import collections (mapped)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/rec/pitch.py:15:0)
+
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/rec/pitch.py:16:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/pitch.py:17:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/pitch.py:18:0)
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/rec/pitch.py:19:0)
+
+// project import `core.vc` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/rec/pitch.py:21:0)
+
+pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
+
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/rec/pitch.py:23:0)
+
+pub use crate::core::support::emojis::CLOCK;
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::PAUSE;
+
+// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): * (core/vc/rec/pitch.py:26:0)
+
+pub use crate::core::vc::rec::common::NOTE_NAMES_FLAT;
+pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
+
+// UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (core/vc/rec/pitch.py:28:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2 (core/vc/rec/pitch.py:29:0)
+
+pub fn midi_to_freq(midi_num: i64) -> f64 {
+    440.0 * __pypow_f64(2.0, __truediv((midi_num - 69 as f64), 12.0))
+}
+
+pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
     if freq < 27.5 || freq > 4186.0 {
         return None;
     }
-    let mut midi_num = (round(69 + 12 * math::log2(freq / 440.0)) as i64);
-    let mut idx = midi_num % 12;
-    let mut octave = midi_num / 12 - 1;
+    let mut midi_num = (round(69 + 12 * math.log2(__truediv(freq, 440.0))) as i64);
+    let mut idx = __pymod(midi_num, 12);
+    let mut octave = __floordiv(midi_num, 12) - 1;
     Some((
-        format!(
-            "{}{}",
-            NOTE_NAMES_SHARP[(idx) as usize],
-            (octave.to_string())
-        ),
-        format!(
-            "{}{}",
-            NOTE_NAMES_FLAT[(idx) as usize],
-            (octave.to_string())
-        ),
+        NOTE_NAMES_SHARP[idx as usize] + format!("{}", octave),
+        NOTE_NAMES_FLAT[idx as usize] + format!("{}", octave),
         midi_num,
     ))
 }
 
-fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, i64)> {
-    "PCMから複数音階（和音・倍音層）を検出";
+pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, i64)> {
     if (pcm_bytes.len() as i64) < 3840 {
         return vec![];
     }
     let mut audio_data = np.frombuffer(pcm_bytes).astype(np.float32);
-    let mut mono = audio_data[unimplemented!()];
+    let mut mono = audio_data[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
     let mut windowed = mono * np.hamming((mono.len() as i64));
     let mut fft_spectrum = np.abs(np.fft.rfft(windowed));
     let mut freqs = np.fft.rfftfreq((mono.len() as i64));
@@ -90,27 +271,30 @@ fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, String, 
     if max_val < 500 {
         return vec![];
     }
-    (peaks, _) = find_peaks(fft_spectrum);
+    let (mut peaks, _) = find_peaks(fft_spectrum);
     if (peaks.len() as i64) == 0 {
         return vec![];
     }
-    let mut sorted_peaks = sorted(peaks)[unimplemented!()];
-    (results, seen_midi) = (vec![], set());
+    let mut sorted_peaks = {
+        let mut __v = peaks.clone();
+        __v.sort();
+        __v
+    }[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+    let (mut results, mut seen_midi) = (vec![], set());
     for p in sorted_peaks {
-        let mut res = freq_to_notes(freqs[(p) as usize]);
-        if res && !seen_midi.contains(&res[2]) {
-            seen_midi.add(res[2]);
+        let mut res = freq_to_notes(freqs[p]);
+        if res.is_some() && !seen_midi.contains(&res[2 as usize]) {
+            seen_midi.add(res[2 as usize]);
             results.push(res);
         }
     }
     results
 }
 
-fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
-    "analyze_pitch_layers の結果を「C♯4/D♭4」のような表記にする（同じなら片方だけ）。";
+pub fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
     detected
         .iter()
-        .map(|(sharp, flat, _midi)| {
+        .map(|sharp, flat, _midi| {
             if sharp == flat {
                 sharp
             } else {
@@ -120,12 +304,24 @@ fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
         .collect()
 }
 
-struct PitchMixin {}
-
+pub struct PitchMixin {}
 impl PitchMixin {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/rec/pitch.py:83:4)
+    // UNIMPLEMENTED: return type of `pitch_command` cannot be determined uniquely from its return statements (core/vc/rec/pitch.py:83:4)
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_rec");
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_rec"));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

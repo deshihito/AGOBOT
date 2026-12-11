@@ -7,24 +7,30 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:12:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:15:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_rta_board.py:12:0)
 
-// UNIMPLEMENTED: function make_view: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:25:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_rta_board.py:13:0)
 
-// UNIMPLEMENTED: function make_interaction: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:36:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class RtaBoardStructureTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:48:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_rta_board.py:15:0)
 
-// UNIMPLEMENTED: class RtaBoardSwitchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_rta_board.py:72:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_rta_board.py:25:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): user_id, name (tests/test_rta_board.py:36:0)
+
+// UNIMPLEMENTED: class RtaBoardStructureTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_rta_board.py:48:0)
+
+// UNIMPLEMENTED: class RtaBoardSwitchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_rta_board.py:72:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -36,5 +42,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

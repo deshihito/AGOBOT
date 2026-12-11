@@ -1,16 +1,72 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:2:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/globalchat/cog.py:1:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:4:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/globalchat/cog.py:2:0)
 
-// UNIMPLEMENTED: import core.support.globalchat (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:7:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:8:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: class GlobalChatCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:12:0)
+// import os (mapped)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.globalchat");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/cog.py:155:0)
+// project import `core.support.globalchat` resolved via crate::
+
+pub use crate::core::support::emojis::CROCK;
+pub use crate::core::support::emojis::FAILED;
+
+// UNIMPLEMENTED: class GlobalChatCog: inheritance from commands.Cog is not supported in v1 (core/support/globalchat/cog.py:12:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/globalchat/cog.py:155:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.globalchat"));
 }

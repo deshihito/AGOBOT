@@ -16,82 +16,92 @@
 //!
 //! を13ストア分確認する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:20:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:25:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:26:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:28:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:32:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:33:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_store_data_paths.py:26:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:34:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:35:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_store_data_paths.py:28:0)
 
-// UNIMPLEMENTED: import core.game.zeta (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:36:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:37:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:38:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:39:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:40:0)
+// project import `core.game.zeta` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:41:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: function _clean_env: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:63:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: class DefaultPathRegressionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:67:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: class _MigrationBase: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:91:0)
+// project import `core.support.usage_stats` resolved via crate::
 
-// UNIMPLEMENTED: class DataPathsHelperTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:117:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: class ItemsMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:192:0)
+// UNIMPLEMENTED: function _clean_env: return type annotation has no Rust equivalent in v1 (tests/test_store_data_paths.py:63:0)
 
-// UNIMPLEMENTED: class MarketMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:236:0)
+// UNIMPLEMENTED: class DefaultPathRegressionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:67:0)
 
-// UNIMPLEMENTED: class EconomyPoolMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:255:0)
+// UNIMPLEMENTED: class _MigrationBase: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:91:0)
 
-// UNIMPLEMENTED: class GamblingMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:273:0)
+// UNIMPLEMENTED: class DataPathsHelperTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:117:0)
 
-// UNIMPLEMENTED: class EloMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:293:0)
+// UNIMPLEMENTED: class ItemsMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:192:0)
 
-// UNIMPLEMENTED: class GameRecordsMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:309:0)
+// UNIMPLEMENTED: class MarketMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:236:0)
 
-// UNIMPLEMENTED: class GameRestoreMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:325:0)
+// UNIMPLEMENTED: class EconomyPoolMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:255:0)
 
-// UNIMPLEMENTED: class LotteryMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:340:0)
+// UNIMPLEMENTED: class GamblingMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:273:0)
 
-// UNIMPLEMENTED: class MiningMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:381:0)
+// UNIMPLEMENTED: class EloMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:293:0)
 
-// UNIMPLEMENTED: class PrisonMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:395:0)
+// UNIMPLEMENTED: class GameRecordsMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:309:0)
 
-// UNIMPLEMENTED: class UsageStatsMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:412:0)
+// UNIMPLEMENTED: class GameRestoreMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:325:0)
 
-// UNIMPLEMENTED: class VoiceRestoreMigrationTest: inheritance from _MigrationBase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:453:0)
+// UNIMPLEMENTED: class LotteryMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:340:0)
 
-// UNIMPLEMENTED: class ZetaMigrationTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_store_data_paths.py:469:0)
+// UNIMPLEMENTED: class MiningMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:381:0)
 
-fn main() {
+// UNIMPLEMENTED: class PrisonMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:395:0)
+
+// UNIMPLEMENTED: class UsageStatsMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:412:0)
+
+// UNIMPLEMENTED: class VoiceRestoreMigrationTest: inheritance from _MigrationBase is not supported in v1 (tests/test_store_data_paths.py:453:0)
+
+// UNIMPLEMENTED: class ZetaMigrationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_store_data_paths.py:469:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    let mut REPO_ROOT = std::env::current_exe().unwrap().parents[1];
+    let mut REPO_ROOT = std::env::current_exe().unwrap().parents[1 as usize];
     let mut STORES = vec![
         (items, "items.json", "ITEMS_DATA_PATH"),
         (market, "market.json", "MARKET_DATA_PATH"),
@@ -110,7 +120,7 @@ fn main() {
             "VOICE_RESTORE_DATA_PATH",
         ),
     ];
-    let mut ALL_ENV_NAMES =
-        STORES.iter().map(|(_, _, env)| env).collect() + vec!["ZETAMODOKI_CUSTOM_PATH"];
-    unittest::main();
+    let mut ALL_ENV_NAMES = STORES.into_iter().map(|_, _, env| env).collect()
+        + vec!["ZETAMODOKI_CUSTOM_PATH".to_string()];
+    unittest.main();
 }

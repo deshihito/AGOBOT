@@ -1,321 +1,378 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py",
+ "source": "core/general/news/feeds.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 403,
- "converted": 353,
- "coverage_percent": 87.6,
- "full": 308,
- "partial": 45,
- "unsupported_count": 50,
+ "total": 386,
+ "full": 325,
+ "partial": 13,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:13:0",
+   "src": "core/general/news/feeds.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `xml.etree.ElementTree` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:16:0",
+   "src": "core/general/news/feeds.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `email.utils` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:17:0",
+   "src": "core/general/news/feeds.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `xml.etree.ElementTree` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:18:0",
+   "src": "core/general/news/feeds.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `email.utils` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.parse` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `aiohttp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:54:0",
+   "src": "core/general/news/feeds.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:70:4",
-   "node": "AnnAssign",
+   "src": "core/general/news/feeds.py:70:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:71:4",
-   "node": "AnnAssign",
+   "src": "core/general/news/feeds.py:71:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:72:4",
-   "node": "AnnAssign",
+   "src": "core/general/news/feeds.py:72:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:73:4",
-   "node": "AnnAssign",
+   "src": "core/general/news/feeds.py:73:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:86:24",
+   "src": "core/general/news/feeds.py:86:24",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlencode` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:89:0",
+   "src": "core/general/news/feeds.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_seendate: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:103:4",
+   "src": "core/general/news/feeds.py:103:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:113:4",
-   "node": "AnnAssign",
+   "src": "core/general/news/feeds.py:109:15",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:121:8",
+   "src": "core/general/news/feeds.py:113:4",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `seen_links` has an unsupported type annotation"
+  },
+  {
+   "src": "core/general/news/feeds.py:117:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/news/feeds.py:118:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/news/feeds.py:121:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:122:21",
+   "src": "core/general/news/feeds.py:122:21",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:160:11",
+   "src": "core/general/news/feeds.py:130:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fetch_feed` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/general/news/feeds.py:160:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `set` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:163:4",
+   "src": "core/general/news/feeds.py:163:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reverse` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:165:22",
+   "src": "core/general/news/feeds.py:165:22",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:179:0",
+   "src": "core/general/news/feeds.py:179:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `elem` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_child_text` has unannotated parameter(s): elem"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:186:0",
+   "src": "core/general/news/feeds.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_rfc822_date: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:198:0",
+   "src": "core/general/news/feeds.py:198:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_iso_date: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:219:4",
+   "src": "core/general/news/feeds.py:219:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `ET.ParseError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:220:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromstring` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:224:7",
+   "src": "core/general/news/feeds.py:224:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `endswith` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:225:21",
+   "src": "core/general/news/feeds.py:225:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findall` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:228:29",
+   "src": "core/general/news/feeds.py:228:29",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findall` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:229:22",
+   "src": "core/general/news/feeds.py:229:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:230:42",
+   "src": "core/general/news/feeds.py:230:42",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:231:27",
+   "src": "core/general/news/feeds.py:231:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:231:27",
+   "src": "core/general/news/feeds.py:231:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:234:24",
+   "src": "core/general/news/feeds.py:234:24",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:236:28",
+   "src": "core/general/news/feeds.py:236:28",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:236:27",
+   "src": "core/general/news/feeds.py:236:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:240:29",
+   "src": "core/general/news/feeds.py:240:29",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:246:14",
+   "src": "core/general/news/feeds.py:246:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:249:17",
+   "src": "core/general/news/feeds.py:249:17",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findall` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:253:19",
+   "src": "core/general/news/feeds.py:253:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:254:36",
+   "src": "core/general/news/feeds.py:254:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:255:23",
+   "src": "core/general/news/feeds.py:255:23",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:258:25",
+   "src": "core/general/news/feeds.py:258:25",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:267:4",
+   "src": "core/general/news/feeds.py:267:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:267:4",
+   "src": "core/general/news/feeds.py:267:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `sort` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:25:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/general/news/feeds.py:271:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fetch_custom_feed` has unannotated parameter(s): session"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:62:16",
+   "src": "core/general/news/feeds.py:62:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/news/feeds.py:62:16",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `aiohttp.ClientTimeout` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:130:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:271:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/news/feeds.py:35:0",
+   "src": "core/general/news/feeds.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/news/feeds.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/news/feeds.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/news/feeds.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/news/feeds.py:35:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `TOPICS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/news/feeds.py:35:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/news/feeds.py:114:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/news/feeds.py:161:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/news/feeds.py:225:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/news/feeds.py:228:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/news/feeds.py:249:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/news/feeds.py:265:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/news/feeds.py:266:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

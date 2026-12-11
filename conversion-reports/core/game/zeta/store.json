@@ -1,227 +1,204 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py",
+ "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 65,
- "converted": 30,
- "coverage_percent": 46.2,
- "full": 23,
+ "total": 62,
+ "full": 31,
  "partial": 7,
- "unsupported_count": 35,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:1:0",
+   "src": "core/game/zeta/store.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:2:0",
+   "src": "core/game/zeta/store.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `uuid` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:4:0",
+   "src": "core/game/zeta/store.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:5:0",
+   "src": "core/game/zeta/store.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:6:0",
+   "src": "core/game/zeta/store.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `uuid` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:8:0",
+   "src": "core/game/zeta/store.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, STRAY_CUSTOM_FILE"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "src": "core/game/zeta/store.py:27:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "src": "core/game/zeta/store.py:28:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.zeta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:23:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:30:4",
+   "src": "core/game/zeta/store.py:30:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _get_lock: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:35:4",
+   "src": "core/game/zeta/store.py:35:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _root: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:40:4",
+   "src": "core/game/zeta/store.py:40:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _load: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:69:8",
+   "src": "core/game/zeta/store.py:69:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:69:8",
+   "src": "core/game/zeta/store.py:69:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:70:14",
+   "src": "core/game/zeta/store.py:70:14",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `with_name` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:71:13",
+   "src": "core/game/zeta/store.py:71:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/game/zeta/store.py:75:8",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:71:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:72:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:73:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:74:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fileno` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:74:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.fsync` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:75:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
    "reason": "module function `os.replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:77:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/zeta/store.py:78:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:86:4",
+   "src": "core/game/zeta/store.py:86:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function list: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:90:4",
+   "src": "core/game/zeta/store.py:90:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function get: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:93:4",
+   "src": "core/game/zeta/store.py:93:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `to_persona` has unannotated parameter(s): entry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:102:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/zeta/store.py:102:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_mutate` has unannotated parameter(s): fn"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:117:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/zeta/store.py:117:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `add` has unannotated parameter(s): fields"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:126:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/zeta/store.py:126:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `update` has unannotated parameter(s): fields"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:135:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/zeta/store.py:19:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/zeta/store.py:135:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `delete` cannot be determined uniquely from its return statements"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/zeta/store.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/store.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

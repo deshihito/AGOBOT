@@ -1,204 +1,204 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py",
+ "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 79,
- "converted": 49,
- "coverage_percent": 62.0,
- "full": 44,
+ "total": 80,
+ "full": 49,
  "partial": 5,
- "unsupported_count": 30,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:9:0",
+   "src": "tests/test_panel_recovery.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:10:0",
+   "src": "tests/test_panel_recovery.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:12:0",
+   "src": "tests/test_panel_recovery.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:13:0",
+   "src": "tests/test_panel_recovery.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:14:0",
+   "src": "tests/test_panel_recovery.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:15:0",
+   "src": "tests/test_panel_recovery.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:17:0",
+   "src": "tests/test_panel_recovery.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): BackView, CommandView, HelpView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:19:0",
+   "src": "tests/test_panel_recovery.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.vc` has unresolved symbol(s): VoicePanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:20:0",
+   "src": "tests/test_panel_recovery.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_recovery` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:21:0",
+   "src": "tests/test_panel_recovery.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): ShortcutCommitButton"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:22:0",
+   "src": "tests/test_panel_recovery.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.help` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:23:0",
+   "src": "tests/test_panel_recovery.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.vc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SUPPORT_GENRES, SupportPanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.shortcuts` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:30:0",
+   "src": "tests/test_panel_recovery.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `view` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `child_ids` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:47:0",
+   "src": "tests/test_panel_recovery.py:47:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:157:0",
+   "src": "tests/test_panel_recovery.py:157:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_done` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:170:0",
+   "src": "tests/test_panel_recovery.py:170:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:178:0",
+   "src": "tests/test_panel_recovery.py:178:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_catalog` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:186:0",
+   "src": "tests/test_panel_recovery.py:186:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `custom_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:196:0",
+   "src": "tests/test_panel_recovery.py:196:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:281:0",
+   "src": "tests/test_panel_recovery.py:281:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeBot is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:293:0",
+   "src": "tests/test_panel_recovery.py:293:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from FakeResponse is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:305:0",
+   "src": "tests/test_panel_recovery.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `custom_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:316:0",
+   "src": "tests/test_panel_recovery.py:316:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `finished` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `live_view` has unannotated parameter(s): finished"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:320:0",
+   "src": "tests/test_panel_recovery.py:320:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:363:0",
+   "src": "tests/test_panel_recovery.py:363:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:473:4",
+   "src": "tests/test_panel_recovery.py:473:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_recovery.py:34:0",
+   "src": "tests/test_panel_recovery.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:34:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+   "reason": "return type of `make_catalog` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:42:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

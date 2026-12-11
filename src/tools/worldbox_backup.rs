@@ -10,15 +10,44 @@
 //! restore は対象名前空間の既存キーを消してから書き戻す（完全復元）。
 //! --yes が無い場合は対象と件数だけを表示して終わる（ドライラン）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:14:0)
+fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
+    use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+    unsafe fn clone(_: *const ()) -> RawWaker {
+        raw()
+    }
+    unsafe fn wake(_: *const ()) {}
+    unsafe fn wake_by_ref(_: *const ()) {}
+    unsafe fn drop(_: *const ()) {}
+    fn raw() -> RawWaker {
+        static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop);
+        RawWaker::new(std::ptr::null(), &VTABLE)
+    }
+    let waker = unsafe { Waker::from_raw(raw()) };
+    let mut cx = Context::from_waker(&waker);
+    let mut f = std::pin::pin!(f);
+    loop {
+        match f.as_mut().poll(&mut cx) {
+            Poll::Ready(v) => return v,
+            Poll::Pending => std::thread::yield_now(),
+        }
+    }
+}
 
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:17:0)
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/worldbox_backup.py:16:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:24:0)
+// import asyncio (mapped)
 
-const NAMESPACES: &[&str] = &[
+// import json (mapped)
+
+// import sys (mapped)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tools/worldbox_backup.py:24:0)
+
+pub const NAMESPACES: &[&str] = &[
     "worldbox_arena",
     "worldbox_auth",
     "worldbox_board",
@@ -65,22 +94,26 @@ const NAMESPACES: &[&str] = &[
     "worldbox_wars",
 ];
 
-fn main() {
+// UNIMPLEMENTED: function dump_all: return type annotation has no Rust equivalent in v1 (tools/worldbox_backup.py:75:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/worldbox_backup.py:84:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:75:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/worldbox_backup.py:84:0)
-    let mut parser = argparse::ArgumentParser();
+    let mut parser = argparse.ArgumentParser();
     let mut sub = parser.add_subparsers();
     let mut p_dump = sub.add_parser("dump");
     p_dump.add_argument("--out");
@@ -89,13 +122,17 @@ fn main() {
     p_restore.add_argument("--yes");
     let mut args = parser.parse_args();
     if args.cmd == "dump" {
-        let mut data = asyncio::run(dump_all());
+        let mut data = __xlate_block_on(dump_all());
         std::fs::write(
             &std::path::PathBuf::from(args.out),
-            serde_json::to_string(&data).unwrap(),
+            &serde_json::to_string(&data).unwrap(),
         )
         .unwrap();
-        let mut total = data.values().iter().map(|v| (*v.len() as i64)).sum::<i64>();
+        let mut total = data
+            .values()
+            .into_iter()
+            .map(|v| (v.len() as i64))
+            .sum::<i64>();
         println!(
             "dump: {} namespaces, {} keys -> {}",
             (data.len() as i64),
@@ -103,12 +140,12 @@ fn main() {
             args.out
         );
     } else {
-        data = serde_json::from_str::<serde_json::Value>(
+        let mut data = serde_json::from_str::<serde_json::Value>(
             &std::fs::read_to_string(&std::path::PathBuf::from(args.infile)).unwrap(),
         )
         .unwrap();
-        let mut counts = asyncio::run(restore_all(data));
-        total = sum(counts.values());
+        let mut counts = __xlate_block_on(restore_all(data));
+        let mut total = counts.values().into_iter().sum::<i64>();
         let mut mode = if args.yes { "restore" } else { "dry-run" };
         println!(
             "{}: {} namespaces, {} keys",

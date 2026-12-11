@@ -8,58 +8,70 @@
 //! - 画像生成（想定サイズで生成できる・空でない）
 //! - /general へのジャンル/アクション登録
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:12:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:15:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:16:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:17:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:18:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_omikuji.py:16:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:24:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_omikuji.py:17:0)
 
-// UNIMPLEMENTED: import core.general.omikuji (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:26:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_omikuji.py:18:0)
 
-// UNIMPLEMENTED: import core.general.omikuji (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:27:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_omikuji.py:24:0)
 
-// UNIMPLEMENTED: import core.general.omikuji.store (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:28:0)
+// project import `core.general.omikuji` resolved via crate::
 
-// UNIMPLEMENTED: class _FixedRoll: field `roll` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:31:0)
+// project import `core.general.omikuji` resolved via crate::
 
-// UNIMPLEMENTED: class RankWeightsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:42:0)
+// UNIMPLEMENTED: project import `core.general.omikuji.store` has unresolved symbol(s): OmikujiStore (tests/test_omikuji.py:28:0)
 
-// UNIMPLEMENTED: class PoolCoverageTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:62:0)
+// UNIMPLEMENTED: class _FixedRoll: field `roll` has no usable type annotation (from the __init__ parameter) (tests/test_omikuji.py:31:0)
 
-// UNIMPLEMENTED: class DailyFixTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:106:0)
+// UNIMPLEMENTED: class RankWeightsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:42:0)
 
-// UNIMPLEMENTED: class UnlimitedUserTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:148:0)
+// UNIMPLEMENTED: class PoolCoverageTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:62:0)
 
-// UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:195:0)
+// UNIMPLEMENTED: class DailyFixTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:106:0)
 
-// UNIMPLEMENTED: function _fake_message: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:237:0)
+// UNIMPLEMENTED: class UnlimitedUserTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:148:0)
 
-// UNIMPLEMENTED: class TriggerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:254:0)
+// UNIMPLEMENTED: class RenderTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:195:0)
 
-// UNIMPLEMENTED: class PanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:333:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_omikuji.py:237:0)
 
-// UNIMPLEMENTED: class FormatWeightsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:397:0)
+// UNIMPLEMENTED: class TriggerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_omikuji.py:254:0)
 
-// UNIMPLEMENTED: class FormatStorageTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:474:0)
+// UNIMPLEMENTED: class PanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_omikuji.py:333:0)
 
-// UNIMPLEMENTED: class FormatDailyFixTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:510:0)
+// UNIMPLEMENTED: class FormatWeightsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:397:0)
 
-// UNIMPLEMENTED: class RenderFormatTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:538:0)
+// UNIMPLEMENTED: class FormatStorageTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:474:0)
 
-// UNIMPLEMENTED: class RenderGamingTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:572:0)
+// UNIMPLEMENTED: class FormatDailyFixTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:510:0)
 
-// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_omikuji.py:611:0)
+// UNIMPLEMENTED: class RenderFormatTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:538:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class RenderGamingTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:572:0)
+
+// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_omikuji.py:611:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

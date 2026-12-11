@@ -1,119 +1,310 @@
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:1:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:4:0)
-
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:7:0)
-
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:8:0)
-
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:9:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:10:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:11:0)
-
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:13:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:14:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:15:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:16:0)
-
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:17:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:18:0)
-
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:19:0)
-
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:20:0)
-
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:21:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:22:0)
-
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:23:0)
-
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:24:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:25:0)
-
-// UNIMPLEMENTED: import core.vc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:27:0)
-
-const TTS_API_BASE: &str = "https://api.tts.quest/v3/voicevox";
-
-const TTS_DEFAULT_SPEAKER: i64 = 3;
-
-const TTS_MAX_CHARS: i64 = 300;
-
-const TTS_CHUNK_CHARS: i64 = 100;
-
-const TTS_QUEUE_MAX: i64 = 10;
-
-const TTS_SPEED_RANGE: (f64, f64) = (0.5, 2.0);
-
-const TTS_IGNORE_PREFIXES: (&str, &str, &str) = ("/", ";", "；");
-
-const TTS_ENGINE_VOICEVOX: &str = "voicevox";
-
-const TTS_ENGINE_SARASHINA: &str = "sarashina";
-
-// UNIMPLEMENTED: class TTSError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:74:0)
-
-struct TTSSettings {}
-
-impl TTSSettings {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:80:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:81:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:82:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:83:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:84:4)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+fn __pypow_f64(__a: f64, __b: f64) -> f64 {
+    if __a == 0.0 && __b < 0.0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "0.0 cannot be raised to a negative power".to_string(),
+        );
+    }
+    __a.powf(__b)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn resolve_sarashina_voice(value: String) -> String {
-    "Sarashina の声を名前（完全一致優先、部分一致でも可）から解決する。";
+// from __future__ import annotations (compile-time only)
+
+// import asyncio (mapped)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import re (mapped)
+
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/tts.py:7:0)
+
+// import subprocess (mapped)
+
+// import tempfile (mapped)
+
+// import time (mapped)
+
+// import dataclasses (mapped)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/tts.py:13:0)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/tts.py:14:0)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/tts.py:15:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/tts.py:16:0)
+
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/vc/tts.py:17:0)
+
+pub use crate::core::support::emojis::FAILED;
+
+// project import `core.general` resolved via crate::
+
+// project import `core.general.ai` resolved via crate::
+
+// project import `core.support.usage_stats` resolved via crate::
+
+pub use crate::core::support::legacy::TRANSIENT_LOG_DELETE_AFTER_SECONDS;
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/tts.py:22:0)
+
+pub use crate::core::vc::voice_session::feature_label;
+pub use crate::core::vc::voice_session::stop_hint;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/tts.py:23:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/tts.py:24:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, as_embed_v2 (core/vc/tts.py:25:0)
+
+// UNIMPLEMENTED: project import `core.vc.common` has unresolved symbol(s): * (core/vc/tts.py:27:0)
+
+pub const TTS_API_BASE: &str = "https://api.tts.quest/v3/voicevox";
+
+pub const TTS_DEFAULT_SPEAKER: i64 = 3;
+
+pub const TTS_MAX_CHARS: i64 = 300;
+
+pub const TTS_CHUNK_CHARS: i64 = 100;
+
+pub const TTS_QUEUE_MAX: i64 = 10;
+
+pub const TTS_SPEED_RANGE: (f64, f64) = (0.5, 2.0);
+
+pub const TTS_IGNORE_PREFIXES: (&str, &str, &str) = ("/", ";", "；");
+
+pub const TTS_ENGINE_VOICEVOX: &str = "voicevox";
+
+pub const TTS_ENGINE_SARASHINA: &str = "sarashina";
+
+// UNIMPLEMENTED: class TTSError: inheritance from Exception is not supported in v1 (core/vc/tts.py:74:0)
+
+pub struct TTSSettings {
+    pub pitch: f64,
+    pub speed: f64,
+}
+impl TTSSettings {
+    pub fn new(pitch: f64, speed: f64) -> Self {
+        Self { pitch, speed }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:80:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:83:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/tts.py:84:4)
+}
+
+pub fn resolve_sarashina_voice(value: String) -> String {
     value = value.trim().to_string().to_lowercase();
-    if value.is_empty() {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:91:8)
-        panic!("raise");
+    if !(!value.is_empty()) {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", "Sarashina の声の名前を入力してください。"),
+        );
     }
     if sarashina_ai.VOICES.contains(&value) {
         return value;
     }
     let mut matches = sarashina_ai
         .VOICES
-        .iter()
-        .filter(|name| **name.contains(&value))
-        .map(|name| *name)
+        .into_iter()
+        .filter(|name| name.contains(&value))
+        .map(|name| name)
         .collect();
-    if !matches {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:96:8)
-        panic!("raise");
+    if !(matches) {
+        __xlate_raise(
+            "ValueError",
+            format!(
+                "{}",
+                format!("「{}」に当てはまる Sarashina の声がありません。", value)
+            ),
+        );
     }
     if (matches.len() as i64) == 1 {
-        return matches[0];
+        return matches[0 as usize];
     }
-    let mut listing = matches[unimplemented!()]
-        .iter()
-        .map(|name| format!("`{}`", *name))
-        .collect()
+    let mut listing = matches[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+        .into_iter()
+        .map(|name| format!("`{}`", name))
         .join(", ");
     let mut more = if (matches.len() as i64) > 25 {
         format!(" …ほか {} 件", (matches.len() as i64) - 25)
     } else {
         ""
     };
-    // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:101:4)
-    panic!("raise");
+    __xlate_raise(
+        "ValueError",
+        format!(
+            "{}",
+            format!(
+                "「{}」は {} 件あります。声の名前を正確に入力してください。\n{}{}",
+                value,
+                (matches.len() as i64),
+                listing,
+                more
+            )
+        ),
+    );
 }
 
-fn _tempo_filters(tempo: f64) -> Vec<String> {
+pub fn _tempo_filters(tempo: f64) -> Vec<String> {
     let mut filters: Vec<String> = vec![];
     while tempo > 2.0 {
         filters.push("atempo=2.0".to_string());
@@ -123,74 +314,105 @@ fn _tempo_filters(tempo: f64) -> Vec<String> {
         filters.push("atempo=0.5".to_string());
         tempo /= 0.5;
     }
-    filters.push(unimplemented!());
+    filters.push(todo!(
+        "UNIMPLEMENTED: f-string format specifiers are not supported in v1"
+    ));
     filters
 }
 
-fn build_tts_filters(pitch: f64, speed: f64) -> String {
-    let mut factor = if (pitch.abs()) >= 0.01 {
-        (2.0).pow(pitch / 12.0 as u32)
+pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
+    let mut factor = if (pitch).abs() >= 0.01 {
+        __pypow_f64(2.0, __truediv(pitch, 12.0))
     } else {
         1.0
     };
     let mut filters: Vec<String> = vec![];
     if factor != 1.0 {
         filters += vec![
-            "aresample=48000",
-            format!("asetrate={}", round(48000 * factor)),
-            "aresample=48000",
+            "aresample=48000".to_string(),
+            format!("asetrate={}", round(48000.0 * factor)),
+            "aresample=48000".to_string(),
         ];
     }
-    let mut tempo = speed / (factor as f64);
-    if (tempo - 1.0.abs()) >= 0.001 {
+    let mut tempo = __truediv(speed, factor);
+    if (tempo - 1.0).abs() >= 0.001 {
         filters += _tempo_filters(tempo);
     }
     filters.join(",")
 }
 
-fn split_tts_text(text: String, limit: i64) -> Vec<String> {
+pub fn split_tts_text(text: String, limit: i64) -> Vec<String> {
     let mut chunks: Vec<String> = vec![];
     let mut current = "";
-    for part in re::split("(?<=[。！？!?\\n])", text[unimplemented!()]) {
-        part = part.strip();
-        if !part {
+    for part in regex::Regex::new(&"(?<=[。！？!?\\n])")
+        .unwrap()
+        .split(&__xlate_str_index(
+            &text,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        ))
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>()
+    {
+        part = part.trim().to_string();
+        if !(!part.is_empty()) {
             continue;
         }
-        while (part.len() as i64) > limit {
-            if current {
+        while (part.chars().count() as i64) > limit {
+            if !current.is_empty() {
                 chunks.push(current.to_string());
                 current = "";
             }
-            chunks.push(part[unimplemented!()]);
-            part = part[unimplemented!()];
+            chunks.push(__xlate_str_index(
+                &part,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            ));
+            part = __xlate_str_index(
+                &part,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+            );
         }
-        if (current.len() as i64) + (part.len() as i64) <= limit {
+        if (current.chars().count() as i64) + (part.chars().count() as i64) <= limit {
             current += part;
         } else {
             chunks.push(current.to_string());
             current = part;
         }
     }
-    if current {
+    if !current.is_empty() {
         chunks.push(current.to_string());
     }
     chunks
 }
 
-// UNIMPLEMENTED: function clean_message_text: parameter `message` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:150:0)
+// UNIMPLEMENTED: function `clean_message_text` has unannotated parameter(s): message (core/vc/tts.py:150:0)
 
-// UNIMPLEMENTED: class TTSCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:162:0)
+// UNIMPLEMENTED: class TTSCog: inheritance from commands.Cog is not supported in v1 (core/vc/tts.py:162:0)
 
-// UNIMPLEMENTED: class TTSSettingsModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:567:0)
+// UNIMPLEMENTED: class TTSSettingsModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/tts.py:567:0)
 
-// UNIMPLEMENTED: class TTSSayModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/tts.py:609:0)
+// UNIMPLEMENTED: class TTSSayModal: inheritance from discord.ui.Modal is not supported in v1 (core/vc/tts.py:609:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_voice");
-    let mut TTS_API_KEY = os::getenv("TTSQUEST_API_KEY");
-    let mut TTS_PITCH_RANGE = (-12.0, 12.0);
-    let mut TTS_SETTINGS_PATH =
-        std::path::PathBuf::from(os::getenv("TTS_SETTINGS_PATH", "data/tts_settings.json"));
-    let mut TTS_ENGINES = (TTS_ENGINE_VOICEVOX, TTS_ENGINE_SARASHINA);
-    let mut TTS_SARASHINA_DEFAULT_VOICE = sarashina_ai.DEFAULT_VOICE;
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voice"));
+        let mut TTS_API_KEY = std::env::var(&"TTSQUEST_API_KEY").ok();
+        let mut TTS_PITCH_RANGE = (-12.0, 12.0);
+        let mut TTS_SETTINGS_PATH = std::path::PathBuf::from(
+            std::env::var(&"TTS_SETTINGS_PATH")
+                .unwrap_or_else(|_| "data/tts_settings.json".to_string()),
+        );
+        let mut TTS_ENGINES = (TTS_ENGINE_VOICEVOX, TTS_ENGINE_SARASHINA);
+        let mut TTS_SARASHINA_DEFAULT_VOICE = sarashina_ai.DEFAULT_VOICE;
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

@@ -1,71 +1,53 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py",
+ "source": "core/general/optout_ui.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 27,
- "converted": 18,
- "coverage_percent": 66.7,
- "full": 18,
- "partial": 0,
- "unsupported_count": 9,
+ "total": 25,
+ "full": 19,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:12:0",
+   "src": "core/general/optout_ui.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:14:0",
+   "src": "core/general/optout_ui.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): miq_get_prefs, miq_save_prefs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:16:0",
+   "src": "core/general/optout_ui.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.miq.miq` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:32:0",
+   "src": "core/general/optout_ui.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:51:0",
+   "src": "core/general/optout_ui.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:22:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/optout_ui.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

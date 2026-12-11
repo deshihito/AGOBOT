@@ -7,73 +7,167 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:9:0)
-
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:11:0)
-
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:12:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:21:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:22:0)
-
-// UNIMPLEMENTED: import game_fakes (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:24:0)
-
-// UNIMPLEMENTED: import tests.test_all_commands (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:25:0)
-
-// UNIMPLEMENTED: import core.game.hub.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:27:0)
-
-// UNIMPLEMENTED: import core.game.uno.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:28:0)
-
-// UNIMPLEMENTED: import cogs.help (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:29:0)
-
-// UNIMPLEMENTED: import core.game.hub.game_guides (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:30:0)
-
-const BOOK_LEGEND: &str = "はガイド（くわしい説明）があるコマンドです";
-
-fn _catalog() -> Value {
-    HashMap::from([
-        (
-            "categories",
-            vec![HashMap::from([
-                ("id", "general"),
-                ("label", "一般"),
-                ("description", "日常機能"),
-                ("guide", ""),
-            ])],
-        ),
-        (
-            "commands",
-            vec![HashMap::from([
-                ("name", "general"),
-                ("kind", "slash"),
-                ("hidden", false),
-                ("category", "general"),
-                ("usage", "/general"),
-                ("summary", "一般機能の操作パネルを表示します"),
-                ("guide", "ガイド本文"),
-                ("permissions", vec![]),
-                ("options", vec![]),
-                ("aliases", vec![]),
-                ("guild_only", false),
-            ])],
-        ),
-    ])
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
 }
 
-// UNIMPLEMENTED: class HelpFooterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:49:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: class GameFooterTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:63:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: class UnoLobbyFooterTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_static_footers.py:77:0)
+// import types (types) (erased)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_static_footers.py:12:0)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_static_footers.py:21:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_static_footers.py:22:0)
+
+// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_static_footers.py:24:0)
+
+pub use crate::tests::test_all_commands::USER_ID;
+// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction (tests/test_static_footers.py:25:0)
+
+// project import `core.game.hub.cog` resolved via crate::
+
+// project import `core.game.uno.cog` resolved via crate::
+
+// UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): category_pages, overview_embed (tests/test_static_footers.py:29:0)
+
+pub use crate::core::game::hub::game_guides::GAME_ORDER;
+
+pub const BOOK_LEGEND: &str = "はガイド（くわしい説明）があるコマンドです";
+
+pub fn _catalog() -> Value {
+    serde_json::json!({ "categories": vec![HashMap::from([("id", "general"), ("label", "一般"), ("description", "日常機能"), ("guide", "")])], "commands": vec![serde_json::json!({ "name": "general", "kind": "slash", "hidden": false, "category": "general", "usage": "/general", "summary": "一般機能の操作パネルを表示します", "guide": "ガイド本文", "permissions": vec![], "options": vec![], "aliases": vec![], "guild_only": false })] })
+}
+
+// UNIMPLEMENTED: class HelpFooterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_static_footers.py:49:0)
+
+// UNIMPLEMENTED: class GameFooterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_static_footers.py:63:0)
+
+// UNIMPLEMENTED: class UnoLobbyFooterTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_static_footers.py:77:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+        if !sys.path.contains(&format!("{}", ROOT)) {
+            sys.path.insert(0, format!("{}", ROOT));
+        }
+        if !sys
+            .path
+            .contains(&format!("{}", __truediv((ROOT as f64), ("tests" as f64))))
+        {
+            sys.path
+                .insert(0, format!("{}", __truediv((ROOT as f64), ("tests" as f64))));
+        }
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    if !sys.path.contains(&(ROOT / "tests".to_string())) {
-        sys.path.insert(0, (ROOT / "tests".to_string()));
-    }
-    unittest::main();
 }

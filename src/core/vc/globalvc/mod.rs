@@ -1,26 +1,16 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "audio.rs"]
+//! GlobalVC feature package split out of cogs/globalvc.py.
+
 pub mod audio;
-#[path = "chat.rs"]
 pub mod chat;
-#[path = "common.rs"]
 pub mod common;
-#[path = "connect.rs"]
 pub mod connect;
-#[path = "entry.rs"]
 pub mod entry;
-#[path = "lang.rs"]
 pub mod lang;
-#[path = "manage.rs"]
 pub mod manage;
-#[path = "restore.rs"]
 pub mod restore;
-#[path = "rooms.rs"]
 pub mod rooms;
-#[path = "textlink.rs"]
 pub mod textlink;
-#[path = "themes.rs"]
 pub mod themes;
-#[path = "ui.rs"]
 pub mod ui;
+
+fn main() {}

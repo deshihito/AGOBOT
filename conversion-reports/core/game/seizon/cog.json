@@ -1,257 +1,245 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py",
+ "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 251,
- "converted": 211,
- "coverage_percent": 84.1,
- "full": 193,
- "partial": 18,
- "unsupported_count": 40,
+ "total": 252,
+ "full": 214,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:19:0",
+   "src": "core/game/seizon/cog.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:21:0",
+   "src": "core/game/seizon/cog.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:22:0",
+   "src": "core/game/seizon/cog.py:30:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:23:0",
+   "src": "core/game/seizon/cog.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_embed_v2, wrap_panel_view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:24:0",
+   "src": "core/game/seizon/cog.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:25:0",
+   "src": "core/game/seizon/cog.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.seizon.analysis` has unresolved symbol(s): average_hourly_profile, render_hourly_chart"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:26:0",
+   "src": "core/game/seizon/cog.py:39:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:28:0",
+   "src": "core/game/seizon/cog.py:40:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_client` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:33:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.seizon.analysis` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:39:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:40:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:49:0",
+   "src": "core/game/seizon/cog.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `dt` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_fossil_age` has unannotated parameter(s): dt, now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:105:0",
+   "src": "core/game/seizon/cog.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _get_insert_sem: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:123:14",
+   "src": "core/game/seizon/cog.py:123:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:124:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:124:47",
+   "src": "core/game/seizon/cog.py:124:47",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:138:7",
+   "src": "core/game/seizon/cog.py:138:7",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:144:15",
+   "src": "core/game/seizon/cog.py:144:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:159:0",
+   "src": "core/game/seizon/cog.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _parse_ts: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:164:0",
+   "src": "core/game/seizon/cog.py:164:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function _today: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:200:0",
+   "src": "core/game/seizon/cog.py:200:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `signal_type` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `altitude_boost` has unannotated parameter(s): signal_type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:209:0",
+   "src": "core/game/seizon/cog.py:209:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `record` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_record_dt` has unannotated parameter(s): record"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:218:0",
+   "src": "core/game/seizon/cog.py:218:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `records` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `compute_altitude` has unannotated parameter(s): records, now"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:251:38",
+   "src": "core/game/seizon/cog.py:251:38",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `math.log2` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:254:0",
+   "src": "core/game/seizon/cog.py:254:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:275:0",
+   "src": "core/game/seizon/cog.py:275:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:59:6",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/seizon/cog.py:1025:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:61:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:61:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:61:6",
+   "src": "core/game/seizon/cog.py:61:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:62:18",
+   "src": "core/game/seizon/cog.py:61:15",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:62:18",
+   "src": "core/game/seizon/cog.py:61:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:74:0",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/cog.py:62:18",
+   "node": "Call",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:82:0",
-   "node": "AnnAssign",
+   "src": "core/game/seizon/cog.py:62:18",
+   "node": "Call",
    "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/seizon/cog.py:1025:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/seizon/cog.py:74:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_ACTIVITY_INSERT_SEM` has an unsupported type annotation"
+  },
+  {
+   "src": "core/game/seizon/cog.py:82:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_TRANSIENT_EXCEPTION_NAMES` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/seizon/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/cog.py:144:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/seizon/cog.py:238:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

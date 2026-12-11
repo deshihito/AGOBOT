@@ -1,84 +1,81 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py",
+ "source": "tests/test_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 13,
- "converted": 1,
- "coverage_percent": 7.7,
- "full": 1,
+ "total": 14,
+ "full": 2,
  "partial": 0,
- "unsupported_count": 12,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:1:0",
+   "src": "tests/test_panel_v2.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:2:0",
+   "src": "tests/test_panel_v2.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:3:0",
+   "src": "tests/test_panel_v2.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:5:0",
+   "src": "tests/test_panel_v2.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:7:0",
+   "src": "tests/test_panel_v2.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.interactions` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.interactions` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:8:0",
+   "src": "tests/test_panel_v2.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.game` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:9:0",
+   "src": "tests/test_panel_v2.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.vc` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.vc` has unresolved symbol(s): VoicePanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:10:0",
+   "src": "tests/test_panel_v2.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportPanelView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:11:0",
+   "src": "tests/test_panel_v2.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.panel_v2` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:14:0",
+   "src": "tests/test_panel_v2.py:14:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:129:0",
+   "src": "tests/test_panel_v2.py:129:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_panel_v2.py:211:4",
+   "src": "tests/test_panel_v2.py:211:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

@@ -28,121 +28,277 @@
 //! guild_settings の "boardnotify" セクション（キー ads_enabled）は
 //! もう読み書きしない（保存済みの値が残っていても無視される）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/ads.py:31:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/ads.py:33:0)
-
-// UNIMPLEMENTED: import itertools (/home/hatch/workspace/BOT-xlate-src/core/ads.py:34:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/ads.py:35:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/ads.py:36:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/ads.py:37:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/ads.py:38:0)
-
-const FIELD_NAME: &str = "連携";
-
-const PARTNER_NAMESPACE: &str = "partner_ads";
-
-const REGISTRY_NAMESPACE: &str = "guild_registry";
-
-const CACHE_TTL_SECONDS: f64 = 60.0;
-
-const HOUSE_SLOT_INTERVAL: i64 = 4;
-
-struct Creative {}
-
-impl Creative {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/ads.py:56:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/ads.py:57:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/ads.py:58:4)
-}
-
-fn __data__partner_creatives() -> &'static Vec<Creative> {
-    static DATA: std::sync::OnceLock<Vec<Creative>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| vec![])
-}
-
-fn __data__partner_loaded_at() -> &'static Option<f64> {
-    static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| None)
-}
-
-fn _get_kv(namespace: String) -> Any {
-    if _kv_factory != () {
-        return _kv_factory(namespace);
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
     }
-    // UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/ads.py:93:4)
-    KVStore(namespace)
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: function set_kv_factory: parameter `factory` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/ads.py:98:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: function partner_creatives_from_records: parameter `records` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/ads.py:104:0)
+// import asyncio (mapped)
 
-fn _schedule_refresh() {
-    "キャッシュが古ければ、裏で読み直しを予約する（同期呼び出し用）。";
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/ads.py:174:4)
-    if __data__partner_loaded_at() != ()
-        && time::monotonic() - __data__partner_loaded_at() < CACHE_TTL_SECONDS
+// UNIMPLEMENTED: import `itertools` has no Rust mapping (core/ads.py:34:0)
+
+// import logging (mapped)
+
+// import time (mapped)
+
+// import dataclasses (mapped)
+
+// typing import (Any, Callable, Mapping, Optional) (erased)
+
+pub const FIELD_NAME: &str = "連携";
+
+pub const PARTNER_NAMESPACE: &str = "partner_ads";
+
+pub const REGISTRY_NAMESPACE: &str = "guild_registry";
+
+pub const CACHE_TTL_SECONDS: f64 = 60.0;
+
+pub const HOUSE_SLOT_INTERVAL: i64 = 4;
+
+pub struct Creative {}
+impl Creative {
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:56:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:57:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/ads.py:58:4)
+}
+
+// UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)
+
+// UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
+
+// UNIMPLEMENTED: function `partner_creatives_from_records` has unannotated parameter(s): records, registry_guild_ids (core/ads.py:104:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/ads.py:141:0)
+
+pub fn _schedule_refresh() {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/ads.py:174:4)
+    if _partner_loaded_at.is_some() && __xlate_monotonic() - _partner_loaded_at < CACHE_TTL_SECONDS
     {
         return;
     }
-    if _partner_refresh_task != () && !_partner_refresh_task.done() {
+    if _partner_refresh_task.is_some() && !(_partner_refresh_task.done()) {
         return;
     }
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/ads.py:182:4)
-    let mut r#loop = asyncio::get_running_loop();
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (loop) escape into enclosing scope (core/ads.py:182:4)
     let mut _partner_refresh_task = r#loop.create_task(refresh_partner_ads());
 }
 
-fn _pick_house() -> Option<Creative> {
-    if !CREATIVES {
+pub fn _pick_house() -> Option<Creative> {
+    if !(CREATIVES) {
         return None;
     }
-    Some(CREATIVES[(next(_house_counter) % (CREATIVES.len() as i64)) as usize])
+    Some(CREATIVES[__pymod(next(_house_counter), (CREATIVES.len() as i64))])
 }
 
-fn pick_creative() -> Option<Creative> {
-    "次のクリエイティブを返す。\n\n    承認広告がある間は4回に1回だけハウス枠を出し、残りは承認広告を\n    均等に回す。承認広告が無い／全体が空なら従来どおりハウス枠の\n    順送り（空なら None で、呼び出し側は枠自体を出さない）。\n    選択は呼び出し時点（＝投稿時点）で固定され、再描画では変わらない。\n    ";
+pub fn pick_creative() -> Option<Creative> {
     _schedule_refresh();
-    let mut partners = __data__partner_creatives();
-    if !partners.is_empty() {
+    let mut partners = _partner_creatives;
+    if partners {
         let mut slot = next(_slot_counter);
-        if slot % HOUSE_SLOT_INTERVAL != 0 {
-            return Some(partners[(next(_partner_counter) % (partners.len() as i64)) as usize]);
+        if __pymod(slot, HOUSE_SLOT_INTERVAL) != 0 {
+            return Some(partners[__pymod(next(_partner_counter), (partners.len() as i64))]);
         }
     }
     _pick_house()
 }
 
-fn ad_field(creative: Option<Creative>) -> Option<(String, String)> {
-    "embed 用の (フィールド名, 値) を返す。値側はクリッカブルなリンク。";
-    if creative == () {
+pub fn ad_field(creative: Option<Creative>) -> Option<(String, String)> {
+    if creative.is_none() {
         return None;
     }
-    Some((
-        FIELD_NAME.to_string(),
-        format!("[{}]({})", creative.text, creative.url),
-    ))
+    Some((FIELD_NAME, format!("[{}]({})", creative.text, creative.url)))
 }
 
-fn next_ad_field() -> Option<(String, String)> {
-    "次に表示する広告枠フィールド（無ければ None）。";
+pub fn next_ad_field() -> Option<(String, String)> {
     ad_field(pick_creative())
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut CREATIVES: Vec<Creative> = vec![Creative::new(), Creative::new()];
-    let mut _slot_counter = itertools::count();
-    let mut _house_counter = itertools::count();
-    let mut _partner_counter = itertools::count();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/ads.py:83:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/ads.py:86:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/ads.py:141:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.ads");
+        let mut CREATIVES: Vec<Creative> = vec![Creative::new(), Creative::new()];
+        let mut _slot_counter = itertools.count();
+        let mut _house_counter = itertools.count();
+        let mut _partner_counter = itertools.count();
+        let mut _partner_creatives: Vec<Creative> = vec![];
+        let mut _partner_loaded_at: Option<f64> = ();
+        // UNIMPLEMENTED: annotated assignment `_partner_refresh_task` has an unsupported type annotation (core/ads.py:83:0)
+        // UNIMPLEMENTED: annotated assignment `_kv_factory` has an unsupported type annotation (core/ads.py:86:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

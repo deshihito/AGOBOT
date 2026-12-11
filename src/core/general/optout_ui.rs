@@ -8,29 +8,85 @@
 //!
 //! 操作は開いた本人のみ。保存先の失敗は followup で知らせる。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:12:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:16:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:18:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/optout_ui.py:16:0)
 
-// UNIMPLEMENTED: import core.general.miq.miq (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:19:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:20:0)
+// UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): miq_get_prefs, miq_save_prefs (core/general/optout_ui.py:19:0)
 
-const MIQ_KEY: &str = "miq";
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/optout_ui.py:20:0)
 
-// UNIMPLEMENTED: class _OptOutToggleButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:32:0)
+pub const MIQ_KEY: &str = "miq";
 
-// UNIMPLEMENTED: class OptOutSettingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/optout_ui.py:51:0)
+// UNIMPLEMENTED: class _OptOutToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/optout_ui.py:32:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.general");
+// UNIMPLEMENTED: class OptOutSettingsView: inheritance from discord.ui.View is not supported in v1 (core/general/optout_ui.py:51:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.general"));
     let mut TOGGLES = (
-        (optout.FEATURE_COMMENTGACHA, "コメントガチャで掘り返さない"),
-        (optout.FEATURE_IMAKITA, "今北産業の要約に使わない"),
+        (
+            crate::core::general::optout::FEATURE_COMMENTGACHA,
+            "コメントガチャで掘り返さない",
+        ),
+        (
+            crate::core::general::optout::FEATURE_IMAKITA,
+            "今北産業の要約に使わない",
+        ),
         (MIQ_KEY, "MIQで引用しない"),
     );
 }

@@ -37,48 +37,153 @@ use std::collections::HashMap;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:37:0)
-
-// UNIMPLEMENTED: import argparse (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:39:0)
-
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:41:0)
-
-const FOREIGN_DAYS: i64 = 30;
-
-const FOREIGN_MIN: i64 = 3;
-
-const BULK_DAYS: i64 = 7;
-
-const BULK_MIN: i64 = 20;
-
-const MIN_LINE_LEN: i64 = 12;
-
-// UNIMPLEMENTED: function git: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:62:0)
-
-fn is_exempt(path: String) -> bool {
-    EXEMPT_PATTERNS.iter().any(|p| *p.search(path))
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
 }
 
-fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
-    "Return (merge-base line number, content) for each deleted line.";
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/pr_overwrite_guard.py:39:0)
+
+// import re (mapped)
+
+// import subprocess (mapped)
+
+// import sys (mapped)
+
+// import collections (mapped)
+
+pub const FOREIGN_DAYS: i64 = 30;
+
+pub const FOREIGN_MIN: i64 = 3;
+
+pub const BULK_DAYS: i64 = 7;
+
+pub const BULK_MIN: i64 = 20;
+
+pub const MIN_LINE_LEN: i64 = 12;
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tools/pr_overwrite_guard.py:62:0)
+
+pub fn is_exempt(path: String) -> bool {
+    EXEMPT_PATTERNS.into_iter().any(|p| *p.search(path))
+}
+
+pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     let mut deleted: Vec<(i64, String)> = vec![];
     let mut base_lineno = ();
     for line in diff_text.splitlines() {
         if line.startswith("@@") {
-            let mut m = regex::Regex::new("-(\\d+)(?:,(\\d+))?")
+            let mut m = regex::Regex::new(&"-(\\d+)(?:,(\\d+))?")
                 .unwrap()
-                .is_match(line);
+                .is_match(&line);
             base_lineno = if m { (m.group(1) as i64) } else { () };
             continue;
         }
-        if base_lineno == () {
+        if base_lineno.is_none() {
             continue;
         }
-        if line.startswith("-") && !line.startswith("---") {
-            deleted.push((base_lineno, line[unimplemented!()]));
+        if line.startswith("-") && !(line.startswith("---")) {
+            deleted.push((
+                base_lineno,
+                line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
+            ));
             base_lineno += 1;
-        } else if line.startswith("+") && !line.startswith("+++") {
+        } else if line.startswith("+") && !(line.startswith("+++")) {
             continue;
         } else if line.startswith("\\") {
             continue;
@@ -89,83 +194,72 @@ fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     deleted
 }
 
-fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64)> {
-    "Line number -> (commit sha, author ident, author time) at rev.";
+pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64)> {
     let mut out = git("blame", "--porcelain", rev, "--", path);
     let mut result: HashMap<i64, (String, String, i64)> = HashMap::new();
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:105:4)
+    // UNIMPLEMENTED: annotated assignment `info_by_sha` has an unsupported type annotation (tools/pr_overwrite_guard.py:105:4)
     let mut sha = "";
     let mut lineno = 0;
     for line in out.splitlines() {
-        if regex::Regex::new("^[0-9a-f]{40} \\d+ \\d+")
+        if regex::Regex::new(&format!("^(?:{})", "^[0-9a-f]{40} \\d+ \\d+"))
             .unwrap()
-            .is_match(line)
+            .is_match(&line)
         {
             let mut parts = line.split();
-            sha = parts[0];
-            lineno = (parts[2] as i64);
-            info_by_sha.setdefault(sha, vec!["", 0]);
-        } else if line.startswith("author ") && !line.startswith("author-") {
-            info_by_sha[(sha) as usize][0] = line[unimplemented!()];
+            sha = parts[0 as usize];
+            lineno = (parts[2 as usize] as i64);
+            info_by_sha.setdefault(sha, vec!["".to_string(), 0]);
+        } else if line.startswith("author ") && !(line.startswith("author-")) {
+            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:115:12)
         } else if line.startswith("author-mail ") {
-            let mut mail = line[unimplemented!()];
-            info_by_sha[(sha) as usize][0] = format!("{} {}", info_by_sha[(sha) as usize][0], mail)
-                .trim()
-                .to_string();
+            let mut mail = line[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")];
+            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:118:12)
         } else if line.startswith("author-time ") {
-            info_by_sha[(sha) as usize][1] = (line[unimplemented!()] as i64);
+            // UNIMPLEMENTED: assignment target is unsupported (tools/pr_overwrite_guard.py:120:12)
         } else if line.startswith("\t") {
-            (author, author_time) = info_by_sha.get(sha, vec!["", 0]);
+            let (mut author, mut author_time) = info_by_sha.get(sha, vec!["".to_string(), 0]);
             result.insert(lineno, (sha, author.lower(), author_time));
         }
     }
     result
 }
 
-fn main() {
-    let mut EXEMPT_PATTERNS = vec![
-        re::compile("(^|/)package-lock\\.json$"),
-        re::compile("\\.lock$"),
-        re::compile("^web/data/.*\\.json$"),
-        re::compile("^\\.github/"),
-        re::compile("^tools/pr_overwrite_guard\\.py$"),
-    ];
-    let mut TRIVIAL = re::compile("^[\\s\\{\\}\\(\\)\\[\\];,<>/]+$");
-    let mut ap = argparse::ArgumentParser();
+pub fn __py_main() -> i64 {
+    let mut ap = argparse.ArgumentParser();
     ap.add_argument("--base");
     ap.add_argument("--head");
     ap.add_argument("--soft");
     let mut args = ap.parse_args();
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:135:4)
-    let mut merge_base = git("merge-base", args.base, args.head).trim().to_string();
-    let mut head_time = (git("log", "-1", "--format=%ct", args.head)
-        .trim()
-        .to_string() as i64);
-    let mut pr_authors = unimplemented!();
-    let mut name_status = git("diff", "--name-status", merge_base, args.head).splitlines();
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (head_time, merge_base, name_status, pr_authors) escape into enclosing scope (tools/pr_overwrite_guard.py:135:4)
     let mut changed: Vec<String> = vec![];
     for entry in name_status {
         let mut parts = entry.split("\t");
-        let mut status = parts[0];
+        let mut status = parts[0 as usize];
         if status.startswith("D") || status.startswith("A") {
             continue;
         }
-        let mut path = parts[(-1) as usize];
-        if !is_exempt(path) {
+        let mut path = parts[-1 as usize];
+        if !(is_exempt(path)) {
             changed.push(path);
         }
     }
-    let mut numstat = HashMap::new();
+    let mut numstat = serde_json::json!({});
     for entry in git("diff", "--numstat", merge_base, args.head).splitlines() {
-        parts = entry.split("\t");
+        let mut parts = entry.split("\t");
         if (parts.len() as i64) == 3 {
-            numstat[parts[2]] = (parts[0], parts[1]);
+            numstat[parts[2 as usize]] = serde_json::json!((parts[0 as usize], parts[1 as usize]));
         }
     }
     let mut flagged: Vec<String> = vec![];
     let mut report: Vec<String> = vec![];
     for path in changed {
-        if __get_or(&numstat, path, ("0", "0"))[0].as_str() == Some("-") {
+        if __get_or(&numstat, path, serde_json::json!(("0", "0")))
+            .get(0 as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()
+            .as_str()
+            == Some("-")
+        {
             continue;
         }
         let mut diff_text = git(
@@ -178,64 +272,106 @@ fn main() {
             path,
         );
         let mut deleted = parse_deleted_lines(diff_text);
-        if deleted.is_empty() {
+        if !(!deleted.is_empty()) {
             continue;
         }
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:181:8)
-        let mut head_content = git("show", format!("{}:{}", args.head, path));
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:181:8)
         let mut head_lines = Counter(
             head_content
                 .splitlines()
-                .iter()
-                .filter(|ln| **ln.strip())
-                .map(|ln| *ln.strip())
-                .collect(),
+                .into_iter()
+                .filter(|ln| ln.strip())
+                .map(|ln| ln.strip()),
         );
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:188:8)
-        let mut blame = blame_map(merge_base, path);
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (tools/pr_overwrite_guard.py:188:8)
         let mut foreign: Vec<(i64, String, String)> = vec![];
         let mut recent = 0;
         let mut subjects: HashMap<String, String> = HashMap::new();
         for (lineno, content) in deleted {
-            let mut stripped = content.trim().to_string();
+            let mut stripped = content.strip();
             if (stripped.len() as i64) < MIN_LINE_LEN || TRIVIAL.r#match(stripped) {
                 continue;
             }
-            if head_lines
-                .iter()
-                .find(|(k, _)| *k == stripped)
-                .map(|(_, v)| *v)
-                .unwrap_or(0)
-                > 0
-            {
-                head_lines[(stripped) as usize] -= 1;
+            if head_lines.get(stripped, 0) > 0 {
+                head_lines[stripped] -= 1;
                 continue;
             }
-            let mut info = blame.get(&lineno).cloned();
-            if info == () {
+            let mut info = blame.get(lineno);
+            if info.is_none() {
                 continue;
             }
-            (sha, author, atime) = info;
+            let (mut sha, mut author, mut atime) = info;
             let mut age_days = if atime {
-                head_time - atime / 86400
+                __truediv((head_time - atime as f64), 86400.0)
             } else {
                 9999
             };
-            let mut author_foreign = !pr_authors
-                .iter()
-                .any(|token| *token && author.contains(&*token));
+            let mut author_foreign = !(pr_authors
+                .into_iter()
+                .any(|token| *token && author.contains(&*token)));
             if age_days <= BULK_DAYS {
                 recent += 1;
             }
             if age_days <= FOREIGN_DAYS && author_foreign {
                 foreign.push((lineno, sha, stripped));
                 if !subjects.contains_key(&sha) {
-                    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/tools/pr_overwrite_guard.py:216:20)
-                    subjects.insert(sha, git("log", "-1", "--format=%s", sha).trim().to_string());
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_1: Option<i64> = None;
+                        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                subjects.insert(
+                                    sha,
+                                    git("log", "-1", "--format=%s", sha).trim().to_string(),
+                                );
+                                None
+                            },
+                        ));
+                        match __try_res_0 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_1 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "RuntimeError") {
+                                        let __h_res_3 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                                subjects.insert(sha, "");
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_3 {
+                                            Ok(__hr) => {
+                                                __try_ret_1 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_2 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_2 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_2 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_2 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_1 {
+                            return __v;
+                        }
+                    }
                 }
             }
         }
-        let mut reasons = vec![];
+        let mut reasons: Vec<String> = Vec::new();
         if (foreign.len() as i64) >= FOREIGN_MIN {
             reasons.push(format!(
                 "R1: {} lines added by others within {}d are deleted",
@@ -252,26 +388,27 @@ fn main() {
         if !reasons.is_empty() {
             flagged.push(path);
             report.push(format!("### {}", path));
-            report.extend(
-                reasons
-                    .iter()
-                    .map(|r| format!("- {}", *r))
-                    .collect()
-                    .iter()
-                    .cloned(),
-            );
+            report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
             let mut by_sha: HashMap<String, Vec<String>> = defaultdict(list);
             for (_, sha, content) in foreign {
-                by_sha[(sha) as usize].push(content);
+                by_sha
+                    .get(&sha)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                    .clone()
+                    .push(content);
             }
             for (sha, lines) in by_sha.iter() {
                 report.push(format!(
                     "- introduced by `{}` {}",
-                    sha[unimplemented!()],
+                    sha[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")],
                     subjects.get(&sha).cloned().unwrap_or("")
                 ));
-                for sample in lines[unimplemented!()] {
-                    report.push(format!("  - deleted: `{}`", sample[unimplemented!()]));
+                for sample in lines[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                {
+                    report.push(format!(
+                        "  - deleted: `{}`",
+                        sample[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+                    ));
                 }
                 if (lines.len() as i64) > 5 {
                     report.push(format!("  - … and {} more", (lines.len() as i64) - 5));
@@ -287,6 +424,30 @@ fn main() {
         return if args.soft { 0 } else { 1 };
     }
     println!("{}", "overwrite-guard: no suspicious deletions.");
-    return 0;
-    sys::exit(main());
+    0
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut EXEMPT_PATTERNS = vec![
+            re.compile("(^|/)package-lock\\.json$"),
+            re.compile("\\.lock$"),
+            re.compile("^web/data/.*\\.json$"),
+            re.compile("^\\.github/"),
+            re.compile("^tools/pr_overwrite_guard\\.py$"),
+        ];
+        let mut TRIVIAL = re.compile("^[\\s\\{\\}\\(\\)\\[\\];,<>/]+$");
+        std::process::exit(__py_main() as i32);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

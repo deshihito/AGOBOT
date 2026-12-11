@@ -1,85 +1,64 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py",
+ "source": "core/support/levelup.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 14,
- "converted": 2,
- "coverage_percent": 14.3,
- "full": 1,
- "partial": 1,
- "unsupported_count": 12,
+ "total": 13,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:3:0",
+   "src": "core/support/levelup.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:9:0",
+   "src": "core/support/levelup.py:9:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:29:0",
+   "src": "core/support/levelup.py:29:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:47:0",
+   "src": "core/support/levelup.py:47:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:64:0",
+   "src": "core/support/levelup.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:89:0",
+   "src": "core/support/levelup.py:89:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:108:0",
+   "src": "core/support/levelup.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:211:4",
-   "node": "Expr",
-   "rule": null,
-   "reason": "class-level statements other than methods are not supported in v1"
+   "src": "core/support/levelup.py:213:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_levelup_notify_settings` has unannotated parameter(s): interaction"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:213:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/levelup.py:230:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/support/levelup.py:230:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [],

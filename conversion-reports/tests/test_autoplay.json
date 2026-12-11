@@ -1,112 +1,92 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py",
+ "source": "tests/test_autoplay.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 23,
- "converted": 7,
- "coverage_percent": 30.4,
- "full": 6,
- "partial": 1,
- "unsupported_count": 16,
+ "total": 24,
+ "full": 11,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:3:0",
+   "src": "tests/test_autoplay.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:5:0",
+   "src": "tests/test_autoplay.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:6:0",
+   "src": "tests/test_autoplay.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:7:0",
+   "src": "tests/test_autoplay.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:9:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.entry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.uno.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:19:0",
+   "src": "tests/test_autoplay.py:19:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `test` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `use_temp_settings` has unannotated parameter(s): test"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:27:0",
+   "src": "tests/test_autoplay.py:27:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:84:0",
+   "src": "tests/test_autoplay.py:84:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:108:0",
+   "src": "tests/test_autoplay.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:151:0",
+   "src": "tests/test_autoplay.py:151:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_autoplay.py:199:4",
+   "src": "tests/test_autoplay.py:199:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_autoplay.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_autoplay.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_autoplay.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -4,47 +4,99 @@
 //! 越しなので、将来 AI 生成に差し替え可能）。進行と採点は
 //! core/game/quiz/quiz_game.py。優勝者は party_ranking に記録される。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:8:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:9:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:10:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:11:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:13:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:14:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/quiz/cog.py:13:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:16:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/quiz/cog.py:14:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:17:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:18:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_bars, render_cached (core/game/quiz/cog.py:17:0)
 
-// UNIMPLEMENTED: import core.game.quiz.quiz_bank (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:19:0)
+pub use crate::core::game::hub::game_v2::text_panel;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete (core/game/quiz/cog.py:18:0)
 
-// UNIMPLEMENTED: import core.game.quiz.quiz_game (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:20:0)
+pub use crate::core::game::quiz::quiz_bank::default_source;
 
-const GAME_ID: &str = "quiz";
+// UNIMPLEMENTED: project import `core.game.quiz.quiz_game` has unresolved symbol(s): QuizSession (core/game/quiz/cog.py:20:0)
 
-const QUESTION_COUNT: i64 = 10;
+pub const GAME_ID: &str = "quiz";
 
-const QUESTION_SECONDS: i64 = 20;
+pub const QUESTION_COUNT: i64 = 10;
 
-const RECRUIT_SECONDS: i64 = 60;
+pub const QUESTION_SECONDS: i64 = 20;
 
-const MAX_PLAYERS: i64 = 99;
+pub const RECRUIT_SECONDS: i64 = 60;
 
-// UNIMPLEMENTED: function standings_text: parameter `names` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:33:0)
+pub const MAX_PLAYERS: i64 = 99;
 
-// UNIMPLEMENTED: class AnswerPanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:44:0)
+// UNIMPLEMENTED: function `standings_text` has unannotated parameter(s): names (core/game/quiz/cog.py:33:0)
 
-// UNIMPLEMENTED: class Quiz: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:80:0)
+// UNIMPLEMENTED: class AnswerPanel: inheritance from GamePanelView is not supported in v1 (core/game/quiz/cog.py:44:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register("quiz");
+// UNIMPLEMENTED: class Quiz: inheritance from commands.Cog is not supported in v1 (core/game/quiz/cog.py:80:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/quiz/cog.py:168:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.quiz.cog");
+    crate::core::game::hub::party_ranking::register("quiz".to_string());
     let mut AnswerView = AnswerPanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/quiz/cog.py:168:0)
 }

@@ -1,63 +1,60 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py",
+ "source": "tests/test_game_gaps_images.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 34,
- "converted": 28,
- "coverage_percent": 82.4,
- "full": 23,
- "partial": 5,
- "unsupported_count": 6,
+ "total": 37,
+ "full": 29,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:8:0",
+   "src": "tests/test_game_gaps_images.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:10:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:21:0",
+   "src": "tests/test_game_gaps_images.py:21:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:48:0",
+   "src": "tests/test_game_gaps_images.py:48:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:74:0",
+   "src": "tests/test_game_gaps_images.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:88:4",
+   "src": "tests/test_game_gaps_images.py:88:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:13:0",
+   "src": "tests/test_game_gaps_images.py:13:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Vec<String> from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_words` inferred as `Vec<String>`"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_gaps_images.py:17:0",
+   "src": "tests/test_game_gaps_images.py:14:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:17:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Vec<String> from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_key` inferred as `Vec<String>`"
   }
  ],
  "llm_filled": 0,

@@ -8,62 +8,68 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:13:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:14:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:15:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:17:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_gvc_room_extras.py:14:0)
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:26:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_gvc_room_extras.py:15:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:27:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:28:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_gvc_room_extras.py:17:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc.chat (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:29:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.globalvc.rooms (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:30:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.globalvc.ui (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:31:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: function _walk_items: parameter `item` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:34:0)
+pub use crate::core::vc::globalvc::chat::ChatMixin;
 
-// UNIMPLEMENTED: function _view_text: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:40:0)
+pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
-// UNIMPLEMENTED: function _media_urls: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:51:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView (tests/test_gvc_room_extras.py:31:0)
 
-// UNIMPLEMENTED: function fake_member: parameter `user_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:63:0)
+// UNIMPLEMENTED: function `_walk_items` has unannotated parameter(s): item (tests/test_gvc_room_extras.py:34:0)
 
-// UNIMPLEMENTED: function fake_client: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:67:0)
+// UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_gvc_room_extras.py:40:0)
 
-// UNIMPLEMENTED: class RoomStateTestCase: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:73:0)
+// UNIMPLEMENTED: function `_media_urls` has unannotated parameter(s): view (tests/test_gvc_room_extras.py:51:0)
 
-// UNIMPLEMENTED: class TextChatPersistenceTest: inheritance from RoomStateTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:98:0)
+// UNIMPLEMENTED: function `fake_member` has unannotated parameter(s): user_id, name, bot (tests/test_gvc_room_extras.py:63:0)
 
-// UNIMPLEMENTED: class RoomMembersTest: inheritance from RoomStateTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:112:0)
+// UNIMPLEMENTED: function `fake_client` has unannotated parameter(s): guild_id, guild_name, members (tests/test_gvc_room_extras.py:67:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:124:0)
+// UNIMPLEMENTED: class RoomStateTestCase: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_extras.py:73:0)
 
-// UNIMPLEMENTED: class AutoLinkTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:141:0)
+// UNIMPLEMENTED: class TextChatPersistenceTest: inheritance from RoomStateTestCase is not supported in v1 (tests/test_gvc_room_extras.py:98:0)
 
-// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:169:0)
+// UNIMPLEMENTED: class RoomMembersTest: inheritance from RoomStateTestCase is not supported in v1 (tests/test_gvc_room_extras.py:112:0)
 
-// UNIMPLEMENTED: class MembersImplTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:183:0)
+// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_extras.py:124:0)
 
-// UNIMPLEMENTED: class ToggleViewTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:214:0)
+// UNIMPLEMENTED: class AutoLinkTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:141:0)
 
-// UNIMPLEMENTED: class BoardSafeNameTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:243:0)
+// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_extras.py:169:0)
 
-// UNIMPLEMENTED: class MembersRowContentTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:263:0)
+// UNIMPLEMENTED: class MembersImplTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:183:0)
 
-// UNIMPLEMENTED: class MembersWiringTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gvc_room_extras.py:301:0)
+// UNIMPLEMENTED: class ToggleViewTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:214:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class BoardSafeNameTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_extras.py:243:0)
+
+// UNIMPLEMENTED: class MembersRowContentTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:263:0)
+
+// UNIMPLEMENTED: class MembersWiringTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_room_extras.py:301:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
     for (_name, _value) in HashMap::from([
         ("BOT_API_BASE_URL", "http://127.0.0.1:8787"),
@@ -75,5 +81,5 @@ fn main() {
     {
         os.environ.setdefault(_name, _value);
     }
-    unittest::main();
+    unittest.main();
 }

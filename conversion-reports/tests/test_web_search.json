@@ -1,94 +1,85 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py",
+ "source": "tests/test_web_search.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 16,
- "converted": 2,
- "coverage_percent": 12.5,
- "full": 2,
+ "total": 16,
+ "full": 3,
  "partial": 0,
- "unsupported_count": 14,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:3:0",
+   "src": "tests/test_web_search.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:4:0",
+   "src": "tests/test_web_search.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:5:0",
+   "src": "tests/test_web_search.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:10:0",
+   "src": "tests/test_web_search.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:17:0",
+   "src": "tests/test_web_search.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_offset` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:32:0",
+   "src": "tests/test_web_search.py:32:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_chunks` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:42:0",
+   "src": "tests/test_web_search.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `status` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:65:0",
+   "src": "tests/test_web_search.py:65:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_responses` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:77:0",
+   "src": "tests/test_web_search.py:77:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:103:0",
+   "src": "tests/test_web_search.py:103:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:192:0",
+   "src": "tests/test_web_search.py:192:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:218:0",
+   "src": "tests/test_web_search.py:218:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_web_search.py:14:9",
+   "src": "tests/test_web_search.py:14:9",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `object` (no rule; not defined in this module)"

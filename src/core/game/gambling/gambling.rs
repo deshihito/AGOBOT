@@ -36,82 +36,136 @@
 //! 環境変数 GAMBLING_DATA_PATH で変更可）にメモリ主体＋バッチフラッシュ
 //! ＋原子差し替え。
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:40:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:42:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/gambling/gambling.py:42:0)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:44:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:46:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:47:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:48:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:50:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:52:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:53:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:54:0)
+// typing import (Any) (erased)
 
-const SLOT_BET: i64 = 1000;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const SLOT_MIN_SPINS: i64 = 10;
+// project import `core.support` resolved via crate::
 
-const SLOT_MAX_SPINS: i64 = 1000;
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): ItemError (core/game/gambling/gambling.py:54:0)
 
-const SLOT_BASE_MULTIPLIERS: &[(i64, f64)] =
+pub const SLOT_BET: i64 = 1000;
+
+pub const SLOT_MIN_SPINS: i64 = 10;
+
+pub const SLOT_MAX_SPINS: i64 = 1000;
+
+pub const SLOT_BASE_MULTIPLIERS: &[(i64, f64)] =
     &[(2, 1.1), (3, 6), (4, 25), (5, 120), (6, 500), (7, 2000)];
 
-const SLOT_PITY_STREAK: i64 = 3;
+pub const SLOT_PITY_STREAK: i64 = 3;
 
-const SLOT_PITY_MULTIPLIER: i64 = 50;
+pub const SLOT_PITY_MULTIPLIER: i64 = 50;
 
-const SLOT_SEVEN_BONUS: i64 = 5;
+pub const SLOT_SEVEN_BONUS: i64 = 5;
 
-const SLOT_KAKUHEN_SPINS: i64 = 7;
+pub const SLOT_KAKUHEN_SPINS: i64 = 7;
 
-const SLOT_KAKUHEN_MULTIPLIER: i64 = 3;
+pub const SLOT_KAKUHEN_MULTIPLIER: i64 = 3;
 
-const SLOT_SUPER_JACKPOT_MULTIPLIER: i64 = 100000;
+pub const SLOT_SUPER_JACKPOT_MULTIPLIER: i64 = 100000;
 
-const SLOT_SIX_PENALTY_MULTIPLIER: i64 = 9;
+pub const SLOT_SIX_PENALTY_MULTIPLIER: i64 = 9;
 
-const SLOT_WEIGHT_SIX_NORMAL: i64 = 16;
+pub const SLOT_WEIGHT_SIX_NORMAL: i64 = 16;
 
-const SLOT_WEIGHT_SIX_KAKUHEN: i64 = 14;
+pub const SLOT_WEIGHT_SIX_KAKUHEN: i64 = 14;
 
-const SLOT_WEIGHT_SEVEN: i64 = 5;
+pub const SLOT_WEIGHT_SEVEN: i64 = 5;
 
-const SLOT_WEIGHT_OTHER: i64 = 8;
+pub const SLOT_WEIGHT_OTHER: i64 = 8;
 
-const SIX_COUNTER_RATE: f64 = 0.01;
+pub const SIX_COUNTER_RATE: f64 = 0.01;
 
-const FORCE_SIX_PROBABILITY: f64 = 0.5;
+pub const FORCE_SIX_PROBABILITY: f64 = 0.5;
 
-const DOUBLE_MIN_BET: i64 = 1;
+pub const DOUBLE_MIN_BET: i64 = 1;
 
-const DOUBLE_MULTIPLIER_STEP: f64 = 1.6;
+pub const DOUBLE_MULTIPLIER_STEP: f64 = 1.6;
 
-const DOUBLE_RATE_NORMAL: f64 = 0.6;
+pub const DOUBLE_RATE_NORMAL: f64 = 0.6;
 
-const DOUBLE_RATE_FEVER: f64 = 0.75;
+pub const DOUBLE_RATE_FEVER: f64 = 0.75;
 
-const DOUBLE_HELL_LOSE_STREAK: i64 = 3;
+pub const DOUBLE_HELL_LOSE_STREAK: i64 = 3;
 
-const DOUBLE_CHARGE_LOSE_STREAK: i64 = 6;
+pub const DOUBLE_CHARGE_LOSE_STREAK: i64 = 6;
 
-const DOUBLE_FEVER_EXIT_WIN_STREAK: i64 = 3;
+pub const DOUBLE_FEVER_EXIT_WIN_STREAK: i64 = 3;
 
-const DOUBLE_HELL_PAYOUT_THRESHOLD: i64 = 500;
+pub const DOUBLE_HELL_PAYOUT_THRESHOLD: i64 = 500;
 
-const BLACKJACK_MIN_BET: i64 = 10;
+pub const BLACKJACK_MIN_BET: i64 = 10;
 
-const CARD_VALUES: (
+pub const CARD_VALUES: (
     i64,
     i64,
     i64,
@@ -127,39 +181,37 @@ const CARD_VALUES: (
     i64,
 ) = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10);
 
-const DEALER_STAND_TOTAL: i64 = 17;
+pub const DEALER_STAND_TOTAL: i64 = 17;
 
-const DUEL_MIN_BET: i64 = 500;
+pub const DUEL_MIN_BET: i64 = 500;
 
-const DUEL_HISTORY_REASON: &str = "gamble_bj_duel";
+pub const DUEL_HISTORY_REASON: &str = "gamble_bj_duel";
 
-const DICE_MIN_BET: i64 = 10;
+pub const DICE_MIN_BET: i64 = 10;
 
-const DICE_MIN_MAX: i64 = 5;
+pub const DICE_MIN_MAX: i64 = 5;
 
-const DICE_MAX_MAX: i64 = 10000;
+pub const DICE_MAX_MAX: i64 = 10000;
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-const INTERNAL_MODES: (&str, &str, &str, &str) = ("NORMAL", "HELL", "CHARGE", "FEVER");
+pub const INTERNAL_MODES: (&str, &str, &str, &str) = ("NORMAL", "HELL", "CHARGE", "FEVER");
 
-const SESSION_KINDS: (&str, &str, &str) = ("slot", "double", "blackjack");
+pub const SESSION_KINDS: (&str, &str, &str) = ("slot", "double", "blackjack");
 
-fn calc_total(hand: Vec<i64>) -> i64 {
-    "手札の合計（原典 calc_total: 21超なら11を1に読み替える）。\n\n    原典の draw_card は11を出さないため通常は素の合計だが、原典の\n    読み替えロジック自体はそのまま持ってくる。\n    ";
-    let mut cards = list(hand);
-    let mut total = sum(cards);
+pub fn calc_total(hand: Vec<i64>) -> i64 {
+    let mut cards = hand.iter().cloned().collect::<Vec<_>>();
+    let mut total = cards.into_iter().sum::<i64>();
     while total > 21 && cards.contains(&11) {
-        cards[(cards.index(11)) as usize] = 1;
-        total = sum(cards);
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/gambling/gambling.py:152:8)
+        total = cards.into_iter().sum::<i64>();
     }
     total
 }
 
-fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -> Vec<i64> {
-    "数字0〜9のリール重み（原典 wl）。\n\n    six_suppressed（お祓い棒 S6-4）が真なら「6」の重みを倍率で下げる\n    （最小1）。倍率は items 側の定数を呼び出し側が渡す。\n    ";
+pub fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -> Vec<i64> {
     let mut six = if kakuhen {
         SLOT_WEIGHT_SIX_KAKUHEN
     } else {
@@ -171,204 +223,36 @@ fn _reel_weights(kakuhen: bool, six_suppressed: bool, six_multiplier: f64) -> Ve
     vec![SLOT_WEIGHT_OTHER] * 6 + vec![six, SLOT_WEIGHT_SEVEN] + vec![SLOT_WEIGHT_OTHER] * 2
 }
 
-fn _empty_user() -> HashMap<String, Any> {
-    HashMap::from([
-        ("kakuhen", 0),
-        ("six_counter", 0),
-        ("lose_streak", 0),
-        ("win_streak", 0),
-        ("internal_mode", "NORMAL"),
-    ])
-}
+// UNIMPLEMENTED: function _empty_user: return type annotation has no Rust equivalent in v1 (core/game/gambling/gambling.py:170:0)
 
-fn _clean_user(raw: Any) -> HashMap<String, Any> {
-    let mut user = _empty_user();
-    if !isinstance(raw, dict) {
-        return user;
-    }
-    for key in ("kakuhen", "six_counter", "lose_streak", "win_streak") {
-        let mut value = raw.get(key);
-        if isinstance(value, int) && value > 0 {
-            user.insert(key, value);
-        }
-    }
-    let mut mode = raw.get("internal_mode");
-    if INTERNAL_MODES.contains(&mode) {
-        user.insert("internal_mode", mode);
-    }
-    user
-}
+// UNIMPLEMENTED: function `_clean_user` has unannotated parameter(s): raw (core/game/gambling/gambling.py:180:0)
 
-fn _clean_session(raw: Any) -> Option<HashMap<String, Any>> {
-    if !isinstance(raw, dict) {
-        return None;
-    }
-    let mut kind = raw.get("kind");
-    if kind == "slot" {
-        let mut remaining = raw.get("remaining");
-        let mut total = raw.get("total");
-        if isinstance(remaining, int) && remaining > 0 && isinstance(total, int) {
-            return Some(HashMap::from([
-                ("kind", "slot"),
-                ("remaining", remaining),
-                ("total", total),
-            ]));
-        }
-        return None;
-    }
-    if kind == "double" {
-        let mut bet = raw.get("bet");
-        let mut multiplier = raw.get("multiplier");
-        let mut streak = raw.get("streak");
-        if isinstance(bet, int)
-            && bet > 0
-            && isinstance(multiplier, (int, float))
-            && multiplier >= 1.0
-            && isinstance(streak, int)
-            && streak >= 0
-        {
-            return Some(HashMap::from([
-                ("kind", "double"),
-                ("bet", bet),
-                ("multiplier", (multiplier as f64)),
-                ("streak", streak),
-            ]));
-        }
-        return None;
-    }
-    if kind == "blackjack" {
-        bet = raw.get("bet");
-        let mut player = raw.get("player");
-        let mut dealer = raw.get("dealer");
-        if isinstance(bet, int)
-            && bet > 0
-            && isinstance(player, list)
-            && (player.len() as i64) >= 2
-            && player.iter().all(|c| isinstance(*c, int))
-            && isinstance(dealer, list)
-            && (dealer.len() as i64) >= 2
-            && dealer.iter().all(|c| isinstance(*c, int))
-        {
-            return Some(HashMap::from([
-                ("kind", "blackjack"),
-                ("bet", bet),
-                ("player", list(player)),
-                ("dealer", list(dealer)),
-            ]));
-        }
-        return None;
-    }
-    None
-}
+// UNIMPLEMENTED: function `_clean_session` has unannotated parameter(s): raw (core/game/gambling/gambling.py:194:0)
 
-fn _clean_duel(raw: Any) -> Option<HashMap<String, Any>> {
-    if !isinstance(raw, dict) {
-        return None;
-    }
-    let mut bet = raw.get("bet");
-    let mut creator = raw.get("creator");
-    if !isinstance(bet, int) && bet > 0 && creator {
-        return None;
-    }
-    let mut challenger = raw.get("challenger");
-    let mut hands_raw = raw.get("hands");
-    let mut hands: HashMap<String, Vec<i64>> = HashMap::new();
-    if isinstance(hands_raw, dict) {
-        for (uid, cards) in hands_raw.items() {
-            if isinstance(cards, list) && cards.iter().all(|c| isinstance(*c, int)) {
-                hands.insert((uid.to_string()), list(cards));
-            }
-        }
-    }
-    let mut stood_raw = raw.get("stood");
-    let mut stood = if isinstance(stood_raw, list) {
-        stood_raw.iter().map(|u| (*u.to_string())).collect()
-    } else {
-        vec![]
-    };
-    let mut created = raw.get("created_at");
-    Some(HashMap::from([
-        ("bet", (bet as i64)),
-        ("creator", (creator.to_string())),
-        (
-            "challenger",
-            if challenger {
-                (challenger.to_string())
-            } else {
-                ()
-            },
-        ),
-        ("hands", hands),
-        ("stood", stood),
-        ("state", if challenger { "playing" } else { "waiting" }),
-        (
-            "created_at",
-            if isinstance(created, (int, float)) {
-                (created as f64)
-            } else {
-                0.0
-            },
-        ),
-    ]))
-}
+// UNIMPLEMENTED: function `_clean_duel` has unannotated parameter(s): raw (core/game/gambling/gambling.py:229:0)
 
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([
-        ("users", HashMap::new()),
-        ("sessions", HashMap::new()),
-        ("duels", HashMap::new()),
-    ])
-}
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/game/gambling/gambling.py:257:0)
 
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut users = raw.get("users");
-    if isinstance(users, dict) {
-        for (uid, entry) in users.items() {
-            state["users"][(uid.to_string()) as usize] = _clean_user(entry);
-        }
-    }
-    let mut sessions = raw.get("sessions");
-    if isinstance(sessions, dict) {
-        for (uid, entry) in sessions.items() {
-            let mut cleaned = _clean_session(entry);
-            if cleaned != () {
-                state["sessions"][(uid.to_string()) as usize] = cleaned;
-            }
-        }
-    }
-    let mut duels = raw.get("duels");
-    if isinstance(duels, dict) {
-        for (key, entry) in duels.items() {
-            cleaned = _clean_duel(entry);
-            if cleaned != () {
-                state["duels"][(key.to_string()) as usize] = cleaned;
-            }
-        }
-    }
-    state
-}
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/game/gambling/gambling.py:261:0)
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("GAMBLING_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class GamblingStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/gambling.py:294:0)
+// UNIMPLEMENTED: class GamblingStore: inheritance from DirtyFlushMixin is not supported in v1 (core/game/gambling/gambling.py:294:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut _DEFAULT_PATH = data_paths.data_path("gambling.json");
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.gambling.gambling");
+    let mut _DEFAULT_PATH =
+        crate::core::support::data_paths::data_path("gambling.json".to_string());
     let mut _STRAY_PATH = data_paths.stray_path(
         std::env::current_exe()
             .unwrap()
             .parent()
-            .unwrap()
+            .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
             .parent()
-            .unwrap()
+            .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
             .join("gambling.py"),
         "gambling.json",

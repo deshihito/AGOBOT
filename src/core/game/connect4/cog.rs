@@ -4,60 +4,114 @@
 //! 盤面は PIL の PNG。対人戦は勝数と Elo レートに記録し、対局は
 //! core/game/hub/game_restore.py で再起動復旧する（オセロ・五目と同じ型）。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:7:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:8:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:9:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:10:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.paths (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:12:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:14:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:15:0)
+// UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/connect4/cog.py:12:0)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:16:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/connect4/cog.py:14:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:18:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/connect4/cog.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:19:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/connect4/cog.py:16:0)
 
-// UNIMPLEMENTED: import core.game.connect4.connect4 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:20:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:21:0)
+// project import `core.game.hub` resolved via crate::
 
-const GAME_ID: &str = "connect4";
+// UNIMPLEMENTED: project import `core.game.connect4.connect4` has unresolved symbol(s): COLS, EMPTY, RED, ROWS, YELLOW, choose_ai_move, drop, is_full, legal_moves, new_board, winner (core/game/connect4/cog.py:20:0)
 
-const COLOR: i64 = 16777215;
+pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel (core/game/connect4/cog.py:21:0)
 
-const RECRUIT_SECONDS: i64 = 30;
+pub const GAME_ID: &str = "connect4";
 
-const TURN_SECONDS: i64 = 60;
+pub const COLOR: i64 = 16777215;
 
-const CELL: i64 = 64;
+pub const RECRUIT_SECONDS: i64 = 30;
 
-// UNIMPLEMENTED: function render_board_image: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:35:0)
+pub const TURN_SECONDS: i64 = 60;
 
-// UNIMPLEMENTED: function board_attachment: parameter `board` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:80:0)
+pub const CELL: i64 = 64;
 
-// UNIMPLEMENTED: class Connect4Game: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:103:0)
+// UNIMPLEMENTED: function `render_board_image` has unannotated parameter(s): board, last (core/game/connect4/cog.py:35:0)
 
-// UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:119:0)
+// UNIMPLEMENTED: function `board_attachment` has unannotated parameter(s): board, last (core/game/connect4/cog.py:80:0)
 
-fn board_panel(title: String, body: String) -> GamePanelView {
-    "盤面画像つきの表示専用パネル（開始・終了表示用）。";
+// UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/connect4/cog.py:85:0)
+
+// UNIMPLEMENTED: class Connect4Game: field `players` has no usable type annotation (from the __init__ parameter) (core/game/connect4/cog.py:103:0)
+
+// UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/connect4/cog.py:119:0)
+
+pub fn board_panel(title: String, body: String) -> GamePanelView {
     board_image_panel(title, body, "connect4_board.png")
 }
 
-// UNIMPLEMENTED: class Connect4: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:152:0)
+// UNIMPLEMENTED: class Connect4: inheritance from commands.Cog is not supported in v1 (core/game/connect4/cog.py:152:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    party_ranking.register(GAME_ID);
-    (WIDTH, HEIGHT) = (CELL * COLS + 20, CELL * ROWS + 50);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:85:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/connect4/cog.py:339:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.connect4.cog");
+    crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
+    let (mut WIDTH, mut HEIGHT) = (CELL * COLS + 20, CELL * ROWS + 50);
     let mut MoveView = MovePanel;
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/connect4/cog.py:339:0)
 }

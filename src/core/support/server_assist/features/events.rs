@@ -2,59 +2,113 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:5:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:7:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:8:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:9:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:10:0)
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/support/server_assist/features/events.py:8:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:12:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:14:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:15:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/events.py:12:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:16:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, register_persistent_views, get_settings, has_manage_permission, update_settings (core/support/server_assist/features/events.py:14:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:17:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/events.py:15:0)
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:18:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/events.py:16:0)
 
-const KEY: &str = "events";
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-const CREATE_COOLDOWN: f64 = 60.0;
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/events.py:18:0)
 
-const RSVP_COOLDOWN: f64 = 2.0;
+pub const KEY: &str = "events";
 
-const REFRESH_COOLDOWN: f64 = 2.0;
+pub const CREATE_COOLDOWN: f64 = 60.0;
 
-const CHOICES: (&str, &str, &str) = ("yes", "no", "maybe");
+pub const RSVP_COOLDOWN: f64 = 2.0;
 
-fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
+pub const REFRESH_COOLDOWN: f64 = 2.0;
+
+pub const CHOICES: (&str, &str, &str) = ("yes", "no", "maybe");
+
+pub fn __data__last_create() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__last_rsvp() -> &'static HashMap<(i64, i64), f64> {
+pub fn __data__last_rsvp() -> &'static HashMap<(i64, i64), f64> {
     static DATA: std::sync::OnceLock<HashMap<(i64, i64), f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data__last_refresh() -> &'static HashMap<i64, f64> {
+pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
     static DATA: std::sync::OnceLock<HashMap<i64, f64>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn reset_cache() {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:45:4)
+pub fn reset_cache() {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/events.py:45:4)
     let mut _entries = ();
     let mut _cache = ();
     _locks.clear();
@@ -63,95 +117,72 @@ fn reset_cache() {
     __data__last_refresh().clear();
 }
 
-fn _store() -> KVStore {
-    // UNIMPLEMENTED: statement Global is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:55:4)
-    if _entries == () {
+pub fn _store() -> KVStore {
+    // UNIMPLEMENTED: statement Global is not supported in v1 (core/support/server_assist/features/events.py:55:4)
+    if _entries.is_none() {
         let mut _entries = KVStore("server_assist_events");
     }
     _entries
 }
 
-// UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:74:0)
+// UNIMPLEMENTED: function _cache_data: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:61:0)
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("channel_id", as_int(raw.get("channel_id"))),
-        ("sync_scheduled", bool(raw.get("sync_scheduled", false))),
-    ])
-}
+// UNIMPLEMENTED: function `_put_entry` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:68:0)
 
-// UNIMPLEMENTED: function parse_start_time: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:94:0)
+// UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:74:0)
 
-fn _users(entry: HashMap<String, Any>, field: String) -> Vec<i64> {
-    let mut raw = entry.get(&field).cloned();
-    if !isinstance(raw, list) {
-        return vec![];
-    }
-    raw.iter()
-        .filter(|user| isinstance(**user, int))
-        .map(|user| (*user as i64))
-        .collect()
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:78:0)
 
-fn _status_label(entry: HashMap<String, Any>) -> String {
-    if entry.get(&"status").cloned() == "closed" {
-        "終了".to_string()
-    } else {
-        "受付中".to_string()
-    }
-    .to_string()
-}
+// UNIMPLEMENTED: function `parse_start_time` has unannotated parameter(s): when_text, now (core/support/server_assist/features/events.py:94:0)
 
-// UNIMPLEMENTED: function build_panel_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:176:0)
+// UNIMPLEMENTED: function `_sync_create` has unannotated parameter(s): guild, entry (core/support/server_assist/features/events.py:124:0)
 
-// UNIMPLEMENTED: function build_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:187:0)
+// UNIMPLEMENTED: function `_sync_delete` has unannotated parameter(s): guild, entry (core/support/server_assist/features/events.py:147:0)
 
-// UNIMPLEMENTED: class EventPanelView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:211:0)
+// UNIMPLEMENTED: function `_users` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:165:0)
 
-// UNIMPLEMENTED: class EventRsvpButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:222:0)
+// UNIMPLEMENTED: function `_status_label` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:172:0)
 
-// UNIMPLEMENTED: class EventRsvpView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:240:0)
+// UNIMPLEMENTED: function build_panel_embed: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:176:0)
 
-fn register_views(cog: Any) {
-    register_persistent_views(
-        cog,
-        "イベントの永続ビューを登録できませんでした",
-        EventPanelView,
-        EventRsvpView,
-    );
-}
+// UNIMPLEMENTED: function `build_embed` has unannotated parameter(s): entry (core/support/server_assist/features/events.py:187:0)
 
-// UNIMPLEMENTED: class EventCreateModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:255:0)
+// UNIMPLEMENTED: class EventPanelView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/events.py:211:0)
 
-// UNIMPLEMENTED: class EventPanelButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:437:0)
+// UNIMPLEMENTED: class EventRsvpButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/events.py:222:0)
 
-// UNIMPLEMENTED: class EventSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:459:0)
+// UNIMPLEMENTED: class EventRsvpView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/features/events.py:240:0)
 
-fn build_view(cog: Any, guild_id: i64) -> EventSettingsView {
-    EventSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: function `register_views` has unannotated parameter(s): cog (core/support/server_assist/features/events.py:251:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    let mut _entries: Option<KVStore> = None;
-    let mut _cache: Option<HashMap<String, HashMap<String, Any>>> = None;
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:38:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:61:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:68:0)
+// UNIMPLEMENTED: class EventCreateModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/events.py:255:0)
+
+// UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:328:0)
+
+// UNIMPLEMENTED: function `_handle_rsvp` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:337:0)
+
+// UNIMPLEMENTED: function `handle_rsvp` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:374:0)
+
+// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:378:0)
+
+// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): cog, interaction (core/support/server_assist/features/events.py:414:0)
+
+// UNIMPLEMENTED: class EventPanelButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/events.py:437:0)
+
+// UNIMPLEMENTED: class EventSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/events.py:459:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/events.py:488:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.events");
+    let mut FEATURE = Feature::new();
+    let mut _entries: Option<KVStore> = ();
+    // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/events.py:37:0)
+    // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/events.py:38:0)
     let mut JST = timezone(timedelta());
     let mut SCHEDULED_DEFAULT_DURATION = timedelta();
     let mut _FULL_DATE_RE =
-        re::compile("(\\d{4})[/-](\\d{1,2})[/-](\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
-    let mut _SHORT_DATE_RE = re::compile("(\\d{1,2})/(\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
-    let mut _JP_DATE_RE = re::compile("(\\d{1,2})月(\\d{1,2})日\\s*(\\d{1,2}):(\\d{2})");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:124:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:147:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:328:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:337:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:374:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:378:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/events.py:414:0)
+        re.compile("(\\d{4})[/-](\\d{1,2})[/-](\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
+    let mut _SHORT_DATE_RE = re.compile("(\\d{1,2})/(\\d{1,2})[ T](\\d{1,2}):(\\d{2})");
+    let mut _JP_DATE_RE = re.compile("(\\d{1,2})月(\\d{1,2})日\\s*(\\d{1,2}):(\\d{2})");
 }

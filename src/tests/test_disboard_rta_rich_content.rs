@@ -4,30 +4,45 @@
 //! 検知できること、Bot ID ゲートとフレーズ対の条件は維持されることを確かめる。
 //! Discord には接続しない。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:12:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:21:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_disboard_rta_rich_content.py:12:0)
 
-// UNIMPLEMENTED: import core.game.rta.common (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:23:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_disboard_rta_rich_content.py:13:0)
 
-// UNIMPLEMENTED: import core.game.rta.detect (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:29:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_disboard_rta_rich_content.py:21:0)
 
-// UNIMPLEMENTED: function make_message: parameter `author_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:34:0)
+pub use crate::core::game::rta::common::DICOALL_BOT_ID;
+pub use crate::core::game::rta::common::SABACHA_BOT_ID;
+pub use crate::core::game::rta::common::SHARKBOT_BOT_ID;
+pub use crate::core::game::rta::common::TAKASUMI_BOT_ID;
 
-// UNIMPLEMENTED: function make_embed: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:54:0)
+// UNIMPLEMENTED: project import `core.game.rta.detect` has unresolved symbol(s): detect_event (tests/test_disboard_rta_rich_content.py:29:0)
 
-// UNIMPLEMENTED: function text_display: parameter `text` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:63:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_disboard_rta_rich_content.py:34:0)
 
-// UNIMPLEMENTED: function container: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:67:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_disboard_rta_rich_content.py:54:0)
 
-// UNIMPLEMENTED: class RichContentDetectionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_rich_content.py:71:0)
+// UNIMPLEMENTED: function `text_display` has unannotated parameter(s): text (tests/test_disboard_rta_rich_content.py:63:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_disboard_rta_rich_content.py:67:0)
+
+// UNIMPLEMENTED: class RichContentDetectionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_disboard_rta_rich_content.py:71:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
@@ -35,5 +50,5 @@ fn main() {
     os.environ
         .setdefault("BOT_API_BASE_URL", "http://localhost:9");
     let mut MESSAGE_ID = 1767225600000 - 1420070400000 << 22;
-    unittest::main();
+    unittest.main();
 }

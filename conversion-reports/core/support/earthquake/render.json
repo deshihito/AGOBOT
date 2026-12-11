@@ -1,113 +1,59 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py",
+ "source": "core/support/earthquake/render.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 128,
- "converted": 112,
- "coverage_percent": 87.5,
- "full": 94,
- "partial": 18,
- "unsupported_count": 16,
+ "total": 126,
+ "full": 119,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:9:0",
+   "src": "core/support/earthquake/render.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.earthquake.feed` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:26:11",
+   "src": "core/support/earthquake/render.py:26:11",
    "node": "JoinedStr",
    "rule": "py-print",
    "reason": "f-string format specifiers are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:33:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `scale_label` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:39:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_magnitude` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:40:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `format_depth` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:42:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tsunami_text` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:50:13",
+   "src": "core/support/earthquake/render.py:50:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `group_points` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:55:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `scale_label` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:62:20",
+   "src": "core/support/earthquake/render.py:62:20",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:66:0",
+   "src": "core/support/earthquake/render.py:66:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/earthquake/render.py:104:0",
+   "src": "core/support/earthquake/render.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/earthquake/render.py:54:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

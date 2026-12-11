@@ -5,21 +5,113 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:6:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:8:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import urllib.parse (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:9:0)
+// typing import (Iterable, Optional) (erased)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:11:0)
+// UNIMPLEMENTED: import `urllib.parse` has no Rust mapping (core/game/jinrou/jinrou_guide.py:9:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:13:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/jinrou_guide.py:11:0)
 
-const ROLE_GUIDE_BASE_URL: &str = "https://agobot.app/jinrou/roles";
+pub use crate::core::game::hub::game_v2::text_panel;
 
-const ROLE_URL_USE_SLUG: bool = true;
+pub const ROLE_GUIDE_BASE_URL: &str = "https://agobot.app/jinrou/roles";
 
-const WIN_OVERRIDES: &[(&str, &str)] = &[
+pub const ROLE_URL_USE_SLUG: bool = true;
+
+pub const WIN_OVERRIDES: &[(&str, &str)] = &[
     (
         "ハゲ",
         "投票で追放されたら、あなたの勝ち。陣営の勝敗には含まれません。",
@@ -34,7 +126,7 @@ const WIN_OVERRIDES: &[(&str, &str)] = &[
     ),
 ];
 
-const NIGHT_TODO: &[(&str, &str)] = &[
+pub const NIGHT_TODO: &[(&str, &str)] = &[
     (
         "人狼",
         "「夜のアクション」から、襲う相手を 1 人選びます。仲間と相談しましょう。",
@@ -86,117 +178,122 @@ const NIGHT_TODO: &[(&str, &str)] = &[
     ),
 ];
 
-const PASSIVE_TODO: &str =
+pub const PASSIVE_TODO: &str =
     "夜にやることはありません。「夜のアクション」を押しても何も起きないので、朝まで待ちましょう。";
 
-const PHASES: &[(&str, (&str, &str))] = &[("night", ("🌙 夜のフェーズ", "・時間は 1 分です。ネット民以外は発言できません。\n・能力がある人は「夜のアクション」ボタンから対象を選びます。結果はあなたにだけ届きます。\n・人狼は 1 人を襲います。朝になると、夜に起きたことが発表されます。")), ("day", ("☀️ 昼の議論", "・全員で話し合って、人狼だと思う人を探します（ネット民は発言できません）。\n・占い師などは、結果を言うかどうか作戦を考えましょう。\n・議長は「スキップ」で議論を終えたり、1 回だけ「強制投票」ができます。\n・時間が来ると投票に移ります。")), ("vote", ("🗳️ 投票フェーズ", "・生きている人は、追放したい人を 1 人選びます。時間は 40 秒です。\n・いちばん票が多かった人が追放されます。投票がなければ追放はありません。\n・ハゲは追放されると勝ち。よく考えて投票しましょう。"))];
+pub const PHASES: &[(&str, (&str, &str))] = &[("night", ("🌙 夜のフェーズ", "・時間は 1 分です。ネット民以外は発言できません。\n・能力がある人は「夜のアクション」ボタンから対象を選びます。結果はあなたにだけ届きます。\n・人狼は 1 人を襲います。朝になると、夜に起きたことが発表されます。")), ("day", ("☀️ 昼の議論", "・全員で話し合って、人狼だと思う人を探します（ネット民は発言できません）。\n・占い師などは、結果を言うかどうか作戦を考えましょう。\n・議長は「スキップ」で議論を終えたり、1 回だけ「強制投票」ができます。\n・時間が来ると投票に移ります。")), ("vote", ("🗳️ 投票フェーズ", "・生きている人は、追放したい人を 1 人選びます。時間は 40 秒です。\n・いちばん票が多かった人が追放されます。投票がなければ追放はありません。\n・ハゲは追放されると勝ち。よく考えて投票しましょう。"))];
 
-fn __data__roles() -> &'static HashMap<String, (String, String)> {
+pub fn __data__roles() -> &'static HashMap<String, (String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
         std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-fn __data_ROLE_IDS() -> &'static HashMap<String, String> {
+pub fn __data_ROLE_IDS() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: function register_roles: parameter `help_roles` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:73:0)
+// UNIMPLEMENTED: function `register_roles` has unannotated parameter(s): help_roles (core/game/jinrou/jinrou_guide.py:73:0)
 
-fn role_id(role: String, use_slug: Option<bool>) -> String {
-    "URL に使う役職 ID。use_slug を省くと ROLE_URL_USE_SLUG に従う。";
-    if if use_slug == () {
+pub fn role_id(role: String, use_slug: Option<bool>) -> String {
+    if if use_slug.is_none() {
         ROLE_URL_USE_SLUG
     } else {
         use_slug
     } {
-        if __data_ROLE_IDS().get(&role).cloned() {
-            return __data_ROLE_IDS()[(role) as usize];
+        if __data_ROLE_IDS().get(role) {
+            return __data_ROLE_IDS()
+                .get(&role)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
+                .clone();
         }
     }
     quote(role)
 }
 
-fn role_url(role: Option<String>) -> String {
-    if role {
-        format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role))
+pub fn role_url(role: Option<String>) -> String {
+    if role.is_some() {
+        format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role, ()))
     } else {
-        ROLE_GUIDE_BASE_URL.to_string()
+        ROLE_GUIDE_BASE_URL
     }
 }
 
-fn team_of(role: String) -> String {
-    __data__roles().get(&role).cloned().unwrap_or(("不明", ""))[0]
+pub fn team_of(role: String) -> String {
+    __data__roles().get(&role).cloned().unwrap_or(("不明", ""))[0 as usize]
 }
 
-fn win_condition(role: String) -> String {
-    if WIN_OVERRIDES.iter().any(|(k, _)| *k == role) {
+pub fn win_condition(role: String) -> String {
+    if WIN_OVERRIDES.iter().any(|(__k, _)| *__k == role.as_str()) {
         return WIN_OVERRIDES
             .iter()
-            .find(|(k, _)| *k == role)
-            .map(|(_, v)| *v)
-            .unwrap()
+            .find(|(__k, _)| *__k == role)
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", role)))
             .to_string();
     }
     if WOLF_SIDE.contains(&role) {
         return "人狼の数が村人と同じ以上になれば、人狼陣営の勝ちです。".to_string();
     }
-    if team_of(role) == "第三者陣営" {
+    if team_of(role).as_str() == "第三者陣営" {
         return "人狼が全滅すれば勝ち（勝敗の判定では村人側として数えられます）。".to_string();
     }
     "人狼を全員追放・退治すれば、村人陣営の勝ちです。".to_string()
 }
 
-fn night_todo(role: String) -> String {
+pub fn night_todo(role: String) -> String {
     NIGHT_TODO
         .iter()
-        .find(|(k, _)| *k == role)
-        .map(|(_, v)| *v)
+        .find(|(__k, _)| *__k == role.as_str())
+        .map(|(_, __v)| *__v)
         .unwrap_or(PASSIVE_TODO)
         .to_string()
 }
 
-fn guide_fields(role: String) -> Vec<(String, String)> {
-    "役職ガイドの (見出し, 本文) の一覧。未知の役職でも汎用の文章を返す。";
-    (team, desc) = __data__roles().get(&role).cloned().unwrap_or((
+pub fn guide_fields(role: String) -> Vec<(String, String)> {
+    let (mut team, mut desc) = __data__roles().get(&role).cloned().unwrap_or((
         "不明",
         "この役職の説明はまだありません。下のリンクを見てください。",
     ));
     vec![
-        ("陣営".to_string(), team),
-        ("能力".to_string(), desc),
-        ("勝利条件".to_string(), win_condition(role)),
-        ("今夜やること".to_string(), night_todo(role)),
-        ("くわしく".to_string(), role_url(Some(role))),
+        ("陣営", team),
+        ("能力", desc),
+        ("勝利条件", win_condition(role)),
+        ("今夜やること", night_todo(role)),
+        ("くわしく", role_url(role)),
     ]
 }
 
-fn guide_text(role: String) -> String {
-    "役職ガイドを V2 パネル用のテキスト（1 行 1 項目）で返す。";
+pub fn guide_text(role: String) -> String {
     guide_fields(role)
         .iter()
-        .map(|(name, value)| format!("🔰 {}: {}", name, value[unimplemented!()]))
-        .collect()
+        .cloned()
+        .map(|name, value| {
+            format!(
+                "🔰 {}: {}",
+                name,
+                value[todo!("UNIMPLEMENTED: expression Slice is not supported in v1")]
+            )
+        })
         .join("\n")
 }
 
-fn phase_text(phase: String, role: Option<String>) -> (String, String) {
-    "フェーズヘルプの (タイトル, 本文) をテキストで返す（phase_embed の V2 版）。";
-    (title, body) = PHASES
+pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
+    let (mut title, mut body) = PHASES
         .iter()
-        .find(|(k, _)| *k == phase)
-        .map(|(_, v)| *v)
+        .find(|(__k, _)| *__k == phase.as_str())
+        .map(|(_, __v)| *__v)
         .unwrap_or(("❓ このフェーズ", "画面の案内に従ってください。"));
     let mut lines = vec![body];
-    if role {
-        let mut heading = if phase == "night" {
+    if role.is_some() {
+        let mut heading = if phase.as_str() == "night" {
             format!("あなた（{}）の今夜やること", role)
         } else {
             format!("あなたの役職: {}", role)
         };
         lines.push(format!("**{}**", heading));
-        lines.push(if phase == "night" {
+        lines.push(if phase.as_str() == "night" {
             night_todo(role)
         } else {
             win_condition(role)
@@ -206,8 +303,23 @@ fn phase_text(phase: String, role: Option<String>) -> (String, String) {
     (title, lines.join("\n"))
 }
 
-// UNIMPLEMENTED: class PhaseHelpButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/jinrou_guide.py:140:0)
+// UNIMPLEMENTED: class PhaseHelpButton: inheritance from discord.ui.Button is not supported in v1 (core/game/jinrou/jinrou_guide.py:140:0)
 
-fn main() {
-    let mut WOLF_SIDE = frozenset(unimplemented!());
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut WOLF_SIDE = frozenset(todo!(
+            "UNIMPLEMENTED: expression Set is not supported in v1"
+        ));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

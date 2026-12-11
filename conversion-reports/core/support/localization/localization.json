@@ -1,435 +1,150 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py",
+ "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 562,
- "converted": 493,
- "coverage_percent": 87.7,
- "full": 458,
- "partial": 35,
- "unsupported_count": 69,
+ "total": 209,
+ "full": 186,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:2:0",
+   "src": "core/support/localization/localization.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-typing",
+   "reason": "import `typing` has runtime use (Mapping) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.guild_settings` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:92:0",
+   "src": "core/support/localization/localization.py:88:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `normalize_locale` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:101:0",
+   "src": "core/support/localization/localization.py:92:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `locale_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:104:0",
+   "src": "core/support/localization/localization.py:101:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `guild_locale` has unannotated parameter(s): store"
+  },
+  {
+   "src": "core/support/localization/localization.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:112:0",
+   "src": "core/support/localization/localization.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:128:11",
+   "src": "core/support/localization/localization.py:128:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:137:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/support/localization/localization.py:136:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `guild_id_for_sender` has unannotated parameter(s): sender"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:138:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/support/localization/localization.py:148:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_translate_embed` has unannotated parameter(s): embed"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:138:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/support/localization/localization.py:163:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_translate_view` has unannotated parameter(s): view"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:140:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/support/localization/localization.py:191:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `localize_kwargs` has unannotated parameter(s): sender, kwargs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:142:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/support/localization/localization.py:220:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `localize_object` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:143:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:145:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:146:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:150:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:151:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:152:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `setattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:153:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:154:41",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:154:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:155:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:155:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_footer` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:156:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:157:41",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:157:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:158:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:158:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_author` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:159:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:159:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `enumerate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:160:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:160:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_field_at` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:165:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:168:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:168:79",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:170:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `id` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:170:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:172:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:173:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:174:16",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:175:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `setattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:178:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:179:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `visit` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:180:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:182:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `visit` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:184:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:187:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `visit` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:189:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `visit` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:198:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:205:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:206:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:206:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:208:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:212:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:215:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:222:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:25:17",
+   "src": "core/support/localization/localization.py:25:17",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:67:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `repo_root` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:71:4",
+   "src": "core/support/localization/localization.py:71:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:72:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:72:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:76:33",
+   "src": "core/support/localization/localization.py:76:33",
    "node": "DictComp",
    "rule": null,
    "reason": "expression DictComp is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:79:0",
+   "src": "core/support/localization/localization.py:79:0",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:80:50",
+   "src": "core/support/localization/localization.py:83:17",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:80:50",
+   "src": "core/support/localization/localization.py:84:44",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:83:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:83:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `sorted` (no rule; not defined in this module)"
+   "reason": "method `items` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/localization/localization.py:69:0",
+   "src": "core/support/localization/localization.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/localization/localization.py:69:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_KEY_CATALOGS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/localization/localization.py:69:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/localization/localization.py:131:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/localization.py:70:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

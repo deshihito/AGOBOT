@@ -1,106 +1,104 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py",
+ "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 2,
- "coverage_percent": 11.8,
- "full": 2,
- "partial": 0,
- "unsupported_count": 15,
+ "total": 18,
+ "full": 3,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:9:0",
+   "src": "tests/test_coordinate_order.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:10:0",
+   "src": "tests/test_coordinate_order.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (SimpleNamespace) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:11:0",
+   "src": "tests/test_coordinate_order.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:12:0",
+   "src": "tests/test_coordinate_order.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:17:0",
+   "src": "tests/test_coordinate_order.py:17:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `panel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `select_placeholders` has unannotated parameter(s): panel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:27:0",
+   "src": "tests/test_coordinate_order.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `panel` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `select_options` has unannotated parameter(s): panel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:36:0",
+   "src": "tests/test_coordinate_order.py:36:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `uid` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `owner` has unannotated parameter(s): uid"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:42:0",
+   "src": "tests/test_coordinate_order.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:61:0",
+   "src": "tests/test_coordinate_order.py:61:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:74:0",
+   "src": "tests/test_coordinate_order.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:86:0",
+   "src": "tests/test_coordinate_order.py:86:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:101:0",
+   "src": "tests/test_coordinate_order.py:101:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:112:0",
+   "src": "tests/test_coordinate_order.py:112:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_coordinate_order.py:141:4",
+   "src": "tests/test_coordinate_order.py:141:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_coordinate_order.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

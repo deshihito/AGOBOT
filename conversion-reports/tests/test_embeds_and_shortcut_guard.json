@@ -1,66 +1,57 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py",
+ "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 11,
- "converted": 2,
- "coverage_percent": 18.2,
- "full": 2,
+ "total": 12,
+ "full": 4,
  "partial": 0,
- "unsupported_count": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:2:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:3:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:4:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:6:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.embeds` has unresolved symbol(s): we"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.embeds` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:10:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:42:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:64:0",
+   "src": "tests/test_embeds_and_shortcut_guard.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_embeds_and_shortcut_guard.py:84:4",
+   "src": "tests/test_embeds_and_shortcut_guard.py:84:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

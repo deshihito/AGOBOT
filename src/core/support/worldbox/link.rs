@@ -15,107 +15,169 @@
 //! 持たず、mode "channel" は正しい形式の channelId が必須、旧形式
 //! { chatChannelId } は mode "channel" として移行読込する。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:19:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:23:0)
-
-const UNION_SETTINGS_NS: &str = "worldbox_union_settings";
-
-const NATIONS_NS: &str = "worldbox_nations";
-
-const LINK_MODES: (&str, &str, &str) = ("global", "channel", "none");
-
-fn _as_dict(raw: Any) -> Option<HashMap<String, Any>> {
-    if isinstance(raw, dict) {
-        return Some(raw);
-    }
-    if isinstance(raw, str) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:37:8)
-        let mut parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
-        return Some(if parsed.is_object() { parsed } else { () });
-    }
-    None
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
 }
-
-fn is_channel_id(value: Any) -> bool {
-    isinstance(value, str) && bool(_CHANNEL_ID_RE.r#match(value))
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
 }
-
-fn parse_union_link(raw: Any) -> (String, Option<String>) {
-    "連携設定を (mode, channelId) に解釈する。旧形式 chatChannelId も読む。\n\n    Web の parseUnionChatSettings と同じ規則。不正・未保存は (\"none\", None)。\n    ";
-    let mut data = _as_dict(raw);
-    if data == () {
-        return ("none".to_string(), None);
-    }
-    let mut mode = data.get("mode");
-    if mode == "global" {
-        return ("global".to_string(), None);
-    }
-    if mode == "channel" {
-        let mut channel_id = data.get("channelId");
-        if is_channel_id(channel_id) {
-            return ("channel".to_string(), Some(channel_id));
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
         }
-        return ("none".to_string(), None);
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
     }
-    if mode == "none" {
-        return ("none".to_string(), None);
-    }
-    let mut legacy = data.get("chatChannelId");
-    if is_channel_id(legacy) {
-        return ("channel".to_string(), Some(legacy));
-    }
-    ("none".to_string(), None)
 }
-
-fn parse_union_events(raw: Any) -> bool {
-    "イベント通知が有効か（明示的に false でない限り True）。";
-    let mut data = _as_dict(raw);
-    if data == () {
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
         return true;
     }
-    data.get("events") != false
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
 }
 
-fn build_union_settings_record(
+// from __future__ import annotations (compile-time only)
+
+// import json (mapped)
+
+// import re (mapped)
+
+// typing import (Any, Optional) (erased)
+
+pub const UNION_SETTINGS_NS: &str = "worldbox_union_settings";
+
+pub const NATIONS_NS: &str = "worldbox_nations";
+
+pub const LINK_MODES: (&str, &str, &str) = ("global", "channel", "none");
+
+// UNIMPLEMENTED: function `_as_dict` has unannotated parameter(s): raw (core/support/worldbox/link.py:33:0)
+
+// UNIMPLEMENTED: function `is_channel_id` has unannotated parameter(s): value (core/support/worldbox/link.py:45:0)
+
+// UNIMPLEMENTED: function `parse_union_link` has unannotated parameter(s): raw (core/support/worldbox/link.py:49:0)
+
+// UNIMPLEMENTED: function `parse_union_events` has unannotated parameter(s): raw (core/support/worldbox/link.py:73:0)
+
+pub fn build_union_settings_record(
     mode: String,
     channel_id: Option<String>,
     now_ms: i64,
     events: Option<bool>,
 ) -> String {
-    "保存用レコード（JSON 文字列）を Web の storeUnionChatSettings と\n    同じ形で組み立てる。\n\n    mode \"global\" / \"none\" では channelId は常に null。mode \"channel\" は\n    正しい形式の channel_id が必須で、無ければ ValueError。\n    ";
     if !LINK_MODES.contains(&mode) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:91:8)
-        panic!("raise");
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("未知の連携モードです: {}", mode)),
+        );
     }
-    if mode == "channel" {
-        if !is_channel_id(channel_id) {
-            // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:94:12)
-            panic!("raise");
+    if mode.as_str() == "channel" {
+        if !(is_channel_id(channel_id)) {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "mode 'channel' には正しい形式の channelId が必要です"),
+            );
         }
         let mut stored_id: Option<String> = channel_id;
     } else {
-        stored_id = None;
+        let mut stored_id = ();
     }
-    let mut payload: HashMap<String, Any> = HashMap::from([
-        ("mode", mode),
-        ("channelId", stored_id),
-        ("updatedAt", (now_ms as i64)),
-    ]);
+    // UNIMPLEMENTED: annotated assignment `payload` has an unsupported type annotation (core/support/worldbox/link.py:98:4)
     if events == false {
-        payload.insert("events", false);
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/worldbox/link.py:104:8)
     }
     serde_json::to_string(&payload).unwrap()
 }
 
-// UNIMPLEMENTED: function parse_nation_guild_ids: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:108:0)
+// UNIMPLEMENTED: function `parse_nation_guild_ids` has unannotated parameter(s): raw (core/support/worldbox/link.py:108:0)
 
-// UNIMPLEMENTED: function global_reuse_channel_id: parameter `global_channel_ids` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:122:0)
+// UNIMPLEMENTED: function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids (core/support/worldbox/link.py:122:0)
 
-// UNIMPLEMENTED: function build_link_status_fields: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link.py:135:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/worldbox/link.py:135:0)
 
-fn main() {
-    let mut _CHANNEL_ID_RE = re::compile("^\\d{17,20}$");
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut _CHANNEL_ID_RE = re.compile("^\\d{17,20}$");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

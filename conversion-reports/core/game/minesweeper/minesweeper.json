@@ -1,28 +1,32 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/minesweeper.py",
+ "source": "core/game/minesweeper/minesweeper.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 39,
- "converted": 37,
- "coverage_percent": 94.9,
+ "total": 39,
  "full": 36,
- "partial": 1,
- "unsupported_count": 2,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/minesweeper.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/minesweeper/minesweeper.py:28:0",
+   "src": "core/game/minesweeper/minesweeper.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/minesweeper/minesweeper.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:19:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

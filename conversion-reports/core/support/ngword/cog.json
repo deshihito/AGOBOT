@@ -1,124 +1,98 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py",
+ "source": "core/support/ngword/cog.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 131,
- "converted": 113,
- "coverage_percent": 86.3,
- "full": 107,
- "partial": 6,
- "unsupported_count": 18,
+ "total": 127,
+ "full": 113,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:9:0",
+   "src": "core/support/ngword/cog.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:10:0",
+   "src": "core/support/ngword/cog.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:12:0",
+   "src": "core/support/ngword/cog.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub.game_v2` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:49:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ord` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:49:18",
+   "src": "core/support/ngword/cog.py:49:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `chr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:50:11",
+   "src": "core/support/ngword/cog.py:49:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ord` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/ngword/cog.py:50:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `translate` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:60:27",
+   "src": "core/support/ngword/cog.py:60:27",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:63:0",
+   "src": "core/support/ngword/cog.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `minutes` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:91:0",
+   "src": "core/support/ngword/cog.py:91:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:118:0",
+   "src": "core/support/ngword/cog.py:118:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:42:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
+   "src": "core/support/ngword/cog.py:227:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:44:9",
+   "src": "core/support/ngword/cog.py:44:9",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `maketrans` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/ngword/cog.py:227:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/ngword/cog.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/ngword/cog.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

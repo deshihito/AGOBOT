@@ -13,31 +13,33 @@
 //! 送信側が離れていて静的には断定できないため、フローの回帰テスト
 //! (tests/test_translation_panel_v2.py) で固定する。
 
-// UNIMPLEMENTED: import ast (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:17:0)
+// UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_v2_embed_guard.py:17:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:18:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_v2_embed_guard.py:18:0)
 
-// UNIMPLEMENTED: function _is_none: parameter `expr` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:32:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: function _builds_v2_view: parameter `expr` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:36:0)
+// UNIMPLEMENTED: function `_is_none` has unannotated parameter(s): expr (tests/test_v2_embed_guard.py:32:0)
 
-// UNIMPLEMENTED: function _violations_in_source: parameter `src` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:46:0)
+// UNIMPLEMENTED: function `_builds_v2_view` has unannotated parameter(s): expr (tests/test_v2_embed_guard.py:36:0)
 
-// UNIMPLEMENTED: function _violations: parameter `path` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:66:0)
+// UNIMPLEMENTED: function `_violations_in_source` has unannotated parameter(s): src, label (tests/test_v2_embed_guard.py:46:0)
 
-// UNIMPLEMENTED: class V2EmbedGuardTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_v2_embed_guard.py:71:0)
+// UNIMPLEMENTED: function `_violations` has unannotated parameter(s): path (tests/test_v2_embed_guard.py:66:0)
 
-fn main() {
+// UNIMPLEMENTED: class V2EmbedGuardTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_v2_embed_guard.py:71:0)
+
+pub fn main() {
     let mut REPO_ROOT = std::env::current_exe()
         .unwrap()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf();
     let mut TARGET_DIRS = vec![REPO_ROOT.join("core"), REPO_ROOT.join("cogs")];
-    let mut V2_VIEW_FUNCS = unimplemented!();
-    let mut SEND_EDIT_ATTRS = unimplemented!();
-    unittest::main();
+    let mut V2_VIEW_FUNCS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    let mut SEND_EDIT_ATTRS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    unittest.main();
 }

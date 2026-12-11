@@ -6,40 +6,46 @@
 //! （素材不足で無変更、同素材2個の扱い、消費と成果物の対応）、シード固定で
 //! 結果がテーブルの範囲内に収まること、委託加工のレア重み倍率が効くこと。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:11:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:13:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:14:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:19:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_craft.py:14:0)
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:20:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: function _store: parameter `rng` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:21:0)
+// project import `core.general.workshop` resolved via crate::
 
-// UNIMPLEMENTED: class RecipeDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:25:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: class ExecuteCraftTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:85:0)
+// UNIMPLEMENTED: function `_store` has unannotated parameter(s): rng (tests/test_craft.py:21:0)
 
-// UNIMPLEMENTED: class _FixedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:147:0)
+// UNIMPLEMENTED: class RecipeDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_craft.py:25:0)
 
-// UNIMPLEMENTED: class CommissionBoostTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_craft.py:158:0)
+// UNIMPLEMENTED: class ExecuteCraftTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_craft.py:85:0)
 
-fn main() {
+// UNIMPLEMENTED: class _FixedRandom: inheritance from random.Random is not supported in v1 (tests/test_craft.py:147:0)
+
+// UNIMPLEMENTED: class CommissionBoostTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_craft.py:158:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
-    unittest::main();
+    unittest.main();
 }

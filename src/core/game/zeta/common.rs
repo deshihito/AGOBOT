@@ -1,35 +1,192 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:1:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:2:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:4:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:5:0)
-
-// UNIMPLEMENTED: import uuid (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:6:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:8:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:9:0)
-
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:12:0)
-
-// UNIMPLEMENTED: import core.general.ai (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:13:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:14:0)
-
-const OWNER_ONLY_MSG: &str = "この画面を開いたユーザーだけ操作できます。";
-
-struct BotPersona {
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
     name: String,
-    persona: String,
-    situation: String,
-    first_message: String,
-    icon_url: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/zeta/common.py:1:0)
+
+// import asyncio (mapped)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import time (mapped)
+
+// UNIMPLEMENTED: import `uuid` has no Rust mapping (core/game/zeta/common.py:6:0)
+
+// import pathlib (mapped)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/zeta/common.py:8:0)
+
+// typing import (Dict, List, Optional) (erased)
+
+// import re (mapped)
+
+// import os (mapped)
+
+// project import `core.support` resolved via crate::
+
+// project import `core.general.ai` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/zeta/common.py:14:0)
+
+pub const OWNER_ONLY_MSG: &str = "この画面を開いたユーザーだけ操作できます。";
+
+pub struct BotPersona {
+    pub name: String,
+    pub persona: String,
+    pub situation: String,
+    pub first_message: String,
+    pub icon_url: String,
+}
 impl BotPersona {
-    fn new(
+    pub fn new(
         name: String,
         persona: String,
         situation: String,
@@ -44,51 +201,61 @@ impl BotPersona {
             icon_url,
         }
     }
-
-    fn build_system_instruction(&self) -> String {
-        format!("あなたは「{}」としてユーザーとリアルタイムでロールプレイを行ってください。
-
-【ペルソナ（性格・背景）】
-{}
-
-【シチュエーション（現在の状況）】
-{}
-
-【回答時の厳格なルール】
-- 設定された性格、一人称、口調を最後まで維持してください。
-- 設定されたペルソナが知っている範囲での言動しかしないでください。
-- 感情、行動、周囲の様子などのナレーション（状況・心理描写）を行う場合は、必ずカッコ `（）` で囲んで表現してください。
-  例: （顔を真っ赤にして明後日の方向を向きながら）「べ、別にアンタのためじゃないんだからね！」
-- ユーザーの発言に対して、キャラクターとして臨機応変かつ自然に応答してください。", self.name, self.persona, self.situation)
+    pub fn build_system_instruction(&self) -> String {
+        format!("あなたは「{}」としてユーザーとリアルタイムでロールプレイを行ってください。\n\n【ペルソナ（性格・背景）】\n{}\n\n【シチュエーション（現在の状況）】\n{}\n\n【回答時の厳格なルール】\n- 設定された性格、一人称、口調を最後まで維持してください。\n- 設定されたペルソナが知っている範囲での言動しかしないでください。\n- 感情、行動、周囲の様子などのナレーション（状況・心理描写）を行う場合は、必ずカッコ `（）` で囲んで表現してください。\n  例: （顔を真っ赤にして明後日の方向を向きながら）「べ、別にアンタのためじゃないんだからね！」\n- ユーザーの発言に対して、キャラクターとして臨機応変かつ自然に応答してください。", self.name, self.persona, self.situation)
     }
 }
 
-const MAX_CUSTOM_PER_USER: i64 = 3;
+pub const MAX_CUSTOM_PER_USER: i64 = 3;
 
-const DEFAULT_ICON_URL: &str = "https://cdn.discordapp.com/attachments/1320716634582683649/1530130439694716981/ALICE.png?ex=6a647485&is=6a632305&hm=a9e556cbaf778e20f281b8f1f044c46ce90acc5e35bdb7abe8cc61cf23466d9e&";
+pub const DEFAULT_ICON_URL: &str = "https://cdn.discordapp.com/attachments/1320716634582683649/1530130439694716981/ALICE.png?ex=6a647485&is=6a632305&hm=a9e556cbaf778e20f281b8f1f044c46ce90acc5e35bdb7abe8cc61cf23466d9e&";
 
-const _FORBIDDEN_NAME_WORDS: (&str, &str) = ("discord", "clyde");
+pub const _FORBIDDEN_NAME_WORDS: (&str, &str) = ("discord", "clyde");
 
-fn _clip(text: String, limit: i64) -> String {
-    text = (text.to_string())
+pub fn _clip(text: String, limit: i64) -> String {
+    text = format!("{}", text)
         .split_whitespace()
         .map(|__s| __s.to_string())
         .collect::<Vec<String>>()
         .join(" ");
-    if (text.len() as i64) <= limit {
+    if (text.chars().count() as i64) <= limit {
         text
     } else {
-        format!("{}{}", text[unimplemented!()], "…")
+        format!(
+            "{}{}",
+            __xlate_str_index(
+                &text,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
+            ),
+            "…"
+        )
     }
 }
 
-// UNIMPLEMENTED: function validate_custom_fields: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:128:0)
+// UNIMPLEMENTED: return type of `validate_custom_fields` cannot be determined uniquely from its return statements (core/game/zeta/common.py:128:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.zetamodoki");
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/game/zeta/common.py:48:0)
-    let mut CUSTOM_FILE = std::path::PathBuf::from(
-        os::getenv("ZETAMODOKI_CUSTOM_PATH") || data_paths.data_path("zetamodoki_custom.json"),
-    );
-    let mut STRAY_CUSTOM_FILE = data_paths.stray_path(__file__, "zetamodoki_custom.json");
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.zetamodoki"));
+        // UNIMPLEMENTED: annotated assignment `PRESETS` has an unsupported type annotation (core/game/zeta/common.py:48:0)
+        let mut CUSTOM_FILE = std::path::PathBuf::from(
+            std::env::var(&"ZETAMODOKI_CUSTOM_PATH").ok().is_some()
+                || crate::core::support::data_paths::data_path(
+                    "zetamodoki_custom.json".to_string(),
+                ),
+        );
+        let mut STRAY_CUSTOM_FILE =
+            data_paths.stray_path(std::path::PathBuf::from(file!()), "zetamodoki_custom.json");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

@@ -1,166 +1,170 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py",
+ "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 55,
- "converted": 30,
- "coverage_percent": 54.5,
- "full": 22,
- "partial": 8,
- "unsupported_count": 25,
+ "total": 58,
+ "full": 30,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:5:0",
+   "src": "tests/test_server_setup.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:6:0",
+   "src": "tests/test_server_setup.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:7:0",
+   "src": "tests/test_server_setup.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:9:0",
+   "src": "tests/test_server_setup.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:15:0",
+   "src": "tests/test_server_setup.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:17:0",
+   "src": "tests/test_server_setup.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auth` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_setup` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:28:0",
+   "src": "tests/test_server_setup.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `mention` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:40:0",
+   "src": "tests/test_server_setup.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `mention` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:60:0",
+   "src": "tests/test_server_setup.py:60:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:67:0",
+   "src": "tests/test_server_setup.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:91:0",
+   "src": "tests/test_server_setup.py:91:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `edit_message` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:99:0",
+   "src": "tests/test_server_setup.py:99:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `guild` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fake_interaction` has unannotated parameter(s): guild, user_id, roles"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:108:0",
+   "src": "tests/test_server_setup.py:108:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:133:0",
+   "src": "tests/test_server_setup.py:133:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:148:0",
+   "src": "tests/test_server_setup.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:246:0",
+   "src": "tests/test_server_setup.py:246:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:13:4",
+   "src": "tests/test_server_setup.py:13:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:23:6",
+   "src": "tests/test_server_setup.py:23:6",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `all` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:24:7",
+   "src": "tests/test_server_setup.py:24:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `none` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:25:8",
+   "src": "tests/test_server_setup.py:25:8",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_server_setup.py:25:8",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `discord.Permissions` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_setup.py:338:4",
+   "src": "tests/test_server_setup.py:338:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_server_setup.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_setup.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_setup.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_setup.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

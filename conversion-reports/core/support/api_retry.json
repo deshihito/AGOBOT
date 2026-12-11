@@ -1,70 +1,62 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py",
+ "source": "core/support/api_retry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 25,
- "converted": 16,
- "coverage_percent": 64.0,
- "full": 15,
+ "total": 25,
+ "full": 17,
  "partial": 1,
- "unsupported_count": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:2:0",
+   "src": "core/support/api_retry.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `collections.abc` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:4:0",
+   "src": "core/support/api_retry.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-typing",
+   "reason": "import `typing` has runtime use (TypeVar) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `collections.abc` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:15:11",
+   "src": "core/support/api_retry.py:15:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:18:0",
+   "src": "core/support/api_retry.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `operation` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:8:4",
+   "src": "core/support/api_retry.py:8:4",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `TypeVar` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:9:28",
-   "node": "Set",
-   "rule": null,
-   "reason": "expression Set is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/api_retry.py:9:18",
+   "src": "core/support/api_retry.py:9:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `frozenset` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/api_retry.py:9:28",
+   "node": "Set",
+   "rule": null,
+   "reason": "expression Set is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/api_retry.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

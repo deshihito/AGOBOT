@@ -1,100 +1,92 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py",
+ "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 53,
- "converted": 39,
- "coverage_percent": 73.6,
- "full": 23,
- "partial": 16,
- "unsupported_count": 14,
+ "total": 56,
+ "full": 37,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:8:0",
+   "src": "tests/test_game_records.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:9:0",
+   "src": "tests/test_game_records.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:10:0",
+   "src": "tests/test_game_records.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `game_fakes` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.flash.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.guess.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:26:0",
+   "src": "tests/test_game_records.py:26:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:36:0",
+   "src": "tests/test_game_records.py:36:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:68:0",
+   "src": "tests/test_game_records.py:68:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:80:0",
+   "src": "tests/test_game_records.py:80:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:15:4",
+   "src": "tests/test_game_records.py:15:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:17:4",
+   "src": "tests/test_game_records.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_game_records.py:124:4",
+   "src": "tests/test_game_records.py:124:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_records.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_records.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_records.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

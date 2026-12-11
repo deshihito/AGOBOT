@@ -1,90 +1,101 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py",
+ "source": "core/general/user_names.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 76,
- "converted": 65,
- "coverage_percent": 85.5,
- "full": 51,
- "partial": 14,
- "unsupported_count": 11,
+ "total": 76,
+ "full": 62,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:27:0",
+   "src": "core/general/user_names.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `user_id` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `fallback_name` has unannotated parameter(s): user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:37:7",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
+   "src": "core/general/user_names.py:33:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:38:8",
+   "src": "core/general/user_names.py:38:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:46:18",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
+   "src": "core/general/user_names.py:47:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:49:16",
+   "src": "core/general/user_names.py:47:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/user_names.py:49:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:50:33",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:53:0",
+   "src": "core/general/user_names.py:53:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `bot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `cached_display_name` has unannotated parameter(s): bot, user_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:77:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/user_names.py:77:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `resolve_display_names` has unannotated parameter(s): bot, user_ids, stored"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:123:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/general/user_names.py:123:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `display_name` has unannotated parameter(s): bot, user_id"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/user_names.py:18:0",
+   "src": "core/general/user_names.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/user_names.py:18:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_CACHE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/user_names.py:18:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/user_names.py:47:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/user_names.py:47:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

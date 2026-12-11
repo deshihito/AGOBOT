@@ -23,99 +23,126 @@
 //! - 返す手は必ず ``legal_actions`` のどれか（一覧が空のときだけ None）。
 //! - d1 の URL は環境変数 ``D1_ENDPOINT`` で変えられる（既定は http://127.0.0.1:8082/v1/systemone）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:26:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:28:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:30:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:32:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:33:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:34:0)
-
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:36:0)
-
-const DEFAULT_D1_ENDPOINT: &str = "http://127.0.0.1:8082/v1/systemone";
-
-const DEFAULT_TIMEOUT: f64 = 5.0;
-
-const QUESTION_KEY: &str = "action";
-
-const SOURCE_D1: &str = "d1";
-
-const SOURCE_FALLBACK: &str = "fallback";
-
-fn d1_endpoint() -> String {
-    os::getenv("D1_ENDPOINT") || DEFAULT_D1_ENDPOINT
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-struct AutoplayResult {}
+// from __future__ import annotations (compile-time only)
 
+// import asyncio (mapped)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import random (mapped)
+
+// import dataclasses (mapped)
+
+// typing import (Any, Callable, Optional, Sequence) (erased)
+
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/game/hub/autoplay.py:36:0)
+
+pub const DEFAULT_D1_ENDPOINT: &str = "http://127.0.0.1:8082/v1/systemone";
+
+pub const DEFAULT_TIMEOUT: f64 = 5.0;
+
+pub const QUESTION_KEY: &str = "action";
+
+pub const SOURCE_D1: &str = "d1";
+
+pub const SOURCE_FALLBACK: &str = "fallback";
+
+pub fn d1_endpoint() -> String {
+    std::env::var(&"D1_ENDPOINT").ok().is_some() || !DEFAULT_D1_ENDPOINT.is_empty()
+}
+
+pub struct AutoplayResult {
+    pub source: String,
+    pub notice: String,
+}
 impl AutoplayResult {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:55:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:56:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:57:4)
+    pub fn new(source: String, notice: String) -> Self {
+        Self { source, notice }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/game/hub/autoplay.py:55:4)
 }
 
-fn _label(action: Any) -> String {
-    if isinstance(action, str) {
-        action
-    } else {
-        serde_json::to_string(&action).unwrap()
-    }
-}
+// UNIMPLEMENTED: function `_label` has unannotated parameter(s): action (core/game/hub/autoplay.py:60:0)
 
-// UNIMPLEMENTED: function _build_payload: parameter `state` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:64:0)
+// UNIMPLEMENTED: function `_build_payload` has unannotated parameter(s): state, legal_actions (core/game/hub/autoplay.py:64:0)
 
-fn _extract_answer(data: Any) -> Any {
-    "d1 の返答から答えを取り出す（形が多少違っても拾う）。";
-    if isinstance(data, dict) {
-        for key in (
-            "answers", "results", "answer", "result", "output", "outputs",
-        ) {
-            if data.contains(&key) {
-                return _extract_answer(data[(key) as usize]);
-            }
-        }
-        if data.contains(&QUESTION_KEY) {
-            return _extract_answer(data[(QUESTION_KEY) as usize]);
-        }
-        for key in ("value", "choice", "text", "content") {
-            if data.contains(&key) {
-                return _extract_answer(data[(key) as usize]);
-            }
-        }
-        if (data.len() as i64) == 1 {
-            return _extract_answer(next(iter(data.values())));
-        }
-        return ();
-    }
-    if isinstance(data, list) {
-        return if data { _extract_answer(data[0]) } else { () };
-    }
-    data
-}
+// UNIMPLEMENTED: function `_extract_answer` has unannotated parameter(s): data (core/game/hub/autoplay.py:75:0)
 
-// UNIMPLEMENTED: function _match: parameter `legal_actions` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:94:0)
+// UNIMPLEMENTED: function `_match` has unannotated parameter(s): answer, legal_actions (core/game/hub/autoplay.py:94:0)
 
-// UNIMPLEMENTED: function _fallback: parameter `legal_actions` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:122:0)
+// UNIMPLEMENTED: function `_ask_d1` has unannotated parameter(s): payload (core/game/hub/autoplay.py:113:0)
 
-fn idle_notice(player_name: String, action_text: String) -> String {
+// UNIMPLEMENTED: function `_fallback` has unannotated parameter(s): legal_actions, fallback (core/game/hub/autoplay.py:122:0)
+
+// UNIMPLEMENTED: function `choose_action_detailed` has unannotated parameter(s): game, state, legal_actions, fallback (core/game/hub/autoplay.py:135:0)
+
+// UNIMPLEMENTED: function `choose_action` has unannotated parameter(s): game, state, legal_actions, fallback (core/game/hub/autoplay.py:161:0)
+
+pub fn idle_notice(player_name: String, action_text: String) -> String {
     format!(
         "{}さんが放置したため、代わりに{}しました",
         player_name, action_text
     )
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut QUESTION_TYPE = os::getenv("D1_AUTOPLAY_QUESTION_TYPE", "text");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:113:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:135:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:161:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/hub/autoplay.py:175:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/hub/autoplay.py:175:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.game.hub.autoplay");
+    let mut QUESTION_TYPE =
+        std::env::var(&"D1_AUTOPLAY_QUESTION_TYPE").unwrap_or_else(|_| "text".to_string());
 }

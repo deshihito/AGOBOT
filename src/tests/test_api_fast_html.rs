@@ -8,40 +8,39 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:11:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import contextlib (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:12:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_api_fast_html.py:11:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:13:0)
+// UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/test_api_fast_html.py:12:0)
 
-// UNIMPLEMENTED: import fastapi.testclient (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:15:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_api_fast_html.py:13:0)
 
-// UNIMPLEMENTED: import api.app (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:17:0)
+// UNIMPLEMENTED: import `fastapi.testclient` has no Rust mapping (tests/test_api_fast_html.py:15:0)
 
-// UNIMPLEMENTED: import api.app (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:18:0)
+// project import `api.app` resolved via crate::
 
-// UNIMPLEMENTED: class _FakeCursor: field `connection` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:21:0)
+// UNIMPLEMENTED: project import `api.app` has unresolved symbol(s): app (tests/test_api_fast_html.py:18:0)
 
-struct _FakeConnection {}
+// UNIMPLEMENTED: class _FakeCursor: field `connection` has no usable type annotation (from the __init__ parameter) (tests/test_api_fast_html.py:21:0)
 
+pub struct _FakeConnection {}
 impl _FakeConnection {
-    // UNIMPLEMENTED: decorator @contextmanager (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:41:4)
-    fn transaction(&self) {
-        // UNIMPLEMENTED: expression Yield is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:42:8)
+    // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_fast_html.py:41:4)
+    pub fn transaction(&self) {
+        // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_fast_html.py:42:8)
     }
-
-    // UNIMPLEMENTED: function execute: parameter `_statement` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:44:4)
-
-    // UNIMPLEMENTED: function cursor: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:47:4)
+    // UNIMPLEMENTED: function `execute` has unannotated parameter(s): _statement (tests/test_api_fast_html.py:44:4)
+    // UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_api_fast_html.py:47:4)
 }
 
-// UNIMPLEMENTED: class _FakePool: field `opened` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:51:0)
+// UNIMPLEMENTED: class _FakePool: field `opened` has no usable type annotation (from the __init__ parameter) (tests/test_api_fast_html.py:51:0)
 
-const _KEY: &str = "test-key";
+pub const _KEY: &str = "test-key";
 
-// UNIMPLEMENTED: class FastHtmlEndpointsRemovedTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_api_fast_html.py:70:0)
+// UNIMPLEMENTED: class FastHtmlEndpointsRemovedTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_api_fast_html.py:70:0)
 
-fn main() {
+pub fn main() {
     let mut AUTH = HashMap::from([("Authorization", format!("Bearer {}", _KEY))]);
-    unittest::main();
+    unittest.main();
 }

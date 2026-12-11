@@ -12,22 +12,65 @@
 //! 読み取りはフェイルオープン: 設定の読み込みに失敗しても通常動作を
 //! 止めない（BOT fixer の guard と同じ方針）。
 
-use std::collections::HashMap;
-
-static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
-fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
-    v.get(k).unwrap_or(&__XLATE_NULL)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:18:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:19:0)
+// typing import (Any) (erased)
 
-const SECTION: &str = "commentgacha";
+pub const SECTION: &str = "commentgacha";
 
-const COOLDOWN_LABELS: &[(i64, &str)] = &[
+pub const COOLDOWN_LABELS: &[(i64, &str)] = &[
     (0, "なし"),
     (1, "1秒"),
     (5, "5秒"),
@@ -37,65 +80,20 @@ const COOLDOWN_LABELS: &[(i64, &str)] = &[
     (300, "5分"),
 ];
 
-const DEFAULT_COOLDOWN_SECONDS: i64 = 1;
+pub const DEFAULT_COOLDOWN_SECONDS: i64 = 1;
 
-const MAX_BLOCKED_CHANNELS: i64 = 25;
+pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 
-fn _clean_channel_ids(value: Any) -> Vec<i64> {
-    let mut result: Vec<i64> = vec![];
-    if isinstance(value, list) {
-        for item in value {
-            if isinstance(item, bool) || !isinstance(item, int) {
-                continue;
-            }
-            if !result.contains(&item) {
-                result.push(item);
-            }
-            if (result.len() as i64) >= MAX_BLOCKED_CHANNELS {
-                break;
-            }
-        }
-    }
-    result
-}
+// UNIMPLEMENTED: function `_clean_channel_ids` has unannotated parameter(s): value (core/general/commentgacha/settings.py:46:0)
 
-fn normalize_settings(raw: Any) -> HashMap<String, Any> {
-    "保存済みの生 dict を検証済み設定に整える（壊れた値は既定に倒す）。";
-    if !isinstance(raw, dict) {
-        raw = HashMap::new();
-    }
-    let mut enabled = __get(&raw, "enabled");
-    if !enabled.is_boolean() {
-        enabled = true;
-    }
-    let mut cooldown = __get(&raw, "cooldown_seconds");
-    if cooldown.is_boolean() || !COOLDOWN_PRESETS.contains(&cooldown) {
-        cooldown = DEFAULT_COOLDOWN_SECONDS;
-    }
-    HashMap::from([
-        ("enabled", enabled),
-        ("cooldown_seconds", cooldown),
-        (
-            "blocked_source_channel_ids",
-            _clean_channel_ids(__get(&raw, "blocked_source_channel_ids")),
-        ),
-        (
-            "blocked_trigger_channel_ids",
-            _clean_channel_ids(__get(&raw, "blocked_trigger_channel_ids")),
-        ),
-    ])
-}
+// UNIMPLEMENTED: function `normalize_settings` has unannotated parameter(s): raw (core/general/commentgacha/settings.py:59:0)
 
-// UNIMPLEMENTED: function get_settings: parameter `store` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:79:0)
+// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/general/commentgacha/settings.py:79:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.commentgacha");
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:25:0)
-    let mut DEFAULTS: HashMap<String, Any> = HashMap::from([
-        ("enabled", true),
-        ("cooldown_seconds", DEFAULT_COOLDOWN_SECONDS),
-        ("blocked_source_channel_ids", vec![]),
-        ("blocked_trigger_channel_ids", vec![]),
-    ]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/commentgacha/settings.py:84:0)
+// UNIMPLEMENTED: function fetch_settings: return type annotation has no Rust equivalent in v1 (core/general/commentgacha/settings.py:84:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.commentgacha"));
+    // UNIMPLEMENTED: annotated assignment `COOLDOWN_PRESETS` has an unsupported type annotation (core/general/commentgacha/settings.py:25:0)
+    // UNIMPLEMENTED: annotated assignment `DEFAULTS` has an unsupported type annotation (core/general/commentgacha/settings.py:38:0)
 }

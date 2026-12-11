@@ -4,32 +4,34 @@
 //! - 工房フッター（同パネル内のボタン名そのものの案内）は置かない
 //! - 市場フッターは手数料の開示だけを残す（更新間隔の仕組み説明は出さない）
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:8:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:9:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:10:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_economy_copy_trim.py:10:0)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:12:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:14:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_economy_copy_trim.py:12:0)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:15:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:16:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:17:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:18:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.market (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:19:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:20:0)
+// project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.workshop (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:21:0)
+// project import `core.general.workshop` resolved via crate::
 
-// UNIMPLEMENTED: class FooterTrimTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_economy_copy_trim.py:24:0)
+// project import `core.general.workshop` resolved via crate::
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: class FooterTrimTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_copy_trim.py:24:0)
+
+pub fn main() {
+    unittest.main();
 }

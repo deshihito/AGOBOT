@@ -1,18 +1,68 @@
 //! Components V2で既存のセレクト系パネルを表示する補助。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:2:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:4:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import inspect (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:5:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:6:0)
+// UNIMPLEMENTED: import `inspect` has no Rust mapping (core/support/panel_v2.py:5:0)
 
-// UNIMPLEMENTED: import traceback (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:7:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:9:0)
+// UNIMPLEMENTED: import `traceback` has no Rust mapping (core/support/panel_v2.py:7:0)
 
-const __all__: &[&str] = &[
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/panel_v2.py:9:0)
+
+pub const __all__: &[&str] = &[
     "embed_text",
     "embed_media_gallery",
     "build_rows",
@@ -24,44 +74,46 @@ const __all__: &[&str] = &[
     "as_panel_v2",
 ];
 
-const TEXT_DISPLAY_LIMIT: i64 = 4000;
+pub const TEXT_DISPLAY_LIMIT: i64 = 4000;
 
-const TRUNCATION_MARKER: &str = "-# ⚠️ 表示が長いため、一部が省略されました";
+pub const TRUNCATION_MARKER: &str = "-# ⚠️ 表示が長いため、一部が省略されました";
 
-// UNIMPLEMENTED: function embed_text: parameter `embed` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:29:0)
+// UNIMPLEMENTED: function `embed_text` has unannotated parameter(s): embed (core/support/panel_v2.py:29:0)
 
-// UNIMPLEMENTED: function embed_media_gallery: parameter `embed` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:61:0)
+// UNIMPLEMENTED: function `embed_media_gallery` has unannotated parameter(s): embed (core/support/panel_v2.py:61:0)
 
-// UNIMPLEMENTED: function build_rows: parameter `items` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:84:0)
+// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): items (core/support/panel_v2.py:84:0)
 
-struct _Completed {}
-
+pub struct _Completed {}
 impl _Completed {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:124:4)
-
-    fn __await__(&self) {
+    pub fn __await__(&self) {
         return;
-        // UNIMPLEMENTED: expression Yield is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:128:8)
+        // UNIMPLEMENTED: expression Yield is not supported in v1 (core/support/panel_v2.py:128:8)
     }
 }
 
-// UNIMPLEMENTED: class PanelLayoutView: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:131:0)
+// UNIMPLEMENTED: class PanelLayoutView: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/panel_v2.py:131:0)
 
-// UNIMPLEMENTED: class EmbedLayoutView: inheritance from discord.ui.LayoutView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:310:0)
+// UNIMPLEMENTED: class EmbedLayoutView: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/panel_v2.py:310:0)
 
-// UNIMPLEMENTED: function as_embed_v2: parameter `embed` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:331:0)
+// UNIMPLEMENTED: function `as_embed_v2` has unannotated parameter(s): embed (core/support/panel_v2.py:331:0)
 
-// UNIMPLEMENTED: function as_panel_v2: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:370:0)
+// UNIMPLEMENTED: function `edit_panel_v2` has unannotated parameter(s): interaction, view, files (core/support/panel_v2.py:335:0)
 
-// UNIMPLEMENTED: function track_panel_message: parameter `panel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:374:0)
+// UNIMPLEMENTED: function `edit_message_v2` has unannotated parameter(s): message, view, files (core/support/panel_v2.py:363:0)
 
-// UNIMPLEMENTED: function wrap_panel_view: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:403:0)
+// UNIMPLEMENTED: function `as_panel_v2` has unannotated parameter(s): panel (core/support/panel_v2.py:370:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:335:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:363:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:384:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:409:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/panel_v2.py:423:0)
+// UNIMPLEMENTED: function `track_panel_message` has unannotated parameter(s): panel, message (core/support/panel_v2.py:374:0)
+
+// UNIMPLEMENTED: function `track_panel_from_interaction` has unannotated parameter(s): panel, interaction (core/support/panel_v2.py:384:0)
+
+// UNIMPLEMENTED: function `wrap_panel_view` has unannotated parameter(s): view (core/support/panel_v2.py:403:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/panel_v2.py:409:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/panel_v2.py:423:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.panel_v2");
 }

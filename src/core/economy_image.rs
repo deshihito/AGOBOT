@@ -10,96 +10,89 @@
 //! 表示層専用モジュールであり、経済ロジック（残高・価格・確率等）は
 //! 一切持たない。数値の桁区切りはカンマで統一する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:16:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/economy_image.py:16:0)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:17:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:18:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:20:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/economy_image.py:20:0)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:22:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/economy_image.py:22:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:23:0)
+pub use crate::core::leaderboard_image::BG;
+pub use crate::core::leaderboard_image::CARD;
+pub use crate::core::leaderboard_image::CARD_BORDER;
+pub use crate::core::leaderboard_image::INK;
+pub use crate::core::leaderboard_image::MUTE;
+pub use crate::core::leaderboard_image::TRACK;
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): circle_avatar, draw_bar, fit_text, fmt_int (core/economy_image.py:23:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:27:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/economy_image.py:27:0)
 
-const PANEL_W: i64 = 1000;
+pub const PANEL_W: i64 = 1000;
 
-const HEADER_H: i64 = 68;
+pub const HEADER_H: i64 = 68;
 
-const SECTION_H: i64 = 52;
+pub const SECTION_H: i64 = 52;
 
-const HERO_H: i64 = 132;
+pub const HERO_H: i64 = 132;
 
-const BANNER_H: i64 = 56;
+pub const BANNER_H: i64 = 56;
 
-const UP_COLOR: (i64, i64, i64) = (22, 163, 74);
+pub const UP_COLOR: (i64, i64, i64) = (22, 163, 74);
 
-const DOWN_COLOR: (i64, i64, i64) = (220, 38, 38);
+pub const DOWN_COLOR: (i64, i64, i64) = (220, 38, 38);
 
-const MA_COLOR: (i64, i64, i64) = (245, 158, 11);
+pub const MA_COLOR: (i64, i64, i64) = (245, 158, 11);
 
-const GRID: (i64, i64, i64) = (226, 230, 238);
+pub const GRID: (i64, i64, i64) = (226, 230, 238);
 
-const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
+pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-struct PanelRow {}
-
+pub struct PanelRow {}
 impl PanelRow {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:45:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:47:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:48:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:49:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:50:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:47:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:48:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:49:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:50:4)
 }
 
-struct PanelHero {}
-
+pub struct PanelHero {}
 impl PanelHero {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:55:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:57:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:58:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:59:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:60:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:61:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:57:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:58:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:59:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:60:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/economy_image.py:61:4)
 }
 
-// UNIMPLEMENTED: function _wrap: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:67:0)
+// UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): draw, font (core/economy_image.py:67:0)
 
-fn _row_height(sub_lines: i64) -> i64 {
+pub fn _row_height(sub_lines: i64) -> i64 {
     78 + 30 * std::cmp::max(0, sub_lines)
 }
 
-// UNIMPLEMENTED: function _version_of: parameter `title` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:102:0)
+// UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): title, subtitle, banner, hero, sections, avatars (core/economy_image.py:102:0)
 
-// UNIMPLEMENTED: function _normalize_sections: parameter `sections` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:121:0)
+// UNIMPLEMENTED: function `_normalize_sections` has unannotated parameter(s): sections (core/economy_image.py:121:0)
 
-// UNIMPLEMENTED: function render_panel_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:133:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:133:0)
 
-// UNIMPLEMENTED: function _layout_rows: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:153:0)
+// UNIMPLEMENTED: function `_layout_rows` has unannotated parameter(s): draw, rows, sub_font (core/economy_image.py:153:0)
 
-// UNIMPLEMENTED: function _draw_panel: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:167:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:167:0)
 
-// UNIMPLEMENTED: function _draw_hero: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:248:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:248:0)
 
-// UNIMPLEMENTED: function _draw_row: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:274:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:274:0)
 
-// UNIMPLEMENTED: function _chart_version: parameter `buckets` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:308:0)
+// UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:308:0)
 
-// UNIMPLEMENTED: function render_market_chart_png: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:320:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:320:0)
 
-// UNIMPLEMENTED: function _draw_chart: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/economy_image.py:341:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/economy_image.py:341:0)
 
 fn main() {}

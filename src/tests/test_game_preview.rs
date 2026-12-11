@@ -4,49 +4,57 @@
 //! ゲーム内パネルの注意行が、フラグの付け外しで切り替わることを確認する。
 //! 通信はしない。
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:8:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:9:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_game_preview.py:9:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:10:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_game_preview.py:10:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:11:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_game_preview.py:11:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:13:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_game_preview.py:13:0)
 
-// UNIMPLEMENTED: import game_fakes (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:15:0)
+// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_game_preview.py:15:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub.game_guides (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:20:0)
+pub use crate::core::game::hub::game_guides::guide_for_discord;
+pub use crate::core::game::hub::game_guides::is_preview_game;
+pub use crate::core::game::hub::game_guides::preview_notice_line;
+pub use crate::core::game::hub::game_guides::GAME_ORDER;
+pub use crate::core::game::hub::game_guides::PREVIEW_LABEL;
+pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
+// UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES, PREVIEW_GAMES (tests/test_game_preview.py:20:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_v2 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:24:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView (tests/test_game_preview.py:24:0)
 
-// UNIMPLEMENTED: import core.game.hub.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:25:0)
+pub use crate::core::game::hub::cog::select_label;
+pub use crate::core::game::hub::cog::GAME_COGS;
+// UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameHub, GameSelect, detail_embed, game_select_pages (tests/test_game_preview.py:25:0)
 
-// UNIMPLEMENTED: function panel_text: parameter `view` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:30:0)
+// UNIMPLEMENTED: function `panel_text` has unannotated parameter(s): view (tests/test_game_preview.py:30:0)
 
-// UNIMPLEMENTED: class PreviewSourceTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:36:0)
+// UNIMPLEMENTED: class PreviewSourceTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_preview.py:36:0)
 
-// UNIMPLEMENTED: class GuideNoticeTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:57:0)
+// UNIMPLEMENTED: class GuideNoticeTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_preview.py:57:0)
 
-// UNIMPLEMENTED: class HubDisplayTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:77:0)
+// UNIMPLEMENTED: class HubDisplayTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_preview.py:77:0)
 
-// UNIMPLEMENTED: class PanelNoticeTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:116:0)
+// UNIMPLEMENTED: class PanelNoticeTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_preview.py:116:0)
 
-// UNIMPLEMENTED: class CogPanelTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:143:0)
+// UNIMPLEMENTED: class CogPanelTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_preview.py:143:0)
 
-// UNIMPLEMENTED: class CogPanelAsyncTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:166:0)
+// UNIMPLEMENTED: class CogPanelAsyncTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_game_preview.py:166:0)
 
-// UNIMPLEMENTED: class _RecordingFollowup: field `calls` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:202:0)
+// UNIMPLEMENTED: class _RecordingFollowup: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:202:0)
 
-// UNIMPLEMENTED: class _StubCog: field `started` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:210:0)
+// UNIMPLEMENTED: class _StubCog: field `started` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:210:0)
 
-// UNIMPLEMENTED: class _StubBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:219:0)
+// UNIMPLEMENTED: class _StubBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:219:0)
 
-// UNIMPLEMENTED: class StartNoticeTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_preview.py:227:0)
+// UNIMPLEMENTED: class StartNoticeTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_game_preview.py:227:0)
 
-fn main() {
-    let mut EXPECTED_PREVIEW = unimplemented!();
-    unittest::main();
+pub fn main() {
+    let mut EXPECTED_PREVIEW = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    unittest.main();
 }

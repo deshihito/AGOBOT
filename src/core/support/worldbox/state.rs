@@ -3,21 +3,21 @@
 //! Web が bot_kv に書いたレコード（worldbox_profiles / worldbox_presence /
 //! worldbox_save / worldbox_nations）から、Discord パネルの表示行を組み立てる。
 
-use std::collections::HashMap;
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/state.py:7:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/state.py:10:0)
+// typing import (Any, Optional) (erased)
 
-const PROFILES_NS: &str = "worldbox_profiles";
+pub const PROFILES_NS: &str = "worldbox_profiles";
 
-const PRESENCE_NS: &str = "worldbox_presence";
+pub const PRESENCE_NS: &str = "worldbox_presence";
 
-const SAVE_NS: &str = "worldbox_save";
+pub const SAVE_NS: &str = "worldbox_save";
 
-const NATIONS_NS: &str = "worldbox_nations";
+pub const NATIONS_NS: &str = "worldbox_nations";
 
-const ROLE_NAMES: &[(&str, &str)] = &[
+pub const ROLE_NAMES: &[(&str, &str)] = &[
     ("free", "自由人"),
     ("blade", "剣士"),
     ("guard", "守護"),
@@ -27,18 +27,8 @@ const ROLE_NAMES: &[(&str, &str)] = &[
     ("teleporter", "テレポーター"),
 ];
 
-fn _as_dict(raw: Any) -> Option<HashMap<String, Any>> {
-    if isinstance(raw, dict) {
-        return Some(raw);
-    }
-    if isinstance(raw, str) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/state.py:32:8)
-        let mut parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
-        return Some(if parsed.is_object() { parsed } else { () });
-    }
-    None
-}
+// UNIMPLEMENTED: function `_as_dict` has unannotated parameter(s): raw (core/support/worldbox/state.py:28:0)
 
-// UNIMPLEMENTED: function build_state_lines: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/state.py:40:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/worldbox/state.py:40:0)
 
 fn main() {}

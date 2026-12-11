@@ -8,82 +8,160 @@
 //! 役職一覧は ast で読み、勝ち方の文は core/game/jinrou/jinrou_guide.py の win_condition() を使う
 //! （Bot の「？」ボタンと同じ文になる）。discord.py が要るので venv で実行する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:11:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 
-// UNIMPLEMENTED: import ast (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import shutil (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:15:0)
+// UNIMPLEMENTED: import `ast` has no Rust mapping (scripts/export_jinrou_roles.py:13:0)
 
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:20:0)
+// import json (mapped)
 
-const TEAMS: &[(&str, &str)] = &[
+// UNIMPLEMENTED: import `shutil` has no Rust mapping (scripts/export_jinrou_roles.py:15:0)
+
+// import sys (mapped)
+
+// import pathlib (mapped)
+
+// project import `core.game.jinrou` resolved via crate::
+
+pub const TEAMS: &[(&str, &str)] = &[
     ("村人陣営", "village"),
     ("人狼陣営", "wolf"),
     ("第三者陣営", "third"),
 ];
 
-// UNIMPLEMENTED: function load_help_roles: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:31:0)
+// UNIMPLEMENTED: function load_help_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:31:0)
 
-fn load_use_slug(path: Path) -> bool {
-    "core/game/jinrou/jinrou_guide.py の ROLE_URL_USE_SLUG（Bot のリンクとサイトの URL を同じ切り替えでそろえる）。";
-    for node in ast::parse(path.read_text()).body {
+pub fn load_use_slug(path: Path) -> bool {
+    for node in ast.parse(path.read_text()).body {
         if isinstance(node, ast.Assign)
             && node
                 .targets
-                .iter()
+                .into_iter()
                 .any(|t| isinstance(*t, ast.Name) && (*t).id == "ROLE_URL_USE_SLUG")
         {
-            return bool(ast::literal_eval(node.value));
+            return ast.literal_eval(node.value);
         }
     }
     true
 }
 
-// UNIMPLEMENTED: function normalize: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:55:0)
+// UNIMPLEMENTED: function `normalize` has unannotated parameter(s): entry (scripts/export_jinrou_roles.py:55:0)
 
-// UNIMPLEMENTED: function build_roles: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:76:0)
+// UNIMPLEMENTED: function build_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:76:0)
 
-// UNIMPLEMENTED: function render_ts: parameter `roles` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:89:0)
+// UNIMPLEMENTED: function `render_ts` has unannotated parameter(s): roles (scripts/export_jinrou_roles.py:89:0)
 
-fn main() {
-    sys.path.insert(
-        0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
-    );
-    let mut ROOT = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf()
-        .parent()
-        .unwrap()
-        .to_path_buf();
-    let mut COG = ROOT
-        .join("core")
-        .join("game")
-        .join("jinrou")
-        .join("common.py");
-    let mut ASSETS = ROOT.join("Assets");
-    let mut OUT_TS = ROOT
-        .join("web")
-        .join("lib")
-        .join("games")
-        .join("jinrou-roles.ts");
-    let mut IMG_DIR = ROOT.join("web").join("public").join("img").join("jinrou");
-    let mut USE_SLUG = load_use_slug();
+pub fn __py_main(argv: Vec<String>) -> i64 {
     let mut roles = build_roles();
     let mut ts = render_ts(roles);
     if argv.contains(&"--check") {
         let mut current = if OUT_TS.exists() {
-            std::fs::read_to_string(&OUT_TS).unwrap()
+            OUT_TS.read_text()
         } else {
             ""
         };
@@ -96,23 +174,87 @@ fn main() {
     IMG_DIR.mkdir();
     for r in roles {
         if r["image"] {
-            shutil::copyfile(
+            shutil.copyfile(
                 r["_src"],
-                IMG_DIR.join(std::path::PathBuf::from(r["image"]).name),
+                __truediv(
+                    (IMG_DIR as f64),
+                    (std::path::PathBuf::from(r["image"])
+                        .file_name()
+                        .map(|__s| __s.to_string_lossy().into_owned())
+                        .unwrap_or_default() as f64),
+                ),
             );
         }
     }
-    std::fs::write(&OUT_TS, ts).unwrap();
+    OUT_TS.write_text(ts);
     let mut missing = roles
-        .iter()
-        .filter(|r| !**r["image"])
-        .map(|r| *r["name"])
+        .into_iter()
+        .filter(|r| !(r["image"]))
+        .map(|r| r["name"])
         .collect();
     println!(
         "{} 役職を書き出しました。絵がない役職: {}",
         (roles.len() as i64),
-        missing || "なし"
+        if missing || !"なし".is_empty() {
+            "True"
+        } else {
+            "False"
+        }
     );
-    return 0;
-    sys::exit(main(sys.argv[unimplemented!()]));
+    0
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        sys.path.insert(
+            0,
+            format!(
+                "{}",
+                std::env::current_exe()
+                    .unwrap()
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf()
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf()
+            ),
+        );
+        let mut ROOT = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf()
+            .parent()
+            .unwrap_or(std::path::Path::new(""))
+            .to_path_buf();
+        let mut COG = ROOT
+            .join("core")
+            .join("game")
+            .join("jinrou")
+            .join("common.py");
+        let mut ASSETS = ROOT.join("Assets");
+        let mut OUT_TS = ROOT
+            .join("web")
+            .join("lib")
+            .join("games")
+            .join("jinrou-roles.ts");
+        let mut IMG_DIR = ROOT.join("web").join("public").join("img").join("jinrou");
+        let mut USE_SLUG = load_use_slug();
+        std::process::exit(__py_main(__xlate_index(
+            &std::env::args().collect::<Vec<String>>(),
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        )) as i32);
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

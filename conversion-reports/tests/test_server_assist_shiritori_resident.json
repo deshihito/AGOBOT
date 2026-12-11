@@ -1,142 +1,116 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py",
+ "source": "tests/test_server_assist_shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 42,
- "converted": 21,
- "coverage_percent": 50.0,
- "full": 18,
- "partial": 3,
- "unsupported_count": 21,
+ "total": 41,
+ "full": 22,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:2:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:6:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:7:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:8:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): discover_features"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:9:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.storage` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.features` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:22:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:22:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:81:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:81:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:88:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:88:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:94:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:99:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:107:0",
+   "src": "tests/test_server_assist_shiritori_resident.py:107:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:11:39",
+   "src": "tests/test_server_assist_shiritori_resident.py:11:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:11:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:11:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:13:4",
+   "src": "tests/test_server_assist_shiritori_resident.py:13:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_server_assist_shiritori_resident.py:172:4",
+   "src": "tests/test_server_assist_shiritori_resident.py:172:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_server_assist_shiritori_resident.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_shiritori_resident.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_shiritori_resident.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

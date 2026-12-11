@@ -1,65 +1,65 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py",
+ "source": "core/vc/music/music_activity.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 12,
- "converted": 4,
- "coverage_percent": 33.3,
- "full": 3,
- "partial": 1,
- "unsupported_count": 8,
+ "total": 13,
+ "full": 5,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:2:0",
+   "src": "core/vc/music/music_activity.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:4:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `math` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `urllib.parse` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:12:0",
+   "src": "core/vc/music/music_activity.py:12:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `url` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `extract_youtube_video_id` has unannotated parameter(s): url"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:43:0",
+   "src": "core/vc/music/music_activity.py:43:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `value` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_finite_number` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:51:0",
+   "src": "core/vc/music/music_activity.py:51:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `state` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/vc/music/music_activity.py:9:12",
+   "src": "core/vc/music/music_activity.py:9:12",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `re.compile` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/vc/music/music_activity.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/music_activity.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/music_activity.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\""
+ ]
 }

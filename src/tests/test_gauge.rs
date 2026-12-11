@@ -1,15 +1,17 @@
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:2:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:3:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_gauge.py:3:0)
 
-// UNIMPLEMENTED: import core.general.gauge.gauge (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:5:0)
+pub use crate::core::general::gauge::gauge::points_for;
+pub use crate::core::general::gauge::gauge::AXES;
+// UNIMPLEMENTED: project import `core.general.gauge.gauge` has unresolved symbol(s): GaugeGame (tests/test_gauge.py:5:0)
 
-// UNIMPLEMENTED: class GaugeBankTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:8:0)
+// UNIMPLEMENTED: class GaugeBankTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gauge.py:8:0)
 
-// UNIMPLEMENTED: class PointsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:14:0)
+// UNIMPLEMENTED: class PointsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gauge.py:14:0)
 
-// UNIMPLEMENTED: class GaugeGameTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_gauge.py:22:0)
+// UNIMPLEMENTED: class GaugeGameTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gauge.py:22:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

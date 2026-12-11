@@ -20,61 +20,65 @@
 //! core/vc/saito.py に setup を同居）。他モジュールから入口経由で参照
 //! されていた名前は、このファイルから再輸出する。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:24:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (cogs/vc.py:26:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:27:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (cogs/vc.py:27:0)
 
-// UNIMPLEMENTED: import core.vc.music.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.music.entry` has unresolved symbol(s): VoiceCog (cogs/vc.py:33:0)
 
-// UNIMPLEMENTED: import core.vc.radio (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:34:0)
+// UNIMPLEMENTED: project import `core.vc.radio` has unresolved symbol(s): RadioCog (cogs/vc.py:34:0)
 
-// UNIMPLEMENTED: import core.vc.music.common (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:35:0)
+pub use crate::core::vc::music::common::niconico_url_kind;
 
-// UNIMPLEMENTED: import core.vc.voice_entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:42:0)
+// UNIMPLEMENTED: project import `core.vc.voice_entry` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VOICE_GENRES, TTSCog, VoiceHub, VoicePanelView, VoiceTriggerCog (cogs/vc.py:42:0)
 
-// UNIMPLEMENTED: import core.vc.globalvc.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:55:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.entry` has unresolved symbol(s): GlobalVCCog (cogs/vc.py:55:0)
 
-// UNIMPLEMENTED: import core.vc.rec.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:61:0)
+pub use crate::core::vc::rec::entry::ensure_opus;
+// UNIMPLEMENTED: project import `core.vc.rec.entry` has unresolved symbol(s): RecordingCog (cogs/vc.py:61:0)
 
-// UNIMPLEMENTED: import core.vc.saito (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:67:0)
+// UNIMPLEMENTED: project import `core.vc.saito` has unresolved symbol(s): SaitoRelay (cogs/vc.py:67:0)
 
-// UNIMPLEMENTED: import core.vc.transcription.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:73:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.entry` has unresolved symbol(s): TranscriptionCog (cogs/vc.py:73:0)
 
-// UNIMPLEMENTED: import core.vc.transcription.buffer (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:74:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.buffer` has unresolved symbol(s): UserAudioBuffer (cogs/vc.py:74:0)
 
-// UNIMPLEMENTED: import core.vc.voicechanger.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:80:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.entry` has unresolved symbol(s): VoiceChangerCog (cogs/vc.py:80:0)
 
-// UNIMPLEMENTED: import core.vc.voicechanger.common (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:81:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): CHUNK_BYTES, FRAME_SIZE (cogs/vc.py:81:0)
 
-// UNIMPLEMENTED: import core.vc.voicechanger.shifter (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:82:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (cogs/vc.py:82:0)
 
-// UNIMPLEMENTED: import core.vc.voicechanger.source (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:83:0)
+// UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): WaitAndConnectAudioSource (cogs/vc.py:83:0)
 
-// UNIMPLEMENTED: import core.vc.karaoke.entry (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:89:0)
+// UNIMPLEMENTED: project import `core.vc.karaoke.entry` has unresolved symbol(s): KaraokeCog (cogs/vc.py:89:0)
 
-// UNIMPLEMENTED: import core.vc.karaoke.dsp (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:90:0)
+pub use crate::core::vc::karaoke::dsp::clean_text;
+pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:97:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:98:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.globalvc (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:99:0)
+// project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.karaoke (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:100:0)
+// project import `core.vc.karaoke` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:101:0)
+// project import `core.vc` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.music (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:102:0)
+// project import `core.vc.music` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.rec (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:103:0)
+// project import `core.vc.rec` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.transcription (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:104:0)
+// project import `core.vc.transcription` resolved via crate::
 
-// UNIMPLEMENTED: import core.vc.voicechanger (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:105:0)
+// project import `core.vc.voicechanger` resolved via crate::
 
-fn main() {
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (cogs/vc.py:120:0)
+
+pub fn main() {
     let mut _FEATURE_SETUPS = (
         ("music", _music_entry.setup),
         ("voice", _voice_entry.setup),
@@ -86,5 +90,4 @@ fn main() {
         ("karaoke", _karaoke_entry.setup),
         ("radio", _radio.setup),
     );
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/cogs/vc.py:120:0)
 }

@@ -1,27 +1,39 @@
 //! 導入履歴（guild_history）と直近導入数の集計のテスト。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:4:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:7:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:8:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import core.support.guild_registry (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:14:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_guild_history.py:7:0)
 
-// UNIMPLEMENTED: class FakeKV: field `rows` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:17:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_guild_history.py:8:0)
 
-// UNIMPLEMENTED: function fake_guild: parameter `guild_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:33:0)
+// UNIMPLEMENTED: project import `core.support.guild_registry` has unresolved symbol(s): GuildRegistry, count_recent_joins (tests/test_guild_history.py:14:0)
 
-// UNIMPLEMENTED: class GuildHistoryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:37:0)
+// UNIMPLEMENTED: class FakeKV: field `rows` has no usable type annotation (from the __init__ parameter) (tests/test_guild_history.py:17:0)
 
-// UNIMPLEMENTED: class CountRecentJoinsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_guild_history.py:71:0)
+// UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_id, name, member_count (tests/test_guild_history.py:33:0)
 
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
+// UNIMPLEMENTED: class GuildHistoryTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_guild_history.py:37:0)
+
+// UNIMPLEMENTED: class CountRecentJoinsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_guild_history.py:71:0)
+
+pub fn main() {
+    let mut ROOT = std::path::Path::new(
+        &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+            .parent()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    )
+    .parent()
+    .map(|__s| __s.to_string_lossy().into_owned())
+    .unwrap_or_default();
     if !sys.path.contains(&ROOT) {
         sys.path.insert(0, ROOT);
     }
-    unittest::main();
+    unittest.main();
 }

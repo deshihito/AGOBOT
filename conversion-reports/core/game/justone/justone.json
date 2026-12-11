@@ -1,58 +1,55 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py",
+ "source": "core/game/justone/justone.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 184,
- "converted": 176,
- "coverage_percent": 95.7,
- "full": 175,
- "partial": 1,
- "unsupported_count": 8,
+ "total": 184,
+ "full": 176,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:11:0",
+   "src": "core/game/justone/justone.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unicodedata` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unicodedata` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "src": "core/game/justone/justone.py:37:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unicodedata.normalize` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "src": "core/game/justone/justone.py:37:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "src": "core/game/justone/justone.py:37:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "src": "core/game/justone/justone.py:37:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:37:11",
+   "src": "core/game/justone/justone.py:37:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:40:0",
+   "src": "core/game/justone/justone.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `hints` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `eliminate_duplicates` has unannotated parameter(s): hints"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/justone/justone.py:54:0",
+   "src": "core/game/justone/justone.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `players` has no usable type annotation (from the __init__ parameter)"

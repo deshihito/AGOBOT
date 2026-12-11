@@ -1,209 +1,305 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py",
+ "source": "core/game/jinrou/entry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 40,
- "converted": 8,
- "coverage_percent": 20.0,
- "full": 6,
- "partial": 2,
- "unsupported_count": 32,
+ "total": 178,
+ "full": 130,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:1:0",
+   "src": "core/game/jinrou/entry.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:2:0",
+   "src": "core/game/jinrou/entry.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): fallback_name, resolve_display_names"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:3:0",
+   "src": "core/game/jinrou/entry.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:4:0",
+   "src": "core/game/jinrou/entry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `random` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:7:0",
+   "src": "core/game/jinrou/entry.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.autoplay` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:8:0",
+   "src": "core/game/jinrou/entry.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): logger, db_api, BLACK_ROLES_URANAI, BLACK_ROLES_REIBAI, URA_YAKUSHOKU, _is_wolf_side"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:9:0",
+   "src": "core/game/jinrou/entry.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.user_names` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): logger, JinrouGame"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:10:0",
+   "src": "core/game/jinrou/entry.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.emojis` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.gameloop` has unresolved symbol(s): logger, restore_jinrou_sessions"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:11:0",
+   "src": "core/game/jinrou/entry.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.helpers` has unresolved symbol(s): logger, _guide_role_lookup, _get_display_role, _check_and_reveal_ura_yakushoku"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:12:0",
+   "src": "core/game/jinrou/entry.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.lifecycle` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:13:0",
+   "src": "core/game/jinrou/entry.py:25:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.ratings` has unresolved symbol(s): logger, calculate_elo_change, can_end_game"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:14:0",
+   "src": "core/game/jinrou/entry.py:26:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.results` has unresolved symbol(s): logger"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:15:0",
+   "src": "core/game/jinrou/entry.py:27:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): logger, SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalChannelProxy, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:16:0",
+   "src": "core/game/jinrou/entry.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.hub` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:17:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:40:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `math` has no rule"
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:18:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:40:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `config` has no rule"
+   "reason": "method `select` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:19:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:40:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.autoplay` has no rule"
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:20:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:40:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.common` has no rule"
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.game` has no rule"
+   "src": "core/game/jinrou/entry.py:42:25",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou.gameloop` has no rule"
+   "src": "core/game/jinrou/entry.py:42:25",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:23:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:46:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.helpers` has no rule"
+   "reason": "method `exception` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:24:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:53:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.lifecycle` has no rule"
+   "reason": "method `table` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:25:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:53:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.ratings` has no rule"
+   "reason": "method `select` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:26:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:53:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.results` has no rule"
+   "reason": "method `eq` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:27:0",
-   "node": "Import",
+   "src": "core/game/jinrou/entry.py:53:19",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `core.game.jinrou.views` has no rule"
+   "reason": "method `execute` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.leaderboard_image` has no rule"
+   "src": "core/game/jinrou/entry.py:54:14",
+   "node": "Subscript",
+   "rule": "py-try-untyped-subscript",
+   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:79:0",
+   "src": "core/game/jinrou/entry.py:57:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:58:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:59:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:62:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:62:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:62:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:62:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:64:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:64:47",
+   "node": "DictLit",
+   "rule": "py-dict-unpack",
+   "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:64:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `insert` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:64:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exception` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:69:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `get_top_ratings` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from LifecycleMixin, GameLoopMixin, AutoplayMixin, ResultsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:34:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:37:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:50:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:69:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/entry.py:180:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "src": "core/game/jinrou/entry.py:180:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/jinrou/entry.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/entry.py:55:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

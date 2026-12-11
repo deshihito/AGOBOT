@@ -7,46 +7,167 @@
 //! - ステータススナップショット: メモリ系の任意項目が、渡したときだけ
 //!   含まれること（従来の形は完全一致のまま）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:11:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:13:0)
-
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:16:0)
-
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:17:0)
-
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:18:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:24:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:25:0)
-
-// UNIMPLEMENTED: import core.member_access (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:27:0)
-
-// UNIMPLEMENTED: import core.support.bot_status (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:29:0)
-
-// UNIMPLEMENTED: import core.support.bot_status.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:30:0)
-
-// UNIMPLEMENTED: class BotClientKwargsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:33:0)
-
-// UNIMPLEMENTED: class _FakeGuild: field `members` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:63:0)
-
-// UNIMPLEMENTED: function _member: parameter `uid` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:89:0)
-
-// UNIMPLEMENTED: class ListAllMembersTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:93:0)
-
-// UNIMPLEMENTED: class GetOrFetchMemberTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:119:0)
-
-// UNIMPLEMENTED: class SnapshotMemoryFieldsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:144:0)
-
-// UNIMPLEMENTED: class TrimReleasedHeapTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:174:0)
-
-fn main() {
-    let mut ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)));
-    if !sys.path.contains(&ROOT) {
-        sys.path.insert(0, ROOT);
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
     }
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:136:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_memory_footprint.py:140:0)
-    unittest::main();
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
+// from __future__ import annotations (compile-time only)
+
+// import datetime (mapped)
+
+// import os (mapped)
+
+// import sys (mapped)
+
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_memory_footprint.py:16:0)
+
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_memory_footprint.py:17:0)
+
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_memory_footprint.py:18:0)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_memory_footprint.py:24:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_memory_footprint.py:25:0)
+
+// UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): bot_client_kwargs, build_intents, get_or_fetch_member, list_all_members (tests/test_memory_footprint.py:27:0)
+
+// project import `core.support.bot_status` resolved via crate::
+
+pub use crate::core::support::bot_status::cog::trim_released_heap;
+
+// UNIMPLEMENTED: class BotClientKwargsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_memory_footprint.py:33:0)
+
+// UNIMPLEMENTED: class _FakeGuild: field `members` has no usable type annotation (from the __init__ parameter) (tests/test_memory_footprint.py:63:0)
+
+// UNIMPLEMENTED: function `_member` has unannotated parameter(s): uid (tests/test_memory_footprint.py:89:0)
+
+// UNIMPLEMENTED: class ListAllMembersTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_memory_footprint.py:93:0)
+
+// UNIMPLEMENTED: class GetOrFetchMemberTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_memory_footprint.py:119:0)
+
+// UNIMPLEMENTED: function `_async_value` has unannotated parameter(s): value (tests/test_memory_footprint.py:136:0)
+
+pub async fn _async_raise() {
+    __xlate_raise("RuntimeError", format!("{}", "not found"));
+}
+
+// UNIMPLEMENTED: class SnapshotMemoryFieldsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_memory_footprint.py:144:0)
+
+// UNIMPLEMENTED: class TrimReleasedHeapTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_memory_footprint.py:174:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ROOT = std::path::Path::new(
+            &std::path::Path::new(&os.path.abspath(std::path::PathBuf::from(file!())))
+                .parent()
+                .map(|__s| __s.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        )
+        .parent()
+        .map(|__s| __s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+        if !sys.path.contains(&ROOT) {
+            sys.path.insert(0, ROOT);
+        }
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

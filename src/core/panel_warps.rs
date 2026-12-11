@@ -18,36 +18,28 @@
 //!   「ジャンル単位でワープ1本まで」（levelup の general:exp 行き）という
 //!   制約があるため、notices 起点の残りは action スコープで宣言だけする。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:22:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:24:0)
+// import dataclasses (mapped)
 
-struct PanelWarp {}
-
+pub struct PanelWarp {}
 impl PanelWarp {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:29:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:30:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:31:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:32:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:33:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:34:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:35:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:36:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:29:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:30:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:31:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:32:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:33:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:34:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:35:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/panel_warps.py:36:4)
 }
 
-// UNIMPLEMENTED: function warps_from: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:76:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/panel_warps.py:76:0)
 
-// UNIMPLEMENTED: function make_warp_button: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:84:0)
+// UNIMPLEMENTED: return type of `make_warp_button` cannot be determined uniquely from its return statements (core/panel_warps.py:84:0)
 
-// UNIMPLEMENTED: function build_warp_panel: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:121:0)
+// UNIMPLEMENTED: function `build_warp_panel` has unannotated parameter(s): bot (core/panel_warps.py:121:0)
 
-fn main() {
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/panel_warps.py:39:0)
+pub fn main() {
+    // UNIMPLEMENTED: annotated assignment `PANEL_WARPS` has an unsupported type annotation (core/panel_warps.py:39:0)
 }

@@ -7,55 +7,104 @@
 //! 旧 /setup ウィザード廃止で導線が消えていた登録/解除と荒らし対策を、
 //! /support のアクション「グローバルチャット」として復活させたもの。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:11:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:13:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:15:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:17:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/globalchat/globalchat_panel.py:15:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:18:0)
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/support/globalchat/globalchat_panel.py:17:0)
 
-// UNIMPLEMENTED: import core.support.common (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:19:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:20:0)
+// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): can_manage_guild (core/support/globalchat/globalchat_panel.py:19:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:21:0)
+pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
-// UNIMPLEMENTED: import core.support.globalchat (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:22:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/globalchat/globalchat_panel.py:21:0)
 
-// UNIMPLEMENTED: import core.support.server_setup.cog (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:23:0)
+// project import `core.support.globalchat` resolved via crate::
 
-const GLOBALCHAT_BOT_PERMISSIONS: (&str, &str, &str) =
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text (core/support/globalchat/globalchat_panel.py:23:0)
+
+pub const GLOBALCHAT_BOT_PERMISSIONS: (&str, &str, &str) =
     ("view_channel", "manage_webhooks", "add_reactions");
 
-const _PERMISSION_LABELS: &[(&str, &str)] = &[
+pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
     ("view_channel", "チャンネルを見る"),
     ("manage_webhooks", "ウェブフックの管理"),
     ("add_reactions", "リアクションの追加"),
 ];
 
-// UNIMPLEMENTED: function globalchat_cog: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:36:0)
+// UNIMPLEMENTED: function `globalchat_cog` has unannotated parameter(s): bot (core/support/globalchat/globalchat_panel.py:36:0)
 
-// UNIMPLEMENTED: function guild_globalchat_channel_ids: parameter `guild` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:44:0)
+// UNIMPLEMENTED: function `guild_globalchat_channel_ids` has unannotated parameter(s): guild, cog (core/support/globalchat/globalchat_panel.py:44:0)
 
-// UNIMPLEMENTED: function set_globalchat_connection: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:51:0)
+// UNIMPLEMENTED: function `set_globalchat_connection` has unannotated parameter(s): cog (core/support/globalchat/globalchat_panel.py:51:0)
 
-// UNIMPLEMENTED: function missing_bot_permissions: parameter `channel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:60:0)
+// UNIMPLEMENTED: function `missing_bot_permissions` has unannotated parameter(s): channel (core/support/globalchat/globalchat_panel.py:60:0)
 
-// UNIMPLEMENTED: class GlobalChatModerationModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:71:0)
+// UNIMPLEMENTED: class GlobalChatModerationModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/globalchat/globalchat_panel.py:71:0)
 
-// UNIMPLEMENTED: class GlobalChatSettingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:112:0)
+// UNIMPLEMENTED: class GlobalChatSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/globalchat/globalchat_panel.py:112:0)
 
-struct GlobalChatSupportMixin {}
-
+pub struct GlobalChatSupportMixin {}
 impl GlobalChatSupportMixin {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:210:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/globalchat/globalchat_panel.py:219:4)
+    // UNIMPLEMENTED: function `show_globalchat_settings` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:210:4)
+    // UNIMPLEMENTED: function `show_globalchat_moderation` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:219:4)
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.support");
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
 }

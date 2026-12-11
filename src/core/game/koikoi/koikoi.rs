@@ -19,11 +19,11 @@
 //! その点数で局を取り、両方なければ流局。3局の合計点で勝敗を決める。
 //! 場に同じ月が3枚配られた場合は配り直す。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:23:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:25:0)
+// import random (mapped)
 
-const MONTH_NAMES: &[(i64, &str)] = &[
+pub const MONTH_NAMES: &[(i64, &str)] = &[
     (1, "松"),
     (2, "梅"),
     (3, "桜"),
@@ -38,28 +38,29 @@ const MONTH_NAMES: &[(i64, &str)] = &[
     (12, "桐"),
 ];
 
-const KIND_VALUES: &[(&str, i64)] = &[("hikari", 20), ("tane", 10), ("tanzaku", 5), ("kasu", 1)];
+pub const KIND_VALUES: &[(&str, i64)] =
+    &[("hikari", 20), ("tane", 10), ("tanzaku", 5), ("kasu", 1)];
 
-const TOTAL_ROUNDS: i64 = 3;
+pub const TOTAL_ROUNDS: i64 = 3;
 
-fn card_label(card_id: i64) -> String {
-    let mut c = CARDS[(card_id) as usize];
+pub fn card_label(card_id: i64) -> String {
+    let mut c = CARDS[card_id as usize];
     format!("{}月・{}", c["month"], c["name"])
 }
 
-// UNIMPLEMENTED: function evaluate: parameter `cards` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:55:0)
+// UNIMPLEMENTED: function `evaluate` has unannotated parameter(s): cards (core/game/koikoi/koikoi.py:55:0)
 
-// UNIMPLEMENTED: class KoikoiMatch: field `players` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:114:0)
+// UNIMPLEMENTED: class KoikoiMatch: field `players` has no usable type annotation (from the __init__ parameter) (core/game/koikoi/koikoi.py:114:0)
 
-// UNIMPLEMENTED: function _capture_gain: parameter `player` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:307:0)
+// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): player, take_id (core/game/koikoi/koikoi.py:307:0)
 
-// UNIMPLEMENTED: function cpu_choose_play: parameter `player` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:315:0)
+// UNIMPLEMENTED: function `cpu_choose_play` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:315:0)
 
-// UNIMPLEMENTED: function cpu_choose_capture: parameter `player` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:334:0)
+// UNIMPLEMENTED: function `cpu_choose_capture` has unannotated parameter(s): player, candidates (core/game/koikoi/koikoi.py:334:0)
 
-// UNIMPLEMENTED: function cpu_decide: parameter `player` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/koikoi/koikoi.py:338:0)
+// UNIMPLEMENTED: function `cpu_decide` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:338:0)
 
-fn main() {
+pub fn main() {
     let mut _CARD_TABLE = vec![
         (1, "hikari", "松に鶴", "crane"),
         (1, "tanzaku", "松の赤短", "redtan"),
@@ -110,5 +111,5 @@ fn main() {
         (12, "kasu", "桐のカス", ()),
         (12, "kasu", "桐のカス", ()),
     ];
-    let mut CARDS = unimplemented!();
+    let mut CARDS = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
 }

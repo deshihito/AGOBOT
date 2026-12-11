@@ -1,89 +1,83 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py",
+ "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 122,
- "converted": 110,
- "coverage_percent": 90.2,
- "full": 97,
- "partial": 13,
- "unsupported_count": 12,
+ "total": 110,
+ "full": 99,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:18:0",
+   "src": "core/general/server_ranking/scoring.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-typing",
+   "reason": "import `typing` has runtime use (Mapping) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:42:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:48:0",
+   "src": "core/general/server_ranking/scoring.py:41:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `day` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_as_int` has unannotated parameter(s): value"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:73:0",
+   "src": "core/general/server_ranking/scoring.py:48:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `snapshot` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_day_activity` has unannotated parameter(s): day"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:112:0",
+   "src": "core/general/server_ranking/scoring.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `snapshots` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:145:0",
+   "src": "core/general/server_ranking/scoring.py:112:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:153:0",
+   "src": "core/general/server_ranking/scoring.py:145:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `paginate` has unannotated parameter(s): rows"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:165:0",
+   "src": "core/general/server_ranking/scoring.py:153:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `rows` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `find_row` has unannotated parameter(s): rows, guild_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:185:21",
+   "src": "core/general/server_ranking/scoring.py:165:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `rival_info` has unannotated parameter(s): rows, guild_id"
+  },
+  {
+   "src": "core/general/server_ranking/scoring.py:185:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `divmod` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/server_ranking/scoring.py:199:21",
+   "src": "core/general/server_ranking/scoring.py:199:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `divmod` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/server_ranking/scoring.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

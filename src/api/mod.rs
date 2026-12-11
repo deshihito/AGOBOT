@@ -1,4 +1,5 @@
-#[path = "__init__.rs"]
-pub mod __init__;
-#[path = "app.rs"]
+//! Private PostgreSQL API service for the BOT.
+
 pub mod app;
+
+fn main() {}

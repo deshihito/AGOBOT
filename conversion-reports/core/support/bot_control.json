@@ -1,161 +1,71 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py",
+ "source": "core/support/bot_control.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 137,
- "converted": 113,
- "coverage_percent": 82.5,
- "full": 100,
- "partial": 13,
- "unsupported_count": 24,
+ "total": 18,
+ "full": 9,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:26:0",
+   "src": "core/support/bot_control.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS, RateCounter"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:28:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.command_control` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:41:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:43:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:44:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:45:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:55:4",
-   "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:57:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:62:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:73:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:76:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:77:8",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:81:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:83:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:83:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:88:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:88:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:93:0",
+   "src": "core/support/bot_control.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `store` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_clean_rate` has unannotated parameter(s): rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:98:0",
+   "src": "core/support/bot_control.py:53:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_channel_ids` has unannotated parameter(s): values"
+  },
+  {
+   "src": "core/support/bot_control.py:67:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `normalize_settings` has unannotated parameter(s): raw"
+  },
+  {
+   "src": "core/support/bot_control.py:93:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_settings` has unannotated parameter(s): store"
+  },
+  {
+   "src": "core/support/bot_control.py:98:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:33:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/support/bot_control.py:117:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `enforce_message` has unannotated parameter(s): message, store"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:37:11",
+   "src": "core/support/bot_control.py:37:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RateCounter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/bot_control.py:117:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/bot_control.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

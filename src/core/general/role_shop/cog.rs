@@ -14,63 +14,115 @@
 //! 入口は新規スラッシュを作らず、/general のマネージャンル
 //! （general:role_shop）とマネーパネルのボタンから。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:18:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:20:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:21:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:22:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:23:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:25:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:26:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/general/role_shop/cog.py:25:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:28:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/role_shop/cog.py:26:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:29:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.economy_image (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:30:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:31:0)
+pub use crate::core::economy_image::PanelRow;
+// UNIMPLEMENTED: project import `core.economy_image` has unresolved symbol(s): render_panel_png (core/general/role_shop/cog.py:30:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:32:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.role_shop (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:33:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:34:0)
+// project import `core.general.role_shop` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:35:0)
+pub use crate::core::support::messages::COIN_UPDATE_FAILED_UNCHANGED;
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:36:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, wrap_panel_view (core/general/role_shop/cog.py:35:0)
 
-const SHOP_COLOR: i64 = 10181046;
+// project import `cogs` resolved via crate::
 
-const SHOP_ACCENT: (i64, i64, i64) = (155, 89, 182);
+pub const SHOP_COLOR: i64 = 10181046;
 
-const SHOP_FILENAME: &str = "role_shop.png";
+pub const SHOP_ACCENT: (i64, i64, i64) = (155, 89, 182);
 
-// UNIMPLEMENTED: function role_shop_rows: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:47:0)
+pub const SHOP_FILENAME: &str = "role_shop.png";
 
-// UNIMPLEMENTED: function role_shop_panel_png: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:63:0)
+// UNIMPLEMENTED: function `role_shop_rows` has unannotated parameter(s): snapshot (core/general/role_shop/cog.py:47:0)
 
-// UNIMPLEMENTED: function shop_embed: parameter `snapshot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:73:0)
+// UNIMPLEMENTED: function `role_shop_panel_png` has unannotated parameter(s): snapshot (core/general/role_shop/cog.py:63:0)
 
-// UNIMPLEMENTED: class RoleShopView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:92:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/role_shop/cog.py:73:0)
 
-// UNIMPLEMENTED: class RegisterRoleView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:210:0)
+// UNIMPLEMENTED: class RoleShopView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:92:0)
 
-// UNIMPLEMENTED: class RegisterModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:243:0)
+// UNIMPLEMENTED: class RegisterRoleView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:210:0)
 
-// UNIMPLEMENTED: class DeleteProductView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:274:0)
+// UNIMPLEMENTED: class RegisterModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/role_shop/cog.py:243:0)
 
-// UNIMPLEMENTED: class RoleShopManageView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:307:0)
+// UNIMPLEMENTED: class DeleteProductView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:274:0)
 
-// UNIMPLEMENTED: class RoleShopCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:353:0)
+// UNIMPLEMENTED: class RoleShopManageView: inheritance from discord.ui.View is not supported in v1 (core/general/role_shop/cog.py:307:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/cog.py:590:0)
+// UNIMPLEMENTED: class RoleShopCog: inheritance from commands.Cog is not supported in v1 (core/general/role_shop/cog.py:353:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/role_shop/cog.py:590:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.general.role_shop.cog");
 }

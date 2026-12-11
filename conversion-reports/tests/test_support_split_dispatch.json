@@ -1,94 +1,104 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py",
+ "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 37,
- "converted": 24,
- "coverage_percent": 64.9,
- "full": 17,
- "partial": 7,
- "unsupported_count": 13,
+ "total": 39,
+ "full": 22,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:4:0",
+   "src": "tests/test_support_split_dispatch.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:5:0",
+   "src": "tests/test_support_split_dispatch.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:7:0",
+   "src": "tests/test_support_split_dispatch.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:13:0",
+   "src": "tests/test_support_split_dispatch.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `cogs.support` has no rule"
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:30:0",
+   "src": "tests/test_support_split_dispatch.py:30:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `make_interaction` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:46:0",
+   "src": "tests/test_support_split_dispatch.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `cogs` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `make_cog` has unannotated parameter(s): cogs"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:51:0",
+   "src": "tests/test_support_split_dispatch.py:51:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:81:0",
+   "src": "tests/test_support_split_dispatch.py:81:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:200:0",
+   "src": "tests/test_support_split_dispatch.py:200:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:11:4",
+   "src": "tests/test_support_split_dispatch.py:11:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:15:13",
+   "src": "tests/test_support_split_dispatch.py:15:13",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:26:17",
+   "src": "tests/test_support_split_dispatch.py:26:17",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_support_split_dispatch.py:247:4",
+   "src": "tests/test_support_split_dispatch.py:247:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_support_split_dispatch.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

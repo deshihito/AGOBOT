@@ -2,38 +2,44 @@
 //!
 //! 偽の Discord と偽の Supabase は tests/test_all_commands.py のものを使う。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:6:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:8:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:10:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_guess_clear.py:8:0)
 
-// UNIMPLEMENTED: import tests.test_all_commands (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:16:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:18:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_guess_clear.py:10:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:19:0)
+pub use crate::tests::test_all_commands::FakeDBAPI;
+pub use crate::tests::test_all_commands::USER_ID;
+// UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction (tests/test_guess_clear.py:16:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:21:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_guess_clear.py:18:0)
 
-// UNIMPLEMENTED: import core.game.guess.cog (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:22:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_guess_clear.py:19:0)
 
-// UNIMPLEMENTED: import cogs.support (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:23:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: function run: parameter `coro` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:26:0)
+// project import `core.game.guess.cog` resolved via crate::
 
-// UNIMPLEMENTED: function sent_text: parameter `entry` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:30:0)
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): MAX_CLEAR, ClearCog (tests/test_guess_clear.py:23:0)
 
-// UNIMPLEMENTED: function make_interaction: parameter `bot` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:42:0)
+// UNIMPLEMENTED: function `run` has unannotated parameter(s): coro (tests/test_guess_clear.py:26:0)
 
-// UNIMPLEMENTED: class GuessTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:60:0)
+// UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): entry (tests/test_guess_clear.py:30:0)
 
-// UNIMPLEMENTED: class ClearTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_guess_clear.py:163:0)
+// UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): bot (tests/test_guess_clear.py:42:0)
 
-fn main() {
-    let mut ROOT = std::env::current_exe().unwrap().parents[1];
-    if !sys.path.contains(&(ROOT.to_string())) {
-        sys.path.insert(0, (ROOT.to_string()));
+// UNIMPLEMENTED: class GuessTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_guess_clear.py:60:0)
+
+// UNIMPLEMENTED: class ClearTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_guess_clear.py:163:0)
+
+pub fn main() {
+    let mut ROOT = std::env::current_exe().unwrap().parents[1 as usize];
+    if !sys.path.contains(&format!("{}", ROOT)) {
+        sys.path.insert(0, format!("{}", ROOT));
     }
-    unittest::main();
+    unittest.main();
 }

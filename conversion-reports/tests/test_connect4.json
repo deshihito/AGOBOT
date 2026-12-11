@@ -1,54 +1,51 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py",
+ "source": "tests/test_connect4.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 16,
- "converted": 9,
- "coverage_percent": 56.2,
- "full": 9,
+ "total": 14,
+ "full": 7,
  "partial": 0,
- "unsupported_count": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:3:0",
+   "src": "tests/test_connect4.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:5:0",
+   "src": "tests/test_connect4.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.connect4.connect4` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.connect4.connect4` has unresolved symbol(s): RED, YELLOW, choose_ai_move, drop, is_full, legal_moves, new_board, winner"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:10:0",
+   "src": "tests/test_connect4.py:10:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `board` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `drop_many` has unannotated parameter(s): board, cols, players"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:18:0",
+   "src": "tests/test_connect4.py:18:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:34:0",
+   "src": "tests/test_connect4.py:34:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:55:0",
+   "src": "tests/test_connect4.py:55:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_connect4.py:71:4",
+   "src": "tests/test_connect4.py:71:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

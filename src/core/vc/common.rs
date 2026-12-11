@@ -6,43 +6,194 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:7:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:9:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:11:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:14:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:15:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:16:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:17:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:18:0)
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/common.py:14:0)
 
-// UNIMPLEMENTED: import aiohttp (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:21:0)
+// import subprocess (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:22:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:23:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:24:0)
+// import dataclasses (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:50:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.support.usage_stats (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:51:0)
+// UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/vc/common.py:21:0)
 
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:52:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/common.py:22:0)
 
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:53:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/common.py:23:0)
 
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:54:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/common.py:24:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:55:0)
+// project import `core.general` resolved via crate::
 
-const VOICE_GENRES: &[(&str, (&str, &str))] = &[
+// project import `core.support.usage_stats` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/common.py:52:0)
+
+pub use crate::core::vc::voice_session::feature_label;
+pub use crate::core::vc::voice_session::stop_hint;
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/common.py:53:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, remove_audio_source (core/vc/common.py:54:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/vc/common.py:55:0)
+
+pub const VOICE_GENRES: &[(&str, (&str, &str))] = &[
     ("connection", ("VC接続", "")),
     ("music", ("音楽", "")),
     ("tts", ("読み上げ", "VOICEVOXによるテキスト読み上げ")),
@@ -52,19 +203,21 @@ const VOICE_GENRES: &[(&str, (&str, &str))] = &[
     ("gvc_rooms", ("グローバルVC", "")),
 ];
 
-const VC_GENRE_ALIASES: &[(&str, &str)] = &[("community", "gvc_rooms")];
+pub const VC_GENRE_ALIASES: &[(&str, &str)] = &[("community", "gvc_rooms")];
 
-fn vc_genre_for_action(value: String) -> Option<String> {
-    "アクション値が属する現行ジャンルを返す（旧ジャンルで保存された\n    ショートカットを開くときの再導出用）。";
-    for (genre, items) in VOICE_ACTIONS_BY_GENRE.items() {
-        if items.iter().any(|(_label, item_value)| item_value == value) {
+pub fn vc_genre_for_action(value: String) -> Option<String> {
+    for (genre, items) in VOICE_ACTIONS_BY_GENRE.iter() {
+        if items
+            .into_iter()
+            .any(|_label, item_value| item_value == value)
+        {
             return Some(genre);
         }
     }
     None
 }
 
-const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
+pub const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
     (
         "gvc_room_create",
         (
@@ -125,9 +278,9 @@ const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
     ),
 ];
 
-const LAZY_EXTENSIONS: &[(&str, &str)] = &[("transcribe", "vc"), ("radio", "vc")];
+pub const LAZY_EXTENSIONS: &[(&str, &str)] = &[("transcribe", "vc"), ("radio", "vc")];
 
-const COGS: &[(&str, &str)] = &[
+pub const COGS: &[(&str, &str)] = &[
     ("music", "VoiceCog"),
     ("record", "RecordingCog"),
     ("transcribe", "TranscriptionCog"),
@@ -139,10 +292,10 @@ const COGS: &[(&str, &str)] = &[
     ("radio", "RadioCog"),
 ];
 
-fn format_elapsed(seconds: f64) -> String {
+pub fn format_elapsed(seconds: f64) -> String {
     seconds = std::cmp::max(0, (seconds as i64));
-    (hours, rest) = divmod(seconds, 3600);
-    (minutes, secs) = divmod(rest, 60);
+    let (mut hours, mut rest) = divmod(seconds, 3600);
+    let (mut minutes, mut secs) = divmod(rest, 60);
     if hours {
         return format!("{}時間{}分", hours, minutes);
     }
@@ -152,136 +305,200 @@ fn format_elapsed(seconds: f64) -> String {
     format!("{}秒", secs)
 }
 
-fn main() {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:30:0)
-    // UNIMPLEMENTED: import encodec (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:31:4)
-    // UNIMPLEMENTED: import soundfile (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:32:4)
-    // UNIMPLEMENTED: import torch (/home/hatch/workspace/BOT-xlate-src/core/vc/common.py:33:4)
-    torch.set_num_threads(std::cmp::min(4, os::cpu_count() || 4));
-    let mut VOICE_TRIGGER_AVAILABLE = true;
-    let mut CONNECTION_ACTIONS = vec![
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-    ];
-    let mut STUDIO_FEATURES = vec![
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-    ];
-    let mut STUDIO_ACTIONS = vec![
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-    ];
-    let mut EFFECT_ACTIONS = vec![
-        app_commands.Choice(),
-        app_commands.Choice(),
-        app_commands.Choice(),
-    ];
-    let mut COMMUNITY_NETWORKS = vec![app_commands.Choice(), app_commands.Choice()];
-    let mut COMMUNITY_ACTIONS = vec![app_commands.Choice(), app_commands.Choice()];
-    let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
-        (
-            "connection",
-            vec![("参加", "join"), ("退出", "leave"), ("状態", "status")],
-        ),
-        (
-            "music",
-            vec![
-                ("音楽操作パネル", "music_panel"),
-                ("プレイリスト管理", "music_playlist"),
-                ("立体音響設定", "music_spatial"),
-                ("自動再生・再生履歴管理", "music_autoplay"),
-                ("キュー表示", "music_queue"),
-                ("楽曲検索・追加", "music_search"),
-                ("音声ファイルID一覧", "music_files"),
-                ("ラジオ", "radio_panel"),
-            ],
-        ),
-        (
-            "studio",
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `encodec` has no Rust mapping (core/vc/common.py:31:4)
+                    // UNIMPLEMENTED: import `soundfile` has no Rust mapping (core/vc/common.py:32:4)
+                    // UNIMPLEMENTED: import `torch` has no Rust mapping (core/vc/common.py:33:4)
+                    torch.set_num_threads(std::cmp::min(4, os.cpu_count() || (4 != 0)));
+                    let mut VOICE_TRIGGER_AVAILABLE = true;
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    let mut encodec = ();
+                                    let mut sf = ();
+                                    let mut torch = ();
+                                    let mut VOICE_TRIGGER_AVAILABLE = false;
+                                    __XlateLogger::new("core.vc.common").warning("EnCodec/torch/soundfile を読み込めなかったため、音声トリガー機能は無効になります");
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+        let mut CONNECTION_ACTIONS = vec![
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+        ];
+        let mut STUDIO_FEATURES = vec![
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+        ];
+        let mut STUDIO_ACTIONS = vec![
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+        ];
+        let mut EFFECT_ACTIONS = vec![
+            app_commands.Choice(),
+            app_commands.Choice(),
+            app_commands.Choice(),
+        ];
+        let mut COMMUNITY_NETWORKS = vec![app_commands.Choice(), app_commands.Choice()];
+        let mut COMMUNITY_ACTIONS = vec![app_commands.Choice(), app_commands.Choice()];
+        let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
             (
-                ("開始", "start"),
-                ("停止", "stop"),
-                ("状態", "status"),
-                ("音程解析", "pitch"),
-            )
-                .iter()
-                .map(|(label, value)| (format!("録音: {}", label), format!("record_{}", value)))
-                .collect()
-                + (
+                "connection",
+                vec![("参加", "join"), ("退出", "leave"), ("状態", "status")],
+            ),
+            (
+                "music",
+                vec![
+                    ("音楽操作パネル", "music_panel"),
+                    ("プレイリスト管理", "music_playlist"),
+                    ("立体音響設定", "music_spatial"),
+                    ("自動再生・再生履歴管理", "music_autoplay"),
+                    ("キュー表示", "music_queue"),
+                    ("楽曲検索・追加", "music_search"),
+                    ("音声ファイルID一覧", "music_files"),
+                    ("ラジオ", "radio_panel"),
+                ],
+            ),
+            (
+                "studio",
+                (
                     ("開始", "start"),
                     ("停止", "stop"),
                     ("状態", "status"),
-                    ("遅延変更", "delay"),
+                    ("音程解析", "pitch"),
                 )
-                    .iter()
-                    .map(|(label, value)| {
-                        (format!("やまびこ: {}", label), format!("echo_{}", value))
-                    })
+                    .into_iter()
+                    .map(|label, value| (format!("録音: {}", label), format!("record_{}", value)))
                     .collect()
-                + vec![
-                    ("文字起こし: 開始", "transcribe_start"),
-                    ("文字起こし: 停止", "transcribe_stop"),
-                    ("カラオケ: 開始", "karaoke_start"),
-                    ("カラオケ: 停止", "karaoke_stop"),
-                    ("カラオケ: 採点", "karaoke_score"),
+                    + (
+                        ("開始", "start"),
+                        ("停止", "stop"),
+                        ("状態", "status"),
+                        ("遅延変更", "delay"),
+                    )
+                        .into_iter()
+                        .map(|label, value| {
+                            (format!("やまびこ: {}", label), format!("echo_{}", value))
+                        })
+                        .collect()
+                    + vec![
+                        ("文字起こし: 開始", "transcribe_start"),
+                        ("文字起こし: 停止", "transcribe_stop"),
+                        ("カラオケ: 開始", "karaoke_start"),
+                        ("カラオケ: 停止", "karaoke_stop"),
+                        ("カラオケ: 採点", "karaoke_score"),
+                    ],
+            ),
+            (
+                "effects",
+                vec![
+                    ("開始", "changer_start"),
+                    ("停止", "changer_stop"),
+                    ("状態/設定", "changer_status"),
                 ],
-        ),
-        (
-            "effects",
-            vec![
-                ("開始", "changer_start"),
-                ("停止", "changer_stop"),
-                ("状態/設定", "changer_status"),
-            ],
-        ),
-        (
-            "gvc_rooms",
-            vec![
-                ("グローバルVC: 開始/参加", "global_start"),
-                ("グローバルVC: 終了/退出", "global_stop"),
-                ("ルーム一覧（参加ボタン付き）", "gvc_room_list"),
-                ("メンバー確認", "gvc_members"),
-                ("ルーム作成", "gvc_room_create"),
-                ("常設ルームのテーマ変更", "gvc_room_theme"),
-                ("ルーム情報", "gvc_room_info"),
-                ("ルーム削除", "gvc_room_delete"),
-                ("言語設定", "gvc_lang_setting"),
-                ("グロチャ: 接続（このチャンネル）", "gvc_chat_connect"),
-                (
-                    "グロチャ: 接続解除（このチャンネル）",
-                    "gvc_chat_disconnect",
-                ),
-                ("グロチャ自動接続設定", "gvc_auto_connect"),
-                ("ランダム通話: 開始/参加", "match_start"),
-                ("ランダム通話: 終了/退出", "match_stop"),
-            ],
-        ),
-        (
-            "tts",
-            vec![
-                ("読み上げ: 開始（このチャンネルを読む）", "tts_start"),
-                ("読み上げ: 停止", "tts_stop"),
-                ("読み上げ: 話者・ピッチ・話速の設定", "tts_config"),
-                ("読み上げ: 1回だけ読む", "tts_say"),
-            ],
-        ),
-        (
-            "trigger",
-            vec![
-                (
-                    "トリガー登録（このチャンネルの音声から選ぶ）",
-                    "trigger_register",
-                ),
-                ("トリガー一覧・削除", "trigger_panel"),
-            ],
-        ),
-    ]);
-    let mut GVC_ROOM_ACTIONS = unimplemented!();
+            ),
+            (
+                "gvc_rooms",
+                vec![
+                    ("グローバルVC: 開始/参加", "global_start"),
+                    ("グローバルVC: 終了/退出", "global_stop"),
+                    ("ルーム一覧（参加ボタン付き）", "gvc_room_list"),
+                    ("メンバー確認", "gvc_members"),
+                    ("ルーム作成", "gvc_room_create"),
+                    ("常設ルームのテーマ変更", "gvc_room_theme"),
+                    ("ルーム情報", "gvc_room_info"),
+                    ("ルーム削除", "gvc_room_delete"),
+                    ("言語設定", "gvc_lang_setting"),
+                    ("グロチャ: 接続（このチャンネル）", "gvc_chat_connect"),
+                    (
+                        "グロチャ: 接続解除（このチャンネル）",
+                        "gvc_chat_disconnect",
+                    ),
+                    ("グロチャ自動接続設定", "gvc_auto_connect"),
+                    ("ランダム通話: 開始/参加", "match_start"),
+                    ("ランダム通話: 終了/退出", "match_stop"),
+                ],
+            ),
+            (
+                "tts",
+                vec![
+                    ("読み上げ: 開始（このチャンネルを読む）", "tts_start"),
+                    ("読み上げ: 停止", "tts_stop"),
+                    ("読み上げ: 話者・ピッチ・話速の設定", "tts_config"),
+                    ("読み上げ: 1回だけ読む", "tts_say"),
+                ],
+            ),
+            (
+                "trigger",
+                vec![
+                    (
+                        "トリガー登録（このチャンネルの音声から選ぶ）",
+                        "trigger_register",
+                    ),
+                    ("トリガー一覧・削除", "trigger_panel"),
+                ],
+            ),
+        ]);
+        let mut GVC_ROOM_ACTIONS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

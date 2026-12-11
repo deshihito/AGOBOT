@@ -23,55 +23,209 @@
 //! （general:slot / general:double / general:blackjack / general:dice）
 //! だけ。いずれも AI tools の代理実行対象外（AI_BLOCKED_IDS）。
 
-use std::collections::HashMap;
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:27:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:28:0)
+pub use crate::core::support::emojis::COIN;
+pub use crate::core::support::emojis::DICE;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:30:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:31:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:32:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:33:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:34:0)
+// typing import (Callable) (erased)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:36:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/gambling/cog.py:36:0)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:37:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/gambling/cog.py:37:0)
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:39:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:40:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:41:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.gambling (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:42:0)
+// project import `core.game.gambling` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.user_names (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:43:0)
+// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name (core/game/gambling/cog.py:43:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:44:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes (core/game/gambling/cog.py:44:0)
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:45:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:46:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:47:0)
+pub use crate::core::support::messages::ACTION_FAILED_RETRY;
+pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
+pub use crate::core::support::messages::GAMBLING_INVALID_AMOUNT;
+pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): gambling_action_failed (core/game/gambling/cog.py:47:0)
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:54:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/gambling/cog.py:54:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:55:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2, edit_panel_v2, wrap_panel_view (core/game/gambling/cog.py:55:0)
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:56:0)
+// project import `cogs` resolved via crate::
 
-const GAMBLING_COLOR: i64 = 10181046;
+pub const GAMBLING_COLOR: i64 = 10181046;
 
-const GAMBLING_ID: &str = "GAMBLING";
+pub const GAMBLING_ID: &str = "GAMBLING";
 
-const _SLOT_EVENT_LINES: &[(&str, &str)] = &[
+pub const _SLOT_EVENT_LINES: &[(&str, &str)] = &[
     ("pity", "🔥 天井発動！！"),
     ("seven_bonus", "🔥 7ボーナス！"),
     ("kakuhen_start", "⚡ 確変突入！！"),
@@ -84,106 +238,133 @@ const _SLOT_EVENT_LINES: &[(&str, &str)] = &[
     ("kakuhen_end", "⚡ 確変終了..."),
 ];
 
-const _SLOT_RISK_LINE: &str = "⚠️ 6が5つ以上揃うと所持コイン全額没収";
+pub const _SLOT_RISK_LINE: &str = "⚠️ 6が5つ以上揃うと所持コイン全額没収";
 
-// UNIMPLEMENTED: function _rules_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:118:0)
+// UNIMPLEMENTED: function _rules_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:118:0)
 
-const SLOT_BULK_SPINS: i64 = 10;
+pub const SLOT_BULK_SPINS: i64 = 10;
 
-fn _fit(text: String, limit: i64) -> String {
-    "embed のフィールド上限に収める。";
-    if (text.len() as i64) <= limit {
+pub fn _fit(text: String, limit: i64) -> String {
+    if (text.chars().count() as i64) <= limit {
         text
     } else {
-        format!("{}{}", text[unimplemented!()], "…")
+        format!(
+            "{}{}",
+            __xlate_str_index(
+                &text,
+                todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64
+            ),
+            "…"
+        )
     }
 }
 
-struct _SessionPanel {}
+// UNIMPLEMENTED: function `_fetch_balance` has unannotated parameter(s): cog (core/game/gambling/cog.py:133:0)
 
+pub struct _SessionPanel {}
 impl _SessionPanel {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:141:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:148:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:149:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:150:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:151:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:153:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:154:4)
-
-    // UNIMPLEMENTED: function _build_embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:156:4)
-
-    // UNIMPLEMENTED: function panel_files: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:159:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:166:4)
-
-    fn _sync_buttons(&self) {
-        // UNIMPLEMENTED: raise is not supported in v1 (no exception mapping) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:171:8)
-        panic!("raise");
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:148:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:149:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:150:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:151:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:153:4)
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/game/gambling/cog.py:154:4)
+    // UNIMPLEMENTED: function _build_embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:156:4)
+    // UNIMPLEMENTED: function panel_files: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:159:4)
+    pub async fn _prepare_files(&self) {
+        ()
     }
-
-    // UNIMPLEMENTED: function embed: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:173:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:176:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:199:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:217:4)
+    pub fn _sync_buttons(&self) {
+        __xlate_raise("NotImplementedError", String::new());
+    }
+    // UNIMPLEMENTED: function embed: return type annotation has no Rust equivalent in v1 (core/game/gambling/cog.py:173:4)
+    pub async fn refresh_message(&self) {
+        if self.message.is_none() {
+            return;
+        }
+        self._sync_buttons();
+        let mut balance = (_fetch_balance(self.cog, self.user_id)).await;
+        self._last_balance = balance;
+        (self._prepare_files()).await;
+        let mut files = self.panel_files();
+        let mut container = getattr(self, "_v2", ());
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:186:8)
+    }
+    // UNIMPLEMENTED: function `render_interaction` has unannotated parameter(s): interaction (core/game/gambling/cog.py:199:4)
+    pub async fn _disable_on_timeout(&self) {
+        for child in self.children {
+            if isinstance(child, discord.ui.Button) {
+                child.disabled = true;
+            }
+        }
+        if self.message.is_some() {
+            let mut container = getattr(self, "_v2", ());
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/gambling/cog.py:223:12)
+        }
+    }
 }
 
-// UNIMPLEMENTED: function _slot_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:233:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:233:0)
 
-// UNIMPLEMENTED: class SlotStartModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:274:0)
+// UNIMPLEMENTED: class SlotStartModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:274:0)
 
-// UNIMPLEMENTED: class SlotView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:306:0)
+// UNIMPLEMENTED: class SlotView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:306:0)
 
-fn _fmt_multiplier(value: f64) -> String {
-    "倍率の表示。2桁丸めだと 1.6^3=4.096 が「4.10」になり、実際の\n    配当（BET×4.096）と食い違うため、意味のある桁までそのまま出す\n    （最低2桁は残す）。";
-    let mut text = unimplemented!().rstrip("0");
+pub fn _fmt_multiplier(value: f64) -> String {
+    let mut text =
+        todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1").rstrip("0");
     if text.endswith(".") {
         text += "00";
-    } else if (text.rsplit(".", 1)[1].len() as i64) == 1 {
+    } else if (text.rsplit(".", 1)[1 as usize].len() as i64) == 1 {
         text += "0";
     }
     text
 }
 
-// UNIMPLEMENTED: function _double_payable: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:386:0)
+// UNIMPLEMENTED: function `_double_payable` has unannotated parameter(s): cog (core/game/gambling/cog.py:386:0)
 
-// UNIMPLEMENTED: function _double_status_text: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:405:0)
+// UNIMPLEMENTED: function `_double_status_text` has unannotated parameter(s): cog (core/game/gambling/cog.py:405:0)
 
-// UNIMPLEMENTED: function _double_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:418:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:418:0)
 
-// UNIMPLEMENTED: class BetModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:435:0)
+// UNIMPLEMENTED: class BetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:435:0)
 
-// UNIMPLEMENTED: class DoubleView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:465:0)
+// UNIMPLEMENTED: class DoubleView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:465:0)
 
-// UNIMPLEMENTED: function _blackjack_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:524:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:524:0)
 
-// UNIMPLEMENTED: class BlackjackView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:553:0)
+// UNIMPLEMENTED: class BlackjackView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:553:0)
 
-// UNIMPLEMENTED: function _dice_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:710:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:710:0)
 
-// UNIMPLEMENTED: class DiceModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:720:0)
+// UNIMPLEMENTED: class DiceModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:720:0)
 
-// UNIMPLEMENTED: class DiceView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:753:0)
+// UNIMPLEMENTED: class DiceView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:753:0)
 
-// UNIMPLEMENTED: function _duel_embed: parameter `cog` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:792:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/game/gambling/cog.py:792:0)
 
-// UNIMPLEMENTED: class DuelBetModal: inheritance from discord.ui.Modal is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:831:0)
+// UNIMPLEMENTED: class DuelBetModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/gambling/cog.py:831:0)
 
-// UNIMPLEMENTED: class DuelView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:858:0)
+// UNIMPLEMENTED: class DuelView: inheritance from _SessionPanel, discord.ui.View is not supported in v1 (core/game/gambling/cog.py:858:0)
 
-// UNIMPLEMENTED: class GamblingCog: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:963:0)
+// UNIMPLEMENTED: class GamblingCog: inheritance from commands.Cog is not supported in v1 (core/game/gambling/cog.py:963:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut GAMBLING_RULES = HashMap::from([("slot", unimplemented!()), ("double", "ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。"), ("blackjack", format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", gambling_core.BLACKJACK_MIN_BET)), ("dice", format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", gambling_core.DICE_MIN_MAX, gambling_core.DICE_MAX_MAX, gambling_core.DICE_MIN_BET)), ("bj_duel", format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", gambling_core.DUEL_MIN_BET))]);
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:133:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/gambling/cog.py:1952:0)
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/gambling/cog.py:1952:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.game.gambling.cog");
+        let mut GAMBLING_RULES = serde_json::json!({ "slot": todo!("UNIMPLEMENTED: f-string format specifiers are not supported in v1"), "double": "ベットして、GOで倍率を伸ばすか、CASHOUTで確定するか選ぶゲーム。GO成功で倍率が伸び、失敗するとベットは失われます。成功率は内部状態で変動します。", "blackjack": format!("ディーラーとの対戦。ベットは {} AGO から。21に近い方が勝ち、超えるとバーストで負けです。ディーラーは17未満で引き続けます。", crate::core::game::gambling::gambling::BLACKJACK_MIN_BET), "dice": format!("1〜範囲（{}〜{}）の数字を1つ予想してベットし、出目が一致すれば賞金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DICE_MIN_MAX, crate::core::game::gambling::gambling::DICE_MAX_MAX, crate::core::game::gambling::gambling::DICE_MIN_BET), "bj_duel": format!("プレイヤー同士のブラックジャック対決。対決を作って同じ額をベットした相手が参加すると始まります。両者がヒット／スタンドを選び、バーストしたら負け、21に近い方が勝ちです。同点は引き分けで双方にベットが戻ります。対戦中の中断（タイムアウトを含む）は中断した側の敗北になります。募集の取り消しは返金です。ベットは {} AGO から。", crate::core::game::gambling::gambling::DUEL_MIN_BET) });
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

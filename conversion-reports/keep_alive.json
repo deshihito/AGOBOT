@@ -1,882 +1,678 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py",
+ "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 682,
- "converted": 543,
- "coverage_percent": 79.6,
- "full": 479,
- "partial": 64,
- "unsupported_count": 139,
+ "total": 467,
+ "full": 352,
+ "partial": 26,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:2:0",
+   "src": "keep_alive.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:4:0",
+   "src": "keep_alive.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hashlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:6:0",
+   "src": "keep_alive.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `hmac` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:7:0",
+   "src": "keep_alive.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hashlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:8:0",
+   "src": "keep_alive.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `hmac` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:10:0",
+   "src": "keep_alive.py:22:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `yt_dlp` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:13:0",
+   "src": "keep_alive.py:23:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `requests` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:14:0",
+   "src": "keep_alive.py:24:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shutil` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `flask` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `subprocess` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tempfile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:22:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `yt_dlp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `requests` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `flask` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:26:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.ai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:60:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:60:59",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:60:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:63:0",
+   "src": "keep_alive.py:63:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_proxy_activity_hls_to_worker` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:128:0",
+   "src": "keep_alive.py:128:0",
    "node": "Decorator",
    "rule": "py-decorator",
-   "reason": "decorator `@app.route('/')` is unsupported by default"
+   "reason": "decorator `@app.route(\"/\")` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:133:4",
-   "node": "Global",
+   "src": "keep_alive.py:132:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `configure_coder` has unannotated parameter(s): bot"
+  },
+  {
+   "src": "keep_alive.py:141:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "statement Global is not supported in v1"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:140:13",
+   "src": "keep_alive.py:142:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "keep_alive.py:143:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "keep_alive.py:144:42",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:141:16",
-   "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:142:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:143:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:144:42",
-   "node": "Call",
-   "rule": "py-import-stdlib",
    "reason": "module function `re.fullmatch` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:146:4",
+   "src": "keep_alive.py:146:4",
    "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (signed_at) escape into enclosing scope"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:150:11",
+   "src": "keep_alive.py:153:16",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
+   "rule": null,
+   "reason": "module function `hashlib.sha256` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:153:31",
+   "src": "keep_alive.py:153:31",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:153:31",
+   "src": "keep_alive.py:153:31",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get_data` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:153:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `hashlib.sha256` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:153:16",
+   "src": "keep_alive.py:153:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:154:21",
+   "src": "keep_alive.py:154:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:155:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:155:15",
+   "src": "keep_alive.py:155:15",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `hmac.new` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:155:15",
+   "src": "keep_alive.py:155:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `encode` has no rule"
+  },
+  {
+   "src": "keep_alive.py:155:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `hexdigest` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:156:11",
+   "src": "keep_alive.py:156:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `secrets.compare_digest` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:159:4",
+   "src": "keep_alive.py:159:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:160:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
+   "src": "keep_alive.py:161:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:163:42",
+   "src": "keep_alive.py:178:8",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:165:20",
-   "node": "Delete",
-   "rule": null,
-   "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:175:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:178:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
    "reason": "module function `requests.popleft` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:181:4",
+   "src": "keep_alive.py:181:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `requests.append` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:186:10",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
+   "src": "keep_alive.py:188:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:191:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `requests.popleft` has no rule"
+   "src": "keep_alive.py:198:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _fetch_activity_music_snapshot: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:194:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `requests.append` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:229:0",
+   "src": "keep_alive.py:229:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from RuntimeError is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:233:0",
+   "src": "keep_alive.py:233:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `info` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_pick_video_source` has unannotated parameter(s): info"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:252:4",
+   "src": "keep_alive.py:252:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `process` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:253:4",
+   "src": "keep_alive.py:253:4",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `stderr_tail` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:254:4",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
+   "src": "keep_alive.py:265:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:265:13",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `yt_dlp.YoutubeDL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:266:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:266:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `extract_info` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:269:71",
+   "src": "keep_alive.py:269:71",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:291:18",
+   "src": "keep_alive.py:291:18",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "keep_alive.py:291:18",
+   "node": "Call",
+   "rule": null,
    "reason": "module function `subprocess.Popen` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:298:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `proc` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "keep_alive.py:295:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:307:8",
+   "src": "keep_alive.py:298:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `read_ffmpeg_errors` has unannotated parameter(s): proc"
+  },
+  {
+   "src": "keep_alive.py:307:8",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:307:8",
+   "src": "keep_alive.py:307:8",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Thread` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:307:8",
+   "src": "keep_alive.py:307:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `start` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:309:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:310:18",
+   "src": "keep_alive.py:310:18",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:310:40",
+   "src": "keep_alive.py:310:40",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:310:67",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:311:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.sleep` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:313:15",
+   "src": "keep_alive.py:313:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:314:15",
+   "src": "keep_alive.py:314:15",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:315:16",
+   "src": "keep_alive.py:315:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `terminate` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:316:16",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "keep_alive.py:321:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:317:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.sleep` has no rule"
+   "src": "keep_alive.py:325:24",
+   "node": "Slice",
+   "rule": null,
+   "reason": "expression Slice is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:319:12",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "keep_alive.py:326:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `error` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:336:4",
+   "src": "keep_alive.py:327:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "keep_alive.py:328:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `terminate` has no rule"
+  },
+  {
+   "src": "keep_alive.py:329:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "keep_alive.py:336:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:336:4",
+   "src": "keep_alive.py:336:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:341:37",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
+   "src": "keep_alive.py:340:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:346:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "keep_alive.py:386:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@app.post(\"/internal/coder/run\")` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:351:19",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.monotonic` has no rule"
+   "src": "keep_alive.py:386:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `run_coder` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:352:20",
-   "node": "Raise",
-   "rule": "py-try-except",
-   "reason": "raise is not supported in v1 (no exception mapping)"
+   "src": "keep_alive.py:417:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@app.post(\"/internal/activity/music-state\")` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:353:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
+   "src": "keep_alive.py:417:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `activity_music_state` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:354:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
+   "src": "keep_alive.py:454:0",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@app.post(\"/internal/activity/music-video\")` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:357:61",
+   "src": "keep_alive.py:454:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `activity_music_video` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "keep_alive.py:538:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "keep_alive.py:549:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:358:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:362:33",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:362:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `stat` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:367:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:368:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `terminate` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:369:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:370:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:374:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:374:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:375:27",
+   "src": "keep_alive.py:550:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `iterdir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:376:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:376:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `unlink` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:379:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:379:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Thread` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:379:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:386:0",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@app.post('/internal/coder/run')` is unsupported by default"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:386:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:417:0",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@app.post('/internal/activity/music-state')` is unsupported by default"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:417:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:454:0",
-   "node": "Decorator",
-   "rule": "py-decorator",
-   "reason": "decorator `@app.post('/internal/activity/music-video')` is unsupported by default"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:454:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:536:8",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.sleep` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:537:14",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `time.time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:539:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:539:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `list` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:543:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:544:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `terminate` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:545:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:546:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:547:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:549:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:550:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:551:19",
+   "src": "keep_alive.py:551:19",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `is_dir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:552:20",
-   "node": "Try",
-   "rule": "py-try-except",
-   "reason": "try/except has no error mapping table in v1; the try body is emitted, the handlers are not"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:553:33",
+   "src": "keep_alive.py:553:33",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stat` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:554:28",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `shutil.rmtree` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:560:4",
+   "src": "keep_alive.py:554:28",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:560:4",
+   "src": "keep_alive.py:554:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shutil.rmtree` has no rule"
+  },
+  {
+   "src": "keep_alive.py:560:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "keep_alive.py:560:4",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Thread` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:560:4",
+   "src": "keep_alive.py:560:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `start` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:561:4",
+   "src": "keep_alive.py:561:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:561:4",
+   "src": "keep_alive.py:561:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `run` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:565:4",
+   "src": "keep_alive.py:565:4",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:565:4",
+   "src": "keep_alive.py:565:4",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Thread` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:565:4",
+   "src": "keep_alive.py:565:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `start` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:27:6",
+   "src": "keep_alive.py:27:6",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Flask` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:30:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "keep_alive.py:28:0",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:32:0",
+   "src": "keep_alive.py:31:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_bot` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:33:0",
+   "src": "keep_alive.py:32:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_recent_requests` has an unsupported type annotation"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:35:14",
+   "src": "keep_alive.py:33:0",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_activity_requests` has an unsupported type annotation"
+  },
+  {
+   "src": "keep_alive.py:35:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Lock` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:36:22",
+   "src": "keep_alive.py:36:22",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Lock` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:39:14",
+   "src": "keep_alive.py:39:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Lock` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:40:32",
+   "src": "keep_alive.py:40:32",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:41:0",
+   "src": "keep_alive.py:41:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:56:60",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `tempfile.gettempdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:56:22",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `os.getenv` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:198:0",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async functions are not supported in v1"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `_hls_processes` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:34:0",
+   "src": "keep_alive.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `subprocess` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "keep_alive.py:34:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_used_nonces` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:42:0",
+   "src": "keep_alive.py:34:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "keep_alive.py:42:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_hls_last_access` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:43:0",
+   "src": "keep_alive.py:42:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "keep_alive.py:43:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_video_status` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:44:0",
+   "src": "keep_alive.py:43:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "keep_alive.py:44:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_video_errors` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/keep_alive.py:128:0",
+   "src": "keep_alive.py:44:46",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "keep_alive.py:128:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as String from the return expressions (no return annotation in the source)"
+   "reason": "return type of `home` inferred as `String`"
+  },
+  {
+   "src": "keep_alive.py:550:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

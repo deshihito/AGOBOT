@@ -1,95 +1,89 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py",
+ "source": "core/game/hub/party_ranking.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 76,
- "converted": 63,
- "coverage_percent": 82.9,
- "full": 62,
- "partial": 1,
- "unsupported_count": 13,
+ "total": 78,
+ "full": 66,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:15:0",
-   "node": "Import",
+   "src": "core/game/hub/party_ranking.py:29:11",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "reason": "method `now` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:17:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:29:11",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `datetime.now` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:29:11",
+   "src": "core/game/hub/party_ranking.py:29:11",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strftime` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:35:0",
+   "src": "core/game/hub/party_ranking.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed)"
+   "reason": "return type of `_default_client` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:50:0",
+   "src": "core/game/hub/party_ranking.py:50:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:172:4",
+   "src": "core/game/hub/party_ranking.py:172:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:183:4",
+   "src": "core/game/hub/party_ranking.py:183:4",
    "node": "Global",
    "rule": null,
    "reason": "statement Global is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:20:6",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:32:11",
+   "src": "core/game/hub/party_ranking.py:32:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/hub/party_ranking.py:168:0",
+   "src": "core/game/hub/party_ranking.py:168:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `REGISTERED_GAMES` has an unsupported type annotation"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/hub/party_ranking.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

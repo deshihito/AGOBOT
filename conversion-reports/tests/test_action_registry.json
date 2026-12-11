@@ -1,88 +1,86 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py",
+ "source": "tests/test_action_registry.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 35,
- "converted": 23,
- "coverage_percent": 65.7,
- "full": 16,
- "partial": 7,
- "unsupported_count": 12,
+ "total": 37,
+ "full": 23,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:13:0",
+   "src": "tests/test_action_registry.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.action_registry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:35:0",
+   "src": "tests/test_action_registry.py:35:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:96:0",
+   "src": "tests/test_action_registry.py:96:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:159:0",
+   "src": "tests/test_action_registry.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `registry` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `_action_candidates` has unannotated parameter(s): registry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:183:0",
+   "src": "tests/test_action_registry.py:183:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:223:0",
+   "src": "tests/test_action_registry.py:223:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:293:0",
+   "src": "tests/test_action_registry.py:293:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:18:4",
+   "src": "tests/test_action_registry.py:18:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:28:25",
+   "src": "tests/test_action_registry.py:28:25",
    "node": "Set",
    "rule": null,
    "reason": "expression Set is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_registry.py:344:4",
+   "src": "tests/test_action_registry.py:344:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_action_registry.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_action_registry.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

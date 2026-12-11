@@ -1,109 +1,94 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py",
+ "source": "core/general/panel.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 22,
- "converted": 6,
- "coverage_percent": 27.3,
- "full": 6,
+ "total": 22,
+ "full": 8,
  "partial": 0,
- "unsupported_count": 16,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:3:0",
+   "src": "core/general/panel.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:5:0",
+   "src": "core/general/panel.py:6:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.prompt_view` has unresolved symbol(s): OwnerPromptView"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:6:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.prompt_view` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:7:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.messages` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:9:0",
+   "src": "core/general/panel.py:9:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from OwnerPromptView is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:58:0",
+   "src": "core/general/panel.py:58:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:90:0",
+   "src": "core/general/panel.py:90:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:109:0",
+   "src": "core/general/panel.py:109:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:158:0",
+   "src": "core/general/panel.py:158:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:170:0",
+   "src": "core/general/panel.py:170:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:181:0",
+   "src": "core/general/panel.py:181:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:195:0",
+   "src": "core/general/panel.py:195:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:224:0",
+   "src": "core/general/panel.py:224:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:257:0",
+   "src": "core/general/panel.py:257:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:341:0",
+   "src": "core/general/panel.py:341:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `shortcuts` has no rule"
+   "rule": "project-import",
+   "reason": "project import `shortcuts` has unresolved symbol(s): RegisterShortcutButton, ShortcutCommitButton"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/panel.py:145:0",
+   "src": "core/general/panel.py:145:0",
    "node": "AnnAssign",
-   "rule": null,
-   "reason": "annotated assignment has no usable type annotation"
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `MONEY_PANEL_ENTRIES` has an unsupported type annotation"
   }
  ],
  "partial_notes": [],

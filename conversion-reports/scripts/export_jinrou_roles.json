@@ -1,149 +1,185 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py",
+ "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 184,
- "converted": 162,
- "coverage_percent": 88.0,
- "full": 123,
- "partial": 39,
- "unsupported_count": 22,
+ "total": 190,
+ "full": 153,
+ "partial": 15,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:11:0",
+   "src": "scripts/export_jinrou_roles.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `ast` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:13:0",
+   "src": "scripts/export_jinrou_roles.py:15:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `ast` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `shutil` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `shutil` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.jinrou` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:31:0",
+   "src": "scripts/export_jinrou_roles.py:31:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "reason": "function load_help_roles: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:46:26",
+   "src": "scripts/export_jinrou_roles.py:46:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ast.parse` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:46:26",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:46:26",
+   "src": "scripts/export_jinrou_roles.py:46:26",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `read_text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:46:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `ast.parse` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:47:11",
+   "src": "scripts/export_jinrou_roles.py:47:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:47:48",
+   "src": "scripts/export_jinrou_roles.py:47:48",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `isinstance` (no rule; not defined in this module)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:48:24",
+   "src": "scripts/export_jinrou_roles.py:48:24",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `ast.literal_eval` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:48:19",
+   "src": "scripts/export_jinrou_roles.py:55:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `normalize` has unannotated parameter(s): entry"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:76:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function build_roles: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:89:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `render_ts` has unannotated parameter(s): roles"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:105:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:105:18",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `bool` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `entry` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "scripts/export_jinrou_roles.py:105:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type annotation has no Rust equivalent in v1"
+   "src": "scripts/export_jinrou_roles.py:110:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "parameter `roles` has no usable type annotation (type inference is out of scope in v1)"
+   "src": "scripts/export_jinrou_roles.py:110:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:19:0",
+   "src": "scripts/export_jinrou_roles.py:113:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shutil.copyfile` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:114:4",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:114:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write_text` has no rule"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:19:0",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:105:56",
-   "node": "MethodCall",
-   "rule": "py-path",
-   "reason": "Path method `exists` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:110:4",
-   "node": "MethodCall",
-   "rule": "py-path",
-   "reason": "Path method `mkdir` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:113:12",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `shutil.copyfile` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:121:27",
+   "src": "scripts/export_jinrou_roles.py:121:27",
    "node": "Slice",
    "rule": null,
    "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:121:27",
-   "node": "Slice",
-   "rule": null,
-   "reason": "expression Slice is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/scripts/export_jinrou_roles.py:121:4",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `sys.exit` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "scripts/export_jinrou_roles.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:46:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:111:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:115:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

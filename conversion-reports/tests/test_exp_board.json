@@ -1,90 +1,113 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py",
+ "source": "tests/test_exp_board.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 50,
- "converted": 39,
- "coverage_percent": 78.0,
- "full": 30,
- "partial": 9,
- "unsupported_count": 11,
+ "total": 51,
+ "full": 35,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:8:0",
+   "src": "tests/test_exp_board.py:9:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `io` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:9:0",
+   "src": "tests/test_exp_board.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `PIL` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.exp` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:30:0",
+   "src": "tests/test_exp_board.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:66:0",
+   "src": "tests/test_exp_board.py:66:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:89:0",
+   "src": "tests/test_exp_board.py:89:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:119:0",
+   "src": "tests/test_exp_board.py:119:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:170:0",
+   "src": "tests/test_exp_board.py:170:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:204:0",
+   "src": "tests/test_exp_board.py:204:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:223:4",
+   "src": "tests/test_exp_board.py:223:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_exp_board.py:16:0",
+   "src": "tests/test_exp_board.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_exp_board.py:16:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as Value from the return expressions (no return annotation in the source)"
+   "reason": "return type of `sample_data` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_exp_board.py:19:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:20:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:21:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:24:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:25:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -1,95 +1,293 @@
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:1:0)
-
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:2:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:3:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:4:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:5:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:6:0)
-
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:7:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:8:0)
-
-// UNIMPLEMENTED: import string (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:9:0)
-
-// UNIMPLEMENTED: import subprocess (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:10:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:12:0)
-
-// UNIMPLEMENTED: import shlex (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:14:0)
-
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:15:0)
-
-// UNIMPLEMENTED: import yt_dlp (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:16:0)
-
-// UNIMPLEMENTED: import struct (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:17:0)
-
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:18:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:19:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:20:0)
-
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:21:0)
-
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:22:0)
-
-// UNIMPLEMENTED: import scipy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:23:0)
-
-// UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:24:0)
-
-// UNIMPLEMENTED: import wave (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:26:0)
-
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:27:0)
-
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:28:0)
-
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:29:0)
-
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:30:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:31:0)
-
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:32:0)
-
-// UNIMPLEMENTED: import core.vc.music.music_activity (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:33:0)
-
-// UNIMPLEMENTED: import core.vc.music.common (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:35:0)
-
-// UNIMPLEMENTED: import core.vc.music.spatial (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:36:0)
-
-struct PlaybackMixin {}
-
-impl PlaybackMixin {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:42:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:228:4)
-
-    // UNIMPLEMENTED: function _make_loop_track: parameter `state` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:264:4)
-
-    // UNIMPLEMENTED: function play_next: parameter `error` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:276:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:355:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:523:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:546:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:570:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:603:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:620:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:629:4)
-
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/music/playback.py:638:4)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.sio_music");
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playback.py:1:0)
+
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, as_embed_v2 (core/vc/music/playback.py:2:0)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/music/playback.py:3:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/playback.py:4:0)
+
+// import asyncio (mapped)
+
+// import time (mapped)
+
+// import types (types) (erased)
+
+// import logging (mapped)
+
+// UNIMPLEMENTED: import `string` has no Rust mapping (core/vc/music/playback.py:9:0)
+
+// import subprocess (mapped)
+
+// import json (mapped)
+
+// import io (mapped)
+
+// import os (mapped)
+
+// UNIMPLEMENTED: import `shlex` has no Rust mapping (core/vc/music/playback.py:14:0)
+
+// import tempfile (mapped)
+
+// UNIMPLEMENTED: import `yt_dlp` has no Rust mapping (core/vc/music/playback.py:16:0)
+
+// UNIMPLEMENTED: import `struct` has no Rust mapping (core/vc/music/playback.py:17:0)
+
+// import math (mapped)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/music/playback.py:19:0)
+
+// import threading (mapped)
+
+// import random (mapped)
+
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/playback.py:22:0)
+
+// UNIMPLEMENTED: import `scipy` has no Rust mapping (core/vc/music/playback.py:23:0)
+
+// UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/music/playback.py:24:0)
+
+// import re (mapped)
+
+// UNIMPLEMENTED: import `wave` has no Rust mapping (core/vc/music/playback.py:26:0)
+
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/music/playback.py:27:0)
+
+// project import `core.vc` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): SHARED_FEATURES, VoiceBusy, get_manager (core/vc/music/playback.py:29:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source (core/vc/music/playback.py:30:0)
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/music/playback.py:31:0)
+
+pub use crate::core::support::emojis::CLOCK;
+pub use crate::core::support::emojis::CROCK;
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::LOUPE;
+pub use crate::core::support::emojis::MUSIC;
+pub use crate::core::support::emojis::PAUSE;
+pub use crate::core::support::emojis::SUCCESS;
+
+// UNIMPLEMENTED: project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot (core/vc/music/playback.py:33:0)
+
+// UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): * (core/vc/music/playback.py:35:0)
+
+// UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): PythonSpatialAudioSource (core/vc/music/playback.py:36:0)
+
+pub struct PlaybackMixin {}
+impl PlaybackMixin {
+    // UNIMPLEMENTED: return type of `check_queue` cannot be determined uniquely from its return statements (core/vc/music/playback.py:42:4)
+    // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction, text, embed (core/vc/music/playback.py:228:4)
+    // UNIMPLEMENTED: function `_make_loop_track` has unannotated parameter(s): state (core/vc/music/playback.py:264:4)
+    // UNIMPLEMENTED: function `play_next` has unannotated parameter(s): error (core/vc/music/playback.py:276:4)
+    // UNIMPLEMENTED: function `_play_impl` has unannotated parameter(s): interaction, file (core/vc/music/playback.py:355:4)
+    // UNIMPLEMENTED: return type of `_stop_impl` cannot be determined uniquely from its return statements (core/vc/music/playback.py:523:4)
+    // UNIMPLEMENTED: function `_seek_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:546:4)
+    // UNIMPLEMENTED: function `_pause_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:570:4)
+    // UNIMPLEMENTED: function `_skip_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:603:4)
+    // UNIMPLEMENTED: function `_loop_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:620:4)
+    // UNIMPLEMENTED: function `_shuffle_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:629:4)
+    pub async fn _files_impl(&self, r: Responder, limit: i64) {
+        limit = std::cmp::max(
+            1,
+            std::cmp::min(
+                (if (limit != 0) || (20 != 0) {
+                    1i64
+                } else {
+                    0i64
+                }),
+                100,
+            ),
+        );
+        (r.defer()).await;
+        let mut embed = we();
+        let mut lines = vec![];
+        // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/vc/music/playback.py:644:8)
+        let mut desc = format!(
+            "{}{}",
+            format!(
+                "{}{}",
+                "このサーバー内で再生可能な音声ID（`/vc` の音楽操作パネルから再生できます）\n",
+                "─" * 20
+            ),
+            "\n"
+        );
+        desc.push_str(&if !lines.is_empty() {
+            lines.join("\n")
+        } else {
+            "音声ファイルは見つかりませんでした。"
+        });
+        embed.description = __xlate_str_index(
+            &desc,
+            todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+        );
+        (r.send()).await;
+    }
+}
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_music"));
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

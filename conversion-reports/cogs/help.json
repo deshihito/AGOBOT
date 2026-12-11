@@ -1,19 +1,16 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/cogs/help.py",
+ "source": "cogs/help.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 2,
- "converted": 1,
- "coverage_percent": 50.0,
+ "total": 2,
  "full": 1,
  "partial": 0,
- "unsupported_count": 1,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/cogs/help.py:10:0",
+   "src": "cogs/help.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.help.help.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, command_key, find_command, permission_label, registered_commands, visible_commands, COMMAND_META, BACK, BOOK, LEFT, RIGHT, as_panel_v2, edit_panel_v2, _category, _permission_note, entry_line, ACTION_CATEGORY_MAP, overview_embed, category_pages, command_embed, guide_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand, HelpCog, setup"
   }
  ],
  "partial_notes": [],

@@ -1,142 +1,140 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py",
+ "source": "tests/test_hidden_channel_safety.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 44,
- "converted": 23,
- "coverage_percent": 52.3,
- "full": 16,
- "partial": 7,
- "unsupported_count": 21,
+ "total": 46,
+ "full": 23,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:10:0",
+   "src": "tests/test_hidden_channel_safety.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:11:0",
+   "src": "tests/test_hidden_channel_safety.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:13:0",
+   "src": "tests/test_hidden_channel_safety.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:19:0",
+   "src": "tests/test_hidden_channel_safety.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:21:0",
+   "src": "tests/test_hidden_channel_safety.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.channel_safety` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.channel_safety` has unresolved symbol(s): channel_display_name, is_hidden_channel"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:27:0",
+   "src": "tests/test_hidden_channel_safety.py:28:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_setup` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.muted.cog` has unresolved symbol(s): Muted"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:28:0",
+   "src": "tests/test_hidden_channel_safety.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.muted.cog` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.server_assist` has unresolved symbol(s): usable_text_channels"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:29:0",
+   "src": "tests/test_hidden_channel_safety.py:31:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): sync_category_perms"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:30:0",
+   "src": "tests/test_hidden_channel_safety.py:32:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.server_assist.features` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:31:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.auth.cog` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:32:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tests.fake_kv_supabase` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:42:0",
+   "src": "tests/test_hidden_channel_safety.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:62:0",
+   "src": "tests/test_hidden_channel_safety.py:62:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:79:0",
+   "src": "tests/test_hidden_channel_safety.py:79:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:115:0",
+   "src": "tests/test_hidden_channel_safety.py:115:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:125:0",
+   "src": "tests/test_hidden_channel_safety.py:125:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:153:0",
+   "src": "tests/test_hidden_channel_safety.py:153:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:184:0",
+   "src": "tests/test_hidden_channel_safety.py:184:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:17:4",
+   "src": "tests/test_hidden_channel_safety.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:35:12",
+   "src": "tests/test_hidden_channel_safety.py:35:12",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `types.SimpleNamespace` has no rule"
+   "rule": "py-import-types",
+   "reason": "`types.SimpleNamespace()` has no Rust equivalent"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_hidden_channel_safety.py:212:4",
+   "src": "tests/test_hidden_channel_safety.py:212:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_hidden_channel_safety.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hidden_channel_safety.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

@@ -5,18 +5,18 @@
 //! 最終結果の生成 (names.get) で AttributeError になり、最終結果も
 //! record_win も実行されなかった。
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:8:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_sweep2_majority_result.py:8:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:9:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_sweep2_majority_result.py:9:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:10:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_sweep2_majority_result.py:10:0)
 
-// UNIMPLEMENTED: import core.game.majority (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:12:0)
+// project import `core.game.majority` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.majority.majority (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:13:0)
+// UNIMPLEMENTED: project import `core.game.majority.majority` has unresolved symbol(s): MajoritySession (tests/test_sweep2_majority_result.py:13:0)
 
-// UNIMPLEMENTED: class MajorityFinalResultTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_sweep2_majority_result.py:16:0)
+// UNIMPLEMENTED: class MajorityFinalResultTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_sweep2_majority_result.py:16:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

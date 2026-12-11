@@ -1,93 +1,280 @@
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:1:0)
-
-// UNIMPLEMENTED: import array (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:2:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:3:0)
-
-// UNIMPLEMENTED: import dataclasses (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:4:0)
-
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:5:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:6:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:9:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:10:0)
-
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:11:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:12:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:13:0)
-
-// UNIMPLEMENTED: import discord.opus (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:14:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:15:0)
-
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:16:0)
-
-// UNIMPLEMENTED: import core.vc (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:17:0)
-
-// UNIMPLEMENTED: import core.support.legacy (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:18:0)
-
-// UNIMPLEMENTED: import core.vc.voice_session (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:19:0)
-
-// UNIMPLEMENTED: import core.vc.voice_recv_patch (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:20:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:21:0)
-
-// UNIMPLEMENTED: import core.vc.voice_media (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:22:0)
-
-// UNIMPLEMENTED: import core.vc.globalvc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:28:0)
-
-// UNIMPLEMENTED: import core.vc.globalvc.common (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:29:0)
-
-// UNIMPLEMENTED: import core.vc.globalvc.themes (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:30:0)
-
-struct RoomConfig {}
-
-impl RoomConfig {
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:37:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:38:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:39:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:40:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:41:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:42:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:43:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:44:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:45:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:46:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:47:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:48:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:49:4)
-
-    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:50:4)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn __data_ROOMS() -> &'static HashMap<String, RoomConfig> {
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `array` has no Rust mapping (core/vc/globalvc/rooms.py:2:0)
+
+// import asyncio (mapped)
+
+// import dataclasses (mapped)
+
+// import io (mapped)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// import sys (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import types (types) (erased)
+
+// typing import (Optional) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/vc/globalvc/rooms.py:13:0)
+
+// UNIMPLEMENTED: import `discord.opus` has no Rust mapping (core/vc/globalvc/rooms.py:14:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/globalvc/rooms.py:15:0)
+
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/globalvc/rooms.py:16:0)
+
+// project import `core.vc` resolved via crate::
+
+// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/globalvc/rooms.py:18:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager (core/vc/globalvc/rooms.py:19:0)
+
+pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
+
+// UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed (core/vc/globalvc/rooms.py:21:0)
+
+// UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/rooms.py:22:0)
+
+// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/rooms.py:28:0)
+
+pub use crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_IDLE_SECONDS;
+pub use crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS;
+pub use crate::core::vc::globalvc::common::STALE_VC_GRACE_SECONDS;
+
+// UNIMPLEMENTED: project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for (core/vc/globalvc/rooms.py:30:0)
+
+pub struct RoomConfig {
+    pub name: String,
+    pub owner_id: i64,
+    pub owner_guild_id: i64,
+    pub max_servers: i64,
+    pub private: bool,
+    pub password: String,
+    pub description: String,
+    pub permanent: bool,
+    pub theme: String,
+    pub theme_auto: bool,
+    pub text_chat: bool,
+    pub language: String,
+}
+impl RoomConfig {
+    pub fn new(
+        name: String,
+        owner_id: i64,
+        owner_guild_id: i64,
+        max_servers: i64,
+        private: bool,
+        password: String,
+        description: String,
+        permanent: bool,
+        theme: String,
+        theme_auto: bool,
+        text_chat: bool,
+        language: String,
+    ) -> Self {
+        Self {
+            name,
+            owner_id,
+            owner_guild_id,
+            max_servers,
+            private,
+            password,
+            description,
+            permanent,
+            theme,
+            theme_auto,
+            text_chat,
+            language,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/globalvc/rooms.py:45:4)
+}
+
+pub fn __data_ROOMS() -> &'static HashMap<String, RoomConfig> {
     static DATA: std::sync::OnceLock<HashMap<String, RoomConfig>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| HashMap::new())
 }
 
-// UNIMPLEMENTED: function _room_to_dict: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:59:0)
+// UNIMPLEMENTED: function _room_to_dict: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:59:0)
 
-// UNIMPLEMENTED: function _room_from_dict: parameter `data` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:77:0)
+// UNIMPLEMENTED: function `_room_from_dict` has unannotated parameter(s): data (core/vc/globalvc/rooms.py:77:0)
 
-fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, String, String)> {
+pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String, String, String)>> =
         std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -168,8 +355,7 @@ fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, String, 
     })
 }
 
-fn ensure_official_rooms() -> Vec<String> {
-    "公式の常設ルームが無ければ作る（言語ごとにテーマ部屋とフリー部屋）。\n\n    起動時に cog_load から呼ぶ。既にある名前（公式・ユーザー作成を問わない）は\n    一切変更しないので、管理者が後からテーマ等を変更しても元に戻らない。\n    作ったルーム名の一覧を返す。\n    ";
+pub fn ensure_official_rooms() -> Vec<String> {
     let mut created: Vec<String> = vec![];
     for (code, (theme_name, theme_desc, free_name, free_desc)) in __data_OFFICIAL_ROOMS().iter() {
         for (name, desc, auto) in (
@@ -179,7 +365,23 @@ fn ensure_official_rooms() -> Vec<String> {
             if __data_ROOMS().contains_key(&name) {
                 continue;
             }
-            __data_ROOMS().insert(name, RoomConfig::new());
+            __data_ROOMS().insert(
+                name,
+                RoomConfig::new(
+                    name,
+                    0,
+                    0,
+                    0,
+                    false,
+                    "".to_string(),
+                    desc,
+                    true,
+                    "".to_string(),
+                    auto,
+                    false,
+                    code,
+                ),
+            );
             created.push(name);
         }
     }
@@ -193,64 +395,158 @@ fn ensure_official_rooms() -> Vec<String> {
     created
 }
 
-// UNIMPLEMENTED: function rotate_room_themes: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:148:0)
+// UNIMPLEMENTED: function `rotate_room_themes` has unannotated parameter(s): now (core/vc/globalvc/rooms.py:148:0)
 
-fn _persist_rooms() {
-    "ROOMS の全定義をスナップショットへ書く。失敗してもルーム機能は止めない。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:170:4)
-    let mut store = voice_restore.get_store();
-    store.set_section("gvc_rooms", unimplemented!());
-    store.flush();
+pub fn _persist_rooms() {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<()> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut store = crate::core::vc::voice_restore::get_store();
+                store.set_section(
+                    "gvc_rooms",
+                    todo!("UNIMPLEMENTED: expression DictComp is not supported in v1"),
+                );
+                store.flush();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                logger.debug("グローバルVC: ルーム定義の保存に失敗しました");
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return;
+        }
+    }
 }
 
-fn _load_rooms() {
-    "保存済みのルーム定義を ROOMS へ復元する（既にある名前は上書きしない）。";
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:180:4)
-    let mut saved = voice_restore.get_store().section("gvc_rooms");
-    for (name, data) in saved.items() {
+pub fn _load_rooms() {
+    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (saved) escape into enclosing scope (core/vc/globalvc/rooms.py:180:4)
+    for (name, data) in saved.iter() {
         let mut room = _room_from_dict(data);
-        if room != () && !__data_ROOMS().contains_key(&room.name) {
+        if room.is_some() && !__data_ROOMS().contains_key(&room.name) {
             __data_ROOMS().insert(room.name, room);
         }
     }
 }
 
-// UNIMPLEMENTED: function _persist_join: parameter `voice_channel_id` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:191:0)
+// UNIMPLEMENTED: function `_persist_join` has unannotated parameter(s): voice_channel_id, text_channel_id, user (core/vc/globalvc/rooms.py:191:0)
 
-fn _clear_join(guild_id: i64) {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:207:4)
-    let mut store = voice_restore.get_store();
-    store.set_entry("gvc_joins", (guild_id.to_string()), ());
-    store.flush();
+pub fn _clear_join(guild_id: i64) {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<()> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                let mut store = crate::core::vc::voice_restore::get_store();
+                store.set_entry("gvc_joins", format!("{}", guild_id), ());
+                store.flush();
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                logger.debug(
+                                    "グローバルVC: 参加状態の削除に失敗しました guild=%s",
+                                    guild_id,
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return;
+        }
+    }
 }
 
-// UNIMPLEMENTED: function _room_members: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:215:0)
+// UNIMPLEMENTED: function _room_members: return type annotation has no Rust equivalent in v1 (core/vc/globalvc/rooms.py:215:0)
 
-fn _room_user_count(room_name: String) -> i64 {
-    "ルームのVCに今入っているユーザー数（全接続サーバー合計）。";
+pub fn _room_user_count(room_name: String) -> i64 {
     (_room_members(room_name).len() as i64)
 }
 
-// UNIMPLEMENTED: function _remove_vc_from_rooms: parameter `vc` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:237:0)
+// UNIMPLEMENTED: function `_remove_vc_from_rooms` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:237:0)
 
-fn _prune_dead_clients(room_name: Option<String>) {
-    "切断されたまま戻ってこない接続を GLOBAL_ROOMS から外す。\n\n    外部切断・キック・ネットワーク断などで一覧にだけ残ると、「すでに参加しています」や満員扱いが\n    永久に解けず、他サーバーの音声も存在しない接続へ送り続けてしまう。再接続中の一時的な切断は猶予で吸収する。\n    ";
-    let mut now = time::monotonic();
-    let mut names = if room_name {
+pub fn _prune_dead_clients(room_name: Option<String>) {
+    let mut now = __xlate_monotonic();
+    let mut names = if room_name.is_some() {
         vec![room_name]
     } else {
-        list(GLOBAL_ROOMS)
+        GLOBAL_ROOMS.into_iter().collect::<Vec<_>>()
     };
     for name in names {
-        for vc in list(GLOBAL_ROOMS.get(name, ())) {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:258:12)
-            let mut connected = vc.is_connected();
+        for vc in GLOBAL_ROOMS.get(name, ()).into_iter().collect::<Vec<_>>() {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (connected) escape into enclosing scope (core/vc/globalvc/rooms.py:258:12)
             if connected {
                 vc._gvc_down_since = ();
                 continue;
             }
             let mut since = getattr(vc, "_gvc_down_since", ());
-            if since == () {
+            if since.is_none() {
                 vc._gvc_down_since = now;
             } else if now - since >= STALE_VC_GRACE_SECONDS {
                 logger.info(
@@ -258,40 +554,154 @@ fn _prune_dead_clients(room_name: Option<String>) {
                     name,
                 );
                 _remove_vc_from_rooms(vc);
-                // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:271:16)
-                vc.stop_listening();
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_9: Option<()> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 =
+                        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                            vc.stop_listening();
+                            None
+                        }));
+                    match __try_res_8 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_9 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "Exception") {
+                                    let __h_res_11 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                            logger.debug("stop_listening 失敗 (無視)");
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_11 {
+                                        Ok(__hr) => {
+                                            __try_ret_9 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_10 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_10 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_10 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_9 {
+                        return;
+                    }
+                }
             }
         }
     }
 }
 
-// UNIMPLEMENTED: function _watchdog_interval_seconds: parameter `rooms` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:290:0)
+// UNIMPLEMENTED: function `_disconnect_and_cleanup` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:277:0)
 
-const _WEBHOOK_BANNED_WORDS: ((&str, &str, &str), &[&str]) =
+// UNIMPLEMENTED: function `_watchdog_interval_seconds` has unannotated parameter(s): rooms (core/vc/globalvc/rooms.py:290:0)
+
+pub const _WEBHOOK_BANNED_WORDS: ((&str, &str, &str), &[&str]) =
     (("discord", "i", "і"), &["clyde", "y", "у"]);
 
-fn _safe_webhook_username(name: String) -> String {
-    "Webhook の username に使えない語 (discord / clyde) を含むと送信が 400 で失敗するので避ける。";
-    for (word, ch, repl) in _WEBHOOK_BANNED_WORDS {
-        name = re::sub(
-            word,
-            |m| {
+pub fn _safe_webhook_username(name: String) -> String {
+    for (word, ch, repl) in _WEBHOOK_BANNED_WORDS.into_iter() {
+        name = regex::Regex::new(&word)
+            .unwrap()
+            .replace_all(&name, |m| {
                 m.group(0)
                     .replace(ch, repl)
                     .replace(ch.upper(), repl.upper())
-            },
-            name,
-        );
+                    .as_str()
+            })
+            .into_owned();
     }
-    name[unimplemented!()].strip() || "unknown"
+    !__xlate_str_index(
+        &name,
+        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+    )
+    .trim()
+    .to_string()
+    .is_empty()
+        || !"unknown".is_empty()
 }
 
-// UNIMPLEMENTED: function _can_delete_room: parameter `user` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:313:0)
+// UNIMPLEMENTED: function `_can_delete_room` has unannotated parameter(s): user, guild (core/vc/globalvc/rooms.py:313:0)
 
-fn main() {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:23:0)
-    // UNIMPLEMENTED: import numpy (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:24:4)
-    let mut logger = logging::getLogger("cogs.sio_globalVC");
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:56:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/vc/globalvc/rooms.py:277:0)
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    // UNIMPLEMENTED: import `numpy` has no Rust mapping (core/vc/globalvc/rooms.py:24:4)
+                    None
+                }));
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    let mut np = ();
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
+        let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_globalVC"));
+        // UNIMPLEMENTED: annotated assignment `GLOBAL_ROOMS` has an unsupported type annotation (core/vc/globalvc/rooms.py:56:0)
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

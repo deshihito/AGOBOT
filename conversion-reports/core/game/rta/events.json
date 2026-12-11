@@ -1,173 +1,180 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py",
+ "source": "core/game/rta/events.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 31,
- "converted": 5,
- "coverage_percent": 16.1,
- "full": 2,
- "partial": 3,
- "unsupported_count": 26,
+ "total": 33,
+ "full": 6,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:1:0",
+   "src": "core/game/rta/events.py:4:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:2:0",
+   "src": "core/game/rta/events.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:4:0",
+   "src": "core/game/rta/events.py:8:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `socket` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `concurrent.futures` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:5:0",
+   "src": "core/game/rta/events.py:11:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `struct` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `statistics` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:6:0",
+   "src": "core/game/rta/events.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:8:0",
+   "src": "core/game/rta/events.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `concurrent.futures` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:9:0",
+   "src": "core/game/rta/events.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `dataclasses` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:10:0",
+   "src": "core/game/rta/events.py:16:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:11:0",
+   "src": "core/game/rta/events.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `statistics` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:12:0",
+   "src": "core/game/rta/events.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.detect` has unresolved symbol(s): detect_event"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:13:0",
+   "src": "core/game/rta/events.py:21:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _has_rich_content, _parse_dt, _rank_line, _snowflake_ts"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:14:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:15:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:16:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.support.api_retry` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:18:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:19:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.detect` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.game.rta.helpers` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:29:4",
-   "node": "Assign",
+   "src": "core/game/rta/events.py:29:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:32:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:32:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:41:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:32:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:46:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:41:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.Cog.listener()` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:82:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:41:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message_edit` has unannotated parameter(s): before, after"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:150:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:46:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_handle_message` has unannotated parameter(s): message"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:226:4",
-   "node": "AsyncFunctionDef",
-   "rule": null,
-   "reason": "async methods are not supported in v1"
+   "src": "core/game/rta/events.py:82:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record_ranks` has unannotated parameter(s): gid, kind, elapsed, bump_message_id"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/game/rta/events.py:23:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
+   "src": "core/game/rta/events.py:150:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_combined_ranks_fallback` has unannotated parameter(s): gid, elapsed"
+  },
+  {
+   "src": "core/game/rta/events.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record_rta_event` has unannotated parameter(s): message, kind, user_id, event_at"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/game/rta/events.py:1:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:2:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:3:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:7:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/events.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

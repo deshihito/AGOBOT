@@ -11,71 +11,79 @@
 //! 払い）になった。旧仕様の日次キャップ類のテストは、セッション・
 //! クールダウン・プール clamp のテストに置き換えてある。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:14:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:18:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:20:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:21:0)
+// import sys (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:22:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:27:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_circulation.py:21:0)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:28:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.game (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:29:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: import core.general.circulation (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:30:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.general.items (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:31:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: import cogs (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:32:0)
+// project import `core.game` resolved via crate::
 
-// UNIMPLEMENTED: import cogs.general (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:33:0)
+// project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:38:0)
+// project import `core.general.items` resolved via crate::
 
-// UNIMPLEMENTED: function _write_state: parameter `payload` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:51:0)
+// project import `cogs` resolved via crate::
 
-// UNIMPLEMENTED: class _StubRng: field `_ints` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:61:0)
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): CirculationCog (tests/test_circulation.py:33:0)
 
-// UNIMPLEMENTED: class MiningDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:79:0)
+// UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_circulation.py:38:0)
 
-// UNIMPLEMENTED: class MiningStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:100:0)
+// UNIMPLEMENTED: function `_write_state` has unannotated parameter(s): payload (tests/test_circulation.py:51:0)
 
-// UNIMPLEMENTED: class LotteryDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:219:0)
+// UNIMPLEMENTED: class _StubRng: field `_ints` has no usable type annotation (from the __init__ parameter) (tests/test_circulation.py:61:0)
 
-// UNIMPLEMENTED: class LotteryStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:235:0)
+// UNIMPLEMENTED: class MiningDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:79:0)
 
-// UNIMPLEMENTED: class StealDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:384:0)
+// UNIMPLEMENTED: class MiningStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:100:0)
 
-// UNIMPLEMENTED: class StealStoreTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:406:0)
+// UNIMPLEMENTED: class LotteryDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:219:0)
 
-// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:450:0)
+// UNIMPLEMENTED: class LotteryStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:235:0)
 
-// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:469:0)
+// UNIMPLEMENTED: class StealDefinitionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:384:0)
 
-// UNIMPLEMENTED: class CogFlowTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:477:0)
+// UNIMPLEMENTED: class StealStoreTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:406:0)
 
-// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_circulation.py:664:0)
+// UNIMPLEMENTED: class _FakeWallet: field `balances` has no usable type annotation (from the __init__ parameter) (tests/test_circulation.py:450:0)
 
-fn main() {
+// UNIMPLEMENTED: class _FakeBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_circulation.py:469:0)
+
+// UNIMPLEMENTED: class CogFlowTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:477:0)
+
+// UNIMPLEMENTED: class RegistryTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_circulation.py:664:0)
+
+pub fn main() {
     sys.path.insert(
         0,
-        (std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .to_string()),
+        format!(
+            "{}",
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+        ),
     );
     let mut T0 = datetime(2026, 1, 1, 9, 0);
-    unittest::main();
+    unittest.main();
 }

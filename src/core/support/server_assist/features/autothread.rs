@@ -1,107 +1,132 @@
 //! Create a thread for every message in a configured channel.
 
-use std::collections::HashMap;
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:5:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:7:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:9:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:11:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/autothread.py:9:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:12:0)
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): get_settings, update_settings (core/support/server_assist/features/autothread.py:11:0)
 
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:13:0)
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/autothread.py:12:0)
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:14:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/autothread.py:13:0)
 
-const KEY: &str = "autothread";
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-const ARCHIVE_CHOICES: &[(i64, &str)] = &[
+pub const KEY: &str = "autothread";
+
+pub const ARCHIVE_CHOICES: &[(i64, &str)] = &[
     (60, "1時間"),
     (1440, "1日"),
     (4320, "3日"),
     (10080, "1週間"),
 ];
 
-const DEFAULT_ARCHIVE: i64 = 1440;
+pub const DEFAULT_ARCHIVE: i64 = 1440;
 
-const SEEN_LIMIT: i64 = 1000;
+pub const SEEN_LIMIT: i64 = 1000;
 
-const MAX_PENDING_TASKS: i64 = 100;
+pub const MAX_PENDING_TASKS: i64 = 100;
 
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    let mut channel_id = raw.get("channel_id");
-    let mut archive = raw.get("archive_minutes");
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        (
-            "channel_id",
-            if isinstance(channel_id, int) && !isinstance(channel_id, bool) {
-                channel_id
-            } else {
-                ()
-            },
-        ),
-        (
-            "archive_minutes",
-            if ARCHIVE_CHOICES.iter().any(|(k, _)| *k == archive) {
-                archive
-            } else {
-                DEFAULT_ARCHIVE
-            },
-        ),
-    ])
-}
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autothread.py:42:0)
 
-fn _thread_name(message: Any) -> String {
-    let mut content = (getattr(message, "content", "") || "".to_string())
-        .trim()
-        .to_string();
-    let mut first_line = if content {
-        content.splitlines()[0].strip()
-    } else {
-        ""
-    };
-    first_line || "新しいスレッド"[unimplemented!()]
-}
+// UNIMPLEMENTED: function `_thread_name` has unannotated parameter(s): message (core/support/server_assist/features/autothread.py:57:0)
 
-fn reset_state() {
+pub fn reset_state() {
     _seen.clear();
 }
 
-fn _remember(message_id: i64) -> bool {
+pub fn _remember(message_id: i64) -> bool {
     if _seen.contains(&message_id) {
         return false;
     }
-    _seen[(message_id) as usize] = ();
+    // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/autothread.py:70:4)
     while (_seen.len() as i64) > SEEN_LIMIT {
         _seen.popitem();
     }
     true
 }
 
-// UNIMPLEMENTED: class AutoThreadArchiveSelect: inheritance from discord.ui.Select is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:149:0)
-
-// UNIMPLEMENTED: class AutoThreadSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:173:0)
-
-fn build_view(cog: Any, guild_id: i64) -> AutoThreadSettingsView {
-    AutoThreadSettingsView::new(cog, guild_id)
+pub async fn drain() {
+    if _tasks {
+        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:30:0)
-    // UNIMPLEMENTED: annotated assignment has no usable type annotation (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:31:0)
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:76:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:82:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:91:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/autothread.py:103:0)
+// UNIMPLEMENTED: function `shutdown` has unannotated parameter(s): cog (core/support/server_assist/features/autothread.py:82:0)
+
+// UNIMPLEMENTED: function `_create_thread` has unannotated parameter(s): message, guild_id, channel_id (core/support/server_assist/features/autothread.py:91:0)
+
+// UNIMPLEMENTED: function `on_message` has unannotated parameter(s): cog, message (core/support/server_assist/features/autothread.py:103:0)
+
+// UNIMPLEMENTED: class AutoThreadArchiveSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/server_assist/features/autothread.py:149:0)
+
+// UNIMPLEMENTED: class AutoThreadSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/autothread.py:173:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autothread.py:201:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.autothread");
+    // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autothread.py:30:0)
+    // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autothread.py:31:0)
+    let mut FEATURE = Feature::new();
 }

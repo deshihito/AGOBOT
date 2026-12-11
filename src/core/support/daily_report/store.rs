@@ -12,86 +12,112 @@
 //! 環境変数 DAILY_REPORT_DATA_PATH で変更可）にメモリ主体＋バッチ
 //! フラッシュ＋原子差し替え。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:16:0)
-
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:18:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:20:0)
-
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:22:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:23:0)
-
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:24:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:26:0)
-
-// UNIMPLEMENTED: import core.general.items.items (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:28:0)
-
-// UNIMPLEMENTED: import core.game.hub.prison (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:29:0)
-
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:30:0)
-
-const SEND_HOUR_JST: i64 = 21;
-
-const FLUSH_EVERY_EVENTS: i64 = 20;
-
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
-
-fn _empty_state() -> HashMap<String, Any> {
-    HashMap::from([("users", HashMap::new())])
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
 }
-
-fn _clean_state(raw: Any) -> HashMap<String, Any> {
-    let mut state = _empty_state();
-    if !isinstance(raw, dict) {
-        return state;
-    }
-    let mut users = raw.get("users");
-    if isinstance(users, dict) {
-        for (uid, entry) in users.items() {
-            if !isinstance(entry, dict) {
-                continue;
-            }
-            let mut last_sent = entry.get("last_sent");
-            state["users"][(uid.to_string()) as usize] = HashMap::from([
-                ("opt_in", bool(entry.get("opt_in"))),
-                (
-                    "last_sent",
-                    if isinstance(last_sent, str) {
-                        last_sent
-                    } else {
-                        ()
-                    },
-                ),
-            ]);
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
         }
     }
-    state
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn default_path() -> Path {
+// from __future__ import annotations (compile-time only)
+
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/daily_report/store.py:18:0)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import os (mapped)
+
+// import threading (mapped)
+
+// import time (mapped)
+
+// import datetime (mapped)
+
+// import pathlib (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (core/support/daily_report/store.py:28:0)
+
+pub use crate::core::game::hub::prison::format_remaining;
+
+pub use crate::core::store_flush::DirtyFlushMixin;
+
+pub const SEND_HOUR_JST: i64 = 21;
+
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
+
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+
+// UNIMPLEMENTED: function _empty_state: return type annotation has no Rust equivalent in v1 (core/support/daily_report/store.py:42:0)
+
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw (core/support/daily_report/store.py:46:0)
+
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("DAILY_REPORT_DATA_PATH") || _DEFAULT_PATH)
 }
 
-// UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:70:0)
+// UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/daily_report/store.py:70:0)
 
-// UNIMPLEMENTED: function build_report_lines: parameter `status` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/daily_report/store.py:152:0)
+// UNIMPLEMENTED: function `build_report_lines` has unannotated parameter(s): status, now (core/support/daily_report/store.py:152:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.daily_report.store");
     let mut _DEFAULT_PATH = std::env::current_exe()
         .unwrap()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .parent()
-        .unwrap()
+        .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
         .join("data")
         .join("daily_report.json");

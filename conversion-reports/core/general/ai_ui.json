@@ -1,52 +1,43 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py",
+ "source": "core/general/ai_ui.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 10,
- "converted": 3,
- "coverage_percent": 30.0,
- "full": 3,
+ "total": 10,
+ "full": 4,
  "partial": 0,
- "unsupported_count": 7,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:3:0",
+   "src": "core/general/ai_ui.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "project-import",
+   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:5:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `common` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:10:0",
+   "src": "core/general/ai_ui.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:52:0",
+   "src": "core/general/ai_ui.py:52:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:74:0",
+   "src": "core/general/ai_ui.py:74:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:156:0",
+   "src": "core/general/ai_ui.py:156:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/ai_ui.py:193:0",
+   "src": "core/general/ai_ui.py:193:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"

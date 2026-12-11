@@ -14,43 +14,52 @@
 //! - 遅い callback と recovery リスナーを同時に走らせても、結果が1回だけ
 //!   届き、余計なパネルも内部エラーも出ない
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:18:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:19:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_panel_ack_race.py:19:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:20:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_panel_ack_race.py:20:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:21:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_panel_ack_race.py:21:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:23:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_panel_ack_race.py:23:0)
 
-// UNIMPLEMENTED: import core.general (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:25:0)
+// project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:26:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_panel_ack_race.py:26:0)
 
-// UNIMPLEMENTED: class MinimalPanel: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:33:0)
+// UNIMPLEMENTED: class MinimalPanel: inheritance from discord.ui.View is not supported in v1 (tests/test_panel_ack_race.py:33:0)
 
-// UNIMPLEMENTED: function fake_interaction: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:41:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_panel_ack_race.py:41:0)
 
-// UNIMPLEMENTED: class PanelLayoutViewOnErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:63:0)
+pub async fn drain_background_records() {
+    let mut tasks = action_usage
+        ._background_tasks
+        .into_iter()
+        .collect::<Vec<_>>();
+    if tasks {
+        (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+}
 
-// UNIMPLEMENTED: class ReportCallbackErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:93:0)
+// UNIMPLEMENTED: class PanelLayoutViewOnErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:63:0)
 
-// UNIMPLEMENTED: class BackgroundRecordTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:119:0)
+// UNIMPLEMENTED: class ReportCallbackErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:93:0)
 
-// UNIMPLEMENTED: class ExpAckOrderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:150:0)
+// UNIMPLEMENTED: class BackgroundRecordTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:119:0)
 
-// UNIMPLEMENTED: class LotteryAckOrderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:200:0)
+// UNIMPLEMENTED: class ExpAckOrderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:150:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `_holder` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:235:0)
+// UNIMPLEMENTED: class LotteryAckOrderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:200:0)
 
-// UNIMPLEMENTED: class FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:258:0)
+// UNIMPLEMENTED: class FakeResponse: field `_holder` has no usable type annotation (from the __init__ parameter) (tests/test_panel_ack_race.py:235:0)
 
-// UNIMPLEMENTED: class SlowCallbackRaceTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:266:0)
+// UNIMPLEMENTED: class FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_panel_ack_race.py:258:0)
 
-// UNIMPLEMENTED: class RecoveryWaitTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:322:0)
+// UNIMPLEMENTED: class SlowCallbackRaceTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_ack_race.py:266:0)
 
-fn main() {
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_panel_ack_race.py:52:0)
-    unittest::main();
+// UNIMPLEMENTED: class RecoveryWaitTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_panel_ack_race.py:322:0)
+
+pub fn main() {
+    unittest.main();
 }

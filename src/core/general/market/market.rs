@@ -18,144 +18,329 @@
 //! - 保存は core/support/usage_stats/usage_stats.py と同じ流儀: 専用 JSON（既定 data/market.json、
 //!   環境変数 MARKET_DATA_PATH で変更可）に、メモリ主体＋バッチフラッシュ。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:22:0)
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import copy (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:24:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:26:0)
+// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/market/market.py:24:0)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:27:0)
+// import json (mapped)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:29:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import threading (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:30:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:31:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:32:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:34:0)
+// import threading (mapped)
 
-// UNIMPLEMENTED: import core.store_flush (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:36:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:37:0)
+// import datetime (mapped)
 
-const TOKEN_NAME: &str = "アゴトークン";
+// import pathlib (mapped)
 
-const COIN_NAME: &str = "AGO";
+// typing import (Any) (erased)
 
-const ANCHOR_RATE: f64 = 100.0;
+pub use crate::core::store_flush::DirtyFlushMixin;
 
-const RATE_MIN: f64 = 10.0;
+// project import `core.support` resolved via crate::
 
-const RATE_MAX: f64 = 1000.0;
+pub const TOKEN_NAME: &str = "アゴトークン";
 
-const TICK_SECONDS: i64 = 300;
+pub const COIN_NAME: &str = "AGO";
 
-const SIGMA: f64 = 0.003;
+pub const ANCHOR_RATE: f64 = 100.0;
 
-const TREND_SWITCH_P: f64 = 0.005;
+pub const RATE_MIN: f64 = 10.0;
 
-const TREND_MAX: f64 = 0.001;
+pub const RATE_MAX: f64 = 1000.0;
 
-const NEWS_P: f64 = 0.003;
+pub const TICK_SECONDS: i64 = 300;
 
-const NEWS_SD: f64 = 0.03;
+pub const SIGMA: f64 = 0.003;
 
-const NEWS_POSITIVE: (&str, &str, &str) = (
+pub const TREND_SWITCH_P: f64 = 0.005;
+
+pub const TREND_MAX: f64 = 0.001;
+
+pub const NEWS_P: f64 = 0.003;
+
+pub const NEWS_SD: f64 = 0.03;
+
+pub const NEWS_POSITIVE: (&str, &str, &str) = (
     "アゴの目撃情報が急増している",
     "大口の買い注文が市場に入った",
     "アゴトークンの保有者が過去最多を更新",
 );
 
-const NEWS_NEGATIVE: (&str, &str, &str) = (
+pub const NEWS_NEGATIVE: (&str, &str, &str) = (
     "アゴの目撃情報がぱったり途絶えた",
     "大口の売り注文が市場に入った",
     "市場全体に様子見ムードが広がった",
 );
 
-const IMPACT_COEF: f64 = 0.003;
+pub const IMPACT_COEF: f64 = 0.003;
 
-const IMPACT_SCALE_AGA: f64 = 50000.0;
+pub const IMPACT_SCALE_AGA: f64 = 50000.0;
 
-const BAND_K_BASE: f64 = 0.02;
+pub const BAND_K_BASE: f64 = 0.02;
 
-const BAND_K_EXTRA: f64 = 0.08;
+pub const BAND_K_EXTRA: f64 = 0.08;
 
-const TICK_CLAMP: f64 = 0.015;
+pub const TICK_CLAMP: f64 = 0.015;
 
-const DAY_PULLBACK: f64 = 0.05;
+pub const DAY_PULLBACK: f64 = 0.05;
 
-const FEE_RATE: f64 = 0.01;
+pub const FEE_RATE: f64 = 0.01;
 
-const FEE_BURN_SHARE: f64 = 0.5;
+pub const FEE_BURN_SHARE: f64 = 0.5;
 
-const TOTAL_TOKEN_SUPPLY: f64 = 1000000.0;
+pub const TOTAL_TOKEN_SUPPLY: f64 = 1000000.0;
 
-const POOL_SEED_AGA: i64 = 1000000;
+pub const POOL_SEED_AGA: i64 = 1000000;
 
-const MIN_TRADE_AGA: i64 = 10;
+pub const MIN_TRADE_AGA: i64 = 10;
 
-const TRADE_CAP_POOL_RATIO: f64 = 0.01;
+pub const TRADE_CAP_POOL_RATIO: f64 = 0.01;
 
-const BREAKER_1H_CHANGE: f64 = 0.1;
+pub const BREAKER_1H_CHANGE: f64 = 0.1;
 
-const BREAKER_HALT_SECONDS: i64 = 3600;
+pub const BREAKER_HALT_SECONDS: i64 = 3600;
 
-const POOL_MIN_RATIO: f64 = 0.05;
+pub const POOL_MIN_RATIO: f64 = 0.05;
 
-const HISTORY_KEEP: i64 = 2016;
+pub const HISTORY_KEEP: i64 = 2016;
 
-const FLUSH_EVERY_EVENTS: i64 = 20;
+pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
-const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
+pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-fn default_path() -> Path {
+pub fn default_path() -> Path {
     std::path::PathBuf::from(os.environ.get("MARKET_DATA_PATH") || _DEFAULT_PATH)
 }
 
-fn quantize_tokens(amount: f64) -> f64 {
-    "トークン量を 0.01 単位へ切り捨てる（端数はプール側に残す）。";
-    math::floor((amount as f64) * 100.0) / 100.0
+pub fn quantize_tokens(amount: f64) -> f64 {
+    __truediv(
+        ((((amount as f64) * 100.0 as f64).floor() as i64) as f64),
+        100.0,
+    )
 }
 
-// UNIMPLEMENTED: class TradeError: inheritance from Exception is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:136:0)
+// UNIMPLEMENTED: class TradeError: inheritance from Exception is not supported in v1 (core/general/market/market.py:136:0)
 
-// UNIMPLEMENTED: function _empty_state: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:140:0)
+// UNIMPLEMENTED: function `_empty_state` has unannotated parameter(s): now (core/general/market/market.py:140:0)
 
-// UNIMPLEMENTED: function _clean_state: parameter `now` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:159:0)
+// UNIMPLEMENTED: function `_clean_state` has unannotated parameter(s): raw, now (core/general/market/market.py:159:0)
 
-// UNIMPLEMENTED: class MarketStore: inheritance from DirtyFlushMixin is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:202:0)
+// UNIMPLEMENTED: class MarketStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/market/market.py:202:0)
 
-// UNIMPLEMENTED: function ohlc_buckets: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/market/market.py:524:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/market/market.py:524:0)
 
-fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
+pub fn moving_average(values: Vec<f64>, window: i64) -> Vec<Option<f64>> {
     let mut result: Vec<Option<f64>> = vec![];
     for i in 0..(values.len() as i64) {
         if i + 1 < window {
             result.push(());
         } else {
-            result.push(sum(values[unimplemented!()]) / window);
+            result.push(__truediv(
+                (__xlate_index(
+                    &values,
+                    todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+                )
+                .into_iter()
+                .sum::<i64>() as f64),
+                (window as f64),
+            ));
         }
     }
     result
 }
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut JST = timezone(timedelta());
-    let mut DAY_SOFT_CAP_LOG = math::log(1.1);
-    let mut _DEFAULT_PATH = data_paths.data_path("market.json");
-    let mut _STRAY_PATH = data_paths.stray_path(
-        std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .parent()
-            .unwrap()
-            .to_path_buf()
-            .join("market.py"),
-        "market.json",
-    );
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.market.market");
+        let mut JST = timezone(timedelta());
+        let mut DAY_SOFT_CAP_LOG = (1.1 as f64).ln();
+        let mut _DEFAULT_PATH =
+            crate::core::support::data_paths::data_path("market.json".to_string());
+        let mut _STRAY_PATH = data_paths.stray_path(
+            std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .join("market.py"),
+            "market.json",
+        );
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

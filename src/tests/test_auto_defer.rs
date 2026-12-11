@@ -12,38 +12,39 @@
 //! - modal_submit は thinking defer で ACK される
 //! - GamePanelView.on_error が InteractionResponded を可視化しない
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:16:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:17:0)
+// UNIMPLEMENTED: import `types` has runtime use (types) and is not erased (tests/test_auto_defer.py:17:0)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:18:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_auto_defer.py:18:0)
 
-// UNIMPLEMENTED: import unittest.mock (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:19:0)
+// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_auto_defer.py:19:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:21:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_auto_defer.py:21:0)
 
-// UNIMPLEMENTED: import core.support (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:23:0)
+// project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:24:0)
+pub use crate::core::support::auto_defer::install_auto_defer;
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt, defer_if_not_done, send_or_followup (tests/test_auto_defer.py:24:0)
 
-// UNIMPLEMENTED: class FakeResponse: field `_holder` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:36:0)
+// UNIMPLEMENTED: class FakeResponse: field `_holder` has no usable type annotation (from the __init__ parameter) (tests/test_auto_defer.py:36:0)
 
-// UNIMPLEMENTED: class FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:66:0)
+// UNIMPLEMENTED: class FakeFollowup: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_auto_defer.py:66:0)
 
-// UNIMPLEMENTED: function fake_interaction: parameter `interaction_type` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:75:0)
+// UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): interaction_type (tests/test_auto_defer.py:75:0)
 
-// UNIMPLEMENTED: function make_view: parameter `callback` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:94:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (tests/test_auto_defer.py:94:0)
 
-// UNIMPLEMENTED: class ErrorRecordingView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:102:0)
+// UNIMPLEMENTED: class ErrorRecordingView: inheritance from discord.ui.View is not supported in v1 (tests/test_auto_defer.py:102:0)
 
-// UNIMPLEMENTED: class AutoDeferDispatchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:115:0)
+// UNIMPLEMENTED: class AutoDeferDispatchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_auto_defer.py:115:0)
 
-// UNIMPLEMENTED: class AutoDeferModalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:204:0)
+// UNIMPLEMENTED: class AutoDeferModalTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_auto_defer.py:204:0)
 
-// UNIMPLEMENTED: class HelperTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:227:0)
+// UNIMPLEMENTED: class HelperTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_auto_defer.py:227:0)
 
-// UNIMPLEMENTED: class GamePanelViewOnErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_auto_defer.py:246:0)
+// UNIMPLEMENTED: class GamePanelViewOnErrorTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_auto_defer.py:246:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

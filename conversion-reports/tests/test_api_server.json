@@ -1,102 +1,99 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py",
+ "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 18,
- "converted": 3,
- "coverage_percent": 16.7,
- "full": 2,
- "partial": 1,
- "unsupported_count": 15,
+ "total": 19,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:1:0",
+   "src": "tests/test_api_server.py:1:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:2:0",
+   "src": "tests/test_api_server.py:2:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `contextlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `contextlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:3:0",
+   "src": "tests/test_api_server.py:3:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest.mock` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest.mock` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:5:0",
+   "src": "tests/test_api_server.py:5:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `fastapi.testclient` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `fastapi.testclient` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:7:0",
+   "src": "tests/test_api_server.py:7:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `api.app` has no rule"
+   "rule": "project-import",
+   "reason": "project import `api.app` has unresolved symbol(s): app"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:10:0",
+   "src": "tests/test_api_server.py:10:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `connection` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:40:4",
-   "node": "Assign",
+   "src": "tests/test_api_server.py:40:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:41:4",
-   "node": "Assign",
+   "src": "tests/test_api_server.py:41:4",
+   "node": "Stmt",
    "rule": null,
    "reason": "class-level statements other than methods are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:44:4",
+   "src": "tests/test_api_server.py:44:4",
    "node": "Decorator",
    "rule": "py-decorator",
    "reason": "decorator `@contextmanager` is unsupported by default"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:45:8",
+   "src": "tests/test_api_server.py:45:8",
    "node": "Yield",
    "rule": null,
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:47:4",
+   "src": "tests/test_api_server.py:47:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `_statement` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `execute` has unannotated parameter(s): _statement"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:50:4",
+   "src": "tests/test_api_server.py:50:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "variadic parameters (*args/**kwargs) are not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:54:0",
+   "src": "tests/test_api_server.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `opened` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:69:0",
+   "src": "tests/test_api_server.py:69:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_api_server.py:167:4",
+   "src": "tests/test_api_server.py:167:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],

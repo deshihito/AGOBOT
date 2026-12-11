@@ -1,42 +1,98 @@
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:2:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:3:0)
+// typing import (Optional) (erased)
 
-// UNIMPLEMENTED: import random (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:4:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:7:0)
+// import random (mapped)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:8:0)
+// import collections (mapped)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:9:0)
+// import os (mapped)
 
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:10:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/helpers.py:7:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:11:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:12:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:13:0)
+// project import `core.game.jinrou` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.jinrou (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:14:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/jinrou/helpers.py:11:0)
 
-// UNIMPLEMENTED: import core.game.hub (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:15:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/jinrou/helpers.py:12:0)
 
-// UNIMPLEMENTED: import math (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:16:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import config (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:17:0)
+// project import `core.game.jinrou` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.jinrou.common (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:19:0)
+// project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: import core.game.jinrou.common (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:20:0)
+// import math (mapped)
 
-// UNIMPLEMENTED: function _guide_role_lookup: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:25:0)
+// project import `config` resolved via crate::
 
-// UNIMPLEMENTED: function _get_display_role: parameter `game` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:30:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): * (core/game/jinrou/helpers.py:19:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.jinrou");
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/game/jinrou/helpers.py:59:0)
+// UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): URA_YAKUSHOKU (core/game/jinrou/helpers.py:20:0)
+
+// UNIMPLEMENTED: function `_guide_role_lookup` has unannotated parameter(s): game (core/game/jinrou/helpers.py:25:0)
+
+// UNIMPLEMENTED: function `_get_display_role` has unannotated parameter(s): game (core/game/jinrou/helpers.py:30:0)
+
+// UNIMPLEMENTED: function `_check_and_reveal_ura_yakushoku` has unannotated parameter(s): game (core/game/jinrou/helpers.py:59:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));
 }

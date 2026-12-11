@@ -1,34 +1,25 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py",
+ "source": "core/support/public_share.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 17,
- "converted": 13,
- "coverage_percent": 76.5,
- "full": 13,
+ "total": 17,
+ "full": 14,
  "partial": 0,
- "unsupported_count": 4,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:8:0",
+   "src": "core/support/public_share.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-typing",
+   "reason": "import `typing` has runtime use (Callable, Union) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:10:0",
+   "src": "core/support/public_share.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:12:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/support/public_share.py:17:0",
+   "src": "core/support/public_share.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"

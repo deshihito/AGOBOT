@@ -12,29 +12,29 @@
 //! フェイクは実物の discord.py Message が持つ属性だけを持たせる (余分な属性を
 //! 持たせると実物の欠陥を見逃すため)。
 
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:15:0)
+// import asyncio (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:16:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_disboard_rta_notify_flow.py:16:0)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:17:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import types (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:18:0)
+// UNIMPLEMENTED: import `types` has runtime use (SimpleNamespace) and is not erased (tests/test_disboard_rta_notify_flow.py:18:0)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:20:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_disboard_rta_notify_flow.py:20:0)
 
-// UNIMPLEMENTED: import core.game.rta.entry (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:21:0)
+// UNIMPLEMENTED: project import `core.game.rta.entry` has unresolved symbol(s): BumpRta (tests/test_disboard_rta_notify_flow.py:21:0)
 
-// UNIMPLEMENTED: import core.game.rta.helpers (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:22:0)
+// UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _snowflake_ts (tests/test_disboard_rta_notify_flow.py:22:0)
 
-const DISCORD_EPOCH_MS: i64 = 1420070400000;
+pub const DISCORD_EPOCH_MS: i64 = 1420070400000;
 
-const GUILD_ID: i64 = 999;
+pub const GUILD_ID: i64 = 999;
 
-const CHANNEL_ID: i64 = 555;
+pub const CHANNEL_ID: i64 = 555;
 
-const USER_ID: i64 = 777;
+pub const USER_ID: i64 = 777;
 
-const BOT_IDS: &[(&str, i64)] = &[
+pub const BOT_IDS: &[(&str, i64)] = &[
     ("bump", 302050872383242240),
     ("up", 761562078095867916),
     ("vote", 1233072112139501608),
@@ -44,26 +44,26 @@ const BOT_IDS: &[(&str, i64)] = &[
     ("sharkbot", 1322100616369147924),
 ];
 
-// UNIMPLEMENTED: function _snowflake: parameter `dt` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:40:0)
+// UNIMPLEMENTED: function `_snowflake` has unannotated parameter(s): dt (tests/test_disboard_rta_notify_flow.py:40:0)
 
-// UNIMPLEMENTED: function _embed: parameter `title` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:44:0)
+// UNIMPLEMENTED: function `_embed` has unannotated parameter(s): title, description, url, footer, fields (tests/test_disboard_rta_notify_flow.py:44:0)
 
-// UNIMPLEMENTED: function _service_message: parameter `kind` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:55:0)
+// UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): kind, at, channel (tests/test_disboard_rta_notify_flow.py:55:0)
 
-// UNIMPLEMENTED: class FakeTable: field `_db` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:108:0)
+// UNIMPLEMENTED: class FakeTable: field `_db` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:108:0)
 
-// UNIMPLEMENTED: class FakeDB: field `tables` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:212:0)
+// UNIMPLEMENTED: class FakeDB: field `tables` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:212:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:231:0)
+// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:231:0)
 
-// UNIMPLEMENTED: class ForbiddenChannel: inheritance from FakeChannel is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:247:0)
+// UNIMPLEMENTED: class ForbiddenChannel: inheritance from FakeChannel is not supported in v1 (tests/test_disboard_rta_notify_flow.py:247:0)
 
-// UNIMPLEMENTED: class NotifyFlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:253:0)
+// UNIMPLEMENTED: class NotifyFlowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_disboard_rta_notify_flow.py:253:0)
 
-// UNIMPLEMENTED: class ReconcileRestoreTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:326:0)
+// UNIMPLEMENTED: class ReconcileRestoreTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_disboard_rta_notify_flow.py:326:0)
 
-// UNIMPLEMENTED: class SendFailureVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_disboard_rta_notify_flow.py:374:0)
+// UNIMPLEMENTED: class SendFailureVisibilityTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_disboard_rta_notify_flow.py:374:0)
 
-fn main() {
-    unittest::main();
+pub fn main() {
+    unittest.main();
 }

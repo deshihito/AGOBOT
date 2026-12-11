@@ -17,120 +17,216 @@
 //!
 //! 書き込み・読み取りの失敗は警告ログのみでループを止めない。
 
-use std::collections::HashMap;
-
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:21:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:23:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:25:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:27:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:28:0)
-
-const DIRECTORY_NAMESPACE: &str = "worldbox_discord_directory";
-
-const NATIONS_NAMESPACE: &str = "worldbox_nations";
-
-const UNION_SETTINGS_NAMESPACE: &str = "worldbox_union_settings";
-
-const UNION_BOARD_NAMESPACE: &str = "worldbox_union_board";
-
-const DIRECTORY_INTERVAL_SECONDS: f64 = 300.0;
-
-const MAX_CHANNELS: i64 = 100;
-
-const BOARD_LIMIT: i64 = 50;
-
-const TEXT_MAX: i64 = 120;
-
-const NAME_MAX: i64 = 24;
-
-const LINK_CACHE_SECONDS: f64 = 60.0;
-
-fn _now_ms() -> i64 {
-    (time::time() * 1000 as i64)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
 }
-
-fn _as_obj(raw: Any) -> Any {
-    if isinstance(raw, str) {
-        // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:63:8)
-        return serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
     }
-    raw
 }
-
-// UNIMPLEMENTED: function build_directory_entry: parameter `global_channel_ids` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:70:0)
-
-// UNIMPLEMENTED: function parse_nation_guild_ids: return type annotation has no Rust equivalent in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:93:0)
-
-fn parse_union_link(raw: Any) -> (String, Option<String>) {
-    "連携設定を (mode, channelId) に解釈する。旧形式 chatChannelId も読む。";
-    let mut data = _as_obj(raw);
-    if !isinstance(data, dict) {
-        return ("none".to_string(), None);
-    }
-    let mut mode = data.get("mode");
-    if mode == "global" {
-        return ("global".to_string(), None);
-    }
-    if mode == "channel" {
-        let mut cid = data.get("channelId");
-        if isinstance(cid, str) && _CHANNEL_ID_RE.r#match(cid) {
-            return ("channel".to_string(), Some(cid));
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
         }
-        return ("none".to_string(), None);
-    }
-    if mode == "none" {
-        return ("none".to_string(), None);
-    }
-    let mut legacy = data.get("chatChannelId");
-    if isinstance(legacy, str) && _CHANNEL_ID_RE.r#match(legacy) {
-        return ("channel".to_string(), Some(legacy));
-    }
-    ("none".to_string(), None)
-}
-
-fn parse_directory_entry(raw: Any) -> Option<HashMap<String, Any>> {
-    let mut data = _as_obj(raw);
-    if !isinstance(data, dict) || !isinstance(data.get("channels"), list) {
-        return None;
-    }
-    Some(data)
-}
-
-fn resolve_receive_channel_id(
-    link: (String, Option<String>),
-    directory: Option<HashMap<String, Any>>,
-) -> Option<String> {
-    "受信リレーの対象チャンネル ID。連携なし・解決不能なら None。";
-    (mode, channel_id) = link;
-    if mode == "channel" {
-        return Some(channel_id);
-    }
-    if mode == "global" {
-        if directory == () {
-            return None;
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
         }
-        let mut gid = directory.get("globalChatChannelId");
-        return Some(if isinstance(gid, str) && _CHANNEL_ID_RE.r#match(gid) {
-            gid
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
         } else {
-            ()
-        });
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
     }
-    None
+    __chars[__i as usize].to_string()
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn is_relay_text(text: String) -> bool {
-    "Bot の送信リレー文面かどうか（受信で拾い直さないための識別）。";
-    bool(_RELAY_FORMAT_RE.r#match(text || ""))
+// from __future__ import annotations (compile-time only)
+
+// import asyncio (mapped)
+
+// import json (mapped)
+
+// import logging (mapped)
+
+// import re (mapped)
+
+// import time (mapped)
+
+// typing import (Any, Callable) (erased)
+
+pub const DIRECTORY_NAMESPACE: &str = "worldbox_discord_directory";
+
+pub const NATIONS_NAMESPACE: &str = "worldbox_nations";
+
+pub const UNION_SETTINGS_NAMESPACE: &str = "worldbox_union_settings";
+
+pub const UNION_BOARD_NAMESPACE: &str = "worldbox_union_board";
+
+pub const DIRECTORY_INTERVAL_SECONDS: f64 = 300.0;
+
+pub const MAX_CHANNELS: i64 = 100;
+
+pub const BOARD_LIMIT: i64 = 50;
+
+pub const TEXT_MAX: i64 = 120;
+
+pub const NAME_MAX: i64 = 24;
+
+pub const LINK_CACHE_SECONDS: f64 = 60.0;
+
+pub fn _now_ms() -> i64 {
+    (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0 as i64)
 }
 
-fn sanitize_relay_text(text: String) -> String {
-    "メンション無効化相当のサニタイズをして掲示本文にする。空なら \"\"。";
-    if !isinstance(text, str) {
+// UNIMPLEMENTED: function `_as_obj` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:61:0)
+
+// UNIMPLEMENTED: function `build_directory_entry` has unannotated parameter(s): channels, global_channel_ids (core/general/circulation/worldbox_discord.py:70:0)
+
+// UNIMPLEMENTED: function `parse_nation_guild_ids` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:93:0)
+
+// UNIMPLEMENTED: function `parse_union_link` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:104:0)
+
+// UNIMPLEMENTED: function `parse_directory_entry` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:125:0)
+
+// UNIMPLEMENTED: function `resolve_receive_channel_id` has unannotated parameter(s): directory (core/general/circulation/worldbox_discord.py:132:0)
+
+pub fn is_relay_text(text: String) -> bool {
+    _RELAY_FORMAT_RE.r#match(!text.is_empty() || !"".is_empty())
+}
+
+pub fn sanitize_relay_text(text: String) -> String {
+    if !(isinstance(text, str)) {
         return "".to_string();
     }
     let mut cleaned = text;
@@ -138,76 +234,51 @@ fn sanitize_relay_text(text: String) -> String {
         cleaned = pattern.sub("", cleaned);
     }
     cleaned = cleaned
-        .replace("@everyone", "everyone")
-        .replace("@here", "here");
+        .replace(&"@everyone", &"everyone")
+        .replace(&"@here", &"here");
     cleaned = _CONTROL_RE.sub(" ", cleaned);
-    cleaned = re::sub("\\s+", " ", cleaned).strip();
-    cleaned[unimplemented!()]
+    cleaned = regex::Regex::new(&"\\s+")
+        .unwrap()
+        .replace_all(&cleaned, " ".as_str())
+        .into_owned()
+        .trim()
+        .to_string();
+    __xlate_str_index(
+        &cleaned,
+        todo!("UNIMPLEMENTED: expression Slice is not supported in v1") as i64,
+    )
 }
 
-fn parse_board(raw: Any) -> Vec<HashMap<String, Any>> {
-    "保存済みユニオン掲示を読む。壊れたエントリは落とす。";
-    let mut data = _as_obj(raw);
-    if !isinstance(data, list) {
-        return vec![];
+// UNIMPLEMENTED: function `parse_board` has unannotated parameter(s): raw (core/general/circulation/worldbox_discord.py:165:0)
+
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/general/circulation/worldbox_discord.py:187:0)
+
+// UNIMPLEMENTED: function `append_board_entry` has unannotated parameter(s): board, entry (core/general/circulation/worldbox_discord.py:205:0)
+
+// UNIMPLEMENTED: class WorldBoxDiscordWorker: field `_directory_kv` has no usable type annotation (from the __init__ parameter) (core/general/circulation/worldbox_discord.py:216:0)
+
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut logger = __XlateLogger::new("core.general.circulation.worldbox_discord");
+        let mut BOARD_TTL_MS = 24 * 60 * 60 * 1000;
+        let mut _CHANNEL_ID_RE = re.compile("^\\d{17,20}$");
+        let mut _RELAY_FORMAT_RE = re.compile("^\\*\\*.+\\*\\*（WORLD BOX ユニオン）: ", re.DOTALL);
+        let mut _MENTION_PATTERNS = vec![
+            re.compile("<@!?\\d+>"),
+            re.compile("<@&\\d+>"),
+            re.compile("<#\\d+>"),
+        ];
+        let mut _CONTROL_RE = re.compile("[\\x00-\\x1f\\x7f]");
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
     }
-    let mut board: Vec<HashMap<String, Any>> = vec![];
-    for entry in data {
-        if !isinstance(entry, dict) {
-            continue;
-        }
-        if entry.get("channel") != "union" {
-            continue;
-        }
-        if !isinstance(entry.get("id"), str) || !entry.get("id") {
-            continue;
-        }
-        if !isinstance(entry.get("text"), str) || !entry.get("text") {
-            continue;
-        }
-        let mut at = entry.get("at");
-        if !isinstance(at, (int, float)) || at <= 0 {
-            continue;
-        }
-        board.push(entry);
-    }
-    board
-}
-
-// UNIMPLEMENTED: function build_board_entry: variadic parameters (*args/**kwargs) are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:187:0)
-
-fn append_board_entry(
-    board: Vec<HashMap<String, Any>>,
-    entry: HashMap<String, Any>,
-    now_ms: i64,
-) -> Vec<HashMap<String, Any>> {
-    "重複を除いて追記し、保持期間・件数で間引いて新しい順に返す。";
-    let mut merged = board
-        .iter()
-        .filter(|e| **e.get(&"id").cloned() != entry["id"])
-        .map(|e| *e)
-        .collect();
-    merged.push(entry);
-    let mut fresh = merged
-        .iter()
-        .filter(|e| (now_ms as f64) - (**e.get("at", 0) as f64) <= BOARD_TTL_MS)
-        .map(|e| *e)
-        .collect();
-    fresh.sort();
-    fresh[unimplemented!()]
-}
-
-// UNIMPLEMENTED: class WorldBoxDiscordWorker: field `_directory_kv` has no usable type annotation (from the __init__ parameter) (/home/hatch/workspace/BOT-xlate-src/core/general/circulation/worldbox_discord.py:216:0)
-
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut BOARD_TTL_MS = 24 * 60 * 60 * 1000;
-    let mut _CHANNEL_ID_RE = re::compile("^\\d{17,20}$");
-    let mut _RELAY_FORMAT_RE = re::compile("^\\*\\*.+\\*\\*（WORLD BOX ユニオン）: ", re.DOTALL);
-    let mut _MENTION_PATTERNS = vec![
-        re::compile("<@!?\\d+>"),
-        re::compile("<@&\\d+>"),
-        re::compile("<#\\d+>"),
-    ];
-    let mut _CONTROL_RE = re::compile("[\\x00-\\x1f\\x7f]");
 }

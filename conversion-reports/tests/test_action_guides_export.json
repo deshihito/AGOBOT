@@ -1,53 +1,65 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py",
+ "source": "tests/test_action_guides_export.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 37,
- "converted": 31,
- "coverage_percent": 83.8,
- "full": 20,
- "partial": 11,
- "unsupported_count": 6,
+ "total": 39,
+ "full": 29,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:12:0",
+   "src": "tests/test_action_guides_export.py:12:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:19:0",
+   "src": "tests/test_action_guides_export.py:20:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.action_registry` has no rule"
+   "rule": "project-import",
+   "reason": "project import `tools.export_action_guides` has unresolved symbol(s): build_action_guides"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:20:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `tools.export_action_guides` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:25:0",
+   "src": "tests/test_action_guides_export.py:25:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:17:4",
+   "src": "tests/test_action_guides_export.py:17:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_action_guides_export.py:69:4",
+   "src": "tests/test_action_guides_export.py:69:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_action_guides_export.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_action_guides_export.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_action_guides_export.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

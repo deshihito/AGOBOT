@@ -1,11 +1,13 @@
-// UNIMPLEMENTED: import tempfile (/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:2:0)
+// import tempfile (mapped)
 
-// UNIMPLEMENTED: import unittest (/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:3:0)
+// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_game_records_round4.py:3:0)
 
-// UNIMPLEMENTED: import core.game.hub.game_records (/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:6:0)
+// import pathlib (mapped)
 
-// UNIMPLEMENTED: class Round4RecordsTest: inheritance from unittest.TestCase is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/tests/test_game_records_round4.py:9:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_records` has unresolved symbol(s): GameRecordsStore (tests/test_game_records_round4.py:6:0)
 
-fn main() {
-    unittest::main();
+// UNIMPLEMENTED: class Round4RecordsTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_game_records_round4.py:9:0)
+
+pub fn main() {
+    unittest.main();
 }

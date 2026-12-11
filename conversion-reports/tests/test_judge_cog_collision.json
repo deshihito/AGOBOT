@@ -1,117 +1,132 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py",
+ "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 76,
- "converted": 60,
- "coverage_percent": 78.9,
- "full": 54,
- "partial": 6,
- "unsupported_count": 16,
+ "total": 70,
+ "full": 48,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:12:0",
+   "src": "tests/test_judge_cog_collision.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `asyncio` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:13:0",
+   "src": "tests/test_judge_cog_collision.py:14:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `importlib.util` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:14:0",
+   "src": "tests/test_judge_cog_collision.py:17:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `importlib.util` has no rule"
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:17:0",
+   "src": "tests/test_judge_cog_collision.py:18:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `types` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:18:0",
+   "src": "tests/test_judge_cog_collision.py:33:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `unittest` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:33:0",
+   "src": "tests/test_judge_cog_collision.py:34:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `discord` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:34:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `discord.ext` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:39:7",
+   "src": "tests/test_judge_cog_collision.py:39:7",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find_spec` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:41:11",
+   "src": "tests/test_judge_cog_collision.py:41:11",
    "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `types.ModuleType` has no rule"
+   "rule": "py-import-types",
+   "reason": "`types.ModuleType()` has no Rust equivalent"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:47:0",
+   "src": "tests/test_judge_cog_collision.py:43:4",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:47:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:20:39",
+   "src": "tests/test_judge_cog_collision.py:20:39",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `abspath` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:20:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:20:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dirname` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:22:4",
+   "src": "tests/test_judge_cog_collision.py:22:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `insert` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:31:4",
+   "src": "tests/test_judge_cog_collision.py:31:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:126:4",
+   "src": "tests/test_judge_cog_collision.py:126:4",
    "node": "Call",
-   "rule": "py-import-stdlib",
+   "rule": null,
    "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/tests/test_judge_cog_collision.py:37:0",
+   "src": "tests/test_judge_cog_collision.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:37:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type inferred as bool from the return expressions (no return annotation in the source)"
+   "reason": "return type of `_install_needle_stub` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:25:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:25:0",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

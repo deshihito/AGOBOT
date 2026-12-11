@@ -9,14 +9,14 @@
 //! 表示用の安全な名前だけを提供する。隠しチャンネルの名前に依存する
 //! 処理は置かず、判定はセンチネル名との一致だけで行う。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:12:0)
+// from __future__ import annotations (compile-time only)
 
-const HIDDEN_CHANNEL_NAME: &str = "___hidden___";
+pub const HIDDEN_CHANNEL_NAME: &str = "___hidden___";
 
-const HIDDEN_CHANNEL_LABEL: &str = "（閲覧できないチャンネル）";
+pub const HIDDEN_CHANNEL_LABEL: &str = "（閲覧できないチャンネル）";
 
-// UNIMPLEMENTED: function is_hidden_channel: parameter `channel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:21:0)
+// UNIMPLEMENTED: function `is_hidden_channel` has unannotated parameter(s): channel (core/channel_safety.py:21:0)
 
-// UNIMPLEMENTED: function channel_display_name: parameter `channel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/channel_safety.py:29:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/channel_safety.py:29:0)
 
 fn main() {}

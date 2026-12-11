@@ -2,86 +2,101 @@
 
 use std::collections::HashMap;
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:2:0)
-
-// UNIMPLEMENTED: import asyncio (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:4:0)
-
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:5:0)
-
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:6:0)
-
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:7:0)
-
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:9:0)
-
-// UNIMPLEMENTED: import core.support.server_assist (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:11:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:12:0)
-
-// UNIMPLEMENTED: import core.support.server_assist.ui (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:13:0)
-
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:14:0)
-
-const KEY: &str = "stats";
-
-const INTERVAL_SECONDS: i64 = 600;
-
-const MIN_RENAME_INTERVAL_SECONDS: i64 = 600;
-
-const EDIT_TIMEOUT_SECONDS: i64 = 20;
-
-const RATE_LIMIT_BLOCK_SECONDS: i64 = 3600;
-
-fn settings(guild_id: i64) -> HashMap<String, Any> {
-    let mut raw = get_settings(guild_id, KEY);
-    fn channel_id(name: String) -> Option<i64> {
-        Some(as_int(raw.get(name)))
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
     }
-    HashMap::from([
-        ("enabled", bool(raw.get("enabled", false))),
-        ("member_channel_id", channel_id("member_channel_id")),
-        ("online_channel_id", channel_id("online_channel_id")),
-        ("boost_channel_id", channel_id("boost_channel_id")),
-    ])
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
 }
 
-fn _counts(guild: Any) -> HashMap<String, i64> {
-    let mut members = list(getattr(guild, "members", vec![]) || vec![]);
-    let mut member_count = getattr(guild, "member_count", ());
-    if !isinstance(member_count, int) {
-        member_count = (members.len() as i64);
-    }
-    let mut online = members
-        .iter()
-        .filter(|member| {
-            !getattr(**member, "bot", false)
-                && getattr(**member, "status", ()) != discord.Status.offline
-        })
-        .count() as i64;
-    let mut boosts = getattr(guild, "premium_subscription_count", 0) || 0;
-    HashMap::from([
-        ("member", member_count),
-        ("online", online),
-        ("boost", (boosts as i64)),
-    ])
-}
+// from __future__ import annotations (compile-time only)
 
-fn _as_epoch(value: Any) -> f64 {
-    if isinstance(value, bool) || !isinstance(value, (int, float)) {
-        return 0.0;
-    }
-    (value as f64)
-}
+// import asyncio (mapped)
 
-fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
-    "チャンネルID → 前回改名試行の epoch 秒。\n\n    項目別（メンバー/オンライン等）ではなくチャンネル単位で持つ。\n    同じVCを複数項目に設定しても、上限はチャンネル側の予算を共有するため。\n    ";
+// import logging (mapped)
+
+// import time (mapped)
+
+// typing import (Any) (erased)
+
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/features/stats.py:9:0)
+
+pub use crate::core::support::server_assist::Feature;
+// UNIMPLEMENTED: project import `core.support.server_assist` has unresolved symbol(s): as_int, get_settings, update_settings (core/support/server_assist/features/stats.py:11:0)
+
+pub use crate::core::support::server_assist::ui::notice_line;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistFeatureView, channel_label (core/support/server_assist/features/stats.py:12:0)
+
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/stats.py:13:0)
+
+pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
+
+pub const KEY: &str = "stats";
+
+pub const INTERVAL_SECONDS: i64 = 600;
+
+pub const MIN_RENAME_INTERVAL_SECONDS: i64 = 600;
+
+pub const EDIT_TIMEOUT_SECONDS: i64 = 20;
+
+pub const RATE_LIMIT_BLOCK_SECONDS: i64 = 3600;
+
+// UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/stats.py:40:0)
+
+// UNIMPLEMENTED: function `_counts` has unannotated parameter(s): guild (core/support/server_assist/features/stats.py:52:0)
+
+// UNIMPLEMENTED: function `_as_epoch` has unannotated parameter(s): value (core/support/server_assist/features/stats.py:66:0)
+
+pub fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
     let mut raw = get_settings(guild_id, KEY);
     let mut stored = raw.get("last_rename_channels");
     let mut result: HashMap<i64, f64> = HashMap::new();
-    if isinstance(stored, dict) {
-        for (raw_id, raw_ts) in stored.items() {
-            // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:83:12)
-            let mut channel_id = (raw_id as i64);
+    if stored.is_object() {
+        for (raw_id, raw_ts) in stored.iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/stats.py:83:12)
             let mut epoch = _as_epoch(raw_ts);
             if epoch > 0.0 {
                 result.insert(channel_id, epoch);
@@ -91,23 +106,24 @@ fn _last_renames_by_channel(guild_id: i64) -> HashMap<i64, f64> {
     result
 }
 
-fn start_tasks(cog: Any) {
-    let mut task = asyncio::create_task(_runner(cog));
-    getattr(cog, "_feature_tasks", vec![]).push(task);
+pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64) {
+    let mut pruned = todo!("UNIMPLEMENTED: expression DictComp is not supported in v1");
+    // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/stats.py:100:4)
 }
 
-// UNIMPLEMENTED: class StatsRefreshButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:168:0)
+// UNIMPLEMENTED: variadic parameters (*args/**kwargs) are not supported in v1 (core/support/server_assist/features/stats.py:106:0)
 
-// UNIMPLEMENTED: class StatsSettingsView: inheritance from AssistFeatureView is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:188:0)
+// UNIMPLEMENTED: function `_runner` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:153:0)
 
-fn build_view(cog: Any, guild_id: i64) -> StatsSettingsView {
-    StatsSettingsView::new(cog, guild_id)
-}
+// UNIMPLEMENTED: function `start_tasks` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:163:0)
 
-fn main() {
-    let mut logger = logging::getLogger(__name__);
-    let mut FEATURE = Feature();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:93:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:106:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/features/stats.py:153:0)
+// UNIMPLEMENTED: class StatsRefreshButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/stats.py:168:0)
+
+// UNIMPLEMENTED: class StatsSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/stats.py:188:0)
+
+// UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/stats.py:218:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new("core.support.server_assist.features.stats");
+    let mut FEATURE = Feature::new();
 }

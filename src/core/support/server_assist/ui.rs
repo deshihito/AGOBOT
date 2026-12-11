@@ -1,46 +1,35 @@
 //! Shared UI helpers for server-assist feature views.
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:2:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import typing (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:4:0)
+// typing import (Any) (erased)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:6:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/server_assist/ui.py:6:0)
 
-// UNIMPLEMENTED: import core.support.auto_defer (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:8:0)
+// UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/support/server_assist/ui.py:8:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:9:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (core/support/server_assist/ui.py:9:0)
 
-// UNIMPLEMENTED: class BackToSupportButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:12:0)
+// UNIMPLEMENTED: class BackToSupportButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/ui.py:12:0)
 
-// UNIMPLEMENTED: class AssistFeatureView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:25:0)
+// UNIMPLEMENTED: class AssistFeatureView: inheritance from discord.ui.View is not supported in v1 (core/support/server_assist/ui.py:25:0)
 
-fn channel_label(channel_id: Any) -> String {
-    if isinstance(channel_id, int) && channel_id {
-        format!("<#{}>", channel_id)
+// UNIMPLEMENTED: function `channel_label` has unannotated parameter(s): channel_id (core/support/server_assist/ui.py:57:0)
+
+pub fn notice_line(notice: Option<String>) -> String {
+    if notice.is_some() {
+        format!("\n\n**{}**", notice)
     } else {
-        "未設定".to_string()
+        ""
     }
 }
 
-fn notice_line(notice: Option<String>) -> String {
-    if notice {
-        format!(
-            "
+// UNIMPLEMENTED: return type of `channel_permission_check` cannot be determined uniquely from its return statements (core/support/server_assist/ui.py:65:0)
 
-**{}**",
-            notice
-        )
-    } else {
-        "".to_string()
-    }
-}
+// UNIMPLEMENTED: class AssistChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/server_assist/ui.py:77:0)
 
-// UNIMPLEMENTED: function channel_permission_check: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:65:0)
+// UNIMPLEMENTED: class AssistToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/ui.py:167:0)
 
-// UNIMPLEMENTED: class AssistChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:77:0)
-
-// UNIMPLEMENTED: class AssistToggleButton: inheritance from discord.ui.Button is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:167:0)
-
-// UNIMPLEMENTED: function required_field: function returns a value but has no return type annotation, and the return type cannot be determined uniquely from the return expressions (deterministic inference failed) (/home/hatch/workspace/BOT-xlate-src/core/support/server_assist/ui.py:218:0)
+// UNIMPLEMENTED: return type of `required_field` cannot be determined uniquely from its return statements (core/support/server_assist/ui.py:218:0)
 
 fn main() {}

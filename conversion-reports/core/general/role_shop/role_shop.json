@@ -1,167 +1,125 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py",
+ "source": "core/general/role_shop/role_shop.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 124,
- "converted": 99,
- "coverage_percent": 79.8,
- "full": 81,
- "partial": 18,
- "unsupported_count": 25,
+ "total": 60,
+ "full": 39,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:17:0",
+   "src": "core/general/role_shop/role_shop.py:19:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:19:0",
+   "src": "core/general/role_shop/role_shop.py:29:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `copy` has no rule"
+   "rule": "project-import",
+   "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:21:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `logging` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:23:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:24:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `time` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:25:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `datetime` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:27:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `typing` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:29:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.general.items.items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:30:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `core.store_flush` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:54:0",
+   "src": "core/general/role_shop/role_shop.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:62:0",
+   "src": "core/general/role_shop/role_shop.py:62:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `section` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `products` has unannotated parameter(s): section"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:82:0",
+   "src": "core/general/role_shop/role_shop.py:82:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `section` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `find_product` has unannotated parameter(s): section"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:89:0",
+   "src": "core/general/role_shop/role_shop.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `section` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `with_product` has unannotated parameter(s): section"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:108:0",
+   "src": "core/general/role_shop/role_shop.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "parameter `section` has no usable type annotation (type inference is out of scope in v1)"
+   "reason": "function `without_product` has unannotated parameter(s): section"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:124:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
+   "src": "core/general/role_shop/role_shop.py:118:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:126:13",
+   "src": "core/general/role_shop/role_shop.py:122:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:150:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:127:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:128:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:129:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:132:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:133:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `isinstance` (no rule; not defined in this module)"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:135:32",
-   "node": "DictComp",
-   "rule": null,
-   "reason": "expression DictComp is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:150:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:153:0",
+   "src": "core/general/role_shop/role_shop.py:153:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/core/general/role_shop/role_shop.py:32:9",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "module function `logging.getLogger` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/role_shop/role_shop.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `logging` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:25:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/role_shop/role_shop.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

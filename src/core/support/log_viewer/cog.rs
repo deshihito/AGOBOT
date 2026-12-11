@@ -1,22 +1,74 @@
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:1:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:2:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:3:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:4:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import discord.ext (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:5:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/log_viewer/cog.py:4:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:6:0)
+// UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/log_viewer/cog.py:5:0)
 
-// UNIMPLEMENTED: import core.support.terminal.cog (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:10:0)
+pub use crate::core::support::emojis::FAILED;
 
-// UNIMPLEMENTED: class LogViewer: inheritance from commands.Cog is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:22:0)
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/log_viewer/cog.py:10:0)
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.log_viewer");
-    let mut VALID_LEVELS = unimplemented!();
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:15:0)
-    // UNIMPLEMENTED: async functions are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/log_viewer/cog.py:156:0)
+// UNIMPLEMENTED: function `is_log_allowed` has unannotated parameter(s): ctx (core/support/log_viewer/cog.py:15:0)
+
+// UNIMPLEMENTED: class LogViewer: inheritance from commands.Cog is not supported in v1 (core/support/log_viewer/cog.py:22:0)
+
+// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/log_viewer/cog.py:156:0)
+
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.log_viewer"));
+    let mut VALID_LEVELS = todo!("UNIMPLEMENTED: expression Set is not supported in v1");
 }

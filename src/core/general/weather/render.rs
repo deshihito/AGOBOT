@@ -10,78 +10,298 @@
 //!   いないため、同じ予報JSONから AGO が自前で描く（リレーではなく
 //!   蒸留側の設計判断。2026-11-10 確認）。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:14:0)
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 
-// UNIMPLEMENTED: import hashlib (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import io (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:17:0)
+// UNIMPLEMENTED: import `hashlib` has no Rust mapping (core/general/weather/render.py:16:0)
 
-// UNIMPLEMENTED: import datetime (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:19:0)
+// import io (mapped)
 
-// UNIMPLEMENTED: import PIL (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:21:0)
+// import re (mapped)
 
-// UNIMPLEMENTED: import core.game.hub.board_image (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:23:0)
+// import datetime (mapped)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:24:0)
+// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/weather/render.py:21:0)
 
-// UNIMPLEMENTED: import core.leaderboard_image (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:32:0)
+// UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/general/weather/render.py:23:0)
 
-const TEMP_MAX_COLOR: (i64, i64, i64) = (211, 47, 47);
+pub use crate::core::leaderboard_image::BG;
+pub use crate::core::leaderboard_image::CARD;
+pub use crate::core::leaderboard_image::CARD_BORDER;
+pub use crate::core::leaderboard_image::DEFAULT_ACCENT;
+pub use crate::core::leaderboard_image::INK;
+pub use crate::core::leaderboard_image::MUTE;
 
-const TEMP_MIN_COLOR: (i64, i64, i64) = (41, 101, 185);
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _font, _text_w (core/general/weather/render.py:32:0)
 
-const SUN_COLOR: (i64, i64, i64) = (245, 166, 35);
+pub const TEMP_MAX_COLOR: (i64, i64, i64) = (211, 47, 47);
 
-const CLOUD_COLOR: (i64, i64, i64) = (144, 158, 178);
+pub const TEMP_MIN_COLOR: (i64, i64, i64) = (41, 101, 185);
 
-const RAIN_COLOR: (i64, i64, i64) = (41, 128, 225);
+pub const SUN_COLOR: (i64, i64, i64) = (245, 166, 35);
 
-const SNOW_COLOR: (i64, i64, i64) = (110, 175, 225);
+pub const CLOUD_COLOR: (i64, i64, i64) = (144, 158, 178);
 
-const WEEKDAYS: (&str, &str, &str, &str, &str, &str, &str) =
+pub const RAIN_COLOR: (i64, i64, i64) = (41, 128, 225);
+
+pub const SNOW_COLOR: (i64, i64, i64) = (110, 175, 225);
+
+pub const WEEKDAYS: (&str, &str, &str, &str, &str, &str, &str) =
     ("月", "火", "水", "木", "金", "土", "日");
 
-fn _weekday(date_text: String) -> String {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:45:4)
-    return WEEKDAYS[(datetime::strptime(date_text, "%Y-%m-%d").weekday()) as usize];
+pub fn _weekday(date_text: String) -> String {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<String> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                return Some(WEEKDAYS[datetime.strptime(date_text, "%Y-%m-%d").weekday()]);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                return Some("".to_string());
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    unreachable!();
 }
 
-fn _md(date_text: String) -> String {
-    // UNIMPLEMENTED: try/except has no error mapping table in v1; the try body is emitted, the handlers are not (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:52:4)
-    let mut parsed = datetime::strptime(date_text, "%Y-%m-%d");
-    return format!("{}/{}", parsed.month, parsed.day);
+pub fn _md(date_text: String) -> String {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<String> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                let mut parsed = datetime.strptime(date_text, "%Y-%m-%d");
+                return Some(format!("{}/{}", parsed.month, parsed.day));
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<String> {
+                                return Some(date_text);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    unreachable!();
 }
 
-fn _clean_weather_text(text: String) -> String {
-    "気象庁の天気文（全角空白区切り）を表示用に整える。";
-    let mut cleaned = re::sub("[\\u3000\\s]+", " ", (text || "".to_string())).strip();
+pub fn _clean_weather_text(text: String) -> String {
+    let mut cleaned = regex::Regex::new(&"[\\u3000\\s]+")
+        .unwrap()
+        .replace_all(
+            &(if !text.is_empty() || !"".is_empty() {
+                "True"
+            } else {
+                "False"
+            })
+            .to_string(),
+            " ".as_str(),
+        )
+        .into_owned()
+        .trim()
+        .to_string();
     cleaned
 }
 
-// UNIMPLEMENTED: function _wrap: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:65:0)
+// UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): draw, font (core/general/weather/render.py:65:0)
 
-// UNIMPLEMENTED: function draw_weather_icon: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:98:0)
+// UNIMPLEMENTED: function `draw_weather_icon` has unannotated parameter(s): draw (core/general/weather/render.py:98:0)
 
-// UNIMPLEMENTED: function _draw_sun: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:131:0)
+// UNIMPLEMENTED: function `_draw_sun` has unannotated parameter(s): draw (core/general/weather/render.py:131:0)
 
-// UNIMPLEMENTED: function _draw_cloud: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:144:0)
+// UNIMPLEMENTED: function `_draw_cloud` has unannotated parameter(s): draw (core/general/weather/render.py:144:0)
 
-const CARD_W: i64 = 1000;
+pub const CARD_W: i64 = 1000;
 
-// UNIMPLEMENTED: function render_forecast_png: parameter `forecast` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:164:0)
+// UNIMPLEMENTED: function `render_forecast_png` has unannotated parameter(s): forecast (core/general/weather/render.py:164:0)
 
-// UNIMPLEMENTED: function _header: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:174:0)
+// UNIMPLEMENTED: function `_header` has unannotated parameter(s): draw (core/general/weather/render.py:174:0)
 
-// UNIMPLEMENTED: function _temp_text: parameter `temp_max` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:183:0)
+// UNIMPLEMENTED: function `_temp_text` has unannotated parameter(s): temp_max, temp_min (core/general/weather/render.py:183:0)
 
-// UNIMPLEMENTED: function _draw_temp_line: parameter `draw` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:194:0)
+// UNIMPLEMENTED: function `_draw_temp_line` has unannotated parameter(s): draw, day, font (core/general/weather/render.py:194:0)
 
-// UNIMPLEMENTED: function _draw_forecast: parameter `forecast` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:201:0)
+// UNIMPLEMENTED: function `_draw_forecast` has unannotated parameter(s): forecast (core/general/weather/render.py:201:0)
 
-// UNIMPLEMENTED: function render_national_png: parameter `entries` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:292:0)
+// UNIMPLEMENTED: function `render_national_png` has unannotated parameter(s): entries, fetched_at (core/general/weather/render.py:292:0)
 
-// UNIMPLEMENTED: function _draw_national: parameter `entries` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/general/weather/render.py:305:0)
+// UNIMPLEMENTED: function `_draw_national` has unannotated parameter(s): entries, fetched_at (core/general/weather/render.py:305:0)
 
-fn main() {
-    let mut ACCENT = DEFAULT_ACCENT;
+pub fn main() {
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let mut ACCENT = DEFAULT_ACCENT;
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

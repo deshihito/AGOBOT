@@ -1,46 +1,44 @@
 {
- "source": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py",
+ "source": "code-harness/harness/web/gateway.py",
  "from": "python",
  "to": "rust",
- "total_nodes": 7,
- "converted": 2,
- "coverage_percent": 28.6,
- "full": 1,
- "partial": 1,
- "unsupported_count": 5,
+ "total": 7,
+ "full": 2,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py:7:0",
+   "src": "code-harness/harness/web/gateway.py:10:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `__future__` has no rule"
+   "rule": "py-import-external",
+   "reason": "import `secrets` has no Rust mapping"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py:10:0",
+   "src": "code-harness/harness/web/gateway.py:13:0",
    "node": "Import",
-   "rule": null,
-   "reason": "import of `secrets` has no rule"
+   "rule": "project-import",
+   "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient, DeepAIError, FakeDeepAIClient"
   },
   {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py:11:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `threading` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py:13:0",
-   "node": "Import",
-   "rule": null,
-   "reason": "import of `deepai` has no rule"
-  },
-  {
-   "src": "/home/hatch/workspace/BOT-xlate-src/code-harness/harness/web/gateway.py:16:0",
+   "src": "code-harness/harness/web/gateway.py:16:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_lock` has no usable type annotation (from the __init__ parameter)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "code-harness/harness/web/gateway.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/gateway.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `threading` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

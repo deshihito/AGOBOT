@@ -10,53 +10,111 @@
 //! の送信と worldbox_discord.py の受信）が担う。ここでは設定だけを扱い、
 //! 連携の実効条件（建国の有無など）はワーカー側の既存解決に委ねる。
 
-// UNIMPLEMENTED: import __future__ (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:14:0)
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        if lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+}
 
-// UNIMPLEMENTED: import logging (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:16:0)
+// from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import time (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:17:0)
+// import logging (mapped)
 
-// UNIMPLEMENTED: import discord (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:19:0)
+// import time (mapped)
 
-// UNIMPLEMENTED: import core.support.common (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:21:0)
+// UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/worldbox/link_panel.py:19:0)
 
-// UNIMPLEMENTED: import core.support.embeds (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:22:0)
+// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): can_manage_guild (core/support/worldbox/link_panel.py:21:0)
 
-// UNIMPLEMENTED: import core.support.emojis (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:23:0)
+// UNIMPLEMENTED: project import `core.support.embeds` has unresolved symbol(s): we (core/support/worldbox/link_panel.py:22:0)
 
-// UNIMPLEMENTED: import core.support.globalchat.globalchat_panel (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:24:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: import core.support.messages (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:28:0)
+// UNIMPLEMENTED: project import `core.support.globalchat.globalchat_panel` has unresolved symbol(s): globalchat_cog, guild_globalchat_channel_ids (core/support/worldbox/link_panel.py:24:0)
 
-// UNIMPLEMENTED: import core.support.panel_v2 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:29:0)
+pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
+pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-// UNIMPLEMENTED: import core.support.storage (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:30:0)
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/worldbox/link_panel.py:29:0)
 
-// UNIMPLEMENTED: import core.support.worldbox.link (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:31:0)
+// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/link_panel.py:30:0)
 
-const WORLDBOX_LINK_BOT_PERMISSIONS: (&str, &str) = ("view_channel", "send_messages");
+pub use crate::core::support::worldbox::link::build_union_settings_record;
+pub use crate::core::support::worldbox::link::NATIONS_NS;
+pub use crate::core::support::worldbox::link::UNION_SETTINGS_NS;
+// UNIMPLEMENTED: project import `core.support.worldbox.link` has unresolved symbol(s): build_link_status_fields, parse_nation_guild_ids, parse_union_events, parse_union_link (core/support/worldbox/link_panel.py:31:0)
 
-const _PERMISSION_LABELS: &[(&str, &str)] = &[
+pub const WORLDBOX_LINK_BOT_PERMISSIONS: (&str, &str) = ("view_channel", "send_messages");
+
+pub const _PERMISSION_LABELS: &[(&str, &str)] = &[
     ("view_channel", "チャンネルを見る"),
     ("send_messages", "メッセージを送信"),
 ];
 
-// UNIMPLEMENTED: function missing_bot_permissions: parameter `channel` has no usable type annotation (type inference is out of scope in v1) (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:51:0)
+// UNIMPLEMENTED: function `missing_bot_permissions` has unannotated parameter(s): channel (core/support/worldbox/link_panel.py:51:0)
 
-fn _now_ms() -> i64 {
-    (time::time() * 1000 as i64)
+pub fn _now_ms() -> i64 {
+    (std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64()
+        * 1000.0 as i64)
 }
 
-// UNIMPLEMENTED: class WorldBoxLinkChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:66:0)
+// UNIMPLEMENTED: class WorldBoxLinkChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/worldbox/link_panel.py:66:0)
 
-// UNIMPLEMENTED: class WorldBoxLinkSettingsView: inheritance from discord.ui.View is not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:88:0)
+// UNIMPLEMENTED: class WorldBoxLinkSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/worldbox/link_panel.py:88:0)
 
-struct WorldBoxLinkSupportMixin {}
-
+pub struct WorldBoxLinkSupportMixin {}
 impl WorldBoxLinkSupportMixin {
-    // UNIMPLEMENTED: async methods are not supported in v1 (/home/hatch/workspace/BOT-xlate-src/core/support/worldbox/link_panel.py:246:4)
+    // UNIMPLEMENTED: function `show_worldbox_link_settings` has unannotated parameter(s): interaction (core/support/worldbox/link_panel.py:246:4)
 }
 
-fn main() {
-    let mut logger = logging::getLogger("cogs.support");
+pub fn main() {
+    let mut logger = __XlateLogger::new(&format!("{}", "cogs.support"));
 }
