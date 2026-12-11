@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 23,
- "full": 6,
+ "full": 7,
  "partial": 1,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:33:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "tests/test_translation_panel_v2.py:38:0",

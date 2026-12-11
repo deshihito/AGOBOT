@@ -2,9 +2,9 @@
  "source": "core/support/panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 134,
- "partial": 6,
+ "total": 274,
+ "full": 243,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",
@@ -49,10 +49,16 @@
    "reason": "function embed_media_gallery: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/panel_v2.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `build_rows` has unannotated parameter(s): items"
+   "src": "core/support/panel_v2.py:93:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:107:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/panel_v2.py:128:8",
@@ -67,28 +73,28 @@
    "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
   },
   {
-   "src": "core/support/panel_v2.py:310:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/support/panel_v2.py:319:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TextDisplay` has no rule"
+  },
+  {
+   "src": "core/support/panel_v2.py:323:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
   },
   {
    "src": "core/support/panel_v2.py:335:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `edit_panel_v2` has unannotated parameter(s): interaction, view, files"
+   "reason": "function `edit_panel_v2` has unannotated parameter(s): interaction, files"
   },
   {
    "src": "core/support/panel_v2.py:363:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `edit_message_v2` has unannotated parameter(s): message, view, files"
-  },
-  {
-   "src": "core/support/panel_v2.py:370:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `as_panel_v2` has unannotated parameter(s): panel"
+   "reason": "function `edit_message_v2` has unannotated parameter(s): message, files"
   },
   {
    "src": "core/support/panel_v2.py:374:0",
@@ -157,6 +163,36 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/panel_v2.py:90:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/panel_v2.py:92:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:99:13",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/panel_v2.py:105:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:106:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/general/shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 8,
- "partial": 0,
+ "total": 178,
+ "full": 134,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/general/shortcuts.py:5:0",
@@ -79,10 +79,10 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/general/shortcuts.py:282:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/general/shortcuts.py:290:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/shortcuts.py:295:0",
@@ -91,22 +91,112 @@
    "reason": "function `begin_shortcut_registration` has unannotated parameter(s): interaction, panel"
   },
   {
-   "src": "core/general/shortcuts.py:316:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/general/shortcuts.py:329:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/shortcuts.py:334:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/general/shortcuts.py:336:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/general/shortcuts.py:365:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/shortcuts.py:337:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_store` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:337:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `for_user` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:339:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:345:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/shortcuts.py:368:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/shortcuts.py:370:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/shortcuts.py:375:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_store` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:375:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `for_user` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:376:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:376:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:376:75",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:376:75",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/general/shortcuts.py:382:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `register` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/shortcuts.py:387:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `edit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/shortcuts.py:393:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/shortcuts.py:399:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh_list` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/shortcuts.py:404:4",
@@ -163,7 +253,26 @@
    "reason": "project import `core.general.entry` has unresolved symbol(s): SHORTCUT_ROOTS"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/shortcuts.py:338:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/shortcuts.py:374:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "core/general/shortcuts.py:376:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

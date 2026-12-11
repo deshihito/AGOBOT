@@ -22,7 +22,7 @@
    "src": "core/game/zeta/common.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/game/zeta/common.py:128:0",

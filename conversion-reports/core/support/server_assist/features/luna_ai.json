@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 855,
- "full": 688,
- "partial": 56,
+ "total": 885,
+ "full": 717,
+ "partial": 57,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:44:0",
@@ -28,7 +28,7 @@
    "src": "core/support/server_assist/features/luna_ai.py:51:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:52:0",
@@ -625,10 +625,10 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1961:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:1965:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1973:0",
@@ -637,16 +637,16 @@
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1986:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:1990:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:2006:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:2016:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:2026:0",
@@ -913,6 +913,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:2010:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:94:28",

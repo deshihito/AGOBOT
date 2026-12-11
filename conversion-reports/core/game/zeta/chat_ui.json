@@ -2,8 +2,8 @@
  "source": "core/game/zeta/chat_ui.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 5,
+ "total": 38,
+ "full": 15,
  "partial": 9,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/game/zeta/chat_ui.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/game/zeta/chat_ui.py:16:0",
@@ -61,10 +61,16 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/zeta/chat_ui.py:173:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/game/zeta/chat_ui.py:175:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/zeta/chat_ui.py:178:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/zeta/chat_ui.py:187:0",

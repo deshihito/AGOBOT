@@ -2,8 +2,8 @@
  "source": "core/game/rta/common.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 176,
+ "total": 185,
+ "full": 166,
  "partial": 11,
  "unsupported": [
   {

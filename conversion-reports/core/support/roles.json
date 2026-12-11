@@ -2,8 +2,8 @@
  "source": "core/support/roles.py",
  "from": "python",
  "to": "rust",
- "total": 23,
- "full": 3,
+ "total": 33,
+ "full": 13,
  "partial": 0,
  "unsupported": [
   {
@@ -13,10 +13,10 @@
    "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
-   "src": "core/support/roles.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/support/roles.py:19:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/roles.py:43:0",
@@ -130,5 +130,7 @@
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

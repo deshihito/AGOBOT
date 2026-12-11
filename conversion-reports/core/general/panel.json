@@ -2,8 +2,8 @@
  "source": "core/general/panel.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 43,
+ "total": 84,
+ "full": 70,
  "partial": 2,
  "unsupported": [
   {
@@ -62,21 +62,21 @@
   },
   {
    "src": "core/general/panel.py:224:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/general/panel.py:244:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/panel.py:257:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/general/panel.py:341:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `shortcuts` has unresolved symbol(s): RegisterShortcutButton, ShortcutCommitButton"
   }
  ],
  "partial_notes": [
@@ -95,5 +95,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

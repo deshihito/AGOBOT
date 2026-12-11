@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/stats.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 59,
+ "total": 90,
+ "full": 64,
  "partial": 8,
  "unsupported": [
   {
@@ -97,10 +97,10 @@
    "reason": "function `start_tasks` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/stats.py:168:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/stats.py:172:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/stats.py:188:0",

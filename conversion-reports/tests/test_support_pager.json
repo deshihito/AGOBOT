@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 18,
- "full": 4,
+ "full": 5,
  "partial": 2,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages"
-  },
-  {
-   "src": "tests/test_support_pager.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "tests/test_support_pager.py:20:0",

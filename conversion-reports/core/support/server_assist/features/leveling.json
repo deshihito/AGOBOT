@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 129,
- "full": 106,
+ "total": 134,
+ "full": 111,
  "partial": 8,
  "unsupported": [
   {
@@ -67,10 +67,10 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/leveling.py:120:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/leveling.py:124:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:133:0",

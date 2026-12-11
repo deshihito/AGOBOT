@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/ui.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 14,
+ "total": 51,
+ "full": 25,
  "partial": 8,
  "unsupported": [
   {
@@ -80,9 +80,15 @@
   },
   {
    "src": "core/vc/globalvc/ui.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'style' type is not provable"
+  },
+  {
+   "src": "core/vc/globalvc/ui.py:51:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/vc/globalvc/ui.py:55:0",

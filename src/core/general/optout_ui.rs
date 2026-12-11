@@ -71,7 +71,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.general.miq.miq` has unresolved symbol(s): miq_get_prefs, miq_save_prefs (core/general/optout_ui.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/optout_ui.py:20:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/general/optout_ui.py:20:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

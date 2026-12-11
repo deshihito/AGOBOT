@@ -75,7 +75,8 @@ impl __XlateLogger {
 
 // project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/zeta/custom_ui.py:13:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/zeta/custom_ui.py:13:0)
 
 pub use crate::core::support::emojis::SUCCESS;
 

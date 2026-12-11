@@ -357,7 +357,8 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/general/news/cog.py:34:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/news/cog.py:35:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/general/news/cog.py:35:0)
 
 // project import `` resolved via crate::
 

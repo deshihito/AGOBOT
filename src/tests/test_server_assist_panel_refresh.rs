@@ -115,7 +115,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_server_assist_panel_refresh.py:18:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `core.support.server_assist.features` resolved via crate::
 

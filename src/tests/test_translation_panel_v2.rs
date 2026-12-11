@@ -31,7 +31,7 @@
 
 // UNIMPLEMENTED: project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView (tests/test_translation_panel_v2.py:28:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_translation_panel_v2.py:33:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 // UNIMPLEMENTED: class FakeResponse: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_translation_panel_v2.py:38:0)
 

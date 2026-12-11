@@ -106,7 +106,8 @@ pub use crate::core::support::messages::COIN_UPDATE_FAILED_RETRY;
 pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 // UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): market_trade_failed (core/general/market/cog.py:36:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/market/cog.py:37:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/market/cog.py:37:0)
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/general/market/cog.py:38:0)
 

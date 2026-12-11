@@ -94,7 +94,8 @@ impl __XlateLogger {
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/entry.py:27:0)
 
 pub use crate::core::support::panel_v2::as_embed_v2;
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, track_panel_message (core/general/entry.py:28:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_message (core/general/entry.py:28:0)
 
 // project import `core.general` resolved via crate::
 

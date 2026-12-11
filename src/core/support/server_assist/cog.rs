@@ -69,7 +69,8 @@ impl __XlateLogger {
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/server_assist/cog.py:13:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/server_assist/cog.py:13:0)
 
 pub use crate::core::support::messages::feature_not_loaded;
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;

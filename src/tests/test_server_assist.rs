@@ -120,7 +120,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_server_assist.py:19:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog (tests/test_server_assist.py:20:0)
 

@@ -28,7 +28,7 @@
    "src": "core/general/entry.py:28:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, track_panel_message"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_message"
   },
   {
    "src": "core/general/entry.py:35:0",

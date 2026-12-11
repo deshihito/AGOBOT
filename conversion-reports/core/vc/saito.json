@@ -2,8 +2,8 @@
  "source": "core/vc/saito.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 7,
+ "total": 37,
+ "full": 18,
  "partial": 4,
  "unsupported": [
   {
@@ -73,10 +73,16 @@
    "reason": "function `format_match_relay` has unannotated parameter(s): attachment_urls"
   },
   {
-   "src": "core/vc/saito.py:86:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/vc/saito.py:91:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/vc/saito.py:94:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_members` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/vc/saito.py:106:0",

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 108,
- "full": 79,
+ "total": 123,
+ "full": 94,
  "partial": 6,
  "unsupported": [
   {
@@ -97,22 +97,22 @@
    "reason": "function `on_raw_reaction_remove` has unannotated parameter(s): cog, payload"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:166:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/reactionroles.py:170:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:179:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/reactionroles.py:183:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:194:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/reactionroles.py:198:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:212:0",

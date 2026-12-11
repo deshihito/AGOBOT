@@ -46,7 +46,7 @@
    "src": "tests/test_game_preview.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameHub, GameSelect, game_select_pages"
+   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameHub, game_select_pages"
   },
   {
    "src": "tests/test_game_preview.py:30:0",

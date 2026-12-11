@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 36,
- "full": 14,
+ "full": 15,
  "partial": 9,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist` has unresolved symbol(s): format_template"
-  },
-  {
-   "src": "tests/test_server_assist.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "tests/test_server_assist.py:20:0",

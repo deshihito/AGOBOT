@@ -2,8 +2,8 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 79,
- "full": 42,
+ "total": 109,
+ "full": 72,
  "partial": 8,
  "unsupported": [
   {
@@ -34,7 +34,7 @@
    "src": "core/support/ticket/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/support/ticket/cog.py:31:0",
@@ -91,10 +91,10 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/support/ticket/cog.py:223:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/ticket/cog.py:226:22",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'style' type is not provable"
   },
   {
    "src": "core/support/ticket/cog.py:244:0",

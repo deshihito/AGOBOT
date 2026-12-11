@@ -83,7 +83,8 @@ pub use crate::core::support::emojis::SUCCESS;
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/worldbox/link_panel.py:29:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/worldbox/link_panel.py:29:0)
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/link_panel.py:30:0)
 

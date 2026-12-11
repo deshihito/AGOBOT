@@ -52,7 +52,7 @@
    "src": "tests/test_panel_v2.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2"
   },
   {
    "src": "tests/test_panel_v2.py:14:0",

@@ -75,7 +75,8 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/globalchat/globalchat_panel.py:21:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/globalchat/globalchat_panel.py:21:0)
 
 // project import `core.support.globalchat` resolved via crate::
 

@@ -2,8 +2,8 @@
  "source": "core/game/giveaway/cog.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 32,
+ "total": 73,
+ "full": 48,
  "partial": 6,
  "unsupported": [
   {
@@ -55,10 +55,58 @@
    "reason": "function `build_view` has unannotated parameter(s): g"
   },
   {
-   "src": "core/game/giveaway/cog.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/giveaway/cog.py:89:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:92:12",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method _add has no rule"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:93:12",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method _add has no rule"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:95:12",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method _add has no rule"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:97:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:109:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_add` has unannotated parameter(s): label, style, handler"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:114:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_end` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:118:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_cancel` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:122:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_reroll` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/giveaway/cog.py:128:0",

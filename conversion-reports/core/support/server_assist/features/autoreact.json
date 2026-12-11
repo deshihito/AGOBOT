@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 48,
+ "total": 100,
+ "full": 70,
  "partial": 9,
  "unsupported": [
   {
@@ -97,16 +97,22 @@
    "reason": "function `on_message` has unannotated parameter(s): cog, message"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:138:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/server_assist/features/autoreact.py:149:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
   },
   {
-   "src": "core/support/server_assist/features/autoreact.py:167:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/autoreact.py:151:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/autoreact.py:171:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:180:0",

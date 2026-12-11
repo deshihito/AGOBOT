@@ -2,9 +2,9 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 39,
- "partial": 9,
+ "total": 88,
+ "full": 53,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_money_panel.py:16:0",
@@ -115,10 +115,10 @@
    "reason": "function `_seed` has unannotated parameter(s): env"
   },
   {
-   "src": "tests/test_money_panel.py:163:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _button: return type annotation has no Rust equivalent in v1"
+   "src": "tests/test_money_panel.py:165:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "tests/test_money_panel.py:170:0",
@@ -193,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_money_panel.py:164:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_money_panel.py:22:0",

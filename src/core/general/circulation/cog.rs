@@ -816,7 +816,8 @@ pub use crate::core::support::messages::ITEMS_NOT_LOADED;
 pub use crate::core::support::messages::PURCHASE_FAILED_RETRY;
 // UNIMPLEMENTED: project import `core.support.messages` has unresolved symbol(s): circulation_action_failed (core/general/circulation/cog.py:53:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/circulation/cog.py:62:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, edit_panel_with_files, wrap_panel_view (core/general/circulation/cog.py:62:0)
 
 // project import `cogs` resolved via crate::
 

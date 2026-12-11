@@ -87,7 +87,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/common.py:20:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/general/common.py:21:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/general/common.py:21:0)
 
 // project import `core.general` resolved via crate::
 

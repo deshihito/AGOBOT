@@ -2,8 +2,8 @@
  "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 11,
+ "total": 63,
+ "full": 35,
  "partial": 1,
  "unsupported": [
   {
@@ -19,10 +19,28 @@
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
+   "src": "core/support/logs.py:55:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
    "src": "core/support/logs.py:53:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/logs.py:59:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/logs.py:63:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/logs.py:67:0",
@@ -161,5 +179,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

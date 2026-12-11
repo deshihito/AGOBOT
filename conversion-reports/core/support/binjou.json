@@ -2,8 +2,8 @@
  "source": "core/support/binjou.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 41,
+ "total": 51,
+ "full": 40,
  "partial": 0,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdecimal` has no rule"
-  },
-  {
-   "src": "core/support/binjou.py:47:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `from_str` has no rule"
   },
   {
    "src": "core/support/binjou.py:53:0",
@@ -82,5 +76,7 @@
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

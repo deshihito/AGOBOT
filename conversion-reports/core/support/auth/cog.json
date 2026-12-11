@@ -2,8 +2,8 @@
  "source": "core/support/auth/cog.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 61,
+ "total": 124,
+ "full": 99,
  "partial": 5,
  "unsupported": [
   {
@@ -97,16 +97,16 @@
    "reason": "function `role_failure_reason` has unannotated parameter(s): guild, role"
   },
   {
-   "src": "core/support/auth/cog.py:59:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/auth/cog.py:88:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/auth/cog.py:154:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/auth/cog.py:157:17",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'custom_id' type is not provable"
   },
   {
    "src": "core/support/auth/cog.py:164:0",

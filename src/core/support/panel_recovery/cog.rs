@@ -95,7 +95,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/panel_recovery/cog.py:40:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (core/support/panel_recovery/cog.py:42:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

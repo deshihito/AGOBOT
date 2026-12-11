@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 17,
+ "total": 49,
+ "full": 27,
  "partial": 2,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/support/server_assist/features/shiritori_resident.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:17:0",
@@ -103,16 +103,16 @@
    "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:194:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/shiritori_resident.py:198:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:222:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/shiritori_resident.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:245:0",

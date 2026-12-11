@@ -118,7 +118,7 @@
    "src": "core/vc/globalvc/entry.py:37:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _RoomJoinButton, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView"
+   "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView"
   },
   {
    "src": "core/vc/globalvc/entry.py:42:0",

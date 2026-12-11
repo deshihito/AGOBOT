@@ -556,7 +556,8 @@ impl std::fmt::Display for __XlateDatetime {
 pub use crate::core::general::common::GENERAL_ACTIONS;
 // UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES (tests/test_fine_fixes.py:33:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2 (tests/test_fine_fixes.py:34:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_fine_fixes.py:34:0)
 
 // project import `cogs` resolved via crate::
 

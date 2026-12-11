@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 73,
- "full": 46,
+ "full": 47,
  "partial": 3,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "core/support/server_setup/cog.py:25:0",

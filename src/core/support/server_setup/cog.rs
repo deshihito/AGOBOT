@@ -603,7 +603,7 @@ pub use crate::core::support::emojis::SUCCESS;
 
 pub use crate::core::support::guild_settings::get_store;
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (core/support/server_setup/cog.py:23:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `core.support.localization` resolved via crate::
 

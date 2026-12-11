@@ -2,9 +2,9 @@
  "source": "core/general/ai_ui.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 4,
- "partial": 0,
+ "total": 66,
+ "full": 54,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/general/ai_ui.py:5:0",
@@ -19,10 +19,16 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/general/ai_ui.py:52:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/general/ai_ui.py:54:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:58:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/ai_ui.py:74:0",
@@ -37,14 +43,47 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/general/ai_ui.py:193:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/ai_ui.py:196:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:198:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_reasoning_effort` has no rule"
+  },
+  {
+   "src": "core/general/ai_ui.py:201:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/ai_ui.py:205:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `create` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/ai_ui.py:232:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_reasoning_effort` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/general/ai_ui.py:231:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

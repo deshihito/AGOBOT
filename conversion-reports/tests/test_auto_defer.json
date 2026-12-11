@@ -2,8 +2,8 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 20,
- "full": 4,
+ "total": 25,
+ "full": 9,
  "partial": 2,
  "unsupported": [
   {
@@ -55,10 +55,10 @@
    "reason": "function `make_view` has unannotated parameter(s): callback"
   },
   {
-   "src": "tests/test_auto_defer.py:102:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "tests/test_auto_defer.py:107:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_error` has unannotated parameter(s): interaction, error, item"
   },
   {
    "src": "tests/test_auto_defer.py:115:0",

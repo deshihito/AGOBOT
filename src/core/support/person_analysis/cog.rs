@@ -600,7 +600,8 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup (core/support/person_analysis/cog.py:26:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/support/person_analysis/cog.py:27:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/person_analysis/cog.py:27:0)
 
 // project import `core.support.person_analysis` resolved via crate::
 

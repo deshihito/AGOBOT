@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 46,
+ "total": 91,
+ "full": 51,
  "partial": 12,
  "unsupported": [
   {
@@ -115,10 +115,10 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:207:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/starboard.py:211:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:226:0",

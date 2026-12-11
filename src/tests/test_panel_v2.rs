@@ -14,7 +14,8 @@
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportPanelView (tests/test_panel_v2.py:10:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2 (tests/test_panel_v2.py:11:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (tests/test_panel_v2.py:11:0)
 
 // UNIMPLEMENTED: class PanelV2StateTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_panel_v2.py:14:0)
 

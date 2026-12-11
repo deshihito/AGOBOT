@@ -2,9 +2,9 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 14,
- "partial": 2,
+ "total": 39,
+ "full": 19,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_panel_ack_race.py:20:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
    "src": "tests/test_panel_ack_race.py:41:0",
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_panel_ack_race.py:37:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
   }
  ],
  "llm_filled": 0,

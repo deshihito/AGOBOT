@@ -22,13 +22,13 @@
    "src": "core/game/zeta/entry.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/game/zeta/entry.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeButton, ModeBackButton, CharacterSelect, CharacterSelectView"
+   "reason": "project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView"
   },
   {
    "src": "core/game/zeta/entry.py:15:0",

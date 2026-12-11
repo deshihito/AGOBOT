@@ -254,15 +254,19 @@ pub fn __data_FAILED_FEATURES() -> &'static HashMap<String, String> {
 pub use crate::core::support::guild_settings::get_store;
 
 pub use crate::core::support::auth::cog::sanitize_webhook_name;
+pub use crate::core::support::auth::cog::QuestionModal;
+pub use crate::core::support::auth::cog::VerifyView;
 pub use crate::core::support::auth::cog::INTRO_CHANNEL_ID;
 pub use crate::core::support::auth::cog::PANEL_SETTINGS_ID;
 pub use crate::core::support::auth::cog::WEBHOOK_NAME;
-// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, QuestionModal, VerifyView, VerificationCog, sync_category_perms (cogs/support.py:63:0)
+// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms (cogs/support.py:63:0)
 
 pub use crate::core::support::clear::cog::MAX_CLEAR;
 // UNIMPLEMENTED: project import `core.support.clear.cog` has unresolved symbol(s): ClearCog (cogs/support.py:80:0)
 
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalModal, TerminalView, TerminalCog, guild_list_messages (cogs/support.py:83:0)
+pub use crate::core::support::terminal::cog::TerminalModal;
+pub use crate::core::support::terminal::cog::TerminalView;
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalCog, guild_list_messages (cogs/support.py:83:0)
 
 pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 
@@ -331,12 +335,13 @@ pub use crate::core::support::status_updater::cog::TEXT_TEMPLATE;
 pub use crate::core::support::status_updater::cog::UPDATE_MINUTES;
 // UNIMPLEMENTED: project import `core.support.status_updater.cog` has unresolved symbol(s): TARGET_GUILD_ID, _ACTIVITY_TYPES, StatusUpdater (cogs/support.py:265:0)
 
+pub use crate::core::support::ticket::cog::TicketRoomView;
 pub use crate::core::support::ticket::cog::MAX_TICKET_TYPES;
 pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketRoomView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 14,
+ "full": 15,
  "partial": 9,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_panel_refresh.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:34:0",

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 615,
- "full": 532,
+ "total": 638,
+ "full": 555,
  "partial": 12,
  "unsupported": [
   {
@@ -361,22 +361,22 @@
    "reason": "function `build_embed` has unannotated parameter(s): member, guild"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:290:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/welcome.py:299:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:308:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/welcome.py:312:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/welcome.py:334:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/welcome.py:338:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:352:0",

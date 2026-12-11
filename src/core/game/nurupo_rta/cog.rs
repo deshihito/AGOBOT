@@ -88,7 +88,8 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.localization.localization` has unresolved symbol(s): guild_locale (core/game/nurupo_rta/cog.py:28:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/nurupo_rta/cog.py:29:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/nurupo_rta/cog.py:29:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/game/nurupo_rta/cog.py:30:0)
 

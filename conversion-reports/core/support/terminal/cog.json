@@ -2,8 +2,8 @@
  "source": "core/support/terminal/cog.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 4,
+ "total": 44,
+ "full": 29,
  "partial": 5,
  "unsupported": [
   {
@@ -31,16 +31,22 @@
    "reason": "function `run_interactive_terminal` has unannotated parameter(s): bot, thread, cmd, is_normal_mode"
   },
   {
-   "src": "core/support/terminal/cog.py:110:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/terminal/cog.py:122:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/terminal/cog.py:143:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/terminal/cog.py:148:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_modal_venv` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/terminal/cog.py:155:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_modal_normal` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/terminal/cog.py:161:0",

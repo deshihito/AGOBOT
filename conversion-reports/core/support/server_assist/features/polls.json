@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/polls.py",
  "from": "python",
  "to": "rust",
- "total": 132,
- "full": 86,
+ "total": 146,
+ "full": 100,
  "partial": 17,
  "unsupported": [
   {
@@ -151,16 +151,16 @@
    "reason": "function `handle_refresh` has unannotated parameter(s): cog, interaction"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:438:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/polls.py:446:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:459:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/polls.py:463:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/polls.py:481:0",

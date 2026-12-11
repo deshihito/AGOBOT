@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 106,
- "full": 60,
+ "total": 111,
+ "full": 65,
  "partial": 16,
  "unsupported": [
   {
@@ -151,10 +151,10 @@
    "reason": "function `_notify_applicant` has unannotated parameter(s): cog, interaction, message, entry"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:356:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/applications.py:360:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:378:0",

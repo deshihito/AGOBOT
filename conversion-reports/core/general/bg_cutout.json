@@ -2,8 +2,8 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 257,
- "full": 212,
+ "total": 265,
+ "full": 221,
  "partial": 13,
  "unsupported": [
   {
@@ -92,12 +92,6 @@
   },
   {
    "src": "core/general/bg_cutout.py:228:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/general/bg_cutout.py:254:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"

@@ -900,7 +900,8 @@ pub use crate::core::support::messages::REFUND_FAILED_CONTACT;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/gambling/cog.py:54:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2, edit_panel_v2, wrap_panel_view (core/game/gambling/cog.py:55:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_v2, wrap_panel_view (core/game/gambling/cog.py:55:0)
 
 // project import `cogs` resolved via crate::
 

@@ -37,7 +37,7 @@ use serde_json::Value;
 
 // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralPanel (tests/test_panel_recovery.py:24:0)
 
-// UNIMPLEMENTED: project import `core.general.shortcuts` has unresolved symbol(s): ShortcutCommitButton (tests/test_panel_recovery.py:25:0)
+pub use crate::core::general::shortcuts::ShortcutCommitButton;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_panel_recovery.py:26:0)
 

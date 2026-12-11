@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autorole.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 17,
+ "total": 45,
+ "full": 27,
  "partial": 2,
  "unsupported": [
   {
@@ -67,16 +67,16 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:134:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/autorole.py:138:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/autorole.py:150:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/autorole.py:154:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/autorole.py:180:0",

@@ -618,7 +618,8 @@ pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/sokunuke_rta/cog.py:17:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/sokunuke_rta/cog.py:18:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/sokunuke_rta/cog.py:18:0)
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): resolve_display_names (core/game/sokunuke_rta/cog.py:19:0)
 

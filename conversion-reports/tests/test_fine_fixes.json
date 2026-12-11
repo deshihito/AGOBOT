@@ -28,7 +28,7 @@
    "src": "tests/test_fine_fixes.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
    "src": "tests/test_fine_fixes.py:36:0",

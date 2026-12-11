@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/webhookbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 126,
- "full": 93,
+ "total": 131,
+ "full": 98,
  "partial": 8,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/webhookbuilder.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:12:0",
@@ -127,10 +127,10 @@
    "reason": "function `post_via_webhook` has unannotated parameter(s): channel"
   },
   {
-   "src": "core/support/server_assist/features/webhookbuilder.py:107:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/webhookbuilder.py:111:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:122:0",

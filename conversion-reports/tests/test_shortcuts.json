@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 20,
- "full": 9,
+ "full": 10,
  "partial": 2,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView"
-  },
-  {
-   "src": "tests/test_shortcuts.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
    "src": "tests/test_shortcuts.py:16:4",

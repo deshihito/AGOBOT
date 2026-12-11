@@ -32,8 +32,9 @@ pub use crate::core::game::hub::game_guides::PREVIEW_NOTICE;
 
 pub use crate::core::game::hub::cog::detail_embed;
 pub use crate::core::game::hub::cog::select_label;
+pub use crate::core::game::hub::cog::GameSelect;
 pub use crate::core::game::hub::cog::GAME_COGS;
-// UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameHub, GameSelect, game_select_pages (tests/test_game_preview.py:25:0)
+// UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameHub, game_select_pages (tests/test_game_preview.py:25:0)
 
 pub fn __data_EXPECTED_PREVIEW() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();

@@ -2,9 +2,9 @@
  "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total": 24,
- "full": 5,
- "partial": 3,
+ "total": 54,
+ "full": 35,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:11:0",
@@ -34,7 +34,7 @@
    "src": "tests/test_transient_log_and_panel_autodelete.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, as_panel_v2, edit_panel_v2, track_panel_from_interaction"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, edit_panel_v2, track_panel_from_interaction"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:19:0",
@@ -61,30 +61,6 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:111:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:121:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:129:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:139:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
    "src": "tests/test_transient_log_and_panel_autodelete.py:151:40",
    "node": "Call",
    "rule": null,
@@ -109,6 +85,30 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:117:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:125:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:135:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:143:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:150:0",

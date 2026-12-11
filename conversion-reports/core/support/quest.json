@@ -2,8 +2,8 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 674,
- "full": 570,
+ "total": 788,
+ "full": 673,
  "partial": 21,
  "unsupported": [
   {
@@ -331,10 +331,76 @@
    "reason": "function `get_quest_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/quest.py:392:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/support/quest.py:400:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TextDisplay` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:401:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TextDisplay` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:403:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:403:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/quest.py:406:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:408:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `escape_markdown` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:412:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TextDisplay` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:415:52",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MediaGalleryItem` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:415:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MediaGallery` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:418:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Separator` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:420:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ActionRow` has no rule"
+  },
+  {
+   "src": "core/support/quest.py:425:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
   },
   {
    "src": "core/support/quest.py:428:0",

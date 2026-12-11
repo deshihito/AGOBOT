@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 63,
+ "total": 125,
+ "full": 68,
  "partial": 26,
  "unsupported": [
   {
@@ -169,10 +169,10 @@
    "reason": "function `handle_refresh` has unannotated parameter(s): cog, interaction"
   },
   {
-   "src": "core/support/server_assist/features/events.py:437:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/events.py:441:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:459:0",

@@ -52,7 +52,7 @@
    "src": "core/general/money_panel/cog.py:55:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_message_v2, edit_panel_v2, wrap_panel_view"
+   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2, edit_panel_v2, wrap_panel_view"
   },
   {
    "src": "core/general/money_panel/cog.py:93:0",

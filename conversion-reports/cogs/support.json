@@ -22,7 +22,7 @@
    "src": "cogs/support.py:63:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, QuestionModal, VerifyView, VerificationCog, sync_category_perms"
+   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms"
   },
   {
    "src": "cogs/support.py:80:0",
@@ -34,7 +34,7 @@
    "src": "cogs/support.py:83:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalModal, TerminalView, TerminalCog, guild_list_messages"
+   "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalCog, guild_list_messages"
   },
   {
    "src": "cogs/support.py:109:0",
@@ -136,7 +136,7 @@
    "src": "cogs/support.py:280:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketRoomView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog"
+   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, _int_list, _normalize_types, parse_ticket_types, format_ticket_types, _normalize_assignments, build_transcript, get_ticket_settings, _ticket_embed, TicketPanelView, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog"
   },
   {
    "src": "cogs/support.py:315:0",

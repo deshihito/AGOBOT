@@ -75,9 +75,11 @@ impl __XlateLogger {
 
 // project import `core.general.ai` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2 (core/game/zeta/entry.py:13:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/zeta/entry.py:13:0)
 
-// UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeButton, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
+pub use crate::core::game::zeta::chat_ui::ModeButton;
+// UNIMPLEMENTED: project import `core.game.zeta.chat_ui` has unresolved symbol(s): logger, ResponseModal, ChatButtonView, DeleteThreadConfirmView, ModeBackButton, CharacterSelect, CharacterSelectView (core/game/zeta/entry.py:14:0)
 
 pub use crate::core::game::zeta::common::_clip;
 pub use crate::core::game::zeta::common::BotPersona;

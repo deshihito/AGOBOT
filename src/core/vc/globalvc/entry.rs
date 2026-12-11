@@ -248,7 +248,8 @@ pub use crate::core::vc::globalvc::textlink::_remove_text_link;
 pub use crate::core::vc::globalvc::textlink::TextLink;
 // UNIMPLEMENTED: project import `core.vc.globalvc.textlink` has unresolved symbol(s): logger, ROOM_TEXT_LINKS, CHANNEL_TO_ROOM, _text_link_to_dict, _restore_text_links (core/vc/globalvc/entry.py:36:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _RoomJoinButton, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)
+pub use crate::core::vc::globalvc::ui::_RoomJoinButton;
+// UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): logger, _PrivateRoomJoinModal, GlobalRoomListView, _TextChatToggleView (core/vc/globalvc/entry.py:37:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

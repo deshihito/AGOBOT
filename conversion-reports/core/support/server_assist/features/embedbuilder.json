@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/embedbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 38,
+ "total": 134,
+ "full": 100,
  "partial": 10,
  "unsupported": [
   {
@@ -61,10 +61,40 @@
    "reason": "function `parse_color` has unannotated parameter(s): value"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:162:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/server_assist/features/embedbuilder.py:195:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:196:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:197:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:198:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:199:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/embedbuilder.py:201:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:249:0",
@@ -73,10 +103,10 @@
    "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:269:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/embedbuilder.py:273:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:282:0",
@@ -85,10 +115,10 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:309:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/embedbuilder.py:313:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:328:0",
@@ -97,10 +127,10 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/embedbuilder.py:370:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/embedbuilder.py:374:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:390:0",

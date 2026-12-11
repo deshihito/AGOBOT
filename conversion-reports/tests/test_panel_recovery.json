@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 80,
- "full": 49,
+ "full": 50,
  "partial": 6,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): ShortcutCommitButton"
   },
   {
    "src": "tests/test_panel_recovery.py:26:0",

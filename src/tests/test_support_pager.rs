@@ -18,7 +18,7 @@
 
 // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages (tests/test_support_pager.py:16:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_support_pager.py:17:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 // UNIMPLEMENTED: class FakeResponse: field `edits` has no usable type annotation (from the __init__ parameter) (tests/test_support_pager.py:20:0)
 

@@ -12,7 +12,7 @@ use serde_json::Value;
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_shortcuts.py:9:0)
+pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub struct MemoryStore {
     pub data: Value,
