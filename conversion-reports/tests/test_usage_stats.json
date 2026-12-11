@@ -2,21 +2,15 @@
  "source": "tests/test_usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 12,
- "partial": 8,
+ "total": 182,
+ "full": 131,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_usage_stats.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_usage_stats.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_usage_stats.py:20:0",
@@ -25,34 +19,190 @@
    "reason": "function `make_store` has unannotated parameter(s): tmpdir"
   },
   {
-   "src": "tests/test_usage_stats.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_usage_stats.py:28:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_usage_stats.py:123:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_usage_stats.py:44:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_usage_stats.py:144:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_usage_stats.py:59:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_usage_stats.py:158:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_usage_stats.py:77:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_usage_stats.py:185:4",
+   "src": "tests/test_usage_stats.py:95:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_usage_stats.py:116:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_usage_stats.py:134:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_top_lines` has no rule"
+  },
+  {
+   "src": "tests/test_usage_stats.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:137:18",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_usage_stats.py:137:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format_top_lines` has no rule"
+  },
+  {
+   "src": "tests/test_usage_stats.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:146:17",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:147:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:148:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:149:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:150:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:151:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_usage_stats.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:164:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:168:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_usage_stats.py:170:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): UsageStatsCog"
+  },
+  {
+   "src": "tests/test_usage_stats.py:172:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `build` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_usage_stats.py:177:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_usage_stats.py:178:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_command` has no rule"
+  },
+  {
+   "src": "tests/test_usage_stats.py:179:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:180:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_usage_stats.py:181:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -87,6 +237,66 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_usage_stats.py:26:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:42:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:57:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:75:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:93:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:114:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_usage_stats.py:125:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_usage_stats.py:127:51",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_usage_stats.py:134:44",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_usage_stats.py:138:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_usage_stats.py:16:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -96,6 +306,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,37 +2,239 @@
  "source": "tests/test_nav_opt_genres.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 3,
- "partial": 0,
+ "total": 145,
+ "full": 108,
+ "partial": 5,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_genres.py:3:0",
+   "src": "tests/test_nav_opt_genres.py:8:8",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
   },
   {
-   "src": "tests/test_nav_opt_genres.py:6:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nav_opt_genres.py:10:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_genres.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nav_opt_genres.py:11:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_genres.py:69:4",
+   "src": "tests/test_nav_opt_genres.py:13:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:14:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:14:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:18:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:20:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:21:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:37:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:37:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:42:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_GENRE_ALIASES"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:43:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRE_ALIASES"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:59:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.action_registry` has unresolved symbol(s): build_support_actions"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:60:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:62:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `build_support_actions` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_genres.py:12:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:25:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:26:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:27:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_genres.py:63:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

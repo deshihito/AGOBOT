@@ -2,39 +2,219 @@
  "source": "tests/test_highlow.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 3,
- "partial": 1,
+ "total": 157,
+ "full": 120,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_highlow.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_highlow.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): HighLowGame, card_label, new_deck"
+   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): card_label, new_deck"
   },
   {
-   "src": "tests/test_highlow.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_highlow.py:21:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_highlow.py:84:4",
+   "src": "tests/test_highlow.py:11:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `new_deck` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow.py:11:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_highlow.py:18:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:22:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make` has unannotated parameter `current_rank`"
+  },
+  {
+   "src": "tests/test_highlow.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:78:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guess` has no rule"
+  },
+  {
+   "src": "tests/test_highlow.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -43,9 +223,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_highlow.py:13:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

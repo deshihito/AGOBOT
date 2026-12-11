@@ -2,16 +2,10 @@
  "source": "tests/test_exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 35,
- "partial": 7,
+ "total": 519,
+ "full": 410,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_exp_board.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_exp_board.py:11:0",
    "node": "Import",
@@ -19,46 +13,550 @@
    "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "tests/test_exp_board.py:30:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:32:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
   },
   {
-   "src": "tests/test_exp_board.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_board.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_board.py:119:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_board.py:170:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:39:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
   },
   {
-   "src": "tests/test_exp_board.py:204:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_exp_board.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_board.py:223:4",
+   "src": "tests/test_exp_board.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:45:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:49:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:56:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:61:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:62:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:63:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:70:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:73:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:75:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:79:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:81:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:85:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:91:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:94:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rival_info` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:95:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:100:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rival_info` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:110:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:111:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rival_info` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:121:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:125:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_exp_board.py:125:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board_png` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:128:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:128:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:132:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:135:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_rows` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:138:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `paginate` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:139:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_exp_board.py:139:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board_png` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:142:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:142:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:148:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_exp_board.py:148:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board_png` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:151:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:151:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:158:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:158:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:163:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:163:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `save` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:180:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:181:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:183:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_activity_view` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_exp_board.py:190:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `run` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_exp_board.py:196:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `run` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_exp_board.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:198:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:199:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:200:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:201:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:206:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpRankingView"
+  },
+  {
+   "src": "tests/test_exp_board.py:207:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ExpRankingView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_exp_board.py:208:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_exp_board.py:211:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:214:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpRankingView"
+  },
+  {
+   "src": "tests/test_exp_board.py:215:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ExpRankingView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_exp_board.py:216:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `embed` has no rule"
+  },
+  {
+   "src": "tests/test_exp_board.py:217:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_exp_board.py:219:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `board_file` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,11 +601,72 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:50:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_exp_board.py:60:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_exp_board.py:61:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_exp_board.py:68:30",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:68:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_exp_board.py:136:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_board.py:136:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_exp_board.py:188:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_exp_board.py:208:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_exp_board.py:209:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 301,
- "full": 262,
+ "full": 263,
  "partial": 21,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/tts.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/tts.py:23:0",

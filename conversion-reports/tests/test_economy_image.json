@@ -2,16 +2,10 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 24,
- "partial": 10,
+ "total": 329,
+ "full": 240,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_economy_image.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_economy_image.py:18:0",
    "node": "Import",
@@ -31,10 +25,118 @@
    "reason": "function _open: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_economy_image.py:43:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:45:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:45:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_image.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:56:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:56:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_image.py:59:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:62:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:62:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_image.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:81:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:81:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ohlc_buckets` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:83:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:83:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_market_chart_png` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_image.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_image.py:95:0",
@@ -43,40 +145,292 @@
    "reason": "function _status: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_economy_image.py:112:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:115:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `status_embed` has no rule"
   },
   {
-   "src": "tests/test_economy_image.py:154:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:116:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
-   "src": "tests/test_economy_image.py:186:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:117:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `status_panel_content` has no rule"
   },
   {
-   "src": "tests/test_economy_image.py:228:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:118:15",
+   "node": "DictComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   },
   {
-   "src": "tests/test_economy_image.py:268:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_economy_image.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_economy_image.py:304:4",
+   "src": "tests/test_economy_image.py:121:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:131:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:132:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:143:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:143:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `status_embed` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:145:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:149:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:149:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `status_panel_png` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:156:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:179:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:187:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_economy_image.py:198:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:222:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:229:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_economy_image.py:236:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:252:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_image.py:269:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_snapshot` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "tests/test_economy_image.py:282:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shop_embed` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:284:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `role_shop_rows` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:285:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:288:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:290:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:291:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `role_shop_panel_png` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:292:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:293:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:297:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_image.py:298:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_image.py:298:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shop_embed` has no rule"
+  },
+  {
+   "src": "tests/test_economy_image.py:299:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -123,6 +477,54 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_economy_image.py:55:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_economy_image.py:75:15",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_economy_image.py:76:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_economy_image.py:82:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_economy_image.py:116:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_economy_image.py:138:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_economy_image.py:283:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_economy_image.py:286:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_economy_image.py:20:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -132,6 +534,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

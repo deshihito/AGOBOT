@@ -2,25 +2,107 @@
  "source": "tests/test_nav_opt_rankings.py",
  "from": "python",
  "to": "rust",
- "total": 3,
- "full": 1,
- "partial": 0,
+ "total": 57,
+ "full": 42,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_rankings.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_nav_opt_rankings.py:11:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_rankings.py:6:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nav_opt_rankings.py:12:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:13:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:14:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:17:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): RankingsView"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:26:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:34:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): RankingsView"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:36:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RankingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_rankings.py:25:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:32:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_rankings.py:36:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

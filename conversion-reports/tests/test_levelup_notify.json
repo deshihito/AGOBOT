@@ -2,21 +2,15 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 18,
- "partial": 9,
+ "total": 502,
+ "full": 415,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_levelup_notify.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_levelup_notify.py:17:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_levelup_notify.py:22:0",
@@ -31,10 +25,16 @@
    "reason": "project import `core.support.levelup` has unresolved symbol(s): LevelUpChannelSelect, LevelUpNotifyPanel, LevelUpResetChannelButton, LevelUpToggleButton"
   },
   {
-   "src": "tests/test_levelup_notify.py:33:0",
-   "node": "Class",
+   "src": "tests/test_levelup_notify.py:43:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sections` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:46:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `update` has unannotated parameter `guild_id`"
   },
   {
    "src": "tests/test_levelup_notify.py:53:0",
@@ -55,46 +55,328 @@
    "reason": "function `store_with` has unannotated parameter(s): raw"
   },
   {
-   "src": "tests/test_levelup_notify.py:85:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_levelup_notify.py:89:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_levelup_notify.py:107:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_levelup_notify.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:93:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:97:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:99:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:103:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:110:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:115:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_notify` has unannotated parameter `store`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:125:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:135:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:136:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:143:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:144:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:151:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:161:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:162:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:171:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:172:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:180:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_levelup_notify.py:192:18",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_levelup_notify.py:193:25",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_levelup_notify.py:195:44",
    "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:202:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_panel` has unannotated parameter `store`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:209:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_patched_store` has unannotated parameter `store`"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:222:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:223:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_levelup_notify.py:199:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_levelup_notify.py:224:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_levelup_notify.py:290:4",
+   "src": "tests/test_levelup_notify.py:227:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:233:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:239:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:241:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:244:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:245:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:250:17",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `LevelUpChannelSelect` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:253:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:255:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:260:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LevelUpToggleButton` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:261:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:263:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:268:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LevelUpToggleButton` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:269:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:270:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:272:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:277:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LevelUpResetChannelButton` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:278:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:280:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:282:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:286:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -103,6 +385,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:40:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ensure_loaded` inferred as `()`"
   },
   {
    "src": "tests/test_levelup_notify.py:77:0",
@@ -115,6 +409,42 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:97:46",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:99:46",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:142:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:150:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:160:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:170:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_levelup_notify.py:183:0",
@@ -151,11 +481,36 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:219:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:230:39",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:251:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_levelup_notify.py:275:27",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

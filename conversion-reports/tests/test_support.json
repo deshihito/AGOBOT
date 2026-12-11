@@ -2,21 +2,15 @@
  "source": "tests/test_support.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 16,
- "partial": 3,
+ "total": 950,
+ "full": 750,
+ "partial": 60,
  "unsupported": [
-  {
-   "src": "tests/test_support.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_support.py:4:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_support.py:6:0",
@@ -49,40 +43,808 @@
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_support.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_support.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support.py:134:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_support.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support.py:256:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_support.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support.py:283:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_support.py:337:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_support.py:460:4",
+   "src": "tests/test_support.py:64:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:68:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `bulk_role_update` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:75:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:79:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `bulk_role_update` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:86:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:91:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `bulk_role_update` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:93:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:94:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:97:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:101:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support.py:101:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `bulk_role_update` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:103:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:106:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:111:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support.py:111:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `bulk_role_update` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:113:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:114:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:119:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RoleBulkView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:119:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:121:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:123:63",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_support.py:124:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:130:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RoleBulkView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:130:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:131:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:136:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:137:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:138:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:140:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_cog` has unannotated parameter `enabled`"
+  },
+  {
+   "src": "tests/test_support.py:162:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:164:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:165:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:174:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:176:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:177:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:186:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:188:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:196:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:198:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:209:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:211:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:212:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:226:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `EmojiBinjouView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:226:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:228:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:229:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:240:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:242:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:250:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:252:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:253:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:258:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:263:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support.py:266:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support.py:271:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:273:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:274:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:277:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:278:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:279:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AutoReactSettingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:280:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:284:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_event` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_support.py:303:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:304:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:309:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:312:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:314:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:315:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:316:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:317:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:318:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:324:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:327:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:330:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support.py:330:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_event` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:332:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:334:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:338:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_cog` has unannotated parameter `section`"
+  },
+  {
+   "src": "tests/test_support.py:359:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:360:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_activity_log_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:361:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:365:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:366:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:369:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ActivityLogSettingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:370:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:375:58",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:376:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:377:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:378:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:389:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:392:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:393:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:394:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:400:109",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `__import__` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:400:109",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `utcnow` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:402:12",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
+  },
+  {
+   "src": "tests/test_support.py:405:102",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:406:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:410:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:411:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:412:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:413:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:419:74",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `__import__` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:419:74",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `utcnow` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:421:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:423:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:426:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_audit_entry` has unannotated parameter(s): executor"
+  },
+  {
+   "src": "tests/test_support.py:436:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `__import__` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support.py:437:16",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
+  },
+  {
+   "src": "tests/test_support.py:439:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:441:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:443:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_mock` has no rule"
+  },
+  {
+   "src": "tests/test_support.py:445:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:447:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support.py:454:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_support.py:456:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,11 +865,354 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_default` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_support.py:119:46",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:123:24",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_support.py:158:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:159:56",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:169:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:171:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:182:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:183:56",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:192:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:193:56",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:203:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:205:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:206:56",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:215:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:217:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:226:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:234:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:234:24",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:236:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:237:55",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:246:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:247:56",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:259:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:260:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:261:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:262:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:265:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:268:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:279:50",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support.py:302:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:308:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:313:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_support.py:322:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:322:47",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:323:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:323:46",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:326:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_support.py:331:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:358:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:375:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_support.py:382:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:384:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:386:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:387:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:388:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:398:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:399:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:399:104",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:400:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:404:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:405:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:409:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_support.py:417:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:419:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:420:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:432:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:433:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

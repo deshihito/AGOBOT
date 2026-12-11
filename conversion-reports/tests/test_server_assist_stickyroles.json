@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 31,
+ "full": 34,
  "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_server_assist_stickyroles.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_server_assist_stickyroles.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:15:0",
@@ -29,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_stickyroles.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:35:4",
@@ -59,12 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_stickyroles.py:139:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -114,6 +96,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

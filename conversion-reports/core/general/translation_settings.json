@@ -2,16 +2,10 @@
  "source": "core/general/translation_settings.py",
  "from": "python",
  "to": "rust",
- "total": 69,
- "full": 55,
+ "total": 72,
+ "full": 60,
  "partial": 1,
  "unsupported": [
-  {
-   "src": "core/general/translation_settings.py:8:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
-  },
   {
    "src": "core/general/translation_settings.py:9:0",
    "node": "Import",
@@ -47,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `normalize_locale` has no rule"
-  },
-  {
-   "src": "core/general/translation_settings.py:84:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LibreTranslateClient` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/translation_settings.py:85:17",

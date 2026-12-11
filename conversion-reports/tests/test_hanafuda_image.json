@@ -2,21 +2,15 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 13,
- "partial": 3,
+ "total": 568,
+ "full": 463,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_hanafuda_image.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
   },
   {
    "src": "tests/test_hanafuda_image.py:17:0",
@@ -34,7 +28,7 @@
    "src": "tests/test_hanafuda_image.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, KoikoiMatch"
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS"
   },
   {
    "src": "tests/test_hanafuda_image.py:25:0",
@@ -55,34 +49,454 @@
    "reason": "function `by_tag` has unannotated parameter(s): tag"
   },
   {
-   "src": "tests/test_hanafuda_image.py:40:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:108:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `display_name` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:141:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:196:4",
+   "src": "tests/test_hanafuda_image.py:44:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:45:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:46:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:49:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:58:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:64:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:64:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:66:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:70:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:72:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:75:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:78:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:80:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:82:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:88:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:89:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:90:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:93:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `mean_saturation` has unannotated parameter(s): data"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:100:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:102:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:111:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:111:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_hand` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:113:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:113:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_hand` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:115:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_hand` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:118:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_hand` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:122:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_rows` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:124:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:125:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_rows` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:126:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_rows` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:127:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_hanafuda_rows` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:128:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:143:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:144:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `public_board_rows` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:145:16",
+   "node": "SetComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:154:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:155:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:156:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:156:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `public_board_rows` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:160:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:163:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:169:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:170:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `public_board_file` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:171:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:172:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:175:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:179:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hand_image_data` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:180:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:181:16",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:182:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:189:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:190:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hand_file` has no rule"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:191:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:192:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -99,15 +513,136 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_hanafuda_image.py:64:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:65:21",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:66:23",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:70:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:70:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:72:29",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:80:16",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:87:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:100:22",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:102:19",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:131:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:137:0",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_members` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:146:17",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:146:36",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:146:63",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:148:16",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:148:40",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:165:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:178:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:181:28",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:184:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -46,7 +46,7 @@
    "src": "core/game/jinrou/entry.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): logger, JinrouGame"
+   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): logger"
   },
   {
    "src": "core/game/jinrou/entry.py:22:0",
@@ -82,7 +82,7 @@
    "src": "core/game/jinrou/entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): logger, SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalChannelProxy, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): logger, SetupView, AdvancedSetupView, RecruitView, ReplayView, GlobalJoinView, RoleCheckView, NightActionView, ActionSelectView, PublicVoteView, ChairmanVoteView"
   },
   {
    "src": "core/game/jinrou/entry.py:28:0",

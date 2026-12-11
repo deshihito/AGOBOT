@@ -2,9 +2,9 @@
  "source": "core/game/yotsuba/yotsuba.py",
  "from": "python",
  "to": "rust",
- "total": 229,
- "full": 226,
- "partial": 1,
+ "total": 476,
+ "full": 460,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/yotsuba/yotsuba.py:44:0",
@@ -13,10 +13,22 @@
    "reason": "function `placed_words` has unannotated parameter(s): card_words"
   },
   {
-   "src": "core/game/yotsuba/yotsuba.py:52:0",
-   "node": "Class",
+   "src": "core/game/yotsuba/yotsuba.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shuffle` has no rule"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:68:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shuffle` has no rule"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:100:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `place` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -25,9 +37,77 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:52:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:59:28",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:59:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:61:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:62:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:62:75",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:65:30",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:66:54",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:75:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:78:19",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:98:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,63 +2,411 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 3,
- "partial": 1,
+ "total": 474,
+ "full": 389,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_bingo.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_bingo.py:5:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_bingo.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoCard, BingoSession"
+   "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
   },
   {
-   "src": "tests/test_bingo.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bingo.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bingo.py:88:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_bingo.py:101:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_bingo.py:112:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bingo.py:180:4",
+   "src": "tests/test_bingo.py:12:34",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:12:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `generate` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:21:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:22:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:28:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_bingo.py:32:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:37:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_bingo.py:40:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:45:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:45:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `generate` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:52:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_bingo.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:57:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:65:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bingo.py:65:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:68:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_next` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:69:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:72:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:76:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:79:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bingo.py:79:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:82:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_next` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:106:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `send` has unannotated parameter `content`"
+  },
+  {
+   "src": "tests/test_bingo.py:116:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): Bingo"
+  },
+  {
+   "src": "tests/test_bingo.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:121:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Bingo` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:121:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_bingo.py:122:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bingo.py:122:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:126:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_sleep` has unannotated parameter(s): seconds"
+  },
+  {
+   "src": "tests/test_bingo.py:129:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_bingo.py:132:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:135:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `panel_text` has unannotated parameter(s): view"
+  },
+  {
+   "src": "tests/test_bingo.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:146:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:149:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:154:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:154:61",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:154:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:158:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): CardCheckView"
+  },
+  {
+   "src": "tests/test_bingo.py:160:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bingo.py:160:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BingoSession` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:161:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `CardCheckView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:161:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_bingo.py:163:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_bingo.py:165:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_bingo.py:166:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bingo.py:172:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_bingo.py:173:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:174:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_bingo.py:176:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -67,9 +415,108 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bingo.py:13:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_bingo.py:14:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_bingo.py:27:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:27:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:36:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:36:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:51:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:51:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:75:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_bingo.py:84:40",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_bingo.py:88:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bingo.py:94:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `edit` inferred as `FakeMessage`"
+  },
+  {
+   "src": "tests/test_bingo.py:101:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bingo.py:154:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_bingo.py:172:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_bingo.py:173:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

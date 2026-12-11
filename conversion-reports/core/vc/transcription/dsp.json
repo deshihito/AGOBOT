@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 155,
+ "full": 157,
  "partial": 7,
  "unsupported": [
   {
@@ -55,12 +55,6 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/vc/transcription/dsp.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
    "src": "core/vc/transcription/dsp.py:19:0",
    "node": "Import",
    "rule": "project-import",
@@ -77,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/transcription/dsp.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.speech_vad` has unresolved symbol(s): SpeechDetector"
   },
   {
    "src": "core/vc/transcription/dsp.py:30:0",

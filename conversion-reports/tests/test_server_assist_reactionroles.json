@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 27,
- "partial": 9,
+ "total": 56,
+ "full": 36,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_reactionroles.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_reactionroles.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:15:0",
@@ -37,12 +31,6 @@
    "reason": "project import `core.support.server_assist` has unresolved symbol(s): can_assign_roles"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
-  },
-  {
    "src": "tests/test_server_assist_reactionroles.py:32:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -55,10 +43,10 @@
    "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `reactions` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_reactionroles.py:49:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:52:0",
@@ -77,12 +65,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_reactionroles.py:199:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -111,6 +93,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_server_assist_reactionroles.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_server_assist_reactionroles.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -126,6 +114,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

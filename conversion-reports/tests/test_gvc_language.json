@@ -2,33 +2,63 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 29,
- "partial": 12,
+ "total": 141,
+ "full": 104,
+ "partial": 20,
  "unsupported": [
   {
-   "src": "tests/test_gvc_language.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_gvc_language.py:37:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `is_owner` has unannotated parameter `user`"
   },
   {
-   "src": "tests/test_gvc_language.py:33:0",
-   "node": "Class",
+   "src": "tests/test_gvc_language.py:53:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_admin_ids` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
-   "src": "tests/test_gvc_language.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_gvc_language.py:59:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
-   "src": "tests/test_gvc_language.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_language.py:60:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_language.py:61:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gvc_language.py:62:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_language.py:65:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_language.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_language.py:67:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_gvc_language.py:70:0",
@@ -37,16 +67,16 @@
    "reason": "inheritance from StoreResetCase is not supported in v1"
   },
   {
-   "src": "tests/test_gvc_language.py:84:0",
-   "node": "Class",
+   "src": "tests/test_gvc_language.py:97:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "reason": "method `get` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_gvc_language.py:92:0",
-   "node": "Class",
+   "src": "tests/test_gvc_language.py:100:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `update` has unannotated parameter `guild_id`"
   },
   {
    "src": "tests/test_gvc_language.py:111:0",
@@ -77,12 +107,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreResetCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_language.py:273:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -115,6 +139,48 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_language.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_language.py:35:26",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_gvc_language.py:41:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_language.py:43:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_language.py:45:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_language.py:46:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_language.py:92:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_gvc_language.py:19:20",
@@ -150,6 +216,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

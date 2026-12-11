@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 20,
+ "full": 21,
  "partial": 5,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete"
-  },
-  {
-   "src": "core/game/quiz/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.quiz.quiz_game` has unresolved symbol(s): QuizSession"
   },
   {
    "src": "core/game/quiz/cog.py:33:0",

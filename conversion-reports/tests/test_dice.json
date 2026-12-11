@@ -2,21 +2,15 @@
  "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 2,
- "partial": 2,
+ "total": 317,
+ "full": 258,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_dice.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_dice.py:4:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_dice.py:6:0",
@@ -25,22 +19,328 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_DICE_COUNT, MAX_SIDES, MAX_SIDES_DIGITS, parse_dice_message, roll_dice"
   },
   {
-   "src": "tests/test_dice.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_dice.py:11:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_dice.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_dice.py:12:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_dice.py:109:4",
+   "src": "tests/test_dice.py:13:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:14:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:17:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:18:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:22:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:25:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:31:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:33:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `roll_dice` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:38:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `message` has unannotated parameter `content`"
+  },
+  {
+   "src": "tests/test_dice.py:46:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:46:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:48:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:51:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:51:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:55:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:55:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:57:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:61:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:65:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:65:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:69:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:69:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:71:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:77:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:77:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:79:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_dice.py:85:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:85:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:87:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:89:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:89:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:90:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:90:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:95:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:95:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:98:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:99:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:102:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_dice.py:102:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:104:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_dice.py:105:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,11 +355,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_dice.py:21:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

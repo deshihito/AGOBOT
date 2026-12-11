@@ -2,16 +2,10 @@
  "source": "tests/test_wirecut.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 2,
- "partial": 1,
+ "total": 526,
+ "full": 428,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tests/test_wirecut.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_wirecut.py:5:0",
    "node": "Import",
@@ -19,16 +13,460 @@
    "reason": "project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame"
   },
   {
-   "src": "tests/test_wirecut.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_wirecut.py:148:4",
+   "src": "tests/test_wirecut.py:10:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:11:20",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_wirecut.py:12:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Counter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:14:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:15:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:19:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:20:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:22:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:25:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:77",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_cut` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:30:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:30:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:31:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:32:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:38:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:38:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:38:84",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_cut` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:39:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:41:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:47:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:52:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:54:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:55:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:55:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:55:82",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_cut` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:59:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:61:60",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:62:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:62:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:63:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:69:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:72:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `use_info` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:76:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `public_rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:80:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:82:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `public_rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:83:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:91:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.wirecut.cog` has unresolved symbol(s): board_slots"
+  },
+  {
+   "src": "tests/test_wirecut.py:93:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:97:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `use_info` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:100:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:100:43",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:101:53",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:102:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:105:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `board_slots` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:106:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:108:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:109:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_cut` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:110:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:112:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:116:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:118:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:120:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:122:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:124:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:127:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wirecut.py:134:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:135:40",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_cut` has no rule"
+  },
+  {
+   "src": "tests/test_wirecut.py:137:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wirecut.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -37,9 +475,132 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wirecut.py:20:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:21:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_wirecut.py:29:14",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_wirecut.py:30:18",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:38:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:40:16",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:51:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:52:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:55:14",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:61:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:81:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:82:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:96:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:99:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:100:14",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:101:16",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_wirecut.py:104:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:107:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:133:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wirecut.py:134:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

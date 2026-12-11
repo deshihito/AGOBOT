@@ -2,16 +2,10 @@
  "source": "tests/test_game_records_round5.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 2,
- "partial": 2,
+ "total": 97,
+ "full": 70,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_game_records_round5.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_records_round5.py:6:0",
    "node": "Import",
@@ -19,16 +13,136 @@
    "reason": "project import `core.game.hub.game_records` has unresolved symbol(s): GameRecordsStore"
   },
   {
-   "src": "tests/test_game_records_round5.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_records_round5.py:44:4",
+   "src": "tests/test_game_records_round5.py:11:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:12:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GameRecordsStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:15:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:18:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wirecut` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:20:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wirecut` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:21:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:23:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:26:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_yotsuba` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:28:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_yotsuba` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:35:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wirecut` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:36:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_yotsuba` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:37:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:38:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GameRecordsStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round5.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -47,5 +161,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

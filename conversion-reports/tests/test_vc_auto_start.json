@@ -2,16 +2,10 @@
  "source": "tests/test_vc_auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 54,
- "partial": 14,
+ "total": 336,
+ "full": 240,
+ "partial": 33,
  "unsupported": [
-  {
-   "src": "tests/test_vc_auto_start.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_vc_auto_start.py:24:0",
    "node": "Import",
@@ -31,22 +25,208 @@
    "reason": "function `delete` has unannotated parameter(s): key, wait"
   },
   {
-   "src": "tests/test_vc_auto_start.py:48:0",
+   "src": "tests/test_vc_auto_start.py:55:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:64:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:64:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:65:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:72:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:72:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:73:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:79:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `make_store` cannot be determined uniquely from its return statements"
+   "reason": "return type of `base` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_vc_auto_start.py:52:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_vc_auto_start.py:86:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_vc_auto_start.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_vc_auto_start.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:88:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:91:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:91:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:91:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `base` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:93:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:96:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:96:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:96:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `base` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:100:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:105:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `plan_auto_start` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:105:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:105:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `base` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_vc_auto_start.py:111:0",
@@ -55,34 +235,22 @@
    "reason": "field `voice` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_vc_auto_start.py:119:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_vc_auto_start.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_vc_auto_start.py:143:0",
-   "node": "Class",
+   "src": "tests/test_vc_auto_start.py:150:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
    "src": "tests/test_vc_auto_start.py:164:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:175:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_auto_start.py:190:4",
@@ -109,22 +277,22 @@
    "reason": "function `_panel_impl` has unannotated parameter(s): r"
   },
   {
-   "src": "tests/test_vc_auto_start.py:220:0",
-   "node": "Class",
+   "src": "tests/test_vc_auto_start.py:225:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `manager` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_global_impl` has unannotated parameter `r`"
   },
   {
-   "src": "tests/test_vc_auto_start.py:232:0",
-   "node": "Class",
+   "src": "tests/test_vc_auto_start.py:236:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_session` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_vc_auto_start.py:240:0",
-   "node": "Class",
+   "src": "tests/test_vc_auto_start.py:245:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_vc_auto_start.py:249:0",
@@ -133,16 +301,88 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_vc_auto_start.py:351:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_vc_auto_start.py:353:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceSessionManager"
   },
   {
-   "src": "tests/test_vc_auto_start.py:390:4",
+   "src": "tests/test_vc_auto_start.py:357:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `hook` has unannotated parameter(s): bot, session, user, text_channel"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:376:18",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:376:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `VoiceSessionManager` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:379:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:379:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `acquire` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:380:29",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:380:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:381:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:384:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:384:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `acquire` has no rule"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:385:29",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:385:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:386:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -189,6 +429,114 @@
    "reason": "return type of `load_all` inferred as `Value`"
   },
   {
+   "src": "tests/test_vc_auto_start.py:48:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_store` inferred as `GuildSettings`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:86:54",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:91:62",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:96:64",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:100:72",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:105:89",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:119:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:143:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:160:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `text` inferred as `String`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:175:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:220:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:232:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:240:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:362:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:364:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:366:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_connected` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:371:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `connect` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_vc_auto_start.py:376:38",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_vc_auto_start.py:16:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -222,6 +570,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

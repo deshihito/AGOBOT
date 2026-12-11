@@ -2,16 +2,10 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 15,
- "full": 5,
- "partial": 3,
+ "total": 283,
+ "full": 228,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_ngword_options.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_ngword_options.py:8:0",
    "node": "Import",
@@ -25,28 +19,244 @@
    "reason": "function `msg` has unannotated parameter(s): author, channel, content"
   },
   {
-   "src": "tests/test_ngword_options.py:17:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_ngword_options.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ngword_options.py:53:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ngword_options.py:35:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ngword_options.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ngword_options.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ngword_options.py:107:4",
+   "src": "tests/test_ngword_options.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_options.py:46:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_ngword_options.py:47:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:47:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `deal` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:48:58",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:48:58",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_options.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_options.py:55:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:56:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:57:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:58:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `NGWord` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:59:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ngword_options.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_options.py:79:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:80:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:81:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:85:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, minutes, mode"
+  },
+  {
+   "src": "tests/test_ngword_options.py:89:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.GameHub` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:89:70",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeNG` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:90:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.GameDetailView` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:91:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_ngword_options.py:91:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMessage` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:92:55",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_ngword_options.py:93:55",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_ngword_options.py:94:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:94:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:96:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:96:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_ngword_options.py:96:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:97:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:97:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_ngword_options.py:97:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:98:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:98:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:102:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.GameDetailView` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_options.py:103:29",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -67,11 +277,72 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ngword_options.py:32:40",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_ngword_options.py:34:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_ngword_options.py:36:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_ngword_options.py:45:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_ngword_options.py:57:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ngword_options.py:58:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ngword_options.py:89:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ngword_options.py:92:22",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_ngword_options.py:93:22",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_ngword_options.py:102:35",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,9 +2,9 @@
  "source": "core/game/cipher/cipher.py",
  "from": "python",
  "to": "rust",
- "total": 179,
- "full": 174,
- "partial": 1,
+ "total": 568,
+ "full": 546,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/cipher/cipher.py:14:0",
@@ -19,10 +19,28 @@
    "reason": "function `code_label` has unannotated parameter(s): code"
   },
   {
-   "src": "core/game/cipher/cipher.py:46:0",
-   "node": "Class",
+   "src": "core/game/cipher/cipher.py:88:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sample` has no rule"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:112:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `teams` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `submit_intercept` has unannotated parameter `code`"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:124:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `submit_decode` has unannotated parameter `code`"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:143:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `resolve_round` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/cipher/cipher.py:39:17",
@@ -37,9 +55,95 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:46:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:52:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:53:24",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:57:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:68:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:88:25",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:88:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:89:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:101:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:171:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:182:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:192:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:193:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:194:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

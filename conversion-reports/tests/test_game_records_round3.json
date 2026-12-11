@@ -2,27 +2,291 @@
  "source": "tests/test_game_records_round3.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 4,
- "partial": 2,
+ "total": 209,
+ "full": 158,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "tests/test_game_records_round3.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_game_records_round3.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_records_round3.py:72:4",
+   "src": "tests/test_game_records_round3.py:10:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:11:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GameRecordsStore` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:14:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:17:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_highlow` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:18:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:20:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_highlow` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:21:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:23:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:27:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_2048` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:29:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_2048` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:35:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:36:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:38:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:40:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:44:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:48:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_nonogram` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:49:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_nonogram` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:52:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_nonogram` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:56:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:56:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_twochoice` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:58:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:58:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_twochoice` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_highlow` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:64:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_sudoku` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:65:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:66:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GameRecordsStore` has no rule"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -41,5 +305,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

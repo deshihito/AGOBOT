@@ -2,39 +2,75 @@
  "source": "tests/test_sweep2_majority_result.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 4,
- "partial": 1,
+ "total": 100,
+ "full": 82,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_sweep2_majority_result.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_sweep2_majority_result.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_sweep2_majority_result.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.majority.majority` has unresolved symbol(s): MajoritySession"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:49:4",
-   "node": "Call",
+   "src": "tests/test_sweep2_majority_result.py:18:14",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `Majority` has no rule"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:22:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:23:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:24:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:25:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:34:65",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:36:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:36:56",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:38:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:43:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `to_components` has no rule"
   }
  ],
  "partial_notes": [
@@ -43,11 +79,48 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:18:36",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:21:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:26:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:30:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fake_send` inferred as `()`"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:34:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_sweep2_majority_result.py:35:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,9 +2,9 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 134,
- "partial": 20,
+ "total": 905,
+ "full": 781,
+ "partial": 56,
  "unsupported": [
   {
    "src": "code-harness/harness/tools.py:14:0",
@@ -43,10 +43,262 @@
    "reason": "import `html.parser` has no Rust mapping"
   },
   {
-   "src": "code-harness/harness/tools.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `root` has no usable type annotation (from the __init__ parameter)"
+   "src": "code-harness/harness/tools.py:69:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isabs` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:87:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:87:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `subprocess.run` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:104:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `os.walk` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:105:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:106:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `relative_to` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:159:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:168:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/tools.py:174:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:184:15",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "code-harness/harness/tools.py:188:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:189:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `os.walk` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:190:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:195:16",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:209:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:209:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `push` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:215:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:215:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pull_request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:225:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:225:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:226:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:226:81",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:227:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/tools.py:234:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:234:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:235:47",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "code-harness/harness/tools.py:245:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quote` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:246:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quote` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:250:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:250:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:252:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:258:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `parser` (no rule; not defined in this module)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:258:22",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:268:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `urlparse` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:272:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `socket.gaierror` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:277:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ipaddress.ip_address` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:282:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `ipaddress.ip_network` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:287:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:287:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Request` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:288:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (ctype, raw) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/tools.py:294:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:294:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "code-harness/harness/tools.py:298:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:301:0",
@@ -253,6 +505,96 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:57:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "code-harness/harness/tools.py:96:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:104:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:107:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:174:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:176:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:189:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:190:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/tools.py:191:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:193:53",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "code-harness/harness/tools.py:220:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:222:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:225:14",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "code-harness/harness/tools.py:249:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/tools.py:276:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "code-harness/harness/tools.py:387:12",

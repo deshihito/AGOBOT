@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_leveling.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 15,
- "partial": 9,
+ "total": 155,
+ "full": 111,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_leveling.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_leveling.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_leveling.py:15:0",
@@ -31,22 +25,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
-  },
-  {
    "src": "tests/test_server_assist_leveling.py:24:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_leveling.py:43:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_leveling.py:46:0",
@@ -61,16 +49,106 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_leveling.py:178:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:224:4",
+   "src": "tests/test_server_assist_leveling.py:181:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:184:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:185:36",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:186:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:194:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:203:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:206:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:207:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:210:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:212:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_notify_level_rewards` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:213:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:214:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_notify_level_rewards` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:215:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:218:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:219:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:220:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_notify_level_rewards` has no rule"
   }
  ],
  "partial_notes": [
@@ -99,6 +177,72 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_server_assist_leveling.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:180:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:184:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:187:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:188:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:189:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:190:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:193:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:208:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:209:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_leveling.py:219:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_server_assist_leveling.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -114,6 +258,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

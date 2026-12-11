@@ -2,51 +2,189 @@
  "source": "tests/test_ai_history.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 23,
- "partial": 5,
+ "total": 288,
+ "full": 250,
+ "partial": 8,
  "unsupported": [
   {
-   "src": "tests/test_ai_history.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ai_history.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ai_history.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ai_history.py:80:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ai_history.py:123:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_messages` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_ai_history.py:136:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ai_history.py:159:4",
+   "src": "tests/test_ai_history.py:15:8",
    "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:16:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:25:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:83:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ask` has unannotated parameter(s): messages"
+  },
+  {
+   "src": "tests/test_ai_history.py:86:22",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `_judge_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:88:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_judge_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:92:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ask` has unannotated parameter(s): messages"
+  },
+  {
+   "src": "tests/test_ai_history.py:95:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_judge_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:99:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ask` has unannotated parameter(s): messages"
+  },
+  {
+   "src": "tests/test_ai_history.py:102:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_judge_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:106:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ask` has unannotated parameter(s): messages"
+  },
+  {
+   "src": "tests/test_ai_history.py:109:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_judge_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:127:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `history` has unannotated parameter `limit`"
+  },
+  {
+   "src": "tests/test_ai_history.py:137:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_ctx` has unannotated parameter `messages`"
+  },
+  {
+   "src": "tests/test_ai_history.py:146:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_history.py:153:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_history` has no rule"
+  },
+  {
+   "src": "tests/test_ai_history.py:155:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -79,11 +217,30 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ai_history.py:123:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_ai_history.py:145:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ai_history.py:152:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

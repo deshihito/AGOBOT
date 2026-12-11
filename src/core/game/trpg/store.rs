@@ -5,6 +5,8 @@
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -109,6 +111,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -129,7 +170,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -211,7 +273,125 @@ pub fn default_path() -> PathBuf {
     )
 }
 
-// UNIMPLEMENTED: class CharacterStore: field `_path` has no usable type annotation (from the __init__ parameter) (core/game/trpg/store.py:27:0)
+pub struct CharacterStore {
+    pub _path: PathBuf,
+    pub _lock: Option<Value>,
+    pub _data: Option<Value>,
+}
+impl CharacterStore {
+    pub fn new(path: Value) -> Self {
+        let mut __this = Self {
+            _path: std::path::PathBuf::new(),
+            _lock: None,
+            _data: None,
+        };
+        __this._path = if path.is_some() {
+            std::path::PathBuf::from(path)
+        } else {
+            default_path()
+        };
+        __this._lock = Some(serde_json::json!(threading.RLock()));
+        __this._data = Some(serde_json::json!(__this._load()));
+        __this
+    }
+    pub fn _load(&mut self) {
+        todo!("UNIMPLEMENTED: method `_load` return type annotation has no Rust equivalent")
+    }
+    pub fn _save(&mut self) {
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<()> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    {
+                        match std::fs::create_dir_all(
+                            &self
+                                ._path
+                                .parent()
+                                .unwrap_or(std::path::Path::new(""))
+                                .to_path_buf(),
+                        ) {
+                            Ok(()) => (),
+                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+                        }
+                    };
+                    let mut tmp = self._path.with_extension(
+                        format!(
+                            "{}{}",
+                            self._path
+                                .extension()
+                                .map(|__s| format!(".{}", __s.to_string_lossy()))
+                                .unwrap_or_default(),
+                            ".tmp"
+                        )
+                        .trim_start_matches('.'),
+                    );
+                    std::fs::write(&tmp, &serde_json::to_string(&self._data).unwrap()).unwrap();
+                    {
+                        std::fs::rename(&tmp, &self._path).unwrap();
+                        std::path::PathBuf::from(&self._path)
+                    };
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<()> {
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "trpg store: キャラシートの保存に失敗しました"
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return;
+            }
+        }
+    }
+    pub fn _key(user_id: i64, pack_id: String) -> String {
+        format!("{}:{}", (user_id as i64), pack_id)
+    }
+    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `get` return type annotation has no Rust equivalent")
+    }
+    pub fn put<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `put` has unannotated parameter `character`")
+    }
+    pub fn delete(&mut self, user_id: i64, pack_id: String) -> bool {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:69:8)
+    }
+}
 
 pub fn __global__store() -> &'static std::sync::Mutex<Option<CharacterStore>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<CharacterStore>>> =

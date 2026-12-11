@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 166,
- "full": 113,
+ "full": 114,
  "partial": 18,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt"
-  },
-  {
-   "src": "core/vc/trigger.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/trigger.py:22:0",

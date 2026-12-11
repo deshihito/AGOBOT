@@ -2,49 +2,77 @@
  "source": "tests/test_justone.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 2,
- "partial": 0,
+ "total": 55,
+ "full": 45,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_justone.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_justone.py:4:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.justone.justone` has unresolved symbol(s): JustOneSession, eliminate_duplicates"
+   "reason": "project import `core.game.justone.justone` has unresolved symbol(s): eliminate_duplicates"
   },
   {
-   "src": "tests/test_justone.py:7:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_justone.py:18:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_justone.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_justone.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_justone.py:20:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_justone.py:23:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_justone.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_justone.py:27:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_justone.py:52:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_justone.py:10:41",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_justone.py:18:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_justone.py:23:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

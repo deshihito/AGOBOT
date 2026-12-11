@@ -2,16 +2,10 @@
  "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 18,
- "partial": 3,
+ "total": 208,
+ "full": 145,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_api_server.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_api_server.py:2:0",
    "node": "Import",
@@ -21,8 +15,8 @@
   {
    "src": "tests/test_api_server.py:3:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_api_server.py:5:0",
@@ -37,10 +31,10 @@
    "reason": "project import `api.app` has unresolved symbol(s): app"
   },
   {
-   "src": "tests/test_api_server.py:10:0",
-   "node": "Class",
+   "src": "tests/test_api_server.py:24:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `connection` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `execute` has unannotated parameter `statement`"
   },
   {
    "src": "tests/test_api_server.py:44:4",
@@ -79,19 +73,295 @@
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "tests/test_api_server.py:69:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_api_server.py:71:19",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_api_server.py:167:4",
+   "src": "tests/test_api_server.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:73:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_api_server.py:74:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:75:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `TestClient` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_api_server.py:76:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__enter__` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:79:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__exit__` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stop` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:81:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stop` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:84:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:89:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:89:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:94:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:94:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:104:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:104:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:115:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:120:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:120:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:125:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:129:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:129:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:137:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:137:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:147:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:147:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:154:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:157:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_api_server.py:157:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `post` has no rule"
+  },
+  {
+   "src": "tests/test_api_server.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_api_server.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_api_server.py:10:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_api_server.py:12:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_api_server.py:18:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__enter__` inferred as `_FakeCursor`"
+  },
+  {
+   "src": "tests/test_api_server.py:21:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__exit__` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_api_server.py:35:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fetchall` inferred as `Vec<Value>`"
+  },
   {
    "src": "tests/test_api_server.py:40:4",
    "node": "Assign",
@@ -109,11 +379,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `cursor` inferred as `_FakeCursor`"
+  },
+  {
+   "src": "tests/test_api_server.py:71:44",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

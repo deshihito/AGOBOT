@@ -88,7 +88,7 @@
    "src": "cogs/support.py:172:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, NGGame, PlayPanel, PlayView, NGWord"
+   "reason": "project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, PlayPanel, PlayView, NGWord"
   },
   {
    "src": "cogs/support.py:197:0",

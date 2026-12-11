@@ -2,16 +2,10 @@
  "source": "tests/test_ngword_flow.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 5,
- "partial": 3,
+ "total": 102,
+ "full": 76,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_ngword_flow.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_ngword_flow.py:8:0",
    "node": "Import",
@@ -25,16 +19,112 @@
    "reason": "function `msg` has unannotated parameter(s): author, channel, content"
   },
   {
-   "src": "tests/test_ngword_flow.py:17:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ngword_flow.py:89:4",
+   "src": "tests/test_ngword_flow.py:19:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:20:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:21:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:22:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `NGWord` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:24:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `start` has unannotated parameter `joiners`"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:42:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:50:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:59:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:77:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:78:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:84:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,11 +145,30 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:21:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:22:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ngword_flow.py:39:36",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,22 +2,10 @@
  "source": "tests/test_jinrou_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 4,
- "partial": 1,
+ "total": 110,
+ "full": 84,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_snapshot.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_jinrou_snapshot.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame"
-  },
   {
    "src": "tests/test_jinrou_snapshot.py:7:0",
    "node": "Function",
@@ -31,16 +19,124 @@
    "reason": "function `make_game` has unannotated parameter(s): n"
   },
   {
-   "src": "tests/test_jinrou_snapshot.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_jinrou_snapshot.py:29:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_state` has no rule"
   },
   {
-   "src": "tests/test_jinrou_snapshot.py:71:4",
+   "src": "tests/test_jinrou_snapshot.py:30:8",
    "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:50:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `build_state` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:53:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_state` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:65:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_state` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -49,11 +145,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:27:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_snapshot.py:48:32",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

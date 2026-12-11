@@ -2,16 +2,10 @@
  "source": "tests/test_uno_board.py",
  "from": "python",
  "to": "rust",
- "total": 15,
- "full": 6,
- "partial": 1,
+ "total": 285,
+ "full": 258,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_uno_board.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_uno_board.py:7:0",
    "node": "Import",
@@ -25,34 +19,94 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_uno_board.py:18:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_uno_board.py:30:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_uno_board.py:62:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_uno_board.py:84:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_uno_board.py:100:4",
+   "src": "tests/test_uno_board.py:35:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:35:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:41:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:41:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:49:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:49:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:56:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:56:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_board` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_board.py:87:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:94:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_card` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:95:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:95:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_card` has no rule"
+  },
+  {
+   "src": "tests/test_uno_board.py:96:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_board.py:96:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_card` has no rule"
   }
  ],
  "partial_notes": [
@@ -61,9 +115,66 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_uno_board.py:31:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_players` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "tests/test_uno_board.py:32:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_board.py:68:48",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_uno_board.py:76:50",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_uno_board.py:80:46",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_uno_board.py:89:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_uno_board.py:90:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_board.py:90:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_uno_board.py:93:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 35,
- "full": 21,
+ "full": 22,
  "partial": 5,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete"
-  },
-  {
-   "src": "core/game/majority/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.majority.majority` has unresolved symbol(s): MajoritySession"
   },
   {
    "src": "core/game/majority/cog.py:32:0",

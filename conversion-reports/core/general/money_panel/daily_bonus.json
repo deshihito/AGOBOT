@@ -2,9 +2,9 @@
  "source": "core/general/money_panel/daily_bonus.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 42,
- "partial": 15,
+ "total": 142,
+ "full": 110,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/money_panel/daily_bonus.py:13:0",
@@ -31,10 +31,64 @@
    "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
-   "src": "core/general/money_panel/daily_bonus.py:66:0",
-   "node": "Class",
+   "src": "core/general/money_panel/daily_bonus.py:71:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.RLock` has no rule"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:78:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_load` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:88:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `snapshot` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:93:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:125:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:125:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `date` has no rule"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:125:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:128:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:133:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:143:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "core/general/money_panel/daily_bonus.py:156:8",
@@ -97,6 +151,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:124:21",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "core/general/money_panel/daily_bonus.py:148:0",

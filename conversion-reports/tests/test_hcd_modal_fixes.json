@@ -2,16 +2,10 @@
  "source": "tests/test_hcd_modal_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 12,
- "partial": 8,
+ "total": 83,
+ "full": 56,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_hcd_modal_fixes.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_hcd_modal_fixes.py:19:0",
    "node": "Import",
@@ -25,22 +19,64 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): TradeModal"
   },
   {
-   "src": "tests/test_hcd_modal_fixes.py:23:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_modal_fixes.py:31:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_modal_fixes.py:47:4",
+   "src": "tests/test_hcd_modal_fixes.py:26:20",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `TradeModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:27:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:28:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:34:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemAmountModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:35:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:36:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:39:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemAmountModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:42:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemAmountModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:43:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -63,6 +99,48 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_hcd_modal_fixes.py:25:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:26:31",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:33:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:34:36",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:39:36",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:41:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_modal_fixes.py:42:36",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_hcd_modal_fixes.py:16:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -78,6 +156,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

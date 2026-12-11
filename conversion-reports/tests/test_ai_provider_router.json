@@ -2,21 +2,15 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 3,
- "partial": 2,
+ "total": 402,
+ "full": 323,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_ai_provider_router.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_ai_provider_router.py:7:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_ai_provider_router.py:9:0",
@@ -25,10 +19,424 @@
    "reason": "import `aiohttp` has no Rust mapping"
   },
   {
-   "src": "tests/test_ai_provider_router.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ai_provider_router.py:16:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `first` has unannotated parameter(s): request"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:20:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `second` has unannotated parameter(s): request"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:24:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `kios_models` has unannotated parameter(s): request"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:31:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apinex_models` has unannotated parameter(s): request"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:39:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `numes_models` has unannotated parameter(s): request"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:55:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Application` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:56:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_post` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:57:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_post` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_get` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_post` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:60:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_get` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:61:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_post` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:62:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_get` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_post` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:64:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `AppRunner` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:65:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setup` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:66:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TCPSite` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:67:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:68:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getsockname` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:70:19",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:78:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:79:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stop` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:84:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:88:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `chat` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:96:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `chat` has no rule"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:102:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:118:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fail_first` has unannotated parameter(s): route, supplied_messages, max_tokens"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:123:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:133:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:150:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:171:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:172:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:173:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:175:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:176:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:186:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:196:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:200:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:204:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:206:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:207:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:213:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:214:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:216:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:222:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:223:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:228:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:238:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:242:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -43,9 +451,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:87:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:115:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:174:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:203:18",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_ai_provider_router.py:211:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

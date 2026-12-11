@@ -2,8 +2,8 @@
  "source": "code-harness/harness/cli.py",
  "from": "python",
  "to": "rust",
- "total": 401,
- "full": 349,
+ "total": 403,
+ "full": 353,
  "partial": 34,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `agent` has unresolved symbol(s): AgentRunner"
-  },
-  {
-   "src": "code-harness/harness/cli.py:11:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient"
-  },
-  {
-   "src": "code-harness/harness/cli.py:15:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `DeepAIClient` (no rule; not defined in this module)"
   },
   {
    "src": "code-harness/harness/cli.py:16:4",

@@ -2,16 +2,10 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 92,
- "full": 71,
- "partial": 11,
+ "total": 161,
+ "full": 125,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_static_footers.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_static_footers.py:21:0",
    "node": "Import",
@@ -43,28 +37,112 @@
    "reason": "project import `cogs.help` has unresolved symbol(s): category_pages, overview_embed"
   },
   {
-   "src": "tests/test_static_footers.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_static_footers.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_static_footers.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_static_footers.py:95:4",
+   "src": "tests/test_static_footers.py:51:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `category_pages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:56:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:59:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `overview_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:72:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game_module.ranking_embed` has no rule"
+  },
+  {
+   "src": "tests/test_static_footers.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_static_footers.py:80:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:81:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:82:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:83:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.Uno` has no rule"
+  },
+  {
+   "src": "tests/test_static_footers.py:83:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_static_footers.py:84:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -99,6 +177,18 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_static_footers.py:53:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_static_footers.py:67:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_static_footers.py:16:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -126,6 +216,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

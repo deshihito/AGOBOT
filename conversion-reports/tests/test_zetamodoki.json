@@ -2,21 +2,15 @@
  "source": "tests/test_zetamodoki.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 2,
- "partial": 0,
+ "total": 291,
+ "full": 224,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_zetamodoki.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_zetamodoki.py:2:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_zetamodoki.py:4:0",
@@ -25,20 +19,402 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): CharacterSelect, ChatButtonView, CharacterSelectView, ModeButton, PRESETS, ZetaModoki"
   },
   {
-   "src": "tests/test_zetamodoki.py:7:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_zetamodoki.py:152:4",
+   "src": "tests/test_zetamodoki.py:9:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:9:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:10:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:11:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:15:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:20:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `collect_delta` has unannotated parameter(s): delta"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:23:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:54:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:59:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:59:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:60:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:61:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:66:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:74:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:74:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:75:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:76:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:81:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:88:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:88:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:89:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:90:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:90:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:91:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:91:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:92:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:92:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChatButtonView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:104:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `CharacterSelectView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:105:63",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:109:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rebuild` has no rule"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:110:28",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:113:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:113:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ZetaModoki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:114:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:116:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:124:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeWebhook` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:125:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:133:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:134:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:140:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_split_long_message` has no rule"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:146:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_ready_stream_cut` has no rule"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_zetamodoki.py:11:35",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:38:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:63:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `empty_chat` inferred as `String`"
+  },
+  {
+   "src": "tests/test_zetamodoki.py:105:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

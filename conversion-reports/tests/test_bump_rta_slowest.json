@@ -2,21 +2,15 @@
  "source": "tests/test_bump_rta_slowest.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 16,
- "partial": 6,
+ "total": 1058,
+ "full": 903,
+ "partial": 28,
  "unsupported": [
-  {
-   "src": "tests/test_bump_rta_slowest.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_bump_rta_slowest.py:4:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:6:0",
@@ -25,22 +19,52 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): BumpRta"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:11:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_bump_rta_slowest.py:18:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:16:0",
-   "node": "Class",
+   "src": "tests/test_bump_rta_slowest.py:29:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `orders` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `eq` has unannotated parameter `key`"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:58:4",
+   "src": "tests/test_bump_rta_slowest.py:33:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `order` has unannotated parameter `column`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:37:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `limit` has unannotated parameter `count`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:41:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `insert` has unannotated parameter `payload`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:49:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `upsert` has unannotated parameter `payload`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:53:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): db, name, params"
+   "reason": "return type of `execute` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:59:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:61:4",
@@ -67,10 +91,76 @@
    "reason": "function `seed_pending` has unannotated parameter(s): db, bump_at, message_id, user_id"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:180:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_bump_rta_slowest.py:181:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `record` has unannotated parameter `cog`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:188:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:188:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:192:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:192:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:196:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:196:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:200:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:201:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:207:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:207:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:210:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited` has no rule"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:213:0",
@@ -91,22 +181,592 @@
    "reason": "function `board_embed` has unannotated parameter(s): cog"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:235:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_bump_rta_slowest.py:240:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:329:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_bump_rta_slowest.py:242:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
   },
   {
-   "src": "tests/test_bump_rta_slowest.py:485:4",
+   "src": "tests/test_bump_rta_slowest.py:246:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:247:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:248:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:250:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:251:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:257:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:259:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:263:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:264:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:266:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:269:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:275:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:277:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:279:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:283:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:284:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:285:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:286:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:292:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:296:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:298:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:302:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:303:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:305:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:308:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:309:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:310:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:312:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:319:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:323:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:323:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `leaderboard` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:325:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:326:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:341:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:343:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:345:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:348:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:352:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:354:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:355:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:356:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:358:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:359:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:365:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:367:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:369:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:373:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:374:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:375:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:376:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:382:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:384:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:386:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:388:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:392:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:393:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:394:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:395:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:396:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:397:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:399:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:400:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:401:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:402:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:405:8",
+   "node": "Import",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:409:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:411:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:415:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:417:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:420:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:424:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:426:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:427:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:428:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:433:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:439:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:441:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:445:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:447:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:451:49",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:453:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:457:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:458:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:460:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:462:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:464:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:467:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:468:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:469:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:471:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:477:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:478:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:480:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:481:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -121,6 +781,36 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:11:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:16:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:25:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:45:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeQuery`"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:57:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:175:0",
@@ -145,11 +835,114 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bump_rta_slowest.py:199:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,9 +2,9 @@
  "source": "core/game/loveletter/loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 57,
- "partial": 5,
+ "total": 188,
+ "full": 160,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/loveletter/loveletter.py:44:0",
@@ -13,10 +13,100 @@
    "reason": "function `build_deck` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/game/loveletter/loveletter.py:50:0",
-   "node": "Class",
+   "src": "core/game/loveletter/loveletter.py:56:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:61:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:61:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:67:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:70:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:72:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:80:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:86:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:91:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `current_cards` has unannotated parameter `player`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:99:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `begin_turn` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:109:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `legal_cards` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:116:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `valid_targets` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:127:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `play` has unannotated parameter `target`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:198:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_eliminate` has unannotated parameter `player`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:207:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_after_play` has unannotated parameter `event`"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:229:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_finish_round` has unannotated parameter `winners`"
   }
  ],
  "partial_notes": [
@@ -49,6 +139,42 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:57:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:70:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:72:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:73:24",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/loveletter/loveletter.py:75:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

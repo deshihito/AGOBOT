@@ -2,16 +2,10 @@
  "source": "tests/test_safety_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 25,
- "partial": 10,
+ "total": 119,
+ "full": 72,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_safety_circulation.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_safety_circulation.py:29:0",
    "node": "Import",
@@ -25,10 +19,22 @@
    "reason": "inheritance from random.Random is not supported in v1"
   },
   {
-   "src": "tests/test_safety_circulation.py:43:0",
-   "node": "Class",
+   "src": "tests/test_safety_circulation.py:49:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_ints` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `randint` has unannotated parameter `a`"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:52:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `random` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:55:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `uniform` has unannotated parameter `a`"
   },
   {
    "src": "tests/test_safety_circulation.py:59:0",
@@ -37,10 +43,10 @@
    "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_safety_circulation.py:93:0",
-   "node": "Class",
+   "src": "tests/test_safety_circulation.py:97:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_safety_circulation.py:101:0",
@@ -49,58 +55,166 @@
    "reason": "function `_make_cog` has unannotated parameter(s): tmp, wallet, mining_rng, lottery_rng, steal_rng, prison_store"
   },
   {
-   "src": "tests/test_safety_circulation.py:125:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:127:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:168:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:144:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:206:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:158:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:243:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:170:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:291:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:190:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:357:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:208:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:410:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:222:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_circulation.py:443:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_circulation.py:244:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_imprisoned_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_safety_circulation.py:478:4",
+   "src": "tests/test_safety_circulation.py:253:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:262:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:276:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:293:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:310:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:323:8",
    "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:324:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:326:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:328:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:329:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:330:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:333:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:359:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:381:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:411:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_cog_with_failing_add` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:421:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:434:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:447:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:466:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -147,6 +261,18 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_safety_circulation.py:43:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_circulation.py:93:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_safety_circulation.py:21:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -156,6 +282,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

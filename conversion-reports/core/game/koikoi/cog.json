@@ -34,7 +34,7 @@
    "src": "core/game/koikoi/cog.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, KoikoiMatch, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate"
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate"
   },
   {
    "src": "core/game/koikoi/cog.py:39:0",

@@ -28,8 +28,9 @@
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/nonogram/cog.py:24:0)
 
+pub use crate::core::game::nonogram::nonogram::NonogramPuzzle;
 pub use crate::core::game::nonogram::nonogram::SIZES;
-// UNIMPLEMENTED: project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard, NonogramPuzzle (core/game/nonogram/cog.py:25:0)
+// UNIMPLEMENTED: project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard (core/game/nonogram/cog.py:25:0)
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/nonogram/cog.py:26:0)
 

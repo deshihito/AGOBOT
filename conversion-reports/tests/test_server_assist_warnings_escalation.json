@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_warnings_escalation.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 14,
- "partial": 10,
+ "total": 150,
+ "full": 108,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:17:0",
@@ -25,28 +19,64 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
-  },
-  {
    "src": "tests/test_server_assist_warnings_escalation.py:22:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `make_current` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_server_assist_warnings_escalation.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `timeout` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_warnings_escalation.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:51:23",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:52:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:55:0",
@@ -55,22 +85,82 @@
    "reason": "field `_member` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_warnings_escalation.py:67:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_server_assist_warnings_escalation.py:70:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_escalation` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:78:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_escalation` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:86:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_escalation` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:88:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:92:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_escalation` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:93:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:96:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:130:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -105,6 +195,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:49:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_server_assist_warnings_escalation.py:13:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -120,6 +246,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

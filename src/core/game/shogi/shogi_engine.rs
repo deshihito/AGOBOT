@@ -51,18 +51,19 @@ impl ShogiGame {
     }
     pub fn _setup_initial(&self) {
         let mut sente_back = vec![
-            PieceType::LANCE,
-            PieceType::KNIGHT,
-            PieceType::SILVER,
-            PieceType::GOLD,
-            PieceType::KING,
-            PieceType::GOLD,
-            PieceType::SILVER,
-            PieceType::KNIGHT,
-            PieceType::LANCE,
+            PieceType::LANCE.to_string(),
+            PieceType::KNIGHT.to_string(),
+            PieceType::SILVER.to_string(),
+            PieceType::GOLD.to_string(),
+            PieceType::KING.to_string(),
+            PieceType::GOLD.to_string(),
+            PieceType::SILVER.to_string(),
+            PieceType::KNIGHT.to_string(),
+            PieceType::LANCE.to_string(),
         ];
         for (f, pt) in sente_back
-            .into_iter()
+            .iter()
+            .cloned()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
@@ -74,18 +75,19 @@ impl ShogiGame {
             // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:87:12)
         }
         let mut gote_back = vec![
-            PieceType::LANCE,
-            PieceType::KNIGHT,
-            PieceType::SILVER,
-            PieceType::GOLD,
-            PieceType::KING,
-            PieceType::GOLD,
-            PieceType::SILVER,
-            PieceType::KNIGHT,
-            PieceType::LANCE,
+            PieceType::LANCE.to_string(),
+            PieceType::KNIGHT.to_string(),
+            PieceType::SILVER.to_string(),
+            PieceType::GOLD.to_string(),
+            PieceType::KING.to_string(),
+            PieceType::GOLD.to_string(),
+            PieceType::SILVER.to_string(),
+            PieceType::KNIGHT.to_string(),
+            PieceType::LANCE.to_string(),
         ];
         for (f, pt) in gote_back
-            .into_iter()
+            .iter()
+            .cloned()
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {

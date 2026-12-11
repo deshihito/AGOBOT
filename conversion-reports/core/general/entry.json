@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 111,
- "full": 55,
+ "full": 57,
  "partial": 17,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.optout_ui` has unresolved symbol(s): OptOutSettingsView"
-  },
-  {
-   "src": "core/general/entry.py:45:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
   },
   {
    "src": "core/general/entry.py:49:0",
@@ -209,12 +203,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.meme` has unresolved symbol(s): _meme_fit, _meme_image_attachment"
-  },
-  {
-   "src": "core/general/entry.py:77:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): _MessageFollowup"
   },
   {
    "src": "core/general/entry.py:106:0",

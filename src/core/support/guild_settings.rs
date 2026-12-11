@@ -14,6 +14,8 @@
 //!     store.get(guild_id, "auth")                 # -> {"role_id": ..., ...}
 //!     await store.update(guild_id, "auth", role_id=123)
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -109,6 +111,22 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -117,6 +135,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
     static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
 }
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
@@ -138,7 +195,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -185,7 +263,74 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
-// UNIMPLEMENTED: class GuildSettings: field `kv` has no usable type annotation (from the __init__ parameter) (core/support/guild_settings.py:35:0)
+pub struct GuildSettings {
+    pub kv: Option<Value>,
+    pub _data: Option<Value>,
+    pub _loaded: bool,
+    pub _loaded_at: Option<f64>,
+    pub _lock: Option<Value>,
+    pub _update_locks: Value,
+    pub reload_interval: Option<Value>,
+}
+impl GuildSettings {
+    pub fn new(kv: Option<KVStore>) -> Self {
+        let mut __this = Self {
+            kv: None,
+            _data: None,
+            _loaded: false,
+            _loaded_at: None,
+            _lock: None,
+            _update_locks: serde_json::Value::Null,
+            reload_interval: None,
+        };
+        __this.kv = Some(serde_json::json!((kv).is_some() || KVStore(NAMESPACE)));
+        __this._data = Some(serde_json::json!(GuildSettings::_clean(
+            __this.kv.load_local()
+        )));
+        __this._loaded = false;
+        __this._loaded_at = None;
+        __this._lock = None;
+        __this._update_locks = serde_json::json!({});
+        __this.reload_interval = Some(serde_json::json!(RELOAD_INTERVAL));
+        __this
+    }
+    pub fn _clean() {
+        todo!("UNIMPLEMENTED: method `_clean` return type annotation has no Rust equivalent")
+    }
+    pub fn _is_fresh(&mut self) -> bool {
+        if !(self._loaded) || self._loaded_at.is_none() {
+            return false;
+        }
+        __xlate_monotonic() - self._loaded_at < self.reload_interval
+    }
+    pub async fn ensure_loaded(&mut self) {
+        if self._is_fresh() {
+            return;
+        }
+        if self._lock.is_none() {
+            self._lock = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported")));
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/guild_settings.py:65:8)
+    }
+    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `get` return type annotation has no Rust equivalent")
+    }
+    pub fn all_sections<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `all_sections` return type annotation has no Rust equivalent")
+    }
+    pub async fn _read_latest<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_read_latest` return type annotation has no Rust equivalent")
+    }
+    pub async fn update<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) {
+        todo!("UNIMPLEMENTED: method `update` return type annotation has no Rust equivalent")
+    }
+}
 
 pub fn __global__store() -> &'static std::sync::Mutex<Option<GuildSettings>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<GuildSettings>>> =

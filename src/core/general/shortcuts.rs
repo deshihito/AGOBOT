@@ -2362,18 +2362,42 @@ impl ShortcutManagerView {
     // UNIMPLEMENTED: function `refresh_list` has unannotated parameter(s): interaction (core/general/shortcuts.py:399:4)
 }
 
-pub struct _MessageResponse {}
+pub struct _MessageResponse {
+    pub done: bool,
+}
 impl _MessageResponse {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): source (core/general/shortcuts.py:404:4)
-    // UNIMPLEMENTED: return type of `is_done` cannot be determined uniquely from its return statements (core/general/shortcuts.py:407:4)
-    pub async fn defer(&self, kwargs: HashMap<String, Value>) {
+    pub fn new(source: Value) -> Self {
+        let mut __this = Self { done: false };
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/shortcuts.py:405:8)
+        __this
+    }
+    pub fn is_done(&mut self) -> bool {
+        self.done
+    }
+    pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {
         self.done = true;
     }
-    // UNIMPLEMENTED: function `send_message` has unannotated parameter(s): content (core/general/shortcuts.py:413:4)
-    // UNIMPLEMENTED: function `send_modal` has unannotated parameter(s): modal (core/general/shortcuts.py:419:4)
+    pub async fn send_message<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
+    }
+    pub async fn send_modal<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `send_modal` has unannotated parameter `modal`")
+    }
 }
 
-// UNIMPLEMENTED: class _MessageFollowup: field `source` has no usable type annotation (from the __init__ parameter) (core/general/shortcuts.py:424:0)
+pub struct _MessageFollowup {
+    pub source: Option<Value>,
+}
+impl _MessageFollowup {
+    pub fn new(source: Value) -> Self {
+        let mut __this = Self { source: None };
+        __this.source = Some(source);
+        __this
+    }
+    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
+    }
+}
 
 // UNIMPLEMENTED: class ShortcutMessageInteraction: field `client` has no usable type annotation (from the __init__ parameter) (core/general/shortcuts.py:434:0)
 

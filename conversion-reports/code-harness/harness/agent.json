@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 185,
+ "full": 186,
  "partial": 9,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `concurrent.futures` has no Rust mapping"
-  },
-  {
-   "src": "code-harness/harness/agent.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient"
   },
   {
    "src": "code-harness/harness/agent.py:15:0",
@@ -28,7 +22,7 @@
    "src": "code-harness/harness/agent.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tools` has unresolved symbol(s): ToolExecutor, execute_tool, schemas_for"
+   "reason": "project import `tools` has unresolved symbol(s): execute_tool, schemas_for"
   },
   {
    "src": "code-harness/harness/agent.py:47:11",

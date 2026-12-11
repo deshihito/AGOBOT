@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 140,
- "full": 124,
+ "full": 125,
  "partial": 7,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
-  },
-  {
-   "src": "core/game/hanabi/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hanabi.hanabi` has unresolved symbol(s): HanabiGame"
   },
   {
    "src": "core/game/hanabi/cog.py:21:0",

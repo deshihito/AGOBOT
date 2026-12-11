@@ -2,9 +2,9 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 80,
- "full": 50,
- "partial": 6,
+ "total": 740,
+ "full": 580,
+ "partial": 43,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
@@ -13,16 +13,10 @@
    "reason": "import `importlib` has no Rust mapping"
   },
   {
-   "src": "tests/test_panel_recovery.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_panel_recovery.py:15:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_panel_recovery.py:17:0",
@@ -73,28 +67,232 @@
    "reason": "function `child_ids` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_panel_recovery.py:47:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_panel_recovery.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:157:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_panel_recovery.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:170:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_panel_recovery.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:178:0",
-   "node": "Class",
+   "src": "tests/test_panel_recovery.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:65:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `iter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:96:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:98:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:104:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:105:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:106:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:108:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:123:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (view) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:135:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `HelpView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:139:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:146:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:154:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:174:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_catalog` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_panel_recovery.py:186:0",
@@ -103,10 +301,112 @@
    "reason": "function `make_interaction` has unannotated parameter(s): custom_id, done, type_"
   },
   {
-   "src": "tests/test_panel_recovery.py:196:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_panel_recovery.py:199:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:200:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:201:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:202:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:205:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `panel_recovery.PanelRecoveryCog` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:207:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `dispatch` has unannotated parameter `interaction`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:212:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `reopened_panel` has unannotated parameter `calls`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:233:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (calls, panel_type) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:239:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:245:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:253:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:256:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `panel_recovery.PanelRecoveryCog` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:257:36",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:260:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:261:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:262:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_recovery.py:281:0",
@@ -133,22 +433,280 @@
    "reason": "function `live_view` has unannotated parameter(s): finished"
   },
   {
-   "src": "tests/test_panel_recovery.py:320:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_panel_recovery.py:322:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): _live_callback_expected"
   },
   {
-   "src": "tests/test_panel_recovery.py:363:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:473:4",
+   "src": "tests/test_panel_recovery.py:325:35",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:330:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:334:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:340:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:345:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:350:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:355:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:358:84",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:360:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:366:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:367:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:368:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:369:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:373:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_recovery` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:379:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:379:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:381:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:385:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:386:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:390:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:390:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:392:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:400:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:400:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:404:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:407:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:409:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:413:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:419:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:419:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:422:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:431:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.NotFound` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:435:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:435:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:437:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:444:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.HTTPException` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:448:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:448:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:450:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:454:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:459:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.HTTPException` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:463:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:463:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_recovery` has no rule"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:465:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:469:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once` has no rule"
   }
  ],
  "partial_notes": [
@@ -187,6 +745,228 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:60:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:65:16",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:71:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:114:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:115:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:116:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:117:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:118:24",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:119:22",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:120:21",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:122:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:137:12",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:157:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:162:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_done` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:170:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:178:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:182:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `catalog` inferred as `Option<Value>`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:232:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:243:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:338:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:338:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:343:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:343:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:348:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:348:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:353:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:353:43",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:358:59",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:389:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:389:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:399:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:399:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:418:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:418:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:432:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:445:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:460:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

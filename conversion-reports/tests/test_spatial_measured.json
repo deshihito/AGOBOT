@@ -2,16 +2,10 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 15,
- "full": 3,
- "partial": 2,
+ "total": 632,
+ "full": 522,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_spatial_measured.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_spatial_measured.py:5:0",
    "node": "Import",
@@ -19,52 +13,550 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "tests/test_spatial_measured.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:20:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:21:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_spatial_measured.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:22:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:114:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:23:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:208:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:267:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:326:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_spatial_measured.py:50:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_spatial_measured.py:404:4",
+   "src": "tests/test_spatial_measured.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:55:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_src` has unannotated parameter `state`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:84:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:86:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `rms` has unannotated parameter(s): distance"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:94:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `rms` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:95:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `rms` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:104:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_state` has unannotated parameter(s): gid"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:108:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:108:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SpatialControlView` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:109:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:115:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_src` has unannotated parameter `state`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:139:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:144:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:155:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:156:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:160:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `struct` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:162:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "import `types` has runtime use (_types) and is not erased"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:164:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:166:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_types.ModuleType` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:166:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `setdefault` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:173:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `read` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:187:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `rms_at` has unannotated parameter(s): distance"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:202:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `rms_at` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:203:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `rms_at` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:209:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_view` has unannotated parameter `state`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:235:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:238:8",
+   "node": "Import",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:244:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MagicMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:245:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:245:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MagicMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:250:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_apply` has unannotated parameter(s): _interaction"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:253:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_update` has unannotated parameter(s): _interaction"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:256:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:256:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:257:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:257:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:258:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:258:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:259:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:259:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:261:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:263:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:268:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_src` has unannotated parameter `state`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:293:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:296:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:297:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:298:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:299:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:301:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:303:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:310:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:311:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:315:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:321:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:321:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.frombuffer` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:321:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:322:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:323:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.max` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:323:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.abs` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:327:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_src` has unannotated parameter `state`"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:345:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:347:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `wet_rms` has unannotated parameter(s): room_m, frames"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:360:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `wet_rms` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:362:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:363:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:366:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:368:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `tail_energy` has unannotated parameter(s): room_m"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:383:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:386:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `numpy` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:389:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:389:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.zeros` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:390:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:391:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:391:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.zeros` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:392:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_fdn_reverb` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:395:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_fdn_reverb` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:397:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.sum` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:397:46",
+   "node": "BinOp",
+   "rule": "py-pow-untyped",
+   "reason": "`**` with untyped operands is unsupported in Rust"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:397:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `_np.sum` has no rule"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:397:65",
+   "node": "BinOp",
+   "rule": "py-pow-untyped",
+   "reason": "`**` with untyped operands is unsupported in Rust"
   }
  ],
  "partial_notes": [
@@ -79,9 +571,102 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:21:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:49:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:101:36",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:109:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:133:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:140:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:142:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:159:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:161:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:229:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:234:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:240:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:286:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:307:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_spatial_measured.py:309:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

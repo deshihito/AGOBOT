@@ -2,39 +2,15 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 30,
- "partial": 8,
+ "total": 563,
+ "full": 505,
+ "partial": 24,
  "unsupported": [
-  {
-   "src": "tests/test_blackjack_image.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_blackjack_image.py:18:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
    "src": "tests/test_blackjack_image.py:78:4",
@@ -49,16 +25,28 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_blackjack_image.py:82:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_blackjack_image.py:86:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
   },
   {
-   "src": "tests/test_blackjack_image.py:119:0",
-   "node": "Class",
+   "src": "tests/test_blackjack_image.py:86:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:123:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_session` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `session` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_blackjack_image.py:127:0",
@@ -73,16 +61,154 @@
    "reason": "function `_session` has unannotated parameter(s): player, dealer, bet"
   },
   {
-   "src": "tests/test_blackjack_image.py:143:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_blackjack_image.py:144:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_view` has unannotated parameter `cog`"
   },
   {
-   "src": "tests/test_blackjack_image.py:209:4",
-   "node": "Call",
+   "src": "tests/test_blackjack_image.py:150:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `panel_files` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:153:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_build_embed` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:154:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:159:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_board_state` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:160:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:167:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_board_state` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:176:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_board_state` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:178:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:179:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:183:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:184:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_build_embed` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:198:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:199:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_build_embed` has no rule"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:200:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:202:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:203:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -105,6 +231,36 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_blackjack_image.py:33:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:34:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:37:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:45:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:51:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_blackjack_image.py:73:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -117,6 +273,72 @@
    "reason": "dict(**kwargs) modelled as serde_json::Value object"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:104:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:119:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:201:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_blackjack_image.py:16:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -126,6 +348,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

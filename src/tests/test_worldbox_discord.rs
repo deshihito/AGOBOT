@@ -2,6 +2,18 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -409,7 +421,32 @@ pub const CID2: &str = "333333333333333333";
 
 pub const GLOBAL_CID: &str = "444444444444444444";
 
-// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_discord.py:15:0)
+pub struct FakeKV {
+    pub records: Option<Value>,
+}
+impl FakeKV {
+    pub fn new(records: Value) -> Self {
+        let mut __this = Self { records: None };
+        __this.records = Some(serde_json::json!(
+            ({
+                let __v = (records).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    serde_json::json!({})
+                }
+            }
+            .clone())
+        ));
+        __this
+    }
+    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
+    }
+    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
+    }
+}
 
 // UNIMPLEMENTED: function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids (tests/test_worldbox_discord.py:26:0)
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 107,
- "full": 96,
+ "full": 97,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
-  },
-  {
-   "src": "core/game/liardice/cog.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.liardice.liardice` has unresolved symbol(s): LiarDiceGame"
   },
   {
    "src": "core/game/liardice/cog.py:49:0",

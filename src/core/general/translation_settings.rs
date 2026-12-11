@@ -8,7 +8,7 @@
 
 pub use crate::core::support::guild_settings::get_store as get_guild_store;
 
-// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (core/general/translation_settings.py:8:0)
+pub use crate::core::general::libretranslate::LibreTranslateClient;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/translation_settings.py:9:0)
 
@@ -49,7 +49,14 @@ pub async fn translate_message(
     if source_locale.as_str() != "auto" && source_locale == target_locale {
         return text;
     }
-    client = (client).is_some() || LibreTranslateClient();
+    client = {
+        let __v = (client).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            LibreTranslateClient::new((), (), 30.0)
+        }
+    };
     (client.translate(text)).await
 }
 

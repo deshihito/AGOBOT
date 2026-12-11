@@ -2,15 +2,21 @@
  "source": "tests/test_worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 911,
- "full": 775,
- "partial": 86,
+ "total": 919,
+ "full": 780,
+ "partial": 88,
  "unsupported": [
   {
-   "src": "tests/test_worldbox_discord.py:15:0",
-   "node": "Class",
+   "src": "tests/test_worldbox_discord.py:19:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `records` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `load_one` has unannotated parameter `key`"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:22:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `set` has unannotated parameter `key`"
   },
   {
    "src": "tests/test_worldbox_discord.py:26:0",
@@ -325,6 +331,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_discord.py:15:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_worldbox_discord.py:63:16",

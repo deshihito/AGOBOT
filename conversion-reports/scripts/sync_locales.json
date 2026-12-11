@@ -2,16 +2,10 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 451,
- "full": 377,
+ "total": 452,
+ "full": 380,
  "partial": 54,
  "unsupported": [
-  {
-   "src": "scripts/sync_locales.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
-  },
   {
    "src": "scripts/sync_locales.py:29:4",
    "node": "Function",
@@ -113,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:150:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LibreTranslateClient` (no rule; not defined in this module)"
   },
   {
    "src": "scripts/sync_locales.py:152:4",

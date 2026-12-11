@@ -2,21 +2,15 @@
  "source": "tests/test_globalvc_watchdog.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 24,
+ "total": 162,
+ "full": 114,
  "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_globalvc_watchdog.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_globalvc_watchdog.py:13:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:23:0",
@@ -25,22 +19,220 @@
    "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_globalvc_watchdog.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:50:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_globalvc_watchdog.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:95:4",
+   "src": "tests/test_globalvc_watchdog.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:39:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:41:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:42:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:43:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:43:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:44:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:46:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:47:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:52:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `make_bot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:52:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:53:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:54:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:55:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GlobalVCCog` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:58:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:60:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:62:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `fake_client` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_sync_watchdog_interval` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:72:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:73:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_sync_watchdog_interval` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:75:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:76:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_sync_watchdog_interval` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:81:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:82:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:84:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:88:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:90:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -96,6 +288,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

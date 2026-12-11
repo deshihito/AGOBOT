@@ -2,21 +2,15 @@
  "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 27,
- "partial": 9,
+ "total": 107,
+ "full": 66,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_server_setup.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_setup.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_setup.py:15:0",
@@ -31,40 +25,64 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_setup.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
-  },
-  {
-   "src": "tests/test_server_setup.py:29:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): role_id, name, position"
+   "src": "tests/test_server_setup.py:30:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_server_setup.py:33:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__ge__` has unannotated parameter(s): other"
+   "rule": "py-class-data",
+   "reason": "method `__ge__` has unannotated parameter `other`"
   },
   {
    "src": "tests/test_server_setup.py:36:4",
    "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `__lt__` has unannotated parameter `other`"
+  },
+  {
+   "src": "tests/test_server_setup.py:42:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_server_setup.py:44:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_setup.py:48:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `permissions_for` has unannotated parameter `member`"
+  },
+  {
+   "src": "tests/test_server_setup.py:51:4",
+   "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `__lt__` has unannotated parameter(s): other"
+   "reason": "return type of `webhooks` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_server_setup.py:40:0",
-   "node": "Class",
+   "src": "tests/test_server_setup.py:54:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `create_webhook` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_server_setup.py:60:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_setup.py:63:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_server_setup.py:64:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_setup.py:67:0",
@@ -73,10 +91,28 @@
    "reason": "field `top` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_setup.py:91:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `edit_message` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_setup.py:93:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_setup.py:94:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_setup.py:95:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_setup.py:96:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_setup.py:99:0",
@@ -131,12 +167,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:338:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -171,6 +201,36 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_server_setup.py:28:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_setup.py:40:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_setup.py:60:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_setup.py:62:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_setup.py:91:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_server_setup.py:12:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -186,6 +246,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

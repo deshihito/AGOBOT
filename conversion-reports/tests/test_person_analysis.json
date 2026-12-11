@@ -2,21 +2,15 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 26,
- "partial": 9,
+ "total": 787,
+ "full": 634,
+ "partial": 48,
  "unsupported": [
-  {
-   "src": "tests/test_person_analysis.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_person_analysis.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_person_analysis.py:20:0",
@@ -43,64 +37,604 @@
    "reason": "function `make_message` has unannotated parameter(s): guild_id, author_id, author_bot, webhook_id, msg_type, reply_author, mentions, created_at"
   },
   {
-   "src": "tests/test_person_analysis.py:56:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:84:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:122:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_enabled` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_person_analysis.py:133:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:167:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:223:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:250:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:278:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:314:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_person_analysis.py:354:4",
+   "src": "tests/test_person_analysis.py:58:18",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:62:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:66:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:73:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:80:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:86:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:87:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PersonGraphStore` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:91:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:94:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:95:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:96:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:97:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guild_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:104:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:105:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guild_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:110:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:111:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:112:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PersonGraphStore` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:117:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guild_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:129:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:135:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:136:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PersonAnalysisCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:137:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PersonGraphStore` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:141:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:143:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_dispatch` has unannotated parameter `message`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:150:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:151:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guild_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:157:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:156:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:156:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:161:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:162:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:163:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:164:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:176:16",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_person_analysis.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:182:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_person_analysis.py:183:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:184:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:217:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:219:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:239:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_person_card_png` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:244:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:246:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_person_card_png` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:247:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:252:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+  },
+  {
+   "src": "tests/test_person_analysis.py:258:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:259:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:262:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:265:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
+  },
+  {
+   "src": "tests/test_person_analysis.py:267:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:272:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:273:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:274:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:275:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:280:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportCog"
+  },
+  {
+   "src": "tests/test_person_analysis.py:285:15",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:291:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:303:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:305:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:311:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:315:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_view` has unannotated parameter `enabled`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:326:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:326:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_make_view` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:327:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `prepare` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:328:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:332:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:334:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:334:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_make_view` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:335:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `prepare` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:336:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:341:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_person_analysis.py:341:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_make_view` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:342:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:343:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `prepare` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:344:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_person_analysis.py:345:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:348:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `embed` has no rule"
+  },
+  {
+   "src": "tests/test_person_analysis.py:349:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -135,6 +669,222 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_person_analysis.py:122:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_person_analysis.py:126:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_person_analysis.py:136:37",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:169:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:169:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:175:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:175:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:175:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:175:53",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:178:35",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:181:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:181:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:181:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:181:53",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:188:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:188:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:192:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:192:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:192:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:199:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:199:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:199:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:199:60",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:216:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_person_analysis.py:257:16",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:260:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_person_analysis.py:286:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:288:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:292:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:293:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:295:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:301:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:302:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_person_analysis.py:328:20",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:336:21",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_person_analysis.py:345:14",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_person_analysis.py:17:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -150,6 +900,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

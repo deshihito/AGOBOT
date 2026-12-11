@@ -2,16 +2,10 @@
  "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 20,
- "partial": 3,
+ "total": 131,
+ "full": 97,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_disboard_rta_sabacha.py:5:0",
    "node": "Import",
@@ -31,22 +25,136 @@
    "reason": "function `make_message` has unannotated parameter(s): author_id, description, footer, fields, user_id"
   },
   {
-   "src": "tests/test_disboard_rta_sabacha.py:40:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:99:4",
+   "src": "tests/test_disboard_rta_sabacha.py:42:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:54:14",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:55:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:57:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `timestamp` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:82:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `detect_event` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:88:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:95:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -63,6 +171,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_disboard_rta_sabacha.py:62:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:62:42",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:69:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:69:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:70:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:70:39",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_disboard_rta_sabacha.py:9:18",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -72,6 +216,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

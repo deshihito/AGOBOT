@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 46,
- "full": 22,
+ "full": 23,
  "partial": 7,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): _is_wolf_side"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame"
   },
   {
    "src": "core/game/jinrou/gameloop.py:24:0",

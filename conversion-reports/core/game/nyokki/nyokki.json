@@ -2,9 +2,9 @@
  "source": "core/game/nyokki/nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 18,
- "partial": 4,
+ "total": 157,
+ "full": 127,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/game/nyokki/nyokki.py:26:0",
@@ -19,10 +19,88 @@
    "reason": "function `parse_declaration` has unannotated parameter(s): text"
   },
   {
-   "src": "core/game/nyokki/nyokki.py:58:0",
-   "node": "Class",
+   "src": "core/game/nyokki/nyokki.py:64:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:85:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `remaining` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:90:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `is_cpu` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:93:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `result_rows` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:119:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `declare` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:151:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_wrong_number` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:161:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_last_one_check` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:173:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_confirm_escape` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:194:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `tick` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:216:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_finish_round` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:253:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `random` has no rule"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:254:52",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `uniform` has no rule"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:257:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `due_cpu` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:266:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `cpu_number` has unannotated parameter `user_id`"
   }
  ],
  "partial_notes": [
@@ -49,6 +127,66 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:58:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:63:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:65:20",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:66:31",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:73:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:74:30",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:106:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:107:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:108:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:250:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

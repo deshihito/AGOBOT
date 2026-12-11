@@ -2,21 +2,15 @@
  "source": "tests/test_loveletter.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 3,
- "partial": 2,
+ "total": 639,
+ "full": 526,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tests/test_loveletter.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_loveletter.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): LoveLetterGame, build_deck"
+   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): build_deck"
   },
   {
    "src": "tests/test_loveletter.py:10:0",
@@ -25,34 +19,544 @@
    "reason": "function `make_game` has unannotated parameter(s): hands, deck, players, turn"
   },
   {
-   "src": "tests/test_loveletter.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loveletter.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loveletter.py:142:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loveletter.py:166:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loveletter.py:190:4",
+   "src": "tests/test_loveletter.py:26:17",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `Counter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loveletter.py:26:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loveletter.py:26:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:31:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:44:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:45:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:45:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:51:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:52:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:52:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:60:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:60:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:62:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:62:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:67:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:67:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:73:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:73:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:81:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_loveletter.py:82:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:82:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:87:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:88:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:95:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:100:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:101:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:101:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:107:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:108:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:108:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:109:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:115:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:116:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:116:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:122:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:125:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:125:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:130:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:132:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:132:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:137:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:138:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:139:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:145:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:146:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:146:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:148:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:153:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:154:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:155:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:156:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:160:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:161:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loveletter.py:170:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:175:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `begin_turn` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:176:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `legal_cards` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:178:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `valid_targets` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:179:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loveletter.py:179:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:183:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_loveletter.py:184:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -67,9 +571,126 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_loveletter.py:43:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:50:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:57:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:65:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:71:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:79:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:86:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:99:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:106:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:114:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:121:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:128:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:129:25",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_loveletter.py:135:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:136:25",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_loveletter.py:144:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:152:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:159:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_loveletter.py:169:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,16 +2,10 @@
  "source": "tests/test_ranking_doubt.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 3,
- "partial": 1,
+ "total": 56,
+ "full": 45,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_doubt.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_ranking_doubt.py:6:0",
    "node": "Import",
@@ -19,10 +13,52 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_ranking_doubt.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ranking_doubt.py:18:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:19:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:20:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.Doubt` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:21:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:22:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:23:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare_winner` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:24:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare_winner` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:25:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -31,11 +67,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:20:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

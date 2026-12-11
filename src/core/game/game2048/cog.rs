@@ -21,7 +21,7 @@
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached (core/game/game2048/cog.py:20:0)
 
-// UNIMPLEMENTED: project import `core.game.game2048.game2048` has unresolved symbol(s): Game2048 (core/game/game2048/cog.py:21:0)
+pub use crate::core::game::game2048::game2048::Game2048;
 
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/game2048/cog.py:22:0)
 

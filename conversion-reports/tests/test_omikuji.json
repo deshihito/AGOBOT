@@ -2,21 +2,15 @@
  "source": "tests/test_omikuji.py",
  "from": "python",
  "to": "rust",
- "total": 43,
- "full": 13,
- "partial": 10,
+ "total": 1195,
+ "full": 1029,
+ "partial": 45,
  "unsupported": [
-  {
-   "src": "tests/test_omikuji.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_omikuji.py:18:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_omikuji.py:24:0",
@@ -25,28 +19,64 @@
    "reason": "import `PIL` has no Rust mapping"
   },
   {
-   "src": "tests/test_omikuji.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.omikuji.store` has unresolved symbol(s): OmikujiStore"
+   "src": "tests/test_omikuji.py:37:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `randint` has unannotated parameter `a`"
   },
   {
-   "src": "tests/test_omikuji.py:31:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `roll` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_omikuji.py:58:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
   },
   {
-   "src": "tests/test_omikuji.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:65:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
   },
   {
-   "src": "tests/test_omikuji.py:62:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:80:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:80:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:91:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:92:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:93:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:94:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:103:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:106:0",
@@ -61,10 +91,52 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_omikuji.py:195:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:212:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (img) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_omikuji.py:225:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:227:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:227:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:227:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:229:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_ink` has unannotated parameter(s): px"
+  },
+  {
+   "src": "tests/test_omikuji.py:232:18",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_omikuji.py:234:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:237:0",
@@ -73,28 +145,400 @@
    "reason": "function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm"
   },
   {
-   "src": "tests/test_omikuji.py:254:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:256:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
-   "src": "tests/test_omikuji.py:333:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:257:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
   },
   {
-   "src": "tests/test_omikuji.py:397:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:260:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_omikuji.py:474:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:260:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `OmikujiCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:267:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:269:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_dispatch` has unannotated parameter `message`"
+  },
+  {
+   "src": "tests/test_omikuji.py:278:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:282:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_omikuji.py:285:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:286:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:287:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:291:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_omikuji.py:291:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:292:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:297:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:302:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:307:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:312:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:328:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:329:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getvalue` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:330:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:335:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
+  },
+  {
+   "src": "tests/test_omikuji.py:337:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:338:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_omikuji.py:339:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_omikuji.py:339:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `OmikujiCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:355:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Response` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:357:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_panel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:359:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:360:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:361:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_panel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:363:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:366:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
+  },
+  {
+   "src": "tests/test_omikuji.py:368:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:369:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_omikuji.py:370:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_omikuji.py:370:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `OmikujiCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:387:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Response` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_omikuji.py:389:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_panel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:390:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open_panel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:392:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:393:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:394:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:401:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:413:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
+  },
+  {
+   "src": "tests/test_omikuji.py:417:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:423:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:434:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
+  },
+  {
+   "src": "tests/test_omikuji.py:440:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:452:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
+  },
+  {
+   "src": "tests/test_omikuji.py:458:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:470:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
+  },
+  {
+   "src": "tests/test_omikuji.py:477:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_fortune` has unannotated parameter `fmt`"
+  },
+  {
+   "src": "tests/test_omikuji.py:486:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `seeded_rng` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:486:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_fortune` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:487:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:490:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `seeded_rng` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:490:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `draw_fortune` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:492:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:497:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:500:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `to_dict` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:501:8",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "tests/test_omikuji.py:502:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:505:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `to_dict` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:506:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_omikuji.py:507:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_omikuji.py:510:0",
@@ -103,28 +547,190 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_omikuji.py:538:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:539:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_fortune` has unannotated parameter `fmt`"
   },
   {
-   "src": "tests/test_omikuji.py:572:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:559:16",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (img) escape into enclosing scope"
   },
   {
-   "src": "tests/test_omikuji.py:611:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_omikuji.py:566:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_omikuji.py:630:4",
+   "src": "tests/test_omikuji.py:567:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:568:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:569:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:575:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_fortune` has unannotated parameter `fmt`"
+  },
+  {
+   "src": "tests/test_omikuji.py:588:25",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:588:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:589:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:590:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:591:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:592:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:594:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `seek` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:595:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:595:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getpixel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:596:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `seek` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:597:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:597:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getpixel` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:598:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:600:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:601:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:606:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "subTest parameter type cannot be proven"
+  },
+  {
+   "src": "tests/test_omikuji.py:616:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:617:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_omikuji.py:618:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:619:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:620:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_omikuji.py:623:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog"
+  },
+  {
+   "src": "tests/test_omikuji.py:624:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_omikuji.py:626:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -159,6 +765,216 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_omikuji.py:31:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_omikuji.py:57:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:64:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:74:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:75:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:76:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:78:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:79:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:82:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:88:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:89:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:90:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:100:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:101:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:102:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:197:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_omikuji.py:199:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:204:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:209:22",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "tests/test_omikuji.py:225:18",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "tests/test_omikuji.py:352:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:354:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:383:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:385:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_omikuji.py:412:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:418:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:433:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:451:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:469:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:490:15",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_omikuji.py:495:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:550:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_omikuji.py:556:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:557:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_omikuji.py:604:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_omikuji.py:21:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -174,6 +990,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

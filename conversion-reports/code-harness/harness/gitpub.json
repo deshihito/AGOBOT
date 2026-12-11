@@ -2,9 +2,9 @@
  "source": "code-harness/harness/gitpub.py",
  "from": "python",
  "to": "rust",
- "total": 251,
- "full": 221,
- "partial": 8,
+ "total": 333,
+ "full": 296,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/gitpub.py:20:0",
@@ -79,12 +79,6 @@
    "reason": "method `push` has no rule"
   },
   {
-   "src": "code-harness/harness/gitpub.py:110:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "code-harness/harness/gitpub.py:116:8",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -133,10 +127,40 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/gitpub.py:134:0",
-   "node": "Class",
+   "src": "code-harness/harness/gitpub.py:146:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `base_url` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_post` has unannotated parameter `payload`"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:170:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:171:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:171:68",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:178:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:179:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   }
  ],
  "partial_notes": [
@@ -175,6 +199,24 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:134:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:168:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/gitpub.py:176:32",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

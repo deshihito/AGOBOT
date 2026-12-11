@@ -627,51 +627,79 @@ pub fn make_action(
     )
 }
 
-pub struct ActionRegistry {}
+pub struct ActionRegistry {
+    pub _by_id: HashMap<String, ActionSpec>,
+}
 impl ActionRegistry {
-    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): specs (core/general/action_registry.py:380:4)
-    pub fn register(&self, spec: ActionSpec) -> ActionSpec {
-        if self._by_id.contains(&spec.id) {
+    pub fn new(specs: Value) -> Self {
+        let mut __this = Self {
+            _by_id: std::collections::HashMap::new(),
+        };
+        __this._by_id = HashMap::new();
+        __this.register_many(specs);
+        __this
+    }
+    pub fn register(&mut self, spec: ActionSpec) -> ActionSpec {
+        if self._by_id.contains_key(&spec.id) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", format!("アクション id が重複しています: {}", spec.id)),
             );
         }
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:387:8)
+        self._by_id.insert(spec.id, spec);
         spec
     }
-    // UNIMPLEMENTED: function `register_many` has unannotated parameter(s): specs (core/general/action_registry.py:390:4)
-    pub fn all(&self) -> Vec<ActionSpec> {
-        self._by_id.values().into_iter().collect::<Vec<_>>()
+    pub fn register_many<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `register_many` has unannotated parameter `specs`")
     }
-    pub fn __len__(&self) -> i64 {
-        ((self._by_id).len() as i64)
-    }
-    pub fn __contains__(&self, action_id: String) -> bool {
-        self._by_id.contains(&action_id)
-    }
-    pub fn by_id(&self, action_id: String) -> ActionSpec {
-        self._by_id[action_id]
-    }
-    pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
-        Some(self._by_id.get(action_id, default))
-    }
-    pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
+    pub fn all(&mut self) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .into_iter()
-            .filter(|spec| spec.root == root)
-            .map(|spec| spec)
-            .into_iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>()
     }
-    pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
+    pub fn __len__(&mut self) -> i64 {
+        ((self._by_id).len() as i64)
+    }
+    pub fn __contains__(&mut self, action_id: String) -> bool {
+        self._by_id.contains_key(&action_id)
+    }
+    pub fn by_id(&mut self, action_id: String) -> ActionSpec {
+        self._by_id
+            .get(&action_id)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
+            .clone()
+    }
+    pub fn get(&mut self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
+        Some(self._by_id.get(&action_id).cloned().unwrap_or(default))
+    }
+    pub fn by_root(&mut self, root: String) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .filter(|spec| spec.root == root)
+            .map(|spec| spec)
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+    }
+    pub fn for_surface(&mut self, surface: String) -> Vec<ActionSpec> {
+        self._by_id
+            .values()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
             .filter(|spec| spec.surfaces.contains(&surface))
             .map(|spec| spec)
-            .into_iter()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>()
     }
 }
@@ -814,8 +842,9 @@ pub fn default_registry() -> ActionRegistry {
         .clone()
         .is_none()
     {
-        *__global__default_registry().lock().unwrap() =
-            Some(ActionRegistry::new(default_action_specs()));
+        *__global__default_registry().lock().unwrap() = Some(ActionRegistry::new(
+            serde_json::json!(default_action_specs()),
+        ));
     }
     __global__default_registry()
         .lock()

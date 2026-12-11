@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 40,
- "full": 23,
+ "full": 25,
  "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_shogi_self_drawn.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_shogi_self_drawn.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.shogi.cog` has unresolved symbol(s): ShogiRenderer, _draw_piece"
+   "reason": "project import `core.game.shogi.cog` has unresolved symbol(s): _draw_piece"
   },
   {
    "src": "tests/test_shogi_self_drawn.py:22:0",
@@ -41,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_shogi_self_drawn.py:75:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -102,6 +90,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

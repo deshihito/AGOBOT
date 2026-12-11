@@ -2,39 +2,165 @@
  "source": "tests/test_game_gaps_images.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 29,
- "partial": 3,
+ "total": 220,
+ "full": 185,
+ "partial": 9,
  "unsupported": [
   {
-   "src": "tests/test_game_gaps_images.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_game_gaps_images.py:26:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `codenames_public_cells` has no rule"
   },
   {
-   "src": "tests/test_game_gaps_images.py:21:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_gaps_images.py:29:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_gaps_images.py:48:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_gaps_images.py:32:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_gaps_images.py:74:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_gaps_images.py:33:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_gaps_images.py:88:4",
+   "src": "tests/test_game_gaps_images.py:36:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `codenames_key_cells` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:41:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `codenames_public_cells` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:42:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_codenames_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:43:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_codenames_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:50:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_bingo_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:51:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_bingo_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:79:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_hoshi_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:80:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_hoshi_board` has no rule"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:83:17",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,9 +181,42 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_key` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:27:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:37:16",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:41:50",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:50:34",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_gaps_images.py:51:34",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

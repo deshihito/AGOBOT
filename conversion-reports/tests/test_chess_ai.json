@@ -2,21 +2,15 @@
  "source": "tests/test_chess_ai.py",
  "from": "python",
  "to": "rust",
- "total": 22,
- "full": 3,
- "partial": 1,
+ "total": 741,
+ "full": 584,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "tests/test_chess_ai.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_chess_ai.py:3:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_chess_ai.py:5:0",
@@ -55,34 +49,508 @@
    "reason": "return type of `empty_board` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_chess_ai.py:18:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_chess_ai.py:21:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope"
   },
   {
-   "src": "tests/test_chess_ai.py:46:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_chess_ai.py:29:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_move` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_chess_ai.py:79:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_chess_ai.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:123:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_chess_ai.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:146:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_chess_ai.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:35:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChessDifficultySelect` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:40:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GameDetailView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:40:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:41:55",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_chess_ai.py:42:28",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_chess_ai.py:43:28",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_chess_ai.py:48:15",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:49:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `id` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:50:17",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:51:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:56:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:56:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:57:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_sprites` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:59:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `crop` has unannotated parameter(s): x, y"
+  },
+  {
+   "src": "tests/test_chess_ai.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:74:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:74:28",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:75:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:80:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `board` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_chess_ai.py:90:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:93:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:95:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:101:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:102:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:108:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:109:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:111:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:126:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:127:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:128:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:129:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:131:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:132:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:132:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:139:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:141:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:149:17",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:153:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `updated_castling` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:154:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `next_ep_square` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:155:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:155:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `apply_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:162:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:163:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:164:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:165:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_chess_ai.py:169:0",
@@ -97,22 +565,268 @@
    "reason": "function `queen_destinations` has unannotated parameter(s): board"
   },
   {
-   "src": "tests/test_chess_ai.py:181:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_chess_ai.py:220:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_chess_ai.py:272:4",
+   "src": "tests/test_chess_ai.py:186:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `move_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:191:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `paginate_labels` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:200:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChessMoveSelect` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:200:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:204:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:206:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:209:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `move_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:210:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChessMoveSelect` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:210:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:211:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:215:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:216:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:217:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Chess` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:217:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:217:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Chess` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:223:43",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:224:41",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:228:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Chess` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:229:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:229:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChessGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:234:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `move_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:235:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:238:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:238:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_select` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:241:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:242:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:243:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:244:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:247:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:248:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `paginate_labels` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:249:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:252:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Chess` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:253:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:253:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChessGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:258:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `move_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:259:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `paginate_labels` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:263:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_chess_ai.py:263:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `handle_select` has no rule"
+  },
+  {
+   "src": "tests/test_chess_ai.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:266:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:267:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_chess_ai.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -121,11 +835,126 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_chess_ai.py:36:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:41:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:49:29",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:50:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:74:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:117:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:149:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:150:19",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_chess_ai.py:152:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_chess_ai.py:186:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:202:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:209:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:221:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_interaction` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_chess_ai.py:222:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_chess_ai.py:223:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_chess_ai.py:224:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_chess_ai.py:234:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:235:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:258:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

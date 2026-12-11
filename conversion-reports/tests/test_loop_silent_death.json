@@ -2,27 +2,21 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 22,
- "partial": 9,
+ "total": 212,
+ "full": 162,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_loop_silent_death.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_loop_silent_death.py:15:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_loop_silent_death.py:16:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_loop_silent_death.py:29:0",
@@ -49,40 +43,202 @@
    "reason": "return type of `failing_store` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_loop_silent_death.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:94:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:130:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:163:4",
+   "src": "tests/test_loop_silent_death.py:44:33",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `make_bot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:44:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:45:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:47:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GlobalVCCog` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:50:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:51:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:52:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:55:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:60:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:75:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `coro` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:79:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:90:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:96:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `use_temp_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:98:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_cog` has unannotated parameter `guilds`"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:106:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:110:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:110:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:112:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:112:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `save_radio_settings` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:115:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:117:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_has_radio` has unannotated parameter(s): gid"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:122:32",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:123:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `coro` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:125:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:133:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_cog` has unannotated parameter `publish`"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:145:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `coro` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:158:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `coro` has no rule"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -103,6 +259,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:111:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_loop_silent_death.py:151:8",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ok` inferred as `i64`"
   },
   {
    "src": "tests/test_loop_silent_death.py:18:0",
@@ -132,6 +300,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,45 +2,171 @@
  "source": "tests/test_nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 3,
- "partial": 1,
+ "total": 156,
+ "full": 124,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_nonogram.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_nonogram.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard, NonogramPuzzle, clues_for"
+   "reason": "project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard, clues_for"
   },
   {
-   "src": "tests/test_nonogram.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nonogram.py:11:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nonogram.py:17:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nonogram.py:12:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nonogram.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nonogram.py:13:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nonogram.py:75:4",
+   "src": "tests/test_nonogram.py:14:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:19:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:19:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:26:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:28:16",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (row) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_nonogram.py:36:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nonogram.py:36:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pick` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:37:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:38:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:39:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:43:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_nonogram.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:56:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_cell` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_cell` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:62:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_cell` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nonogram.py:70:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_cell` has no rule"
+  },
+  {
+   "src": "tests/test_nonogram.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -49,9 +175,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nonogram.py:21:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nonogram.py:25:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nonogram.py:27:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nonogram.py:35:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

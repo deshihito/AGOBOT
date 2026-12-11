@@ -2,15 +2,33 @@
  "source": "core/game/bingo/bingo.py",
  "from": "python",
  "to": "rust",
- "total": 69,
- "full": 64,
- "partial": 1,
+ "total": 165,
+ "full": 155,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "core/game/bingo/bingo.py:14:0",
-   "node": "Class",
+   "src": "core/game/bingo/bingo.py:19:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:22:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `grid` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `generate` has unannotated parameter `rng`"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:36:20",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:40:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_lines` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/bingo/bingo.py:65:0",
@@ -37,6 +55,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:14:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/bingo/bingo.py:18:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

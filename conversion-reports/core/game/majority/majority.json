@@ -2,9 +2,9 @@
  "source": "core/game/majority/majority.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 33,
- "partial": 0,
+ "total": 74,
+ "full": 62,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/game/majority/majority.py:9:0",
@@ -31,14 +31,59 @@
    "reason": "method `lower` has no rule"
   },
   {
+   "src": "core/game/majority/majority.py:53:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `add_player` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/majority/majority.py:60:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current_topic` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/majority/majority.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `next_round` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/majority/majority.py:73:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `submit` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/majority/majority.py:87:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `tally` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/majority/majority.py:104:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `standings` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/majority/majority.py:108:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `winners` return type annotation has no Rust equivalent"
+  }
+ ],
+ "partial_notes": [
+  {
    "src": "core/game/majority/majority.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `topics` has no usable type annotation (from the __init__ parameter)"
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

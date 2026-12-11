@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 49,
- "full": 34,
+ "full": 35,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/general/gauge/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.gauge.gauge` has unresolved symbol(s): GaugeGame"
   },
   {
    "src": "core/general/gauge/cog.py:36:12",

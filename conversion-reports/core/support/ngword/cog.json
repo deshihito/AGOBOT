@@ -2,9 +2,9 @@
  "source": "core/support/ngword/cog.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 115,
- "partial": 2,
+ "total": 176,
+ "full": 160,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/support/ngword/cog.py:12:0",
@@ -37,10 +37,16 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/support/ngword/cog.py:63:0",
-   "node": "Class",
+   "src": "core/support/ngword/cog.py:81:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `minutes` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `hits` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/support/ngword/cog.py:85:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `deal` has unannotated parameter `rng`"
   },
   {
    "src": "core/support/ngword/cog.py:91:0",
@@ -79,6 +85,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/ngword/cog.py:63:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/ngword/cog.py:78:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `alive` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "core/support/ngword/cog.py:79:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

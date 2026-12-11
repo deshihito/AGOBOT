@@ -2,63 +2,171 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 16,
- "partial": 7,
+ "total": 216,
+ "full": 169,
+ "partial": 20,
  "unsupported": [
   {
-   "src": "tests/test_hcd_copy_fixes.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:43:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:90:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:99:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:112:4",
+   "src": "tests/test_hcd_copy_fixes.py:32:41",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `os.walk` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:34:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:37:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:37:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `open` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:37:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:39:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `relpath` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:51:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:52:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:60:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:70:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): ServerAssistCog"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:72:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:73:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:74:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:75:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:80:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GAME_GENRES"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:83:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:86:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:86:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `open` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:86:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:105:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): LocalizationCog"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:107:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LocalizationCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:107:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `language_embed` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:108:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -73,6 +181,60 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:31:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:32:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:33:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:45:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:57:19",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:59:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_copy_fixes.py:82:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:20:15",
@@ -90,6 +252,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,27 +2,45 @@
  "source": "tests/test_hanabi.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 2,
- "partial": 1,
+ "total": 214,
+ "full": 174,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_hanabi.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_hanabi.py:5:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hanabi.hanabi` has unresolved symbol(s): HanabiGame, build_deck"
+   "reason": "project import `core.game.hanabi.hanabi` has unresolved symbol(s): build_deck"
   },
   {
-   "src": "tests/test_hanabi.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_hanabi.py:10:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hanabi.py:10:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:14:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:17:52",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:18:58",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanabi.py:21:0",
@@ -31,16 +49,178 @@
    "reason": "return type of `rigged_game` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_hanabi.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_hanabi.py:35:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hint` has no rule"
   },
   {
-   "src": "tests/test_hanabi.py:88:4",
+   "src": "tests/test_hanabi.py:36:8",
    "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:45:17",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `hint` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:52:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:55:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:58:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:66:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `discard` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:74:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_hanabi.py:75:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_hanabi.py:76:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:78:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_hanabi.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -49,9 +229,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hanabi.py:12:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hanabi.py:13:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hanabi.py:83:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

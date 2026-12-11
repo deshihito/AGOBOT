@@ -1,5 +1,113 @@
 //! core/support/storage.py のテスト用の、bot_kv テーブルだけを持つ偽の Supabase クライアント。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
 // import threading (mapped)
 
 #[derive(Clone, Debug)]
@@ -17,11 +125,177 @@ impl std::fmt::Display for APIError {
     }
 }
 
-// UNIMPLEMENTED: class _Result: field `data` has no usable type annotation (from the __init__ parameter) (tests/fake_kv_supabase.py:12:0)
+pub struct _Result {
+    pub data: Option<Value>,
+}
+impl _Result {
+    pub fn new(data: Value) -> Self {
+        let mut __this = Self { data: None };
+        __this.data = Some(data);
+        __this
+    }
+}
 
-// UNIMPLEMENTED: class _Query: field `contains_filters` has no usable type annotation (from the __init__ parameter) (tests/fake_kv_supabase.py:17:0)
+pub struct _Query {
+    pub contains_filters: Vec<Value>,
+    pub op: String,
+    pub window: Option<Value>,
+}
+impl _Query {
+    pub fn new(db: Value, table: Value) -> Self {
+        let mut __this = Self {
+            contains_filters: Vec::new(),
+            op: String::new(),
+            window: None,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (tests/fake_kv_supabase.py:19:8)
+        __this.contains_filters = vec![];
+        __this
+    }
+    pub fn select(&mut self, columns: String) -> _Query {
+        self.op = "select".to_string();
+        self
+    }
+    pub fn upsert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `upsert` has unannotated parameter `row`")
+    }
+    pub fn delete(&mut self) -> _Query {
+        self.op = "delete".to_string();
+        self
+    }
+    pub fn eq<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `eq` has unannotated parameter `column`")
+    }
+    pub fn contains<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `contains` has unannotated parameter `column`")
+    }
+    pub fn range<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `range` has unannotated parameter `start`")
+    }
+    pub fn _match<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_match` has unannotated parameter `row`")
+    }
+    pub fn execute(&mut self) -> _Result {
+        self.db.calls.push((self.op, self.table));
+        if self.db.error.is_some() {
+            __xlate_raise("Exception", format!("{}", self.db.error));
+        }
+        if self.table != "bot_kv" {
+            __xlate_raise(
+                "APIError|Exception|Exception",
+                format!(
+                    "{}",
+                    format!("Could not find the table 'public.{}'", self.table)
+                ),
+            );
+        }
+        let mut rows = self.db.rows;
+        let mut found = ();
+        if self.op.as_str() == "select" {
+            found = rows
+                .into_iter()
+                .filter(|r| self._match(r))
+                .map(|r| dict(r))
+                .collect::<Vec<_>>();
+            if (self.window).is_some() {
+                found = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+            }
+        }
+        if self.db.gate.is_some() && !(self.db.gate_used) && self.db.gate_ops.contains(&self.op) {
+            self.db.gate_used = true;
+            self.db.gate_started.set();
+            self.db.gate.wait(5);
+        }
+        if self.op.as_str() == "select" {
+            return _Result::new(serde_json::json!(found));
+        }
+        if self.op.as_str() == "upsert" {
+            let mut key = (self.payload["namespace"], self.payload["key"]);
+            self.db.rows = rows
+                .into_iter()
+                .filter(|r| (r["namespace"], r["key"]) != key)
+                .map(|r| r)
+                .collect::<Vec<_>>()
+                + vec![dict(self.payload)];
+            return _Result::new(serde_json::json!(vec![self.payload]));
+        }
+        if self.op.as_str() == "delete" {
+            self.db.rows = rows
+                .into_iter()
+                .filter(|r| !(self._match(r)))
+                .map(|r| r)
+                .collect::<Vec<_>>();
+            return _Result::new(serde_json::json!(vec![]));
+        }
+        __xlate_raise("AssertionError", format!("{}", self.op));
+    }
+}
 
-// UNIMPLEMENTED: class FakeKVSupabase: field `rows` has no usable type annotation (from the __init__ parameter) (tests/fake_kv_supabase.py:86:0)
+pub struct FakeKVSupabase {
+    pub rows: Option<Value>,
+    pub error: Option<Value>,
+    pub calls: Vec<Value>,
+    pub gate: Option<Value>,
+    pub gate_used: bool,
+    pub gate_ops: Option<Value>,
+    pub gate_started: Option<Value>,
+}
+impl FakeKVSupabase {
+    pub fn new(rows: Value, error: Value) -> Self {
+        let mut __this = Self {
+            rows: None,
+            error: None,
+            calls: Vec::new(),
+            gate: None,
+            gate_used: false,
+            gate_ops: None,
+            gate_started: None,
+        };
+        __this.rows = Some(serde_json::json!(
+            ({
+                let __v = (rows).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .into_iter()
+            .collect::<Vec<_>>())
+        ));
+        __this.error = Some(error);
+        __this.calls = vec![];
+        __this.gate = None;
+        __this.gate_used = true;
+        __this.gate_ops = Some(serde_json::json!(()));
+        __this.gate_started = Some(serde_json::json!(threading.Event()));
+        __this
+    }
+    pub fn block_next(&mut self, op: String) {
+        self.gate = Some(serde_json::json!(threading.Event()));
+        self.gate_used = false;
+        self.gate_ops = Some(serde_json::json!(if op.as_str() == "write" {
+            ("upsert", "delete")
+        } else {
+            (op,)
+        }));
+        self.gate_started = Some(serde_json::json!(threading.Event()));
+    }
+    pub fn block_next_write(&mut self) {
+        self.block_next("write");
+    }
+    pub fn release(&mut self) {
+        if self.gate.is_some() {
+            self.gate.set();
+        }
+    }
+    pub fn table<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
+    }
+    pub fn value<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `value` has unannotated parameter `namespace`")
+    }
+}
 
 pub fn missing_table_error() -> APIError {
     APIError::new(

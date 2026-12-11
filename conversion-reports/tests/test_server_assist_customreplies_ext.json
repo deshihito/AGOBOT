@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_customreplies_ext.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 14,
- "partial": 9,
+ "total": 95,
+ "full": 68,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_customreplies_ext.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_customreplies_ext.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_customreplies_ext.py:15:0",
@@ -31,46 +25,46 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_customreplies_ext.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_server_assist_customreplies_ext.py:28:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `__lt__` has unannotated parameter `other`"
   },
   {
-   "src": "tests/test_server_assist_customreplies_ext.py:23:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_customreplies_ext.py:43:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_customreplies_ext.py:32:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_customreplies_ext.py:45:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `roles` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_add` has unannotated parameter `role`"
   },
   {
-   "src": "tests/test_server_assist_customreplies_ext.py:49:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_customreplies_ext.py:60:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `role` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_role` has unannotated parameter `role_id`"
   },
   {
-   "src": "tests/test_server_assist_customreplies_ext.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_customreplies_ext.py:69:50",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:70:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_customreplies_ext.py:73:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_customreplies_ext.py:145:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -99,6 +93,54 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_server_assist_customreplies_ext.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:40:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:49:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:55:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:56:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:64:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_customreplies_ext.py:69:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_server_assist_customreplies_ext.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -114,6 +156,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

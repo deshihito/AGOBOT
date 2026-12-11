@@ -117,6 +117,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -137,7 +176,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -671,7 +731,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/vc/rec/deliver.py:18:0)
 
-// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/rec/deliver.py:19:0)
+pub use crate::core::support::legacy::Responder;
 
 // project import `core.vc` resolved via crate::
 
@@ -716,7 +776,7 @@ impl DeliverMixin {
     // UNIMPLEMENTED: return type of `build_files` cannot be determined uniquely from its return statements (core/vc/rec/deliver.py:102:4)
     pub async fn encode(&self, pcm: Vec<u8>) -> (Option<Vec<u8>>, String) {
         let mut mp3 = (self.to_mp3(pcm)).await;
-        if mp3 {
+        if (mp3).is_some() {
             return (mp3, "mp3".to_string());
         }
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");

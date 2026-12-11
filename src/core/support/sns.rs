@@ -1,5 +1,7 @@
 //! SNS新着通知 (X / YouTube / GitHub / 汎用RSS) の取得・UI。元 cogs/support.py から分割。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -94,6 +96,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
     let __chars: Vec<char> = __s.as_ref().chars().collect();
@@ -1240,7 +1250,203 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
 
 // UNIMPLEMENTED: function `parse_fx_statuses` has unannotated parameter(s): payload (core/support/sns.py:435:0)
 
-// UNIMPLEMENTED: class SnsFetcher: field `session` has no usable type annotation (from the __init__ parameter) (core/support/sns.py:487:0)
+pub struct SnsFetcher {
+    pub session: Option<Value>,
+}
+impl SnsFetcher {
+    pub fn new(session: Value) -> Self {
+        let mut __this = Self { session: None };
+        __this.session = Some(session);
+        __this
+    }
+    pub async fn _get<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> (i64, Vec<u8>) {
+        todo!("UNIMPLEMENTED: method `_get` has unannotated parameter `params`")
+    }
+    pub async fn resolve_youtube(&mut self, raw: String) -> String {
+        raw = {
+            let __v = (raw).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }
+        .strip();
+        if !(!(raw).is_empty()) {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!(
+                    "{}",
+                    "チャンネルのURL・@ハンドル・チャンネルIDのいずれかを入力してください。"
+                ),
+            );
+        }
+        if (__data__YT_ID_RE().fullmatch(&raw)).is_some() {
+            return raw;
+        }
+        let mut r#match =
+            __XlatePattern::new(&"youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})").search(&raw);
+        if (r#match).is_some() {
+            return r#match.as_ref().unwrap().group(1);
+        }
+        if (raw.to_lowercase().starts_with(&"http://")
+            || raw.to_lowercase().starts_with(&"https://"))
+        {
+            let mut host = urlparse(raw).hostname || !("").is_empty().lower();
+            if !(host == "youtube.com" || host.endswith(".youtube.com")) {
+                __xlate_raise(
+                    "SnsError|Exception|Exception",
+                    format!("{}", "YouTubeのURLではありません。"),
+                );
+            }
+            if raw.contains("/watch") || host.contains(&"youtu.be") {
+                __xlate_raise(
+                    "SnsError|Exception|Exception",
+                    format!(
+                        "{}",
+                        "動画ではなく、チャンネルのURLまたは@ハンドルを入力してください。"
+                    ),
+                );
+            }
+            let mut page_url = __xlate_index(
+                &__xlate_index(
+                    &raw.split(&"?")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>(),
+                    0 as i64,
+                )
+                .split(&"#")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>(),
+                0 as i64,
+            );
+        } else {
+            let mut handle = {
+                let __chars = "@";
+                raw.trim_start_matches(|__c: char| __chars.contains(__c))
+                    .to_string()
+            };
+            if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle)).is_some()) {
+                __xlate_raise(
+                    "SnsError|Exception|Exception",
+                    format!("{}", "@ハンドルの形式が正しくありません。"),
+                );
+            }
+            let mut page_url = format!("https://www.youtube.com/@{}", quote(handle));
+        }
+        let (mut status, mut body) = (self._get(page_url)).await;
+        if status == 404 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!("{}", "チャンネルが見つかりませんでした。"),
+            );
+        }
+        if status != 200 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!(
+                    "{}",
+                    format!("チャンネルページの取得に失敗しました（HTTP {}）。", status)
+                ),
+            );
+        }
+        let mut text = body.decode("utf-8");
+        for pattern in ("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"", "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"", "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\"").into_iter() {
+            let mut found = __XlatePattern::new(&pattern).search(&text);
+            if (found).is_some() {
+                return found.as_ref().unwrap().group(1);
+            }
+        }
+        __xlate_raise(
+            "SnsError|Exception|Exception",
+            format!(
+                "{}",
+                "チャンネルIDを特定できませんでした。チャンネルID（UC…）を直接入力してください。"
+            ),
+        );
+    }
+    pub async fn youtube_feed(&mut self, channel_id: String) -> (String, Vec<SnsItem>) {
+        let (mut status, mut body) = (self._get("https://www.youtube.com/feeds/videos.xml")).await;
+        if status == 404 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!("{}", "チャンネルのフィードが見つかりませんでした。"),
+            );
+        }
+        if status != 200 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!(
+                    "{}",
+                    format!("YouTubeフィードの取得に失敗しました（HTTP {}）。", status)
+                ),
+            );
+        }
+        parse_youtube_feed(body)
+    }
+    pub async fn _fx_get_json<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_fx_get_json` return type annotation has no Rust equivalent")
+    }
+    pub async fn x_fx_lookup_user(&mut self, username: String) -> (String, String) {
+        let mut payload = (self._fx_get_json(format!("/2/profile/{}", quote(username)))).await;
+        parse_fx_profile(payload, username)
+    }
+    pub async fn x_fx_posts(&mut self, username: String) -> Vec<SnsItem> {
+        let mut payload =
+            (self._fx_get_json(format!("/2/profile/{}/statuses", quote(username)))).await;
+        parse_fx_statuses(payload, username)
+    }
+    pub fn _github_headers(&mut self) {
+        todo!(
+            "UNIMPLEMENTED: method `_github_headers` return type annotation has no Rust equivalent"
+        )
+    }
+    pub async fn _github_json<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_github_json` has unannotated parameter `params`")
+    }
+    pub async fn resolve_github(&mut self, raw: String) -> String {
+        let mut full_name = parse_github_repo(raw);
+        let mut data = (self._github_json(format!("/repos/{}", full_name))).await;
+        let mut canonical =
+            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                data.get("full_name")
+            } else {
+                ()
+            };
+        if canonical {
+            format!("{}", canonical)
+        } else {
+            full_name
+        }
+    }
+    pub async fn github_items<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `github_items` has unannotated parameter `options`")
+    }
+    pub async fn rss_items(&mut self, url: String) -> (String, Vec<SnsItem>) {
+        let (mut status, mut body) = (self._get(url)).await;
+        if status != 200 {
+            __xlate_raise(
+                "SnsError|Exception|Exception",
+                format!(
+                    "{}",
+                    format!("フィードの取得に失敗しました（HTTP {}）。", status)
+                ),
+            );
+        }
+        parse_generic_feed(body)
+    }
+    pub async fn lookup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `lookup` return type annotation has no Rust equivalent")
+    }
+    pub async fn poll<__T0>(&mut self, __arg0: __T0) -> (Vec<SnsItem>, Option<String>) {
+        todo!("UNIMPLEMENTED: method `poll` has unannotated parameter `sub`")
+    }
+}
 
 // UNIMPLEMENTED: function `get_sns_settings` has unannotated parameter(s): store (core/support/sns.py:686:0)
 

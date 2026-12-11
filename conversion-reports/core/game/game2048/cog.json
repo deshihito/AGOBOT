@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 33,
- "full": 17,
+ "full": 18,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached"
-  },
-  {
-   "src": "core/game/game2048/cog.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.game2048.game2048` has unresolved symbol(s): Game2048"
   },
   {
    "src": "core/game/game2048/cog.py:22:0",

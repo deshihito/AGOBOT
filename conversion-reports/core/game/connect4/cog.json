@@ -2,9 +2,9 @@
  "source": "core/game/connect4/cog.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 38,
- "partial": 6,
+ "total": 90,
+ "full": 67,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/connect4/cog.py:12:0",
@@ -61,10 +61,16 @@
    "reason": "function `record_result` has unannotated parameter(s): g"
   },
   {
-   "src": "core/game/connect4/cog.py:103:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/connect4/cog.py:105:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/connect4/cog.py:107:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/connect4/cog.py:119:0",
@@ -127,6 +133,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/connect4/cog.py:103:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/connect4/cog.py:115:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_user` inferred as `&Value`"
   }
  ],
  "llm_filled": 0,

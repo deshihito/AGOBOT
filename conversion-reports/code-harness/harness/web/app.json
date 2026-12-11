@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 136,
- "full": 91,
+ "full": 92,
  "partial": 24,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `gateway` has unresolved symbol(s): ModelGateway"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:44:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `store` has unresolved symbol(s): Store"
   },
   {
    "src": "code-harness/harness/web/app.py:55:0",

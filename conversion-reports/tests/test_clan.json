@@ -2,51 +2,75 @@
  "source": "tests/test_clan.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 11,
- "partial": 7,
+ "total": 50,
+ "full": 29,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_clan.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_clan.py:21:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_store` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_clan.py:20:0",
-   "node": "Class",
+   "src": "tests/test_clan.py:25:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_clan.py:51:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_clan.py:60:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_clan.py:80:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_clan.py:76:0",
-   "node": "Class",
+   "src": "tests/test_clan.py:102:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_clan.py:98:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_wallet` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_clan.py:107:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_clan.py:106:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_clan.py:115:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_clan.py:146:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_clan.py:129:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_clan.py:163:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "src": "tests/test_clan.py:137:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_clan.py:148:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -75,6 +99,18 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_clan.py:76:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_clan.py:98:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_clan.py:17:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -83,5 +119,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

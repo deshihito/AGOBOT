@@ -2,16 +2,10 @@
  "source": "tests/test_janken_escrow.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 4,
- "partial": 3,
+ "total": 26,
+ "full": 15,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_janken_escrow.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_janken_escrow.py:13:0",
    "node": "Import",
@@ -25,22 +19,16 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
-   "src": "tests/test_janken_escrow.py:18:0",
-   "node": "Class",
+   "src": "tests/test_janken_escrow.py:25:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_janken_escrow.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:149:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -61,11 +49,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_janken_escrow.py:18:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_janken_escrow.py:22:24",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

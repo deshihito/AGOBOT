@@ -2,33 +2,21 @@
  "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 26,
- "partial": 12,
+ "total": 631,
+ "full": 523,
+ "partial": 19,
  "unsupported": [
-  {
-   "src": "tests/test_weather.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_weather.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_weather.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_weather.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.weather.store` has unresolved symbol(s): WeatherUserStore"
   },
   {
    "src": "tests/test_weather.py:21:0",
@@ -43,46 +31,514 @@
    "reason": "function `use_temp_settings` has unannotated parameter(s): test"
   },
   {
-   "src": "tests/test_weather.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_weather.py:47:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:67:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_weather.py:49:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:166:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_weather.py:70:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
   },
   {
-   "src": "tests/test_weather.py:186:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_weather.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:198:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_weather.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:232:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_weather.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:255:4",
+   "src": "tests/test_weather.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:88:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:93:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:105:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:108:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:109:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:126:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:128:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:134:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:145:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:146:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:159:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:161:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:163:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:169:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:172:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_forecast_png` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:173:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:174:27",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:174:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:175:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:176:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:180:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_national_png` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:181:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:182:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:182:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:183:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:188:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_weather.py:203:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_settings` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:204:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:206:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:207:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:212:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_weather.py:212:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:218:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_post_due` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:218:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsNone` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:219:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_post_due` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:219:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertEqual` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:220:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_post_due` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:220:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertEqual` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:221:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_weather.py:221:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:223:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_post_due` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:223:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsNone` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:224:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_weather.py:224:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:226:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `weather_post_due` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:226:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsNone` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:234:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.weather.cog` has unresolved symbol(s): WeatherCog"
+  },
+  {
+   "src": "tests/test_weather.py:236:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:237:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_weather.py:238:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:243:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:244:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_forecast` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:245:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_weather.py:246:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_weather.py:248:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_weather.py:251:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_forecast` has no rule"
   }
  ],
  "partial_notes": [
@@ -133,11 +589,48 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_fixture` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_weather.py:46:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_weather.py:48:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_weather.py:116:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_weather.py:119:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_weather.py:163:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_weather.py:228:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,33 +2,21 @@
  "source": "tests/test_transient_log_and_panel_autodelete.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 35,
- "partial": 7,
+ "total": 395,
+ "full": 287,
+ "partial": 41,
  "unsupported": [
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:12:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:14:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:17:0",
@@ -55,28 +43,370 @@
    "reason": "return type of `_tts_cog` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:46:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_transient_log_and_panel_autodelete.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:51:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_start_impl` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:57:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_stop_impl` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:61:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:63:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_say_impl` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:67:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:68:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:73:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_join_impl` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:76:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:81:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:84:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_leave_impl` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:88:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:89:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:89:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:90:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:90:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:95:52",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:96:46",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:99:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:101:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:101:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:103:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:106:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:107:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:108:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:108:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:151:40",
    "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:158:8",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "reason": "method `track_message` has no rule"
   },
   {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:154:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_transient_log_and_panel_autodelete.py:159:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
   },
   {
-   "src": "tests/test_transient_log_and_panel_autodelete.py:238:4",
+   "src": "tests/test_transient_log_and_panel_autodelete.py:160:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:166:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `track_message` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:167:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:168:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:173:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `track_message` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:174:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:175:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:181:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `track_message` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:182:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:183:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:187:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:194:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `interaction_check` has no rule"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:195:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:203:35",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:205:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `edit_panel_v2` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:206:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:213:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_from_interaction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:214:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:220:30",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:221:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_from_interaction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:222:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:225:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:226:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:227:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.hub` has unresolved symbol(s): VoicePanelView"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:228:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView, GameHubView"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:229:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.help.help.cog` has unresolved symbol(s): BackView, CommandView, HelpView"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:234:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -85,6 +415,108 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:55:28",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:69:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:70:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:71:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:77:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:78:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:88:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:95:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:96:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:97:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:98:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:106:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:117:4",
@@ -121,11 +553,72 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:192:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:193:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:200:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:202:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:212:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:219:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:231:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:234:24",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:234:24",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
+  },
+  {
+   "src": "tests/test_transient_log_and_panel_autodelete.py:234:66",
+   "node": "Name",
+   "rule": "py-stdlib-unittest",
+   "reason": "cls lowered to the class name"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

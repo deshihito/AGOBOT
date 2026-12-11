@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 31,
- "partial": 11,
+ "total": 131,
+ "full": 104,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/general/omikuji/store.py:32:0",
@@ -25,10 +25,34 @@
    "reason": "method `strftime` has no rule"
   },
   {
-   "src": "core/general/omikuji/store.py:56:0",
-   "node": "Class",
+   "src": "core/general/omikuji/store.py:63:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.RLock` has no rule"
+  },
+  {
+   "src": "core/general/omikuji/store.py:66:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_load` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/general/omikuji/store.py:100:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `draw_fortune` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/omikuji/store.py:100:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/general/omikuji/store.py:102:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -85,6 +109,24 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/omikuji/store.py:56:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/general/omikuji/store.py:61:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/general/omikuji/store.py:83:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/general/omikuji/store.py:43:21",

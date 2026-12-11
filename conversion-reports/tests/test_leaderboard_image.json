@@ -2,21 +2,15 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 15,
- "full": 4,
- "partial": 2,
+ "total": 295,
+ "full": 214,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_leaderboard_image.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_leaderboard_image.py:11:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_leaderboard_image.py:13:0",
@@ -31,34 +25,406 @@
    "reason": "function `make_rows` has unannotated parameter(s): n"
   },
   {
-   "src": "tests/test_leaderboard_image.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:114:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:148:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:172:4",
+   "src": "tests/test_leaderboard_image.py:28:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:28:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:31:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:31:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:34:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `getpixel` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:39:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:39:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:42:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:42:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:46:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:46:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:49:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:49:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:55:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:55:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:62:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:62:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:65:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:65:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:69:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:69:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:72:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `io.BytesIO` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:72:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `open` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:78:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:78:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `render_leaderboard_png` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:101:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:101:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.monthly_board` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:107:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shared` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:107:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_win` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:108:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shared` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:108:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_win` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:109:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:109:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.monthly_board` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:117:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:119:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "field `value` has no usable type annotation (from the __init__ parameter)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:129:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:135:46",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:138:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:138:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `leaderboard` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:145:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:150:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:151:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:157:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:159:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:159:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PublicShareView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:164:54",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:165:56",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:166:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -73,11 +439,60 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:129:26",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:135:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:136:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:137:29",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:138:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:163:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:164:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:165:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

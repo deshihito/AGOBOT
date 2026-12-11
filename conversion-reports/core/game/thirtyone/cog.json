@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 31,
- "full": 21,
+ "full": 22,
  "partial": 2,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
-  },
-  {
-   "src": "core/game/thirtyone/cog.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.thirtyone.thirtyone` has unresolved symbol(s): ThirtyOneGame"
   },
   {
    "src": "core/game/thirtyone/cog.py:29:0",

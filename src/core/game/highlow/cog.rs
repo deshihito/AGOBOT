@@ -23,7 +23,8 @@
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/highlow/cog.py:19:0)
 
 pub use crate::core::game::highlow::highlow::rank_label;
-// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): HighLowGame, card_label (core/game/highlow/cog.py:20:0)
+pub use crate::core::game::highlow::highlow::HighLowGame;
+// UNIMPLEMENTED: project import `core.game.highlow.highlow` has unresolved symbol(s): card_label (core/game/highlow/cog.py:20:0)
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done (core/game/highlow/cog.py:21:0)
 

@@ -20,6 +20,12 @@
 //!
 //! 時刻は呼び出し側が単調時計の秒で渡す前提（テストで差し替え可能にする）。
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -197,6 +203,154 @@ pub fn __data__DECLARATION_RE() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `parse_declaration` has unannotated parameter(s): text (core/game/nyokki/nyokki.py:42:0)
 
-// UNIMPLEMENTED: class NyokkiSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/nyokki/nyokki.py:58:0)
+pub struct NyokkiSession {
+    pub players: Option<Value>,
+    pub cpu_ids: Option<Value>,
+    pub rng: Option<Value>,
+    pub outs: Option<Value>,
+    pub eliminated: Option<Value>,
+    pub round_no: i64,
+    pub finished: bool,
+    pub champions: Option<Value>,
+    pub draw: bool,
+    pub active: Option<Value>,
+    pub escaped: Option<Value>,
+    pub round_out: Option<Value>,
+    pub target: i64,
+    pub pending: Option<Value>,
+    pub window_start: f64,
+    pub extended: bool,
+    pub round_over: bool,
+    pub _cpu_plans: Value,
+}
+impl NyokkiSession {
+    pub fn new(player_ids: Value, cpu_ids: Value, rng: Value) -> Self {
+        let mut __this = Self {
+            players: None,
+            cpu_ids: None,
+            rng: None,
+            outs: None,
+            eliminated: None,
+            round_no: 0i64,
+            finished: false,
+            champions: None,
+            draw: false,
+            active: None,
+            escaped: None,
+            round_out: None,
+            target: 0i64,
+            pending: None,
+            window_start: 0.0f64,
+            extended: false,
+            round_over: false,
+            _cpu_plans: serde_json::Value::Null,
+        };
+        __this.players = Some(serde_json::json!(player_ids
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>()));
+        __this.cpu_ids = Some(serde_json::json!(cpu_ids
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .cloned()
+            .collect::<std::collections::HashSet<_>>()));
+        __this.rng = Some(serde_json::json!(if rng.is_some() {
+            rng
+        } else {
+            random.Random()
+        }));
+        __this.outs = Some(serde_json::json!(__this
+            .players
+            .into_iter()
+            .map(|uid| (uid, 0))
+            .collect::<std::collections::HashMap<_, _>>()));
+        __this.eliminated = Some(serde_json::json!(std::collections::HashSet::new()));
+        __this.round_no = 0;
+        __this.finished = false;
+        __this.champions = Some(serde_json::json!(vec![]));
+        __this.draw = false;
+        __this.active = Some(serde_json::json!(vec![]));
+        __this.escaped = Some(serde_json::json!(std::collections::HashSet::new()));
+        __this.round_out = Some(serde_json::json!(std::collections::HashSet::new()));
+        __this.target = 1;
+        __this.pending = None;
+        __this.window_start = 0.0;
+        __this.extended = false;
+        __this.round_over = true;
+        __this._cpu_plans = serde_json::json!({});
+        __this
+    }
+    pub fn remaining(&mut self) {
+        todo!("UNIMPLEMENTED: method `remaining` return type annotation has no Rust equivalent")
+    }
+    pub fn is_cpu<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `is_cpu` has unannotated parameter `user_id`")
+    }
+    pub fn result_rows(&mut self) {
+        todo!("UNIMPLEMENTED: method `result_rows` return type annotation has no Rust equivalent")
+    }
+    pub fn start_round(&mut self, now: f64) {
+        if self.finished {
+            return;
+        }
+        self.round_no += 1;
+        self.active = Some(serde_json::json!(self
+            .players
+            .into_iter()
+            .filter(|uid| !self.eliminated.contains(&uid))
+            .map(|uid| uid)
+            .collect::<Vec<_>>()));
+        self.escaped = Some(serde_json::json!(std::collections::HashSet::new()));
+        self.round_out = Some(serde_json::json!(std::collections::HashSet::new()));
+        self.target = 1;
+        self.pending = None;
+        self.window_start = (now as f64);
+        self.extended = false;
+        self.round_over = false;
+        self._plan_cpu(now);
+    }
+    pub fn declare<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `declare` has unannotated parameter `user_id`")
+    }
+    pub fn _wrong_number<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_wrong_number` has unannotated parameter `user_id`")
+    }
+    pub fn _last_one_check(&mut self) {
+        todo!(
+            "UNIMPLEMENTED: method `_last_one_check` return type annotation has no Rust equivalent"
+        )
+    }
+    pub fn _confirm_escape<__T0>(&mut self, __arg0: __T0) {
+        todo!(
+            "UNIMPLEMENTED: method `_confirm_escape` return type annotation has no Rust equivalent"
+        )
+    }
+    pub fn tick<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `tick` return type annotation has no Rust equivalent")
+    }
+    pub fn _finish_round(&mut self) {
+        todo!("UNIMPLEMENTED: method `_finish_round` return type annotation has no Rust equivalent")
+    }
+    pub fn _plan_cpu(&mut self, now: f64) {
+        self._cpu_plans = serde_json::json!({});
+        for uid in self.remaining() {
+            if !self.cpu_ids.contains(&uid) {
+                continue;
+            }
+            if self.rng.random() < CPU_DECLARE_CHANCE {
+                self._cpu_plans[uid] =
+                    serde_json::json!((now as f64) + self.rng.uniform(0.4, WINDOW_SECONDS - 1.0));
+            }
+        }
+    }
+    pub fn due_cpu<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `due_cpu` return type annotation has no Rust equivalent")
+    }
+    pub fn cpu_number<__T0>(&mut self, __arg0: __T0) -> i64 {
+        todo!("UNIMPLEMENTED: method `cpu_number` has unannotated parameter `user_id`")
+    }
+}
 
 fn main() {}

@@ -2,21 +2,15 @@
  "source": "tests/test_karaoke.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 3,
- "partial": 2,
+ "total": 288,
+ "full": 230,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_karaoke.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_karaoke.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_karaoke.py:12:0",
@@ -31,16 +25,136 @@
    "reason": "project import `cogs.vc` has unresolved symbol(s): KaraokeCog, clean_text, resample_48k_to_16k"
   },
   {
-   "src": "tests/test_karaoke.py:17:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_karaoke.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_karaoke.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_karaoke.py:23:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.tile` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:23:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:23:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.array` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:24:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:24:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.frombuffer` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:24:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `resample_48k_to_16k` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_karaoke.py:24:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tobytes` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:29:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:29:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.zeros` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:30:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_karaoke.py:31:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:31:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.frombuffer` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:31:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `resample_48k_to_16k` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_karaoke.py:31:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tobytes` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_karaoke.py:51:0",
@@ -49,10 +163,10 @@
    "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_karaoke.py:67:0",
-   "node": "Class",
+   "src": "tests/test_karaoke.py:74:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `embed`"
   },
   {
    "src": "tests/test_karaoke.py:84:0",
@@ -67,22 +181,142 @@
    "reason": "function `_fake_sink` has unannotated parameter(s): user_buffers"
   },
   {
-   "src": "tests/test_karaoke.py:97:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_karaoke.py:101:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_karaoke_impl` has no rule"
   },
   {
-   "src": "tests/test_karaoke.py:127:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_karaoke.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_karaoke.py:176:4",
+   "src": "tests/test_karaoke.py:108:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_karaoke_impl` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:109:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:114:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:114:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_karaoke_impl` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:115:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:117:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_karaoke.py:117:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_karaoke_impl` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:123:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_karaoke_impl` has no rule"
+  },
+  {
+   "src": "tests/test_karaoke.py:124:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:128:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_score` has unannotated parameter `target_lyrics`"
+  },
+  {
+   "src": "tests/test_karaoke.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:156:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:171:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_karaoke.py:172:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -97,11 +331,36 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_karaoke.py:67:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_karaoke.py:69:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_karaoke.py:70:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_karaoke.py:71:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

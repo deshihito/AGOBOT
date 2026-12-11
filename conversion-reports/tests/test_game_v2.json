@@ -2,16 +2,10 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 4,
- "partial": 0,
+ "total": 251,
+ "full": 219,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_game_v2.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_v2.py:5:0",
    "node": "Import",
@@ -31,32 +25,186 @@
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, assert_within_limits, count_buttons"
   },
   {
-   "src": "tests/test_game_v2.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_v2.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_v2.py:44:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_v2.py:80:4",
+   "src": "tests/test_game_v2.py:14:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:15:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_v2.py:16:28",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_v2.py:18:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:21:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:22:43",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tests/test_game_v2.py:23:22",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "tests/test_game_v2.py:23:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_row` has no rule"
+  },
+  {
+   "src": "tests/test_game_v2.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_v2.py:25:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:29:18",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tests/test_game_v2.py:35:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_v2.py:52:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_v2.py:53:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_v2.py:60:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME, game_select_pages"
+  },
+  {
+   "src": "tests/test_game_v2.py:65:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:68:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:70:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_v2.py:76:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_game_v2.py:22:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:29:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:45:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_game_v2.py:46:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_game_v2.py:51:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_v2.py:61:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:62:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:69:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:71:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_v2.py:75:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

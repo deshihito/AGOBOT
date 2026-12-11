@@ -2,21 +2,15 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 28,
- "partial": 12,
+ "total": 585,
+ "full": 468,
+ "partial": 34,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_guide.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_jinrou_guide.py:7:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_jinrou_guide.py:14:0",
@@ -43,40 +37,472 @@
    "reason": "function `interaction` has unannotated parameter(s): uid"
   },
   {
-   "src": "tests/test_jinrou_guide.py:35:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_jinrou_guide.py:43:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:67:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_jinrou_guide.py:44:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:97:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_jinrou_guide.py:47:8",
+   "node": "Import",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_jinrou_guide.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_jinrou_guide.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_guide.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_jinrou_guide.py:49:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_jinrou_guide.py:171:4",
+   "src": "tests/test_jinrou_guide.py:58:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `urllib.parse` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:60:48",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `re.search` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:60:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `re.search` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:62:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:70:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:71:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:72:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:73:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:74:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:77:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:78:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `register_roles` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:82:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:87:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:88:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:98:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `game` has unannotated parameter `roles`"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:106:14",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:109:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.RoleCheckView` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:110:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:111:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:115:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:121:14",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:124:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.RoleCheckView` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:124:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:128:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:133:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.JinrouGame` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:136:50",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou._guide_role_lookup` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:136:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PhaseHelpButton` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:137:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:139:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:141:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:143:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:144:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:146:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou._guide_role_lookup` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:146:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PhaseHelpButton` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:146:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:150:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.JinrouGame` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:152:55",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:154:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:157:31",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:158:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:162:17",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:164:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.NightActionView` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:165:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PhaseHelpButton` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:165:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_help_button` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:166:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:166:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:166:67",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:167:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:175:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `assert_victory_embed` has unannotated parameter `game`"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:186:8",
+   "node": "Import",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:187:43",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:187:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `object` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:188:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:189:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:191:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `game` has unannotated parameter `roles`"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:201:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:209:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:210:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:217:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:224:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:224:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `game` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:226:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:228:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -121,6 +547,120 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:37:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:38:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:40:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:41:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:42:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:57:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:60:19",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:61:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:69:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:105:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:120:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:134:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:135:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:152:28",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:155:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:166:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:208:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:215:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_jinrou_guide.py:224:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_jinrou_guide.py:10:0",

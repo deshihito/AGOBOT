@@ -2,33 +2,15 @@
  "source": "tests/test_board_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 38,
- "full": 21,
- "partial": 7,
+ "total": 229,
+ "full": 188,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_board_ranking.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_board_ranking.py:15:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_board_ranking.py:23:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ranking.py:23:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `PartyRanking` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:27:0",
@@ -37,34 +19,142 @@
    "reason": "function `user` has unannotated parameter(s): uid"
   },
   {
-   "src": "tests/test_board_ranking.py:31:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_board_ranking.py:34:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_ranking.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_board_ranking.py:42:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_board_ranking.py:68:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_board_ranking.py:50:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_ranking.py:88:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_board_ranking.py:110:4",
+   "src": "tests/test_board_ranking.py:51:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `othello.record_result` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:57:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `othello.record_result` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:61:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_board_ranking.py:61:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_game` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:64:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `othello.record_result` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:74:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shogi.record_win` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:79:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shogi.record_win` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:84:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shogi.record_win` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:99:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `chess.record_win` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_board_ranking.py:103:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_board_ranking.py:103:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_game` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:105:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `chess.record_win` has no rule"
+  },
+  {
+   "src": "tests/test_board_ranking.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -93,6 +183,60 @@
    "reason": "return type of `fresh_ranking` inferred as `PartyRanking`"
   },
   {
+   "src": "tests/test_board_ranking.py:33:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_board_ranking.py:49:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_board_ranking.py:56:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_board_ranking.py:63:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_board_ranking.py:73:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_board_ranking.py:78:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_board_ranking.py:83:12",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_board_ranking.py:92:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_game` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_board_ranking.py:93:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_board_ranking.py:13:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -102,6 +246,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

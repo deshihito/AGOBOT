@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 21,
- "full": 11,
+ "full": 12,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.localization.localization` has unresolved symbol(s): guild_locale"
-  },
-  {
-   "src": "core/general/omikuji/cog.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `store` has unresolved symbol(s): OmikujiStore"
   },
   {
    "src": "core/general/omikuji/cog.py:40:0",

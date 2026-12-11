@@ -2,21 +2,15 @@
  "source": "tests/test_translation_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 23,
- "full": 7,
- "partial": 1,
+ "total": 45,
+ "full": 30,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_translation_panel_v2.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_translation_panel_v2.py:21:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_translation_panel_v2.py:23:0",
@@ -41,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.translation` has unresolved symbol(s): TranslationLocaleSelect, TranslationToggleButton, TranslationView"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_translation_panel_v2.py:54:0",
@@ -89,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.MessageFlags` has no rule"
-  },
-  {
-   "src": "tests/test_translation_panel_v2.py:179:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,11 +85,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:38:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_translation_panel_v2.py:44:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_done` inferred as `bool`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

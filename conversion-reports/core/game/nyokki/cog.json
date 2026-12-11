@@ -28,7 +28,7 @@
    "src": "core/game/nyokki/cog.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): NyokkiSession, parse_declaration"
+   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): parse_declaration"
   },
   {
    "src": "core/game/nyokki/cog.py:50:0",

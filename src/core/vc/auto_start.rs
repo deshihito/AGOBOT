@@ -17,6 +17,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -137,6 +139,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -157,7 +198,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -197,7 +259,7 @@ impl __XlateLogger {
 
 pub use crate::core::support::embeds::we;
 
-// UNIMPLEMENTED: project import `core.support.legacy` has unresolved symbol(s): Responder (core/vc/auto_start.py:29:0)
+pub use crate::core::support::legacy::Responder;
 
 pub use crate::core::support::panel_v2::as_embed_v2;
 
@@ -287,7 +349,30 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
 
 // UNIMPLEMENTED: function `_flatten_send` has unannotated parameter(s): content, embed (core/vc/auto_start.py:125:0)
 
-// UNIMPLEMENTED: class _CaptureContext: field `guild` has no usable type annotation (from the __init__ parameter) (core/vc/auto_start.py:134:0)
+pub struct _CaptureContext {
+    pub guild: Option<Value>,
+    pub channel: Option<Value>,
+    pub author: Option<Value>,
+    pub sent: Vec<String>,
+}
+impl _CaptureContext {
+    pub fn new(guild: Value, channel: Value, user: Value) -> Self {
+        let mut __this = Self {
+            guild: None,
+            channel: None,
+            author: None,
+            sent: Vec::new(),
+        };
+        __this.guild = Some(guild);
+        __this.channel = Some(channel);
+        __this.author = Some(user);
+        __this.sent = vec![];
+        __this
+    }
+    pub async fn send<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
+    }
+}
 
 // UNIMPLEMENTED: class _PostingContext: inheritance from _CaptureContext is not supported in v1 (core/vc/auto_start.py:154:0)
 

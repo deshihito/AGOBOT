@@ -2,45 +2,225 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 5,
- "partial": 1,
+ "total": 180,
+ "full": 131,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:4:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_embeds_and_shortcut_guard.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:84:4",
+   "src": "tests/test_embeds_and_shortcut_guard.py:12:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:15:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:18:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:19:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:20:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.karaoke.entry` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:21:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.entry` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:22:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.transcription.entry` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:23:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.entry` has unresolved symbol(s): we"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:25:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:35:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `pathlib.Path` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:35:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:38:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:38:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_text` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:39:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:45:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:52:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:53:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:55:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:58:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_shortcut_roots` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:61:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:66:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:68:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:70:31",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:74:53",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:78:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_shortcut` has no rule"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   }
  ],
  "partial_notes": [
@@ -49,11 +229,84 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:33:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:36:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:44:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:51:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:59:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:60:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:69:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:71:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:72:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:73:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:74:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_embeds_and_shortcut_guard.py:77:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

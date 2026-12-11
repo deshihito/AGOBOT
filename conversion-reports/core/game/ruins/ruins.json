@@ -2,9 +2,9 @@
  "source": "core/game/ruins/ruins.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 33,
- "partial": 1,
+ "total": 195,
+ "full": 174,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/ruins/ruins.py:27:0",
@@ -13,10 +13,34 @@
    "reason": "function `build_deck` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/game/ruins/ruins.py:36:0",
-   "node": "Class",
+   "src": "core/game/ruins/ruins.py:41:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:70:20",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:80:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `reveal` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:123:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `resolve_decisions` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:153:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_end_round` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -25,9 +49,95 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:42:38",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:43:41",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:46:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:50:44",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:52:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:67:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:68:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:72:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:73:24",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:76:28",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:162:19",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:163:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/ruins/ruins.py:163:34",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

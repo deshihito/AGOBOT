@@ -3508,8 +3508,8 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
+pub use crate::core::general::libretranslate::LibreTranslateClient;
 pub use crate::core::general::libretranslate::LibreTranslateError;
-// UNIMPLEMENTED: project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient (scripts/sync_locales.py:22:0)
 
 pub fn __data_TOKEN_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
@@ -3904,9 +3904,10 @@ pub async fn __py_main() -> i64 {
             return 2;
         }
     }
-    let mut client = LibreTranslateClient(
+    let mut client = LibreTranslateClient::new(
         args.clone().get_string("url"),
         args.clone().get_string("api_key"),
+        30.0,
     );
     let mut changed_paths: Vec<PathBuf> = vec![];
     // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (scripts/sync_locales.py:152:4)

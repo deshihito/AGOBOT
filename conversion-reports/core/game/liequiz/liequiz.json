@@ -2,9 +2,9 @@
  "source": "core/game/liequiz/liequiz.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 147,
- "partial": 1,
+ "total": 362,
+ "full": 343,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/liequiz/liequiz.py:12:0",
@@ -43,10 +43,22 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/game/liequiz/liequiz.py:90:0",
-   "node": "Class",
+   "src": "core/game/liequiz/liequiz.py:97:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:135:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `build_choices` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:151:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `tally` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -55,9 +67,65 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:90:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:99:38",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:100:36",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:102:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:114:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:116:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:130:56",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:167:22",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:174:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

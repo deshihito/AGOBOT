@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/audio.py",
  "from": "python",
  "to": "rust",
- "total": 158,
- "full": 104,
- "partial": 13,
+ "total": 170,
+ "full": 115,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/globalvc/audio.py:2:0",
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/globalvc/audio.py:19:0",
@@ -193,10 +187,10 @@
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "core/vc/globalvc/audio.py:137:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `buf` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/vc/globalvc/audio.py:142:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bytearray` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/globalvc/audio.py:147:0",
@@ -325,6 +319,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:137:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:139:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/vc/globalvc/audio.py:245:4",

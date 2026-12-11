@@ -2,9 +2,9 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 79,
- "partial": 14,
+ "total": 276,
+ "full": 199,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -91,10 +91,40 @@
    "reason": "function `showdown_png` has unannotated parameter(s): rows"
   },
   {
-   "src": "core/game/poker/cog.py:150:0",
-   "node": "Class",
+   "src": "core/game/poker/cog.py:169:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `live` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/poker/cog.py:172:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `order` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `to_call` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/poker/cog.py:175:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_needs_action` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/poker/cog.py:186:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current_player` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/poker/cog.py:195:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `can_raise` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/poker/cog.py:199:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `act` has unannotated parameter `uid`"
   },
   {
    "src": "core/game/poker/cog.py:226:0",
@@ -109,16 +139,40 @@
    "reason": "function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores"
   },
   {
-   "src": "core/game/poker/cog.py:286:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/poker/cog.py:304:52",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/game/poker/cog.py:339:0",
-   "node": "Class",
+   "src": "core/game/poker/cog.py:303:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/poker/cog.py:303:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/poker/cog.py:320:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `deck` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `set` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "core/game/poker/cog.py:330:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `entries` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/poker/cog.py:341:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/game/poker/cog.py:356:0",
@@ -249,6 +303,36 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/poker/cog.py:150:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:162:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:163:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:166:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:180:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_complete` inferred as `bool`"
+  },
+  {
    "src": "core/game/poker/cog.py:279:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -259,6 +343,60 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/poker/cog.py:286:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:303:29",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:302:28",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/poker/cog.py:309:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/poker/cog.py:318:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/poker/cog.py:339:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/poker/cog.py:346:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:347:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:348:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

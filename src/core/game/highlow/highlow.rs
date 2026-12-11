@@ -8,8 +8,20 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
 }
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
@@ -35,7 +47,74 @@ pub fn rank_label(rank: i64) -> String {
 
 // UNIMPLEMENTED: function `new_deck` has unannotated parameter(s): rng (core/game/highlow/highlow.py:27:0)
 
-// UNIMPLEMENTED: class HighLowGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/highlow/highlow.py:33:0)
+pub struct HighLowGame {
+    pub rng: Option<Value>,
+    pub deck: Option<Value>,
+    pub current: Option<Value>,
+    pub streak: i64,
+    pub finished: bool,
+    pub cleared: bool,
+    pub last_drawn: Option<Value>,
+    pub last_outcome: Option<String>,
+}
+impl HighLowGame {
+    pub fn new(rng: Value) -> Self {
+        let mut __this = Self {
+            rng: None,
+            deck: None,
+            current: None,
+            streak: 0i64,
+            finished: false,
+            cleared: false,
+            last_drawn: None,
+            last_outcome: None,
+        };
+        __this.rng = Some(serde_json::json!(__truthy(&rng) || random.Random()));
+        __this.deck = Some(serde_json::json!(new_deck(__this.rng)));
+        __this.current = Some(serde_json::json!(__this.deck.pop()));
+        __this.streak = 0;
+        __this.finished = false;
+        __this.cleared = false;
+        __this.last_drawn = None;
+        __this.last_outcome = None;
+        __this
+    }
+    pub fn remaining(&mut self) -> i64 {
+        ((self.deck).len() as i64)
+    }
+    pub fn guess(&mut self, direction: String) -> bool {
+        if self.finished || !((self.deck).is_some()) {
+            return false;
+        }
+        let mut nxt = self.deck.pop();
+        self.last_drawn = Some(serde_json::json!(nxt));
+        if nxt[0 as usize] == self.current[0 as usize] {
+            self.last_outcome = Some("tie".to_string());
+            self.current = Some(serde_json::json!(nxt));
+            if !((self.deck).is_some()) {
+                self.finished = true;
+            }
+            return false;
+        }
+        if direction.as_str() == "high" {
+            let mut correct = nxt[0 as usize] > self.current[0 as usize];
+        } else {
+            let mut correct = nxt[0 as usize] < self.current[0 as usize];
+        }
+        self.current = Some(serde_json::json!(nxt));
+        self.last_outcome = Some(if correct { "correct" } else { "wrong" }.to_string());
+        if correct {
+            self.streak += 1;
+            if !((self.deck).is_some()) {
+                self.finished = true;
+                self.cleared = true;
+            }
+        } else {
+            self.finished = true;
+        }
+        correct
+    }
+}
 
 pub fn main() {
     let mut RANKS = (2..15).collect::<Vec<i64>>();

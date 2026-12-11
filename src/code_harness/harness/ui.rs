@@ -628,8 +628,8 @@ fn __xlate_uuid4() -> String {
 pub use crate::code_harness::harness::config::save_config;
 pub use crate::code_harness::harness::config::HarnessConfig;
 
+pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
-// UNIMPLEMENTED: project import `deepai` has unresolved symbol(s): DeepAIClient (code-harness/harness/ui.py:17:0)
 
 pub fn __data__RUNS_LOCK() -> &'static std::sync::Arc<__XlateLock> {
     static DATA: std::sync::OnceLock<std::sync::Arc<__XlateLock>> = std::sync::OnceLock::new();

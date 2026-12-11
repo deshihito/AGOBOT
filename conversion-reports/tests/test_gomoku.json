@@ -2,16 +2,10 @@
  "source": "tests/test_gomoku.py",
  "from": "python",
  "to": "rust",
- "total": 13,
- "full": 7,
+ "total": 205,
+ "full": 173,
  "partial": 0,
  "unsupported": [
-  {
-   "src": "tests/test_gomoku.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_gomoku.py:5:0",
    "node": "Import",
@@ -25,26 +19,191 @@
    "reason": "function `place` has unannotated parameter(s): board, player, cells"
   },
   {
-   "src": "tests/test_gomoku.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gomoku.py:43:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gomoku.py:67:4",
+   "src": "tests/test_gomoku.py:18:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:19:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:20:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:21:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gomoku.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:23:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:26:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:28:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:30:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:34:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:38:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:48:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:49:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose_ai_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:51:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gomoku.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:55:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:56:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gomoku.py:57:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose_ai_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gomoku.py:61:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gomoku.py:62:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gomoku.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

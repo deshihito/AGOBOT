@@ -2,9 +2,9 @@
  "source": "tests/test_voice_group.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 34,
- "partial": 11,
+ "total": 172,
+ "full": 129,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_voice_group.py:20:0",
@@ -13,16 +13,10 @@
    "reason": "import `inspect` has no Rust mapping"
   },
   {
-   "src": "tests/test_voice_group.py:24:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_voice_group.py:26:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_voice_group.py:35:0",
@@ -37,16 +31,10 @@
    "reason": "import `numpy` has no Rust mapping"
   },
   {
-   "src": "tests/test_voice_group.py:40:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
    "src": "tests/test_voice_group.py:50:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_music_group` has unresolved symbol(s): FakeCtx, FakeInteraction, choice"
+   "reason": "project import `tests.test_music_group` has unresolved symbol(s): FakeInteraction, choice"
   },
   {
    "src": "tests/test_voice_group.py:51:0",
@@ -55,10 +43,118 @@
    "reason": "project import `tests.test_voice_session` has unresolved symbol(s): make_bot, make_world"
   },
   {
-   "src": "tests/test_voice_group.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_voice_group.py:56:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `make_bot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voice_group.py:56:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_voice_group.py:58:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `make_world` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voice_group.py:59:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_voice_group.py:60:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_voice_group.py:62:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `VoiceCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:63:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `RecordingCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:64:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `TranscriptionCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:65:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `KaraokeCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:66:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `VoiceChangerCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:67:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `SaitoRelay` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:68:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GlobalVCCog` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:69:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voice_group.py:72:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `VoiceHub` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:75:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_voice_group.py:77:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `interaction` has unannotated parameter `user`"
+  },
+  {
+   "src": "tests/test_voice_group.py:80:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `ctx` has unannotated parameter `user`"
+  },
+  {
+   "src": "tests/test_voice_group.py:83:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `voice` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_voice_group.py:120:0",
@@ -95,12 +191,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
-  },
-  {
-   "src": "tests/test_voice_group.py:376:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -127,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_group.py:69:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_voice_group.py:29:20",
@@ -162,6 +258,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

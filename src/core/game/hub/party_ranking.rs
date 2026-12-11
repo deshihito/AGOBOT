@@ -11,6 +11,8 @@
 //! - 自前API クライアントの取り出しは ``_default_client`` の 1 か所だけ。
 //!   共通の接続モジュール core/support/api_client.py（#59）があればそれを、無ければ config.db_api を使う。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -106,6 +108,22 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -114,6 +132,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
     static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
 }
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
@@ -135,7 +192,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -668,7 +746,83 @@ pub const KNOWN_GAMES: (
 
 // UNIMPLEMENTED: return type of `_default_client` cannot be determined uniquely from its return statements (core/game/hub/party_ranking.py:35:0)
 
-// UNIMPLEMENTED: class PartyRanking: field `client` has no usable type annotation (from the __init__ parameter) (core/game/hub/party_ranking.py:50:0)
+pub struct PartyRanking {
+    pub client: Option<Value>,
+    pub timeout: f64,
+    pub memory: Value,
+    pub monthly_memory: Value,
+    pub remote_disabled: bool,
+    pub _disabled_at: Option<f64>,
+    pub _warned: bool,
+    pub _monthly_warned: bool,
+}
+impl PartyRanking {
+    pub fn new(client: Value, timeout: f64) -> Self {
+        let mut __this = Self {
+            client: None,
+            timeout: 0.0f64,
+            memory: serde_json::Value::Null,
+            monthly_memory: serde_json::Value::Null,
+            remote_disabled: false,
+            _disabled_at: None,
+            _warned: false,
+            _monthly_warned: false,
+        };
+        __this.client = Some(serde_json::json!(if client == _MISSING {
+            _default_client()
+        } else {
+            client
+        }));
+        __this.timeout = timeout;
+        __this.memory = serde_json::json!({});
+        __this.monthly_memory = serde_json::json!({});
+        __this.remote_disabled = false;
+        __this._disabled_at = None;
+        __this._warned = false;
+        __this._monthly_warned = false;
+        __this
+    }
+    pub fn remote_enabled(&mut self) -> bool {
+        if self.client.is_none() {
+            return false;
+        }
+        if self.remote_disabled {
+            if self._disabled_at.is_some()
+                && __xlate_monotonic() - self._disabled_at >= DISABLED_RETRY_SECONDS
+            {
+                self.remote_disabled = false;
+                self._disabled_at = None;
+                __data_log().info(&format!(
+                    "{}",
+                    "party ranking: リモートへの再接続を試みます"
+                ));
+            } else {
+                return false;
+            }
+        }
+        true
+    }
+    pub fn _failed<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_failed` has unannotated parameter `action`")
+    }
+    pub async fn _run<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_run` has unannotated parameter `fn`")
+    }
+    pub async fn record_win<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `record_win` has unannotated parameter `guild_id`")
+    }
+    pub async fn top<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `top` has unannotated parameter `guild_id`")
+    }
+    pub async fn monthly_top<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) {
+        todo!("UNIMPLEMENTED: method `monthly_top` has unannotated parameter `guild_id`")
+    }
+}
 
 pub fn register(game: String) {
     REGISTERED_GAMES.add(game);
@@ -685,7 +839,7 @@ pub fn __global__shared() -> &'static std::sync::Mutex<()> {
 
 pub fn shared() -> PartyRanking {
     if __global__shared().lock().unwrap().clone().is_none() {
-        *__global__shared().lock().unwrap() = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        *__global__shared().lock().unwrap() = PartyRanking::new(serde_json::json!(_MISSING), 5.0);
     }
     __global__shared().lock().unwrap().clone()
 }

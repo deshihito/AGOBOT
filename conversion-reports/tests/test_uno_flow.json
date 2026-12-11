@@ -2,16 +2,10 @@
  "source": "tests/test_uno_flow.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 4,
- "partial": 1,
+ "total": 624,
+ "full": 517,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_uno_flow.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_uno_flow.py:6:0",
    "node": "Import",
@@ -25,16 +19,592 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_uno_flow.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_uno_flow.py:194:4",
+   "src": "tests/test_uno_flow.py:14:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:15:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:16:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:17:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.Uno` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:17:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:19:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `new_game` has unannotated parameter `hands`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:31:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `select` has unannotated parameter `game`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:39:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `current` has unannotated parameter `game`"
+  },
+  {
+   "src": "tests/test_uno_flow.py:44:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:46:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:46:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:59:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:64:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:70:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:71:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:77:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:80:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:83:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:86:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:88:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:93:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:93:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `new_game` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:94:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:95:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:96:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:102:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:103:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:104:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:105:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:108:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:112:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:113:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:114:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:115:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `force_end` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:119:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:120:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `force_end` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:121:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:125:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:126:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `force_end` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:131:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:132:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:132:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.Permissions` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:133:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:133:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `force_end` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:138:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:161:15",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:163:37",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:164:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.GameControlView` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:164:48",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:165:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:165:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:165:54",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_uno_flow.py:168:17",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_uno_flow.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:172:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:172:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:172:51",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_uno_flow.py:177:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_game_panel` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:178:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:178:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:178:66",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_uno_flow.py:179:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:185:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.GameControlView` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:186:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_uno_flow.py:186:57",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_uno_flow.py:187:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:188:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:189:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_uno_flow.py:190:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -43,9 +613,48 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_uno_flow.py:16:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:165:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:170:42",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_uno_flow.py:172:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:178:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_uno_flow.py:186:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,21 +2,15 @@
  "source": "tests/test_v2_embed_guard.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 23,
- "partial": 9,
+ "total": 75,
+ "full": 55,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_v2_embed_guard.py:17:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `ast` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
   },
   {
    "src": "tests/test_v2_embed_guard.py:32:0",
@@ -43,16 +37,22 @@
    "reason": "function `_violations` has unannotated parameter(s): path"
   },
   {
-   "src": "tests/test_v2_embed_guard.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_v2_embed_guard.py:77:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_v2_embed_guard.py:102:4",
+   "src": "tests/test_v2_embed_guard.py:92:8",
    "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -97,9 +97,30 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:74:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:75:31",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:75:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

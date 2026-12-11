@@ -2,9 +2,9 @@
  "source": "core/support/guild_registry.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 29,
- "partial": 8,
+ "total": 59,
+ "full": 37,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/guild_registry.py:22:0",
@@ -43,10 +43,46 @@
    "reason": "function `_guild_value` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/support/guild_registry.py:127:0",
-   "node": "Class",
+   "src": "core/support/guild_registry.py:129:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:130:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_registry.py:132:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `kv` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `record` has unannotated parameter `guild`"
+  },
+  {
+   "src": "core/support/guild_registry.py:138:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `record_event` has unannotated parameter `guild`"
+  },
+  {
+   "src": "core/support/guild_registry.py:161:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `load_history` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/guild_registry.py:170:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/guild_registry.py:175:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `sync_all` has unannotated parameter `guilds`"
   }
  ],
  "partial_notes": [
@@ -67,6 +103,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/guild_registry.py:127:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/support/guild_registry.py:194:0",

@@ -2,16 +2,10 @@
  "source": "tests/test_game_records.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 29,
- "partial": 14,
+ "total": 186,
+ "full": 138,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "tests/test_game_records.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_records.py:19:0",
    "node": "Import",
@@ -19,10 +13,22 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_game_records.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_records.py:28:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:30:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GameRecordsStore` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:33:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_game_records.py:36:0",
@@ -37,16 +43,148 @@
    "reason": "inheritance from StoreTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_game_records.py:80:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_records.py:124:4",
+   "src": "tests/test_game_records.py:82:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:84:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GameRecordsStore` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:85:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records.py:86:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records.py:87:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records.py:91:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:94:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `flash_module.FlashMentalArithmetic` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:95:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_record_line` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:98:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_record_line` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:103:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `guess_module.Guess` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:105:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_profile` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "tests/test_game_records.py:108:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_apply` has unannotated parameter(s): user_id, delta, won"
+  },
+  {
+   "src": "tests/test_game_records.py:113:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_records.py:114:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:115:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:118:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_guess` has no rule"
+  },
+  {
+   "src": "tests/test_game_records.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_records.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -73,6 +211,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_records.py:94:49",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_game_records.py:103:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_game_records.py:14:20",
@@ -102,6 +252,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

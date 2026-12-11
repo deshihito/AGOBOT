@@ -2,16 +2,10 @@
  "source": "tests/test_user_names.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 4,
- "partial": 1,
+ "total": 118,
+ "full": 94,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_user_names.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_user_names.py:7:0",
    "node": "Import",
@@ -19,22 +13,130 @@
    "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, display_name, fallback_name, resolve_display_names"
   },
   {
-   "src": "tests/test_user_names.py:12:0",
-   "node": "Class",
+   "src": "tests/test_user_names.py:18:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cached` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_user` has unannotated parameter `uid`"
   },
   {
-   "src": "tests/test_user_names.py:30:0",
-   "node": "Class",
+   "src": "tests/test_user_names.py:22:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "reason": "method `fetch_user` has unannotated parameter `uid`"
   },
   {
-   "src": "tests/test_user_names.py:69:4",
+   "src": "tests/test_user_names.py:32:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_user_names.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:40:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_user_names.py:40:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `resolve_display_names` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_user_names.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:45:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_user_names.py:49:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `resolve_display_names` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_user_names.py:51:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `resolve_display_names` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_user_names.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_user_names.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -43,11 +145,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_user_names.py:12:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

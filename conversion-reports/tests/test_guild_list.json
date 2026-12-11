@@ -2,21 +2,15 @@
  "source": "tests/test_guild_list.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 16,
- "partial": 8,
+ "total": 112,
+ "full": 89,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_guild_list.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_guild_list.py:13:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_guild_list.py:15:0",
@@ -31,22 +25,64 @@
    "reason": "function `g` has unannotated parameter(s): i, name, n"
   },
   {
-   "src": "tests/test_guild_list.py:22:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_guild_list.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_guild_list.py:56:4",
+   "src": "tests/test_guild_list.py:24:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `guild_list_messages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_guild_list.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_guild_list.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_guild_list.py:30:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `guild_list_messages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_guild_list.py:33:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `count` has no rule"
+  },
+  {
+   "src": "tests/test_guild_list.py:37:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `run_cmd` has unannotated parameter `author_id`"
+  },
+  {
+   "src": "tests/test_guild_list.py:46:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `iter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_guild_list.py:47:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_guild_list.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_guild_list.py:52:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   }
  ],
  "partial_notes": [
@@ -75,6 +111,18 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_guild_list.py:30:34",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_guild_list.py:46:28",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
    "src": "tests/test_guild_list.py:9:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -90,6 +138,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

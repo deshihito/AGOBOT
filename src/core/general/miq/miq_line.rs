@@ -2,6 +2,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -102,6 +104,44 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -304,7 +344,60 @@ pub fn __global__MIQ_AGO_CACHE() -> &'static std::sync::Mutex<()> {
 
 // UNIMPLEMENTED: function `apply_ago_overlay` has unannotated parameter(s): rng (core/general/miq/miq_line.py:88:0)
 
-// UNIMPLEMENTED: class MiqLineEntry: field `created_at` has no usable type annotation (from the __init__ parameter) (core/general/miq/miq_line.py:130:0)
+pub struct MiqLineEntry {
+    pub name: String,
+    pub text: String,
+    pub created_at: Option<Value>,
+    pub avatar_bytes: Option<Vec<u8>>,
+    pub avatar_image: Option<Value>,
+    pub author_key: Option<Value>,
+    pub segments: Option<Value>,
+    pub images: Option<Value>,
+    pub stickers: Option<Value>,
+}
+impl MiqLineEntry {
+    pub fn new(
+        name: String,
+        text: String,
+        created_at: Value,
+        avatar_bytes: Option<Vec<u8>>,
+        avatar_image: Value,
+        author_key: Value,
+        segments: Value,
+        images: Value,
+        stickers: Value,
+    ) -> Self {
+        let mut __this = Self {
+            name: String::new(),
+            text: String::new(),
+            created_at: None,
+            avatar_bytes: None,
+            avatar_image: None,
+            author_key: None,
+            segments: None,
+            images: None,
+            stickers: None,
+        };
+        __this.name = name;
+        __this.text = text;
+        __this.created_at = Some(created_at);
+        __this.avatar_bytes = avatar_bytes;
+        __this.avatar_image = Some(avatar_image);
+        __this.author_key = Some(author_key);
+        __this.segments = Some(segments);
+        __this.images = Some(images);
+        __this.stickers = Some(stickers);
+        __this
+    }
+    pub fn __repr__(&mut self) -> String {
+        format!(
+            "MiqLineEntry(name={}, text={}, author_key={})",
+            __xlate_repr_str(&self.name),
+            __xlate_repr_str(&self.text),
+            format!("{:?}", self.author_key)
+        )
+    }
+}
 
 // UNIMPLEMENTED: function `_miq_line_field` has unannotated parameter(s): entry, key, default (core/general/miq/miq_line.py:156:0)
 

@@ -2,16 +2,10 @@
  "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 26,
- "partial": 3,
+ "total": 563,
+ "full": 477,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:20:0",
    "node": "Import",
@@ -49,22 +43,148 @@
    "reason": "function `_service_message` has unannotated parameter(s): kind, at, channel"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:108:0",
-   "node": "Class",
+   "src": "tests/test_disboard_rta_notify_flow.py:124:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_db` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `insert` has unannotated parameter `values`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:212:0",
-   "node": "Class",
+   "src": "tests/test_disboard_rta_notify_flow.py:129:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `rpc_calls` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `upsert` has unannotated parameter `values`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:231:0",
-   "node": "Class",
+   "src": "tests/test_disboard_rta_notify_flow.py:136:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `update` has unannotated parameter `values`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:145:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `eq` has unannotated parameter `col`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:149:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `is_` has unannotated parameter `col`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:153:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `in_` has unannotated parameter `col`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:157:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `lt` has unannotated parameter `col`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:164:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `limit` has unannotated parameter `n`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:167:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_rows` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:170:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_match` has unannotated parameter `row`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:188:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:190:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:79",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:195:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:195:55",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:197:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:199:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:204:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:207:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:217:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `table` has unannotated parameter `name`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:220:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `rpc` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:247:0",
@@ -73,28 +193,154 @@
    "reason": "inheritance from FakeChannel is not supported in v1"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:253:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_disboard_rta_notify_flow.py:256:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make_cog` has unannotated parameter `db`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:326:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_disboard_rta_notify_flow.py:265:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_run_cycle` has unannotated parameter `kind`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:374:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_disboard_rta_notify_flow.py:329:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_run_restore` has unannotated parameter `kind`"
   },
   {
-   "src": "tests/test_disboard_rta_notify_flow.py:462:4",
+   "src": "tests/test_disboard_rta_notify_flow.py:385:37",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:386:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:388:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:389:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:403:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:410:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fetch_channel` has unannotated parameter(s): cid"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:416:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:418:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:420:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:421:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:425:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:428:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:429:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:430:22",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:441:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:442:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:444:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:445:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:449:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:452:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:453:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:454:22",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
   }
  ],
  "partial_notes": [
@@ -115,11 +361,174 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:108:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:120:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:141:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:161:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `order` inferred as `FakeTable`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:185:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:188:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:188:40",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:191:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:193:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:194:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:198:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:200:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:202:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:205:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:207:42",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:208:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:209:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:212:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:231:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:240:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `send` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:243:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:244:41",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:385:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:415:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:429:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:441:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta_notify_flow.py:453:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

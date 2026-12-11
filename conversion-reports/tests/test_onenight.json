@@ -2,16 +2,10 @@
  "source": "tests/test_onenight.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 3,
- "partial": 1,
+ "total": 198,
+ "full": 148,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_onenight.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_onenight.py:6:0",
    "node": "Import",
@@ -25,22 +19,280 @@
    "reason": "function `session_with` has unannotated parameter(s): roles, center"
   },
   {
-   "src": "tests/test_onenight.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_onenight.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_onenight.py:95:4",
+   "src": "tests/test_onenight.py:27:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_onenight.py:27:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:28:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:29:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:30:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:31:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:34:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_onenight.py:34:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `OneNightSession` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_onenight.py:41:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_onenight.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:46:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_onenight.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:52:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_onenight.py:53:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_robber_target` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:54:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve_night` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:60:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:61:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:62:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `result` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:67:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_onenight.py:68:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:69:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:71:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `result` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:78:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:79:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:81:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `result` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_onenight.py:86:12",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_onenight.py:87:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:88:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:89:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:90:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `vote` has no rule"
+  },
+  {
+   "src": "tests/test_onenight.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -49,9 +301,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_onenight.py:26:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

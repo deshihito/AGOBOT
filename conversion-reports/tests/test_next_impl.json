@@ -2,16 +2,10 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 74,
- "full": 35,
- "partial": 11,
+ "total": 698,
+ "full": 518,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "tests/test_next_impl.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_next_impl.py:42:0",
    "node": "Import",
@@ -49,22 +43,46 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): CATEGORIES, MoneyPanelCog, status_embed"
   },
   {
-   "src": "tests/test_next_impl.py:54:0",
-   "node": "Class",
+   "src": "tests/test_next_impl.py:62:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_ints` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `randint` has unannotated parameter `a`"
   },
   {
-   "src": "tests/test_next_impl.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_next_impl.py:65:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `random` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_next_impl.py:97:0",
-   "node": "Class",
+   "src": "tests/test_next_impl.py:68:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `uniform` has unannotated parameter `a`"
+  },
+  {
+   "src": "tests/test_next_impl.py:71:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `choice` has unannotated parameter `seq`"
+  },
+  {
+   "src": "tests/test_next_impl.py:74:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `choices` has unannotated parameter `population`"
+  },
+  {
+   "src": "tests/test_next_impl.py:83:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_next_impl.py:101:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_next_impl.py:105:0",
@@ -73,40 +91,268 @@
    "reason": "function `_circulation_cog` has unannotated parameter(s): tmp, wallet, bot_cogs"
   },
   {
-   "src": "tests/test_next_impl.py:128:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:130:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compute_distribution` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:172:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:132:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:255:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:367:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:387:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:445:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:137:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:138:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:141:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compute_distribution` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:147:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `compute_distribution` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:148:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `suggest_constants` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:154:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:157:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:173:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_store` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_next_impl.py:177:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:185:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:200:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:212:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:228:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:239:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:268:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_store` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_next_impl.py:272:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:288:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:297:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:307:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:323:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:338:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:356:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:369:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:391:51",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:392:51",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:396:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_gacha_store` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_next_impl.py:412:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:429:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:447:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:457:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_panel_cog` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_next_impl.py:474:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:488:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_next_impl.py:509:4",
@@ -121,16 +367,106 @@
    "reason": "function `choice` has unannotated parameter(s): seq"
   },
   {
-   "src": "tests/test_next_impl.py:516:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:518:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `roll_pulls` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:557:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:520:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:521:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:524:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `roll_pulls` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:525:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:526:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `roll_pulls` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:528:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:531:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `roll_pulls` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:533:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:536:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:545:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:558:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_store` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_next_impl.py:563:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:572:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:585:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:596:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:607:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_next_impl.py:623:0",
@@ -139,40 +475,436 @@
    "reason": "inheritance from _StubRng is not supported in v1"
   },
   {
-   "src": "tests/test_next_impl.py:634:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:635:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:688:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:646:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_next_impl.py:802:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:663:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_next_impl.py:860:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:675:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_next_impl.py:882:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_next_impl.py:693:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:902:4",
+   "src": "tests/test_next_impl.py:694:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:698:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:699:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:711:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:719:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:735:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:751:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:774:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:803:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_status` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_next_impl.py:809:17",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:810:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:811:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:816:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:816:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:816:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:819:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:821:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:822:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:823:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:824:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:824:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:824:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:827:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:828:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:828:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:828:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:830:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:831:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:831:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:831:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:833:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:834:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:834:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:834:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:836:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:837:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:837:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:837:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:839:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:842:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:842:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:842:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:846:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:847:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:848:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:851:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:851:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:851:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_status` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:853:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:862:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `compute_asset_ranking` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:864:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:866:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:867:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:868:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:871:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:872:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:872:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `compute_asset_ranking` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:875:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:884:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES"
+  },
+  {
+   "src": "tests/test_next_impl.py:887:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:888:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:889:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:891:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:892:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:893:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:896:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): RankingsView"
+  },
+  {
+   "src": "tests/test_next_impl.py:898:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -225,6 +957,108 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_next_impl.py:54:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_next_impl.py:78:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_next_impl.py:97:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_next_impl.py:389:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:390:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:690:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_next_impl.py:695:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_next_impl.py:820:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_next_impl.py:822:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_next_impl.py:845:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_next_impl.py:852:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_next_impl.py:863:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:863:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:873:12",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_next_impl.py:885:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:886:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:897:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_next_impl.py:30:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -234,6 +1068,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

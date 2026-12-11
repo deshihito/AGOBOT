@@ -12,6 +12,11 @@
 //! - 手番は 30 秒。時間切れはパス（場が空で自分が親のときは一番弱いカードを出す）。
 //! - 結果は 大富豪・富豪・平民・貧民・大貧民。大富豪の勝利を core/game/hub/party_ranking.py に記録する（人間 2 人以上のときだけ）。
 
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -217,6 +222,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -237,7 +281,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -382,10 +447,144 @@ pub fn card_label(card: String) -> String {
 
 // UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:104:0)
 
-// UNIMPLEMENTED: class DaifugoGame: field `turn` has no usable type annotation (from the __init__ parameter) (core/game/daifugo/cog.py:115:0)
+pub struct DaifugoGame {
+    pub players: Value,
+    pub hands: Option<Value>,
+    pub finished: Vec<Value>,
+    pub phase: String,
+    pub turn: Option<Value>,
+    pub table: Option<Value>,
+    pub last_player: Option<Value>,
+    pub passed: Option<Value>,
+    pub revolution: bool,
+    pub acted: bool,
+    pub cleared: bool,
+    pub eight_cut: bool,
+    pub rule_eight_cut: bool,
+    pub rule_spade3: bool,
+    pub human_pass_streak: Value,
+    pub auto_ended: bool,
+}
+impl DaifugoGame {
+    pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
+        let mut __this = Self {
+            players: serde_json::Value::Null,
+            hands: None,
+            finished: Vec::new(),
+            phase: String::new(),
+            turn: None,
+            table: None,
+            last_player: None,
+            passed: None,
+            revolution: false,
+            acted: false,
+            cleared: false,
+            eight_cut: false,
+            rule_eight_cut: false,
+            rule_spade3: false,
+            human_pass_streak: serde_json::Value::Null,
+            auto_ended: false,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/daifugo/cog.py:117:8)
+        __this.players = serde_json::json!({});
+        __this.hands = Some(serde_json::json!({}));
+        __this.finished = vec![];
+        __this.phase = "recruit".to_string();
+        __this.turn = None;
+        __this.table = None;
+        __this.last_player = None;
+        __this.passed = Some(serde_json::json!(std::collections::HashSet::new()));
+        __this.revolution = false;
+        __this.acted = false;
+        __this.cleared = false;
+        __this.eight_cut = false;
+        __this.rule_eight_cut = true;
+        __this.rule_spade3 = false;
+        __this.human_pass_streak = serde_json::json!({});
+        __this.auto_ended = false;
+        __this
+    }
+    pub fn is_bot<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `is_bot` has unannotated parameter `uid`")
+    }
+    pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
+        todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
+    }
+    pub fn active(&mut self) {
+        todo!("UNIMPLEMENTED: method `active` return type annotation has no Rust equivalent")
+    }
+    pub fn next_active<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `next_active` has unannotated parameter `uid`")
+    }
+    pub fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `rng`")
+    }
+    pub fn legal<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `legal` has unannotated parameter `uid`")
+    }
+    pub fn can_play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+        todo!("UNIMPLEMENTED: method `can_play` has unannotated parameter `uid`")
+    }
+    pub fn play<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
+        todo!("UNIMPLEMENTED: method `play` has unannotated parameter `uid`")
+    }
+    pub fn pass_turn<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `pass_turn` has unannotated parameter `uid`")
+    }
+    pub const AUTO_END_HUMAN_PASSES: i64 = 2;
+    pub fn _maybe_auto_end(&mut self) {
+        if self.phase.as_str() != "playing" || self.auto_ended {
+            return;
+        }
+        let mut active = self.active();
+        let mut humans = active
+            .into_iter()
+            .filter(|u| !(self.is_bot(u)))
+            .map(|u| u)
+            .collect::<Vec<_>>();
+        if !(humans) {
+            return;
+        }
+        if !(humans.into_iter().all(|u| {
+            __get_or(&self.human_pass_streak, *u, serde_json::json!(0))
+                >= DaifugoGame::AUTO_END_HUMAN_PASSES
+        })) {
+            return;
+        }
+        let mut order = self
+            .players
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>();
+        let mut rest = {
+            let mut __v = active.clone();
+            let __kf = |u| (((self.hands.get(u, vec![])).len() as i64), order.index(u));
+            __v.sort_by(|__a, __b| {
+                __kf(__a)
+                    .partial_cmp(&__kf(__b))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            if false {
+                __v.reverse();
+            }
+            __v
+        };
+        self.finished.extend(rest);
+        self.auto_ended = true;
+        self.phase = "done".to_string();
+        self.turn = None;
+    }
+    pub fn _advance<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_advance` has unannotated parameter `uid`")
+    }
+    pub fn results(&mut self) {
+        todo!("UNIMPLEMENTED: method `results` return type annotation has no Rust equivalent")
+    }
+}
 
 pub fn table_text(g: DaifugoGame) -> String {
-    let mut table = if g.table {
+    let mut table = if (g.table).is_some() {
         label(g.table)
     } else {
         "（なし）"

@@ -6,6 +6,8 @@
 //! 旧コマンド（/play・!rec など）から新しいコマンドへ案内する ``legacy`` デコレーターは、
 //! 旧コマンドを削除したときに一緒に消した。モジュール名は import している場所が多いのでそのまま残している。
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -14,6 +16,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
     static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
 }
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
@@ -35,7 +76,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -80,6 +142,66 @@ pub const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
 
 // UNIMPLEMENTED: function `schedule_message_delete` has unannotated parameter(s): message (core/support/legacy.py:36:0)
 
-// UNIMPLEMENTED: class Responder: field `source` has no usable type annotation (from the __init__ parameter) (core/support/legacy.py:45:0)
+pub struct Responder {
+    pub source: Option<Value>,
+    pub is_interaction: bool,
+}
+impl Responder {
+    pub fn new(source: Value) -> Self {
+        let mut __this = Self {
+            source: None,
+            is_interaction: false,
+        };
+        __this.source = Some(source);
+        __this.is_interaction = is_interaction(source);
+        __this
+    }
+    pub fn guild(&mut self) -> Value {
+        getattr(self.source, "guild", ())
+    }
+    pub fn guild_id(&mut self) -> Option<i64> {
+        let mut guild = self.guild();
+        Some(if guild.is_some() {
+            guild.id
+        } else {
+            getattr(self.source, "guild_id", ())
+        })
+    }
+    pub fn user(&mut self) -> Value {
+        if self.is_interaction {
+            getattr(self.source, "user", ())
+        } else {
+            getattr(self.source, "author", ())
+        }
+    }
+    pub fn channel(&mut self) -> Value {
+        getattr(self.source, "channel", ())
+    }
+    // UNIMPLEMENTED: return type of `voice_client` cannot be determined uniquely from its return statements (core/support/legacy.py:70:4)
+    pub fn attachments(&mut self) {
+        todo!("UNIMPLEMENTED: method `attachments` return type annotation has no Rust equivalent")
+    }
+    pub fn is_done(&mut self) -> bool {
+        self.is_interaction && self.source.response.is_done()
+    }
+    pub async fn defer(&mut self, ephemeral: bool) {
+        if self.is_interaction && !(self.source.response.is_done()) {
+            (self.source.response.defer()).await;
+        }
+    }
+    pub async fn send<__T0, __T1, __T2, __T3, __T4, __T5, __T6, __T7>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+        __arg5: __T5,
+        __arg6: __T6,
+        __arg7: __T7,
+    ) {
+        todo!("UNIMPLEMENTED: method `send` has unannotated parameter `content`")
+    }
+}
 
 fn main() {}

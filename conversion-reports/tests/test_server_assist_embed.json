@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_embed.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 30,
- "partial": 10,
+ "total": 60,
+ "full": 42,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_embed.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_embed.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_embed.py:15:0",
@@ -31,16 +25,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_embed.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_server_assist_embed.py:42:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_embed.py:37:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_embed.py:44:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `permissions_for` has unannotated parameter `member`"
   },
   {
    "src": "tests/test_server_assist_embed.py:48:0",
@@ -53,12 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_embed.py:257:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -93,6 +81,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_server_assist_embed.py:37:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_server_assist_embed.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -108,6 +102,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,31 +2,95 @@
  "source": "tests/test_nav_opt_help.py",
  "from": "python",
  "to": "rust",
- "total": 6,
- "full": 3,
- "partial": 0,
+ "total": 97,
+ "full": 84,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_help.py:3:0",
+   "src": "tests/test_nav_opt_help.py:8:8",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP, panel_action_lines"
   },
   {
-   "src": "tests/test_nav_opt_help.py:6:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:41:4",
+   "src": "tests/test_nav_opt_help.py:11:24",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `panel_action_lines` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:12:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:12:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:17:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): panel_action_lines"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:19:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `panel_action_lines` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:23:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): category_pages"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:28:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `category_pages` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:34:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.help` has unresolved symbol(s): overview_embed"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:36:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `overview_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_help.py:12:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_help.py:36:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

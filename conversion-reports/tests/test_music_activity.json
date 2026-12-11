@@ -2,16 +2,10 @@
  "source": "tests/test_music_activity.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 4,
- "partial": 0,
+ "total": 123,
+ "full": 82,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_music_activity.py:1:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_music_activity.py:3:0",
    "node": "Import",
@@ -19,26 +13,252 @@
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot, extract_youtube_video_id"
   },
   {
-   "src": "tests/test_music_activity.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_music_activity.py:19:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_music_activity.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_music_activity.py:88:4",
+   "src": "tests/test_music_activity.py:23:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:25:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:30:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_state` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_music_activity.py:43:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:43:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:44:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:45:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:52:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:52:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:53:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:53:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_state` has no rule"
+  },
+  {
+   "src": "tests/test_music_activity.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:60:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:60:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:66:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:66:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:67:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:67:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_state` has no rule"
+  },
+  {
+   "src": "tests/test_music_activity.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:79:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:79:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_activity.py:81:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:81:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_activity.py:82:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_activity.py:82:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_state` has no rule"
+  },
+  {
+   "src": "tests/test_music_activity.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_music_activity.py:17:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_activity.py:61:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

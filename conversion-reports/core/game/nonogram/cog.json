@@ -34,7 +34,7 @@
    "src": "core/game/nonogram/cog.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard, NonogramPuzzle"
+   "reason": "project import `core.game.nonogram.nonogram` has unresolved symbol(s): NonogramBoard"
   },
   {
    "src": "core/game/nonogram/cog.py:26:0",

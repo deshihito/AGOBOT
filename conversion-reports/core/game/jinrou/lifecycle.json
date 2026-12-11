@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 37,
- "full": 13,
+ "full": 14,
  "partial": 7,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): *"
   },
   {
-   "src": "core/game/jinrou/lifecycle.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame"
-  },
-  {
    "src": "core/game/jinrou/lifecycle.py:24:0",
    "node": "Import",
    "rule": "project-import",
@@ -52,7 +46,7 @@
    "src": "core/game/jinrou/lifecycle.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): GlobalChannelProxy, GlobalJoinView, SetupView"
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): GlobalJoinView, SetupView"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:31:4",

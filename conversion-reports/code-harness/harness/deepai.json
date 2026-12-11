@@ -2,9 +2,9 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 70,
- "full": 51,
- "partial": 8,
+ "total": 278,
+ "full": 229,
+ "partial": 17,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -43,16 +43,142 @@
    "reason": "function `_is_free` has unannotated parameter(s): value"
   },
   {
-   "src": "code-harness/harness/deepai.py:69:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_api_key` has no usable type annotation (from the __init__ parameter)"
+   "src": "code-harness/harness/deepai.py:82:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "code-harness/harness/deepai.py:284:0",
-   "node": "Class",
+   "src": "code-harness/harness/deepai.py:96:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `base_url` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_apply_auth` has unannotated parameter `req`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:109:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_call` has unannotated parameter `payload`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:148:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:148:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_call` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:159:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_request` has unannotated parameter `payload`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:181:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `catalog` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:190:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `free_models` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:202:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:203:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:205:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:208:67",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:214:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:215:16",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:230:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `resolve_max_tokens` has unannotated parameter `messages`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:255:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `chat` has unannotated parameter `messages`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:298:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_post` has unannotated parameter `payload`"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:316:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:317:36",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:319:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `free_models` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:331:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:332:16",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:345:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `chat` has unannotated parameter `messages`"
   },
   {
    "src": "code-harness/harness/deepai.py:364:4",
@@ -118,6 +244,60 @@
   },
   {
    "src": "code-harness/harness/deepai.py:52:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:69:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:71:76",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:71:35",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:147:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:201:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:213:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:284:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:315:51",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:330:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

@@ -2,16 +2,10 @@
  "source": "tests/test_server_assist_embed_ext.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 14,
- "partial": 8,
+ "total": 141,
+ "full": 116,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_embed_ext.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_embed_ext.py:14:0",
    "node": "Import",
@@ -19,34 +13,88 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_embed_ext.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_server_assist_embed_ext.py:21:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_extra_lines` has no rule"
   },
   {
-   "src": "tests/test_server_assist_embed_ext.py:19:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_server_assist_embed_ext.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_server_assist_embed_ext.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_server_assist_embed_ext.py:29:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:36:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_extra_lines` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:47:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_embed_from_spec` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:56:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_embed_from_spec` has no rule"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:61:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_embed_from_spec` has no rule"
   },
   {
    "src": "tests/test_server_assist_embed_ext.py:64:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:96:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -69,6 +117,18 @@
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_server_assist_embed_ext.py:54:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_assist_embed_ext.py:59:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_server_assist_embed_ext.py:10:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -84,6 +144,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

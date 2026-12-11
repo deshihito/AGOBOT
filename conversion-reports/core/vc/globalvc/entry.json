@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 42,
- "full": 11,
+ "full": 12,
  "partial": 9,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/vc/globalvc/entry.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
-  },
-  {
    "src": "core/vc/globalvc/entry.py:19:0",
    "node": "Import",
    "rule": "project-import",
@@ -64,7 +58,7 @@
    "src": "core/vc/globalvc/entry.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, _Track, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
+   "reason": "project import `core.vc.globalvc.audio` has unresolved symbol(s): logger, GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback"
   },
   {
    "src": "core/vc/globalvc/entry.py:28:0",

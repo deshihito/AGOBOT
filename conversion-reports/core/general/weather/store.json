@@ -2,15 +2,57 @@
  "source": "core/general/weather/store.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 9,
- "partial": 6,
+ "total": 103,
+ "full": 79,
+ "partial": 16,
  "unsupported": [
   {
-   "src": "core/general/weather/store.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/general/weather/store.py:32:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.RLock` has no rule"
+  },
+  {
+   "src": "core/general/weather/store.py:36:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read_json` has no rule"
+  },
+  {
+   "src": "core/general/weather/store.py:37:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/weather/store.py:37:37",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/weather/store.py:38:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/weather/store.py:38:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/general/weather/store.py:54:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/general/weather/store.py:58:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -49,6 +91,36 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/weather/store.py:25:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/general/weather/store.py:30:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/general/weather/store.py:38:19",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/weather/store.py:39:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/store.py:50:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 100,
- "full": 80,
- "partial": 11,
+ "total": 158,
+ "full": 129,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/guild_settings.py:20:0",
@@ -19,10 +19,58 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "core/support/guild_settings.py:35:0",
-   "node": "Class",
+   "src": "core/support/guild_settings.py:37:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/guild_settings.py:38:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load_local` has no rule"
+  },
+  {
+   "src": "core/support/guild_settings.py:46:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `kv` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_clean` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/guild_settings.py:64:25",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/guild_settings.py:65:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/guild_settings.py:75:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/guild_settings.py:79:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `all_sections` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/guild_settings.py:87:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_read_latest` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/guild_settings.py:108:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `update` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/support/guild_settings.py:171:4",
@@ -85,6 +133,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/guild_settings.py:35:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/support/guild_settings.py:143:0",

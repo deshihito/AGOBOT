@@ -2,8 +2,8 @@
  "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 33,
+ "total": 138,
+ "full": 108,
  "partial": 10,
  "unsupported": [
   {
@@ -13,16 +13,10 @@
    "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "tests/test_vc_hub_panel_fallback.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_vc_hub_panel_fallback.py:12:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:22:0",
@@ -49,10 +43,76 @@
    "reason": "function `make_interaction` has unannotated parameter(s): defer_side_effect"
   },
   {
-   "src": "tests/test_vc_hub_panel_fallback.py:50:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Bot` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:53:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `VoiceHub` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:55:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `run_vc` has unannotated parameter `interaction`"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:65:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:74:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:81:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:20:33",
@@ -65,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:85:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -126,6 +180,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

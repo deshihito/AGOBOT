@@ -7,6 +7,117 @@
 //!
 //! お題・ヒントのデータは全て自作バンク（商業作品のお題は使わない）。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
 // UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/justone/justone.py:11:0)
 
 pub const WORDS: &[&str] = &[
@@ -195,6 +306,104 @@ pub fn normalize(text: String) -> String {
 
 // UNIMPLEMENTED: function `eliminate_duplicates` has unannotated parameter(s): hints (core/game/justone/justone.py:40:0)
 
-// UNIMPLEMENTED: class JustOneSession: field `players` has no usable type annotation (from the __init__ parameter) (core/game/justone/justone.py:54:0)
+pub struct JustOneSession {
+    pub players: Option<Value>,
+    pub words: Option<Value>,
+    pub round_index: i64,
+    pub successes: i64,
+    pub hints: HashMap<i64, String>,
+    pub guess: Option<String>,
+}
+impl JustOneSession {
+    pub fn new(players: Vec<i64>, words: Vec<String>) -> Self {
+        let mut __this = Self {
+            players: None,
+            words: None,
+            round_index: 0i64,
+            successes: 0i64,
+            hints: std::collections::HashMap::new(),
+            guess: None,
+        };
+        if ((players).len() as i64) < 3 {
+            __xlate_raise("ValueError", format!("{}", "3人以上必要です"));
+        }
+        __this.players = Some(serde_json::json!(players
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()));
+        __this.words = Some(serde_json::json!(words.iter().cloned().collect::<Vec<_>>()));
+        __this.round_index = -1;
+        __this.successes = 0;
+        __this.hints = HashMap::new();
+        __this.guess = None;
+        __this
+    }
+    pub fn guesser(&mut self) -> i64 {
+        self.players[__pymod(self.round_index, ((self.players).len() as i64)) as usize]
+    }
+    pub fn word(&mut self) -> String {
+        self.words[self.round_index as usize]
+    }
+    pub fn finished(&mut self) -> bool {
+        self.round_index >= ((self.words).len() as i64)
+    }
+    pub fn next_round(&mut self) -> Option<String> {
+        self.round_index += 1;
+        self.hints = HashMap::new();
+        self.guess = None;
+        if self.finished() {
+            return None;
+        }
+        Some(self.word())
+    }
+    pub fn submit_hint(&mut self, user_id: i64, hint: String) -> bool {
+        if self.finished() || user_id == self.guesser() || !self.players.contains(&user_id) {
+            return false;
+        }
+        hint = format!("{}", {
+            let __v = (hint).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        })
+        .trim()
+        .to_string();
+        if !(!(hint).is_empty()) || self.hints.contains_key(&user_id) {
+            return false;
+        }
+        if hint
+            .chars()
+            .map(|__c| __c.to_string())
+            .any(|ch| (!*ch.is_empty() && *ch.chars().all(|__c| __c.is_whitespace())))
+        {
+            return false;
+        }
+        self.hints.insert(user_id, hint);
+        true
+    }
+    pub fn all_hints_in(&mut self) -> bool {
+        ((self.hints).len() as i64) >= ((self.players).len() as i64) - 1
+    }
+    pub fn kept_hints(&mut self) {
+        todo!("UNIMPLEMENTED: method `kept_hints` return type annotation has no Rust equivalent")
+    }
+    pub fn answer(&mut self, text: String) -> bool {
+        self.guess = Some(format!("{}", {
+            let __v = (text).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                ""
+            }
+        }));
+        let mut ok = normalize(self.guess) == normalize(self.word());
+        if ok {
+            self.successes += 1;
+        }
+        ok
+    }
+}
 
 fn main() {}

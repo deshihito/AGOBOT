@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 19,
+ "full": 20,
  "partial": 9,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): channel_display_name"
-  },
-  {
-   "src": "core/vc/globalvc/manage.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/globalvc/manage.py:20:0",

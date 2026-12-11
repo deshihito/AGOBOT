@@ -2,16 +2,10 @@
  "source": "tests/test_wordle_daily.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 4,
- "partial": 2,
+ "total": 157,
+ "full": 129,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_wordle_daily.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_wordle_daily.py:6:0",
    "node": "Import",
@@ -19,22 +13,136 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): ANSWERS, daily_answer, daily_key"
   },
   {
-   "src": "tests/test_wordle_daily.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_wordle_daily.py:10:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_wordle_daily.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_wordle_daily.py:14:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_wordle_daily.py:52:4",
+   "src": "tests/test_wordle_daily.py:17:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:17:32",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:21:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:26:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:27:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GameRecordsStore` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:30:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:33:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:34:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:37:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:39:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:43:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:44:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:45:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:47:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wordle_daily_for` has no rule"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -49,9 +157,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:13:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:17:18",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,75 +2,513 @@
  "source": "tests/test_quick_palette.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 21,
- "partial": 9,
+ "total": 489,
+ "full": 364,
+ "partial": 41,
  "unsupported": [
-  {
-   "src": "tests/test_quick_palette.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_quick_palette.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_quick_palette.py:21:21",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_quick_palette.py:22:14",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_quick_palette.py:24:42",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_quick_palette.py:30:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:40:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:45:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:45:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:49:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:49:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:57:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:57:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:59:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:62:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `autocomplete_choices` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:68:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `palette_actions` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:75:29",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_quick_palette.py:30:26",
+   "src": "tests/test_quick_palette.py:75:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `filter_palette_actions` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:80:57",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:82:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:83:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:85:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:90:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:92:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:93:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:95:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:101:49",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:103:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:104:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:105:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:109:47",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:111:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:112:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:113:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:118:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:119:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:120:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:125:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:127:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch_action` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:131:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_quick_palette.py:134:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `run_quick` has unannotated parameter `cog`"
+  },
+  {
+   "src": "tests/test_quick_palette.py:141:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:146:57",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:147:14",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_quick_palette.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_quick_palette.py:147:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_cog` has no rule"
   },
   {
-   "src": "tests/test_quick_palette.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_quick_palette.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
   },
   {
-   "src": "tests/test_quick_palette.py:130:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_quick_palette.py:153:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_quick_palette.py:195:4",
+   "src": "tests/test_quick_palette.py:154:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_quick_palette.py:154:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_cog` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:158:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:159:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:165:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:168:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:171:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:172:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:175:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_quick_palette.py:176:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_quick_palette.py:176:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_cog` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:177:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_id` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:178:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `missing_required_params` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:179:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `QuickParamModal` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:182:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:183:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quick_palette.py:189:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quick_action_autocomplete` has no rule"
+  },
+  {
+   "src": "tests/test_quick_palette.py:190:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -127,11 +565,114 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:45:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_quick_palette.py:49:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_quick_palette.py:57:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_quick_palette.py:63:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_quick_palette.py:80:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_quick_palette.py:90:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_quick_palette.py:101:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_quick_palette.py:109:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_quick_palette.py:146:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:153:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_quick_palette.py:175:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -5,6 +5,8 @@
 //! - 勝利数は core/game/hub/party_ranking.py 経由で Supabase の party_game_record_win に送る。
 //!   関数がまだ無いときはメモリだけで数える（Bot を再起動すると消える）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -273,7 +275,70 @@ pub fn contains_ng(text: String, word: String) -> bool {
     .contains(&word.to_lowercase())
 }
 
-// UNIMPLEMENTED: class NGGame: field `minutes` has no usable type annotation (from the __init__ parameter) (core/support/ngword/cog.py:63:0)
+pub struct NGGame {
+    pub minutes: Option<Value>,
+    pub seconds: Option<Value>,
+    pub mode: Option<Value>,
+    pub channel_id: i64,
+    pub guild_id: i64,
+    pub host_id: i64,
+    pub players: Value,
+    pub words: Option<Value>,
+    pub out: Vec<Value>,
+    pub phase: String,
+}
+impl NGGame {
+    pub fn new(channel_id: i64, guild_id: i64, host_id: i64, minutes: i64, mode: String) -> Self {
+        let mut __this = Self {
+            minutes: None,
+            seconds: None,
+            mode: None,
+            channel_id: 0i64,
+            guild_id: 0i64,
+            host_id: 0i64,
+            players: serde_json::Value::Null,
+            words: None,
+            out: Vec::new(),
+            phase: String::new(),
+        };
+        __this.minutes = Some(serde_json::json!(if TIME_CHOICES.contains(&minutes) {
+            minutes
+        } else {
+            DEFAULT_MINUTES
+        }));
+        __this.seconds = __this.minutes * 60;
+        __this.mode = Some(serde_json::json!(
+            if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) {
+                mode
+            } else {
+                "word"
+            }
+        ));
+        __this.channel_id = channel_id;
+        __this.guild_id = guild_id;
+        __this.host_id = host_id;
+        __this.players = serde_json::json!({});
+        __this.words = Some(serde_json::json!({}));
+        __this.out = vec![];
+        __this.phase = "recruit".to_string();
+        __this
+    }
+    pub fn alive(&mut self) -> Vec<Value> {
+        self.players
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .filter(|uid| !self.out.contains(&uid))
+            .map(|uid| uid)
+            .collect::<Vec<_>>()
+    }
+    pub fn hits<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+        todo!("UNIMPLEMENTED: method `hits` has unannotated parameter `uid`")
+    }
+    pub fn deal<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `deal` has unannotated parameter `rng`")
+    }
+}
 
 // UNIMPLEMENTED: class PlayPanel: inheritance from GamePanelView is not supported in v1 (core/support/ngword/cog.py:91:0)
 

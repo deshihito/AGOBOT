@@ -5,6 +5,122 @@
 //! 自チームの単語を全部当てるか、相手チームが当て切ると勝利。暗殺者を選んだ
 //! チームは即負け。単語バンクは一般名詞のみの自作リスト。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import random (mapped)
@@ -277,6 +393,101 @@ pub fn other_team(team: String) -> String {
     .to_string()
 }
 
-// UNIMPLEMENTED: class CodenamesGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/game/codenames/codenames.py:50:0)
+pub struct CodenamesGame {
+    pub rng: Option<Value>,
+    pub words: Option<Value>,
+    pub key: Option<Value>,
+    pub revealed: Vec<bool>,
+    pub turn: String,
+    pub phase: String,
+    pub guesses_left: i64,
+    pub winner: Option<Value>,
+    pub loser_reason: String,
+    pub last_hint: (String, i64),
+}
+impl CodenamesGame {
+    pub fn new(first_team: String, rng: Value) -> Self {
+        let mut __this = Self {
+            rng: None,
+            words: None,
+            key: None,
+            revealed: Vec::new(),
+            turn: String::new(),
+            phase: String::new(),
+            guesses_left: 0i64,
+            winner: None,
+            loser_reason: String::new(),
+            last_hint: (String::new(), 0i64),
+        };
+        __this.rng = Some(serde_json::json!(__truthy(&rng) || random.Random()));
+        __this.words = Some(serde_json::json!(__this.rng.sample(WORD_BANK, BOARD_SIZE)));
+        let mut second = other_team(first_team);
+        let mut key = vec![first_team] * 9
+            + vec![second] * 8
+            + vec!["neutral".to_string()] * 7
+            + vec!["assassin".to_string()];
+        __this.rng.shuffle(key);
+        __this.key = Some(serde_json::json!(key));
+        __this.revealed = vec![false] * BOARD_SIZE;
+        __this.turn = first_team;
+        __this.phase = "hint".to_string();
+        __this.guesses_left = 0;
+        __this.winner = None;
+        __this.loser_reason = "".to_string();
+        __this
+    }
+    pub fn remaining(&mut self, team: String) -> i64 {
+        self.key
+            .into_iter()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .filter(|(i, k)| k == team && !(__xlate_index(&self.revealed, i as i64)))
+            .count() as i64
+    }
+    pub fn give_hint(&mut self, team: String, word: String, count: i64) {
+        if self.phase.as_str() != "hint" || team != self.turn {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "今はヒントを出せる状態ではありません"),
+            );
+        }
+        if !(!(word).is_empty()) || !(!(word.trim().to_string()).is_empty()) {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "ヒントの単語を入力してください"),
+            );
+        }
+        if self
+            .words
+            .into_iter()
+            .any(|w| word.trim().to_string() == *w)
+        {
+            __xlate_raise(
+                "ValueError",
+                format!("{}", "盤面にある単語そのものはヒントにできません"),
+            );
+        }
+        if count < 0 || count > 9 {
+            __xlate_raise("ValueError", format!("{}", "個数は0〜9です"));
+        }
+        self.phase = "guess".to_string();
+        self.guesses_left = count + 1;
+        self.last_hint = (word.trim().to_string(), count);
+    }
+    pub fn guess<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `guess` return type annotation has no Rust equivalent")
+    }
+    pub fn pass_turn(&mut self, team: String) {
+        if self.phase.as_str() != "guess" || team != self.turn {
+            __xlate_raise("ValueError", format!("{}", "今はパスできません"));
+        }
+        self._end_turn(serde_json::json!({}));
+    }
+    pub fn _end_turn<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_end_turn` has unannotated parameter `event`")
+    }
+}
 
 fn main() {}

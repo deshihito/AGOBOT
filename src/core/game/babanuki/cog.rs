@@ -11,6 +11,8 @@
 //!   ランダムに引く）。
 //! - 最初に手札がなくなった人の勝ち。勝利数は core/game/hub/party_ranking.py に記録する（人間 2 人以上のときだけ）。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -207,6 +209,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -227,7 +268,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -339,7 +401,76 @@ pub fn rank(card: String) -> String {
 
 // UNIMPLEMENTED: function `deal` has unannotated parameter(s): player_ids, rng (core/game/babanuki/cog.py:91:0)
 
-// UNIMPLEMENTED: class BabanukiGame: field `loser` has no usable type annotation (from the __init__ parameter) (core/game/babanuki/cog.py:100:0)
+pub struct BabanukiGame {
+    pub players: Value,
+    pub hands: Option<Value>,
+    pub finished: Vec<Value>,
+    pub loser: Option<Value>,
+    pub phase: String,
+    pub turn_index: Option<Value>,
+    pub drawn: Option<Value>,
+    pub last_notice: Option<Value>,
+}
+impl BabanukiGame {
+    pub fn new(channel_id: Value, guild_id: Value, host_id: Value) -> Self {
+        let mut __this = Self {
+            players: serde_json::Value::Null,
+            hands: None,
+            finished: Vec::new(),
+            loser: None,
+            phase: String::new(),
+            turn_index: None,
+            drawn: None,
+            last_notice: None,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/babanuki/cog.py:102:8)
+        __this.players = serde_json::json!({});
+        __this.hands = Some(serde_json::json!({}));
+        __this.finished = vec![];
+        __this.loser = None;
+        __this.phase = "recruit".to_string();
+        __this.turn_index = Some(serde_json::json!(0));
+        __this.drawn = None;
+        __this.last_notice = None;
+        __this
+    }
+    pub fn name<__T0>(&mut self, __arg0: __T0) -> String {
+        todo!("UNIMPLEMENTED: method `name` has unannotated parameter `uid`")
+    }
+    pub fn active(&mut self) {
+        todo!("UNIMPLEMENTED: method `active` return type annotation has no Rust equivalent")
+    }
+    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/babanuki/cog.py:120:4)
+    pub fn target_of<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `target_of` has unannotated parameter `uid`")
+    }
+    pub fn start<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `start` has unannotated parameter `rng`")
+    }
+    pub fn draw<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `draw` has unannotated parameter `uid`")
+    }
+    pub fn _check_done(&mut self) {
+        for uid in self
+            .players
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+        {
+            if !(self.hands.get(uid)) && !self.finished.contains(&uid) {
+                self.finished.push(uid);
+            }
+        }
+        if ((self.active()).len() as i64) <= 1 {
+            self.loser = Some(serde_json::json!(if self.active() {
+                self.active()[0 as usize]
+            } else {
+                ()
+            }));
+            self.phase = "done".to_string();
+        }
+    }
+}
 
 // UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/babanuki/cog.py:169:0)
 

@@ -2,45 +2,15 @@
  "source": "tests/test_gauge.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 2,
+ "total": 48,
+ "full": 46,
  "partial": 1,
  "unsupported": [
-  {
-   "src": "tests/test_gauge.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_gauge.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.gauge.gauge` has unresolved symbol(s): GaugeGame"
-  },
-  {
-   "src": "tests/test_gauge.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gauge.py:14:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
   {
    "src": "tests/test_gauge.py:22:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gauge.py:63:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -53,5 +23,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

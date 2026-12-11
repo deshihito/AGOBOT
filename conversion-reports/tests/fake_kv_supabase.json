@@ -2,27 +2,111 @@
  "source": "tests/fake_kv_supabase.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 6,
- "partial": 2,
+ "total": 261,
+ "full": 233,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "tests/fake_kv_supabase.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/fake_kv_supabase.py:19:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/fake_kv_supabase.py:17:0",
-   "node": "Class",
+   "src": "tests/fake_kv_supabase.py:26:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `contains_filters` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `upsert` has unannotated parameter `row`"
   },
   {
-   "src": "tests/fake_kv_supabase.py:86:0",
-   "node": "Class",
+   "src": "tests/fake_kv_supabase.py:35:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `rows` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `eq` has unannotated parameter `column`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:39:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `contains` has unannotated parameter `column`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:43:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `range` has unannotated parameter `start`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:47:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_match` has unannotated parameter `row`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:67:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:69:24",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:72:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:73:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wait` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:78:85",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:94:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.Event` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:98:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.Event` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:101:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `threading.Event` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:108:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:110:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `table` has unannotated parameter `name`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:113:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `value` has unannotated parameter `namespace`"
   }
  ],
  "partial_notes": [
@@ -33,6 +117,60 @@
    "reason": "Python `threading` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/fake_kv_supabase.py:12:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:17:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:22:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `_Query`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:31:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `delete` inferred as `_Query`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:58:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `_Result`"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:67:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:78:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:81:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/fake_kv_supabase.py:86:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/fake_kv_supabase.py:120:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -41,5 +179,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

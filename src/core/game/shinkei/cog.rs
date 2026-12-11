@@ -7,6 +7,45 @@
 //! - 全部そろったら、ペアの数が一番多い人の勝ち（同点は全員勝ち）。
 //!   勝利数は core/game/hub/party_ranking.py に記録する（2 人以上の勝負のときだけ。ひとり遊びは数えない）。
 
+use serde_json::Value;
+
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -111,6 +150,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -131,7 +209,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -218,7 +317,87 @@ pub fn row_of(index: i64) -> i64 {
     __xlate_raise("IndexError", format!("{}", index));
 }
 
-// UNIMPLEMENTED: class ShinkeiGame: field `cards` has no usable type annotation (from the __init__ parameter) (core/game/shinkei/cog.py:55:0)
+pub struct ShinkeiGame {
+    pub players: Value,
+    pub cards: Option<Value>,
+    pub matched: Value,
+    pub face_up: Vec<i64>,
+    pub scores: Value,
+    pub turn_index: i64,
+    pub phase: String,
+    pub turn_done: bool,
+    pub message: Option<Value>,
+    pub last_notice: Option<Value>,
+}
+impl ShinkeiGame {
+    pub fn new(channel_id: Value, guild_id: Value, host_id: Value, cards: Value) -> Self {
+        let mut __this = Self {
+            players: serde_json::Value::Null,
+            cards: None,
+            matched: serde_json::Value::Null,
+            face_up: Vec::new(),
+            scores: serde_json::Value::Null,
+            turn_index: 0i64,
+            phase: String::new(),
+            turn_done: false,
+            message: None,
+            last_notice: None,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/shinkei/cog.py:57:8)
+        __this.players = serde_json::json!({});
+        __this.cards = Some(serde_json::json!(__truthy(&cards) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")));
+        __this.matched = serde_json::json!({});
+        __this.face_up = vec![];
+        __this.scores = serde_json::json!({});
+        __this.turn_index = 0;
+        __this.phase = "recruit".to_string();
+        __this.turn_done = false;
+        __this.message = None;
+        __this.last_notice = None;
+        __this
+    }
+    pub fn order(&mut self) {
+        todo!("UNIMPLEMENTED: method `order` return type annotation has no Rust equivalent")
+    }
+    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/shinkei/cog.py:74:4)
+    pub fn finished(&mut self) -> bool {
+        __len(&self.matched) == ((self.cards).len() as i64)
+    }
+    pub fn hidden(&mut self) {
+        todo!("UNIMPLEMENTED: method `hidden` return type annotation has no Rust equivalent")
+    }
+    pub fn flip<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> String {
+        todo!("UNIMPLEMENTED: method `flip` has unannotated parameter `uid`")
+    }
+    pub fn next_turn(&mut self) {
+        self.face_up = vec![];
+        self.turn_index = __pymod(self.turn_index + 1, ((self.order()).len() as i64));
+    }
+    pub fn winners(&mut self) {
+        todo!("UNIMPLEMENTED: method `winners` return type annotation has no Rust equivalent")
+    }
+    pub fn score_text(&mut self) -> String {
+        self.players
+            .as_object()
+            .unwrap()
+            .iter()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (uid, m) = __comp_item.clone();
+                Some(format!(
+                    "{}{}: {}ペア",
+                    if uid == self.current() && self.phase.as_str() == "playing" {
+                        "> "
+                    } else {
+                        ""
+                    },
+                    m.mention,
+                    __str_of(&__get_or(&self.scores, uid, serde_json::json!(0)))
+                ))
+            })
+            .join("\n")
+    }
+}
 
 // UNIMPLEMENTED: class CardButton: inheritance from discord.ui.Button is not supported in v1 (core/game/shinkei/cog.py:115:0)
 

@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_applications.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 15,
- "partial": 10,
+ "total": 59,
+ "full": 38,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_applications.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_applications.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_applications.py:16:0",
@@ -31,22 +25,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_applications.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_server_assist_applications.py:33:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_applications.py:25:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `edit` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_applications.py:39:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_applications.py:42:0",
@@ -65,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_applications.py:361:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -105,6 +87,24 @@
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_server_assist_applications.py:25:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:32:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_applications.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_server_assist_applications.py:13:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -120,6 +120,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

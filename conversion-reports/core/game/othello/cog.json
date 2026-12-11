@@ -2,9 +2,9 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 40,
- "partial": 7,
+ "total": 119,
+ "full": 81,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
@@ -121,10 +121,22 @@
    "reason": "function `render` has unannotated parameter(s): board"
   },
   {
-   "src": "core/game/othello/cog.py:199:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/othello/cog.py:201:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/othello/cog.py:215:19",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/othello/cog.py:215:77",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
   },
   {
    "src": "core/game/othello/cog.py:220:11",
@@ -199,6 +211,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/othello/cog.py:199:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/othello/cog.py:211:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_user` inferred as `Value`"
+  },
+  {
+   "src": "core/game/othello/cog.py:214:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `score` inferred as `(i64, i64)`"
   },
   {
    "src": "core/game/othello/cog.py:28:14",

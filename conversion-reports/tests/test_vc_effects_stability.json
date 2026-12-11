@@ -2,57 +2,351 @@
  "source": "tests/test_vc_effects_stability.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 25,
- "partial": 13,
+ "total": 413,
+ "full": 335,
+ "partial": 21,
  "unsupported": [
   {
-   "src": "tests/test_vc_effects_stability.py:15:0",
+   "src": "tests/test_vc_effects_stability.py:40:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `play` has unannotated parameter `source`"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:56:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_sink` has unannotated parameter `vc`"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:67:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:68:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:70:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:71:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:76:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:91:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:92:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:93:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancelled` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:93:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:97:8",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
   },
   {
-   "src": "tests/test_vc_effects_stability.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `played_source` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:50:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `loop` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:104:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:165:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:196:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:209:4",
+   "src": "tests/test_vc_effects_stability.py:99:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:99:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RecordingSink` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:100:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:105:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_sink` has unannotated parameter `vc`"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:115:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:116:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:118:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_ensure_playing` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:119:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:120:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:122:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:123:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:130:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `boom` has unannotated parameter(s): pcm, pitch"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:135:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:136:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:139:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:140:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:148:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `write` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:149:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:152:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:153:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:159:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:160:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:167:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:169:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AdaptiveWSOLAPitchShifter` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:172:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:173:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:177:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:177:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `to_bytes` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:179:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:181:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:185:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:190:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:191:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark_gap` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:192:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:198:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.voicechanger.source` has unresolved symbol(s): WaitAndConnectAudioSource"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:200:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:201:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:202:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:203:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -93,6 +387,54 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_vc_effects_stability.py:28:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:34:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_connected` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:37:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_playing` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:134:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:135:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:147:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_effects_stability.py:148:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_vc_effects_stability.py:19:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -126,6 +468,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

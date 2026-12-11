@@ -2,9 +2,9 @@
  "source": "core/game/nonogram/nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 98,
- "partial": 1,
+ "total": 150,
+ "full": 141,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/nonogram/nonogram.py:39:0",
@@ -13,10 +13,10 @@
    "reason": "function `clues_for` has unannotated parameter(s): line"
   },
   {
-   "src": "core/game/nonogram/nonogram.py:53:0",
-   "node": "Class",
+   "src": "core/game/nonogram/nonogram.py:64:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `solution` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `pick` has unannotated parameter `rng`"
   },
   {
    "src": "core/game/nonogram/nonogram.py:70:0",
@@ -31,9 +31,41 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:53:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:57:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:57:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:59:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:60:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 27,
- "full": 17,
+ "full": 18,
  "partial": 3,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/insider/cog.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.insider.insider` has unresolved symbol(s): InsiderGame"
   },
   {
    "src": "core/game/insider/cog.py:29:0",

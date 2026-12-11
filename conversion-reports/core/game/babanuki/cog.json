@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 54,
- "partial": 5,
+ "total": 141,
+ "full": 110,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:20:0",
@@ -67,10 +67,52 @@
    "reason": "function `deal` has unannotated parameter(s): player_ids, rng"
   },
   {
-   "src": "core/game/babanuki/cog.py:100:0",
-   "node": "Class",
+   "src": "core/game/babanuki/cog.py:102:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:112:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `loser` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `name` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:116:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `active` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:120:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:128:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `target_of` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:138:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `start` has unannotated parameter `rng`"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:145:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `draw` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:162:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/babanuki/cog.py:169:0",
@@ -139,6 +181,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:100:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:161:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

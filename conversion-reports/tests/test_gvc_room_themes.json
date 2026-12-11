@@ -2,45 +2,291 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 47,
- "partial": 15,
+ "total": 512,
+ "full": 389,
+ "partial": 28,
  "unsupported": [
   {
-   "src": "tests/test_gvc_room_themes.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_gvc_room_themes.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:35:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_room_themes.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_room_themes.py:43:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_room_themes.py:43:57",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `datetime.timedelta` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:129:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_admin_ids` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_gvc_room_themes.py:43:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `theme_for` has no rule"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:137:0",
-   "node": "Class",
+   "src": "tests/test_gvc_room_themes.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:57:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:58:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:62:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:66:42",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:66:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:78:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_room_from_dict` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:91:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:92:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:93:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:94:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:94:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:97:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:97:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:100:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:100:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:105:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:106:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:109:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rotate_room_themes` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:117:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rotate_room_themes` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:121:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rotate_room_themes` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:133:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `is_owner` has unannotated parameter `user`"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:149:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
    "src": "tests/test_gvc_room_themes.py:153:0",
@@ -49,28 +295,286 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:227:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:283:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:294:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:351:4",
+   "src": "tests/test_gvc_room_themes.py:231:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:232:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:233:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:234:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:237:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:238:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:239:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:241:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:248:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `delete` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:255:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:255:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:258:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:261:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:261:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:263:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:266:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:266:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:269:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:270:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:273:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:273:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:275:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:278:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:278:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:280:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:290:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:290:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `datetime.timedelta` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:290:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `theme_for` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:291:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:298:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:299:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:300:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:303:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:304:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:306:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_ctx` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:316:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `run_command` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:328:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:329:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:332:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:332:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `run_command` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:334:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:338:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:342:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.common` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:344:23",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:345:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:346:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:347:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -123,6 +627,60 @@
    "reason": "module-level data `DAY2` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tests/test_gvc_room_themes.py:43:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:46:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:129:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:131:26",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:137:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:141:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:142:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:286:29",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:290:15",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_gvc_room_themes.py:18:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -156,6 +714,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

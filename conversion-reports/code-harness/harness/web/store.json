@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/store.py",
  "from": "python",
  "to": "rust",
- "total": 10,
- "full": 4,
- "partial": 4,
+ "total": 195,
+ "full": 157,
+ "partial": 9,
  "unsupported": [
   {
    "src": "code-harness/harness/web/store.py:11:0",
@@ -13,10 +13,172 @@
    "reason": "import `sqlite3` has no Rust mapping"
   },
   {
-   "src": "code-harness/harness/web/store.py:63:0",
-   "node": "Class",
+   "src": "code-harness/harness/web/store.py:67:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `__import__` (no rule; not defined in this module)"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:67:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Lock` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:68:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:68:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `sqlite3.connect` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `executescript` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:72:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:72:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:74:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:75:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:75:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:77:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:78:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `commit` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:80:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `os.chmod` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:84:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `db_path` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_exec` has unannotated parameter `params`"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:90:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_one` has unannotated parameter `params`"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:95:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_all` has unannotated parameter `params`"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:101:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `upsert_user` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:114:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `user_for_session` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:133:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `github` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:140:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `create_project` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:151:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `projects_of` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:154:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `project` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:158:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `create_job` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:167:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `job` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:170:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `jobs_of_project` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:174:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `queued_jobs` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:177:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `active_jobs` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:190:20",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
   }
  ],
  "partial_notes": [
@@ -43,9 +205,29 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:63:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:72:20",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/web/store.py:75:19",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,21 +2,15 @@
  "source": "tests/test_restart_restore.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 31,
- "partial": 16,
+ "total": 143,
+ "full": 97,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tests/test_restart_restore.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_restart_restore.py:19:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_restart_restore.py:28:0",
@@ -31,40 +25,70 @@
    "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_restart_restore.py:45:0",
-   "node": "Class",
+   "src": "tests/test_restart_restore.py:47:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_restart_restore.py:50:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `fetched_message` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
-   "src": "tests/test_restart_restore.py:60:4",
+   "src": "tests/test_restart_restore.py:53:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): channel"
+   "rule": "py-class-data",
+   "reason": "method `fetch_message` has unannotated parameter `message_id`"
   },
   {
-   "src": "tests/test_restart_restore.py:67:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `disconnect` has unannotated parameter(s): force"
+   "src": "tests/test_restart_restore.py:61:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_restart_restore.py:69:11",
+   "node": "Compare",
+   "rule": "py-identity-cmp",
+   "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
   },
   {
    "src": "tests/test_restart_restore.py:72:4",
    "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `move_to` has unannotated parameter `channel`"
+  },
+  {
+   "src": "tests/test_restart_restore.py:78:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_restart_restore.py:82:4",
+   "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `move_to` has unannotated parameter(s): channel"
+   "reason": "return type of `connect` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_restart_restore.py:76:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_restart_restore.py:91:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_restart_restore.py:89:0",
-   "node": "Class",
+   "src": "tests/test_restart_restore.py:96:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "tests/test_restart_restore.py:99:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_restart_restore.py:103:0",
@@ -73,10 +97,28 @@
    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
   },
   {
-   "src": "tests/test_restart_restore.py:113:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_restart_restore.py:115:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_restart_restore.py:117:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_restart_restore.py:120:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_restart_restore.py:121:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_restart_restore.py:125:0",
@@ -113,12 +155,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_restart_restore.py:443:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -171,10 +207,34 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_restart_restore.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_restart_restore.py:59:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_restart_restore.py:64:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_connected` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_restart_restore.py:76:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_restart_restore.py:89:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_restart_restore.py:22:20",
@@ -210,6 +270,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

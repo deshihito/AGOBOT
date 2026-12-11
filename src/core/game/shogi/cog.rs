@@ -1,5 +1,7 @@
 //! /game の将棋（2人対戦、セレクト・座標入力、手駒・二歩対応）。
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -8,6 +10,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
     static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
 }
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
@@ -29,7 +70,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -166,7 +228,44 @@ pub fn __data__PIECE_TEXT_PROMOTED() -> &'static Value {
     DATA.get_or_init(|| serde_json::json!({ PieceType.ROOK: "龍", PieceType.BISHOP: "馬", PieceType.SILVER: "成銀", PieceType.KNIGHT: "成桂", PieceType.LANCE: "成香", PieceType.PAWN: "と金" }))
 }
 
-// UNIMPLEMENTED: class ShogiRenderer: field `font_label` has no usable type annotation (from the __init__ parameter) (core/game/shogi/cog.py:258:0)
+pub struct ShogiRenderer {
+    pub font_label: Option<Value>,
+    pub font_hand: Option<Value>,
+    pub cache: Value,
+}
+impl ShogiRenderer {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            font_label: None,
+            font_hand: None,
+            cache: serde_json::Value::Null,
+        };
+        __this.font_label = Some(serde_json::json!(
+            ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 16)
+        ));
+        __this.font_hand = Some(serde_json::json!(
+            ImageFont.truetype(format!("{}", DEFAULT_FONT_PATH), 18)
+        ));
+        __this.cache = serde_json::json!({});
+        __this
+    }
+    pub fn _piece_img<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_piece_img` return type annotation has no Rust equivalent")
+    }
+    pub fn render<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `render` has unannotated parameter `labels`")
+    }
+    pub fn _hand<__T0, __T1, __T2, __T3, __T4>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+    ) {
+        todo!("UNIMPLEMENTED: method `_hand` has unannotated parameter `draw`")
+    }
+}
 
 // UNIMPLEMENTED: function serialize_shogi_game: return type annotation has no Rust equivalent in v1 (core/game/shogi/cog.py:330:0)
 

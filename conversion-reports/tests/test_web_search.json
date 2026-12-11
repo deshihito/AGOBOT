@@ -2,9 +2,9 @@
  "source": "tests/test_web_search.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 48,
- "partial": 0,
+ "total": 325,
+ "full": 286,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_web_search.py:3:0",
@@ -13,16 +13,10 @@
    "reason": "import `socket` has no Rust mapping"
   },
   {
-   "src": "tests/test_web_search.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_web_search.py:5:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_web_search.py:10:0",
@@ -31,10 +25,10 @@
    "reason": "return type of `_dns` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_web_search.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_chunks` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_web_search.py:39:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   },
   {
    "src": "tests/test_web_search.py:42:0",
@@ -43,34 +37,154 @@
    "reason": "field `headers` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_web_search.py:65:0",
-   "node": "Class",
+   "src": "tests/test_web_search.py:70:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_responses` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get` has unannotated parameter `url`"
   },
   {
-   "src": "tests/test_web_search.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_web_search.py:88:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_web_search.py:103:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_web_search.py:96:12",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_web_search.py:192:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_web_search.py:105:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_resolver` has unannotated parameter(s): host"
   },
   {
-   "src": "tests/test_web_search.py:218:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_web_search.py:114:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_web_search.py:120:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:128:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_web_search.py:133:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_web_search.py:140:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_web_search.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_web_search.py:158:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:171:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:173:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_web_search.py:174:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_web_search.py:187:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:193:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "tests/test_web_search.py:204:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PublicResolver` has no rule"
+  },
+  {
+   "src": "tests/test_web_search.py:205:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "TestCase method `Resolver` is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:207:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_web_search.py:208:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_web_search.py:211:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PublicResolver` has no rule"
+  },
+  {
+   "src": "tests/test_web_search.py:213:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "TestCase method `Resolver` is unsupported"
+  },
+  {
+   "src": "tests/test_web_search.py:214:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_web_search.py:215:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
   },
   {
    "src": "tests/test_web_search.py:14:9",
@@ -79,10 +193,60 @@
    "reason": "unknown function `object` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_web_search.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_web_search.py:65:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_web_search.py:87:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_web_search.py:95:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_web_search.py:152:24",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_web_search.py:165:24",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_web_search.py:181:24",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_web_search.py:220:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `base64` mapped to Rust std/crate equivalent"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

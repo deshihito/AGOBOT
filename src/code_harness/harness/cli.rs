@@ -3491,11 +3491,11 @@ fn __xlate_arg_format_action(
 pub use crate::code_harness::harness::config::load_config;
 pub use crate::code_harness::harness::config::save_config;
 
+pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
-// UNIMPLEMENTED: project import `deepai` has unresolved symbol(s): DeepAIClient (code-harness/harness/cli.py:11:0)
 
 pub fn _cmd_models(args: __XlateArgs) -> i64 {
-    let mut client = DeepAIClient();
+    let mut client = DeepAIClient::new((), 120.0);
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:16:4)
     for m in free {
         println!("{}\t{}", m.get("id"), m.get("name"));

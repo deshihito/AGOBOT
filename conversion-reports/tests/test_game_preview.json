@@ -2,21 +2,15 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 14,
- "partial": 4,
+ "total": 511,
+ "full": 404,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_game_preview.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_preview.py:11:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_game_preview.py:13:0",
@@ -55,46 +49,418 @@
    "reason": "function `panel_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_game_preview.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:42:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:43:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:116:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:44:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:143:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:50:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:166:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:51:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:202:0",
-   "node": "Class",
+   "src": "tests/test_game_preview.py:60:19",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_game_preview.py:62:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:67:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:70:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_preview.py:73:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_preview.py:78:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_all_options` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_game_preview.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:93:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:95:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:101:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:106:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_preview.py:118:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:123:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:123:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:128:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:128:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:129:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:129:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_content` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:137:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:137:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LobbyView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:139:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:139:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LobbyView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:145:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): WireCut"
+  },
+  {
+   "src": "tests/test_game_preview.py:146:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame"
+  },
+  {
+   "src": "tests/test_game_preview.py:147:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCut` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:147:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:148:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:148:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_panel` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:152:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): LiarDice"
+  },
+  {
+   "src": "tests/test_game_preview.py:154:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LiarDice` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:154:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:155:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_panel` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:159:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): Hanabi"
+  },
+  {
+   "src": "tests/test_game_preview.py:161:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Hanabi` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:161:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:162:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_panel` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:168:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): WireCut"
+  },
+  {
+   "src": "tests/test_game_preview.py:169:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:170:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:171:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:172:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WireCut` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:172:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:173:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:174:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_preview.py:181:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): Ito"
+  },
+  {
+   "src": "tests/test_game_preview.py:183:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:184:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:185:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Ito` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:185:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:187:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_round` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:188:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_round_panel` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:192:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): Hoshi"
+  },
+  {
+   "src": "tests/test_game_preview.py:193:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame"
+  },
+  {
+   "src": "tests/test_game_preview.py:194:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:195:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:196:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Hoshi` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:196:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:197:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_game_preview.py:197:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:198:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_phase_panel` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:206:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
    "src": "tests/test_game_preview.py:214:4",
@@ -103,22 +469,82 @@
    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "tests/test_game_preview.py:219:0",
-   "node": "Class",
+   "src": "tests/test_game_preview.py:223:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_game_preview.py:227:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_game_preview.py:228:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_setup` has unannotated parameter `cogs`"
   },
   {
-   "src": "tests/test_game_preview.py:266:4",
+   "src": "tests/test_game_preview.py:240:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_game` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:241:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:245:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:246:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:247:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:252:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_game` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:253:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:255:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_preview.py:259:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_game` has no rule"
+  },
+  {
+   "src": "tests/test_game_preview.py:260:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_preview.py:261:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -145,11 +571,90 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_preview.py:41:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:47:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:52:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:59:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:66:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:90:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:98:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_preview.py:100:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_game_preview.py:135:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_game_preview.py:202:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_game_preview.py:219:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_game_preview.py:239:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_game_preview.py:251:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

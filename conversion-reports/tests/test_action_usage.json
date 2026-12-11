@@ -2,21 +2,15 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 23,
- "full": 14,
- "partial": 1,
+ "total": 421,
+ "full": 339,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_action_usage.py:6:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_action_usage.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
   },
   {
    "src": "tests/test_action_usage.py:16:4",
@@ -31,28 +25,436 @@
    "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
-   "src": "tests/test_action_usage.py:30:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_action_usage.py:35:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
   },
   {
-   "src": "tests/test_action_usage.py:92:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_action_usage.py:36:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
   },
   {
-   "src": "tests/test_action_usage.py:125:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_action_usage.py:37:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
   },
   {
-   "src": "tests/test_action_usage.py:167:4",
+   "src": "tests/test_action_usage.py:38:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:44:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:45:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:46:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:47:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_action_usage.py:47:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frequent_for` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:52:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_root` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:52:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_root` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:55:25",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_action_usage.py:56:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:57:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `recent_for` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:62:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:63:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:68:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:74:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:75:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:76:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:77:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frequent_for` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:77:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `frequent_for` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:78:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:82:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from MemoryStore is not supported in v1"
+  },
+  {
+   "src": "tests/test_action_usage.py:87:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:87:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_safely` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:88:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:88:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_safely` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:89:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:89:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_safely` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:102:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:103:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:104:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:106:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `history_panel_specs` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:109:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:111:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `history_panel_specs` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:116:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_root` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:116:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `by_root` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:120:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:121:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:121:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `history_panel_specs` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:128:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_specs` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_action_usage.py:133:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralPanel"
+  },
+  {
+   "src": "tests/test_action_usage.py:136:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_action_usage.py:139:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:143:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralHistorySelect, GeneralPanel"
+  },
+  {
+   "src": "tests/test_action_usage.py:146:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:146:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_action_usage.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:148:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:151:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `startswith` has no rule"
+  },
+  {
+   "src": "tests/test_action_usage.py:154:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.support` has unresolved symbol(s): SupportGenreSelect, SupportHistorySelect, SupportPanelView"
+  },
+  {
+   "src": "tests/test_action_usage.py:156:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_action_usage.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:160:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_action_usage.py:160:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_action_usage.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:162:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_action_usage.py:163:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -61,11 +463,48 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_action_usage.py:51:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_action_usage.py:55:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_action_usage.py:77:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_action_usage.py:107:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_action_usage.py:115:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_action_usage.py:119:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

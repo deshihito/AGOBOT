@@ -2,21 +2,15 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 27,
- "partial": 12,
+ "total": 59,
+ "full": 34,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_giveaway.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_giveaway.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_giveaway.py:17:0",
@@ -37,10 +31,10 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_giveaway.py:23:0",
-   "node": "Class",
+   "src": "tests/test_giveaway.py:28:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_giveaway.py:39:0",
@@ -77,12 +71,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
-  },
-  {
-   "src": "tests/test_giveaway.py:209:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -129,6 +117,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_giveaway.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_giveaway.py:13:0",
    "node": "For",
    "rule": "py-for-iter",
@@ -150,6 +144,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

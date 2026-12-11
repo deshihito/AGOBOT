@@ -2,16 +2,10 @@
  "source": "tests/test_storage.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 15,
- "partial": 11,
+ "total": 47,
+ "full": 27,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "tests/test_storage.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_storage.py:15:0",
    "node": "Import",
@@ -19,16 +13,28 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_storage.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_storage.py:21:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
-   "src": "tests/test_storage.py:19:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_storage.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_storage.py:25:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `store` has unannotated parameter `client`"
+  },
+  {
+   "src": "tests/test_storage.py:28:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `local` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_storage.py:33:0",
@@ -47,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
-  },
-  {
-   "src": "tests/test_storage.py:287:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -114,6 +114,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

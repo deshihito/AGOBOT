@@ -2,9 +2,9 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 162,
- "full": 135,
- "partial": 7,
+ "total": 301,
+ "full": 266,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/globalchat/globalchat_moderation.py:10:0",
@@ -121,10 +121,46 @@
    "reason": "function save: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:96:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `clock` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/globalchat/globalchat_moderation.py:105:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:107:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:109:40",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `defaultdict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:113:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clock` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:121:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `popleft` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:126:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:129:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
   }
  ],
  "partial_notes": [
@@ -169,6 +205,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:96:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:108:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/game/game2048/game2048.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 9,
- "partial": 1,
+ "total": 264,
+ "full": 241,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/game2048/game2048.py:16:0",
@@ -13,10 +13,76 @@
    "reason": "function `_merge_line` has unannotated parameter(s): line"
   },
   {
-   "src": "core/game/game2048/game2048.py:35:0",
-   "node": "Class",
+   "src": "core/game/game2048/game2048.py:37:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:47:16",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:50:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:51:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `random` has no rule"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:51:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:55:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:55:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:55:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:57:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_lines` has unannotated parameter `direction`"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:74:21",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:80:16",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:107:33",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `>5` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [
@@ -25,9 +91,65 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:35:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:38:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:38:22",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:38:61",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:74:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:75:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:76:19",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:79:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:106:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

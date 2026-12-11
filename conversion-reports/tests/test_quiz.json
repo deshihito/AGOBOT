@@ -2,16 +2,10 @@
  "source": "tests/test_quiz.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 3,
- "partial": 1,
+ "total": 249,
+ "full": 199,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_quiz.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_quiz.py:6:0",
    "node": "Import",
@@ -19,34 +13,262 @@
    "reason": "project import `core.game.quiz.quiz_bank` has unresolved symbol(s): BankQuizSource"
   },
   {
-   "src": "tests/test_quiz.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.quiz.quiz_game` has unresolved symbol(s): QuizSession"
+   "src": "tests/test_quiz.py:15:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_quiz.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_quiz.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_quiz.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_quiz.py:91:4",
+   "src": "tests/test_quiz.py:18:17",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `BankQuizSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_quiz.py:19:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_quiz.py:19:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_questions` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:23:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:25:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:26:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:47:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:48:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:53:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:56:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:57:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:58:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:59:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:62:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `standings` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:68:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:69:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:71:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:74:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:75:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:80:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:81:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:82:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_quiz.py:85:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:86:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close_question` has no rule"
+  },
+  {
+   "src": "tests/test_quiz.py:87:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,9 +277,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_quiz.py:13:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_quiz.py:21:21",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_quiz.py:22:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_quiz.py:24:23",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_quiz.py:38:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_session` inferred as `QuizSession`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

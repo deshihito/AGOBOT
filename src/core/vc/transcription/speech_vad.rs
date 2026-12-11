@@ -1,5 +1,7 @@
 //! WebRTC VAD wrapper for Discord's 48 kHz stereo PCM voice packets.
 
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -13,6 +15,17 @@ fn __floordiv(a: i64, b: i64) -> i64 {
         q - 1
     } else {
         q
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
     }
 }
 #[derive(Debug, Clone)]
@@ -128,6 +141,43 @@ pub fn __data_FRAME_BYTES() -> &'static i64 {
     DATA.get_or_init(|| __floordiv(SAMPLE_RATE * FRAME_MS, 1000) * 2)
 }
 
-// UNIMPLEMENTED: class SpeechDetector: field `_vad` has no usable type annotation (from the __init__ parameter) (core/vc/transcription/speech_vad.py:13:0)
+pub struct SpeechDetector {
+    pub _vad: Option<Value>,
+    pub _pending: Option<Value>,
+}
+impl SpeechDetector {
+    pub fn new(aggressiveness: i64) -> Self {
+        let mut __this = Self {
+            _vad: None,
+            _pending: None,
+        };
+        __this._vad = Some(serde_json::json!(webrtcvad.Vad(aggressiveness)));
+        __this._pending = Some(serde_json::json!(bytearray()));
+        __this
+    }
+    pub fn reset(&mut self) {
+        self._pending.clear();
+    }
+    pub fn has_speech(&mut self, pcm_48k_stereo: Vec<u8>) -> bool {
+        let mut samples = np.frombuffer(pcm_48k_stereo);
+        let mut usable = ((samples).len() as i64) - __pymod(((samples).len() as i64), 2);
+        if usable < 2 {
+            return false;
+        }
+        let mut stereo = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").reshape(-1, 2).astype(np.float32);
+        let mut mono = stereo.mean();
+        let mut mono_16k = np
+            .clip(resample_poly(mono, 1, 3), -32768, 32767)
+            .astype(np.int16);
+        self._pending.extend(mono_16k.tobytes());
+        let mut detected = false;
+        while ((self._pending).len() as i64) >= __data_FRAME_BYTES() {
+            let mut frame = bytes(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/vc/transcription/speech_vad.py:37:12)
+            detected = self._vad.is_speech(frame, SAMPLE_RATE) || detected;
+        }
+        detected
+    }
+}
 
 fn main() {}

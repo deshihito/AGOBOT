@@ -4,6 +4,19 @@
 //! ＋ 連続正解ボーナス（連続正解数 × 10、上限 50）。不正解で連続はリセット。
 //! 途中参加は、次の問題からそのまま回答に参加できる。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+
 pub const BASE_POINTS: i64 = 100;
 
 pub const SPEED_BONUS_MAX: i64 = 50;
@@ -24,6 +37,61 @@ pub fn points_for(is_correct: bool, remaining_ratio: f64, streak_after: i64) -> 
     BASE_POINTS + speed + streak_bonus
 }
 
-// UNIMPLEMENTED: class QuizSession: field `questions` has no usable type annotation (from the __init__ parameter) (core/game/quiz/quiz_game.py:23:0)
+pub struct QuizSession {
+    pub questions: Option<Value>,
+    pub players: Value,
+    pub index: i64,
+    pub answers: Value,
+    pub finished: bool,
+}
+impl QuizSession {
+    pub fn new(questions: Value) -> Self {
+        let mut __this = Self {
+            questions: None,
+            players: serde_json::Value::Null,
+            index: 0i64,
+            answers: serde_json::Value::Null,
+            finished: false,
+        };
+        __this.questions = Some(serde_json::json!(questions
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>()));
+        __this.players = serde_json::json!({});
+        __this.index = -1;
+        __this.answers = serde_json::json!({});
+        __this.finished = false;
+        __this
+    }
+    pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
+    }
+    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/quiz/quiz_game.py:40:4)
+    // UNIMPLEMENTED: return type of `next_question` cannot be determined uniquely from its return statements (core/game/quiz/quiz_game.py:45:4)
+    pub fn submit<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
+        todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
+    }
+    pub fn all_answered(&mut self) -> bool {
+        __truthy(&self.players)
+            && self
+                .players
+                .as_array()
+                .into_iter()
+                .flat_map(|__a| __a.iter().cloned())
+                .all(|uid| self.answers.get(&*uid).is_some())
+    }
+    pub fn close_question(&mut self) {
+        todo!(
+            "UNIMPLEMENTED: method `close_question` return type annotation has no Rust equivalent"
+        )
+    }
+    pub fn standings(&mut self) {
+        todo!("UNIMPLEMENTED: method `standings` return type annotation has no Rust equivalent")
+    }
+    pub fn winners(&mut self) {
+        todo!("UNIMPLEMENTED: method `winners` return type annotation has no Rust equivalent")
+    }
+}
 
 fn main() {}

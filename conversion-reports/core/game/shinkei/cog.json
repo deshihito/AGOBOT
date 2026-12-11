@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 51,
- "partial": 6,
+ "total": 149,
+ "full": 125,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:15:0",
@@ -31,10 +31,46 @@
    "reason": "function `deal` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/game/shinkei/cog.py:55:0",
-   "node": "Class",
+   "src": "core/game/shinkei/cog.py:57:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:59:30",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:70:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `cards` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `order` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:74:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:81:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `hidden` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:85:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `flip` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:104:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `winners` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/shinkei/cog.py:115:0",
@@ -97,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:55:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/game/shinkei/cog.py:36:10",

@@ -2,16 +2,10 @@
  "source": "tests/test_wordwolf_sessions.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 28,
- "partial": 14,
+ "total": 109,
+ "full": 82,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "tests/test_wordwolf_sessions.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_wordwolf_sessions.py:20:0",
    "node": "Import",
@@ -19,16 +13,58 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_wordwolf_sessions.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:96:4",
+   "src": "tests/test_wordwolf_sessions.py:30:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:31:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:32:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:33:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:34:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:35:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `wordwolf.CustomWordWolf` has no rule"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:40:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_start` has unannotated parameter `channel`"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:51:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:88:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -55,6 +91,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:33:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:34:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_wordwolf_sessions.py:35:43",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_wordwolf_sessions.py:15:20",
@@ -84,6 +138,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,9 +2,9 @@
  "source": "core/game/gomoku/cog.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 28,
- "partial": 7,
+ "total": 83,
+ "full": 58,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/gomoku/cog.py:13:0",
@@ -67,10 +67,16 @@
    "reason": "function `record_result` has unannotated parameter(s): g"
   },
   {
-   "src": "core/game/gomoku/cog.py:139:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/gomoku/cog.py:141:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:143:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/gomoku/cog.py:155:0",
@@ -139,6 +145,18 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:139:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:151:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `current_user` inferred as `&Value`"
   }
  ],
  "llm_filled": 0,

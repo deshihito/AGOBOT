@@ -15,6 +15,8 @@
 //! - お題の判定: 答えのあと、ほかの生存者が「OK」「NG」ボタンで投票（10秒）。
 //!   NG が OK より多いときだけ脱落。同数・無投票はセーフ。
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -219,6 +221,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -239,7 +280,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -470,7 +532,73 @@ pub fn last_kana(word: String) -> String {
 
 // UNIMPLEMENTED: function `check_answer` has unannotated parameter(s): prev, used (core/game/shiritori/cog.py:102:0)
 
-// UNIMPLEMENTED: class ShiritoriGame: field `topic` has no usable type annotation (from the __init__ parameter) (core/game/shiritori/cog.py:119:0)
+pub struct ShiritoriGame {
+    pub channel_id: i64,
+    pub guild_id: i64,
+    pub host_id: i64,
+    pub players: Value,
+    pub out: Vec<Value>,
+    pub phase: String,
+    pub topic: Option<Value>,
+    pub last_word: Option<Value>,
+    pub used: Option<Value>,
+    pub history: Vec<Value>,
+    pub turn_index: Option<Value>,
+    pub current: Option<Value>,
+    pub answer: Option<Value>,
+    pub last_notice: Option<Value>,
+}
+impl ShiritoriGame {
+    pub fn new(channel_id: i64, guild_id: i64, host_id: i64) -> Self {
+        let mut __this = Self {
+            channel_id: 0i64,
+            guild_id: 0i64,
+            host_id: 0i64,
+            players: serde_json::Value::Null,
+            out: Vec::new(),
+            phase: String::new(),
+            topic: None,
+            last_word: None,
+            used: None,
+            history: Vec::new(),
+            turn_index: None,
+            current: None,
+            answer: None,
+            last_notice: None,
+        };
+        __this.channel_id = channel_id;
+        __this.guild_id = guild_id;
+        __this.host_id = host_id;
+        __this.players = serde_json::json!({});
+        __this.out = vec![];
+        __this.phase = "recruit".to_string();
+        __this.topic = None;
+        __this.last_word = None;
+        __this.used = Some(serde_json::json!(std::collections::HashSet::new()));
+        __this.history = vec![];
+        __this.turn_index = Some(serde_json::json!(0));
+        __this.current = None;
+        __this.answer = None;
+        __this.last_notice = None;
+        __this
+    }
+    pub fn alive(&mut self) -> Vec<Value> {
+        self.players
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .filter(|uid| !self.out.contains(&uid))
+            .map(|uid| uid)
+            .collect::<Vec<_>>()
+    }
+    // UNIMPLEMENTED: return type of `next_player` cannot be determined uniquely from its return statements (core/game/shiritori/cog.py:140:4)
+    pub fn eliminate<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `eliminate` has unannotated parameter `uid`")
+    }
+    pub fn accept<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `accept` has unannotated parameter `uid`")
+    }
+}
 
 pub fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
     ng_votes <= ok_votes

@@ -11,6 +11,8 @@
 //!   全実行を残し、ペアごとの最速/最遅と全サーバー集計は都度導出する。
 //! - 経済には接続しない。ギルド設定トグルは v1 では持たない（常時有効）。
 
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -19,6 +21,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
     static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
 }
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
@@ -40,7 +81,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -125,7 +187,30 @@ pub const RECORDS_CAP: i64 = 1000;
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
 
-// UNIMPLEMENTED: class PendingNurupo: field `window` has no usable type annotation (from the __init__ parameter) (core/game/nurupo_rta/cog.py:73:0)
+pub struct PendingNurupo {
+    pub window: f64,
+    pub _queues: Value,
+}
+impl PendingNurupo {
+    pub fn new(window_seconds: f64) -> Self {
+        let mut __this = Self {
+            window: 0.0f64,
+            _queues: serde_json::Value::Null,
+        };
+        __this.window = (window_seconds as f64);
+        __this._queues = serde_json::json!({});
+        __this
+    }
+    pub fn _prune<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_prune` has unannotated parameter `queue`")
+    }
+    pub fn add(&mut self, channel_id: i64, user_id: i64, at: __XlateDatetime) {
+        let mut queue = self._queues.setdefault(channel_id, deque());
+        self._prune(queue, at);
+        queue.push((user_id, at));
+    }
+    // UNIMPLEMENTED: return type of `match` cannot be determined uniquely from its return statements (core/game/nurupo_rta/cog.py:94:4)
+}
 
 // UNIMPLEMENTED: function `_settings` has unannotated parameter(s): store (core/game/nurupo_rta/cog.py:112:0)
 

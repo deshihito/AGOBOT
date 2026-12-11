@@ -2,21 +2,15 @@
  "source": "tests/test_doubt_buttons.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 4,
- "partial": 2,
+ "total": 169,
+ "full": 137,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_doubt_buttons.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_doubt_buttons.py:6:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_doubt_buttons.py:8:0",
@@ -25,16 +19,166 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_doubt_buttons.py:13:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:87:4",
+   "src": "tests/test_doubt_buttons.py:15:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:16:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:17:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:18:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.Doubt` has no rule"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:18:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:20:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `ctx` has unannotated parameter `author`"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:24:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `new_game` has unannotated parameter `hands`"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:30:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `play` has unannotated parameter `game`"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:40:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:47:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:52:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.GameControlView` has no rule"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:53:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:54:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:59:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.GameControlView` has no rule"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:60:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:61:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:67:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.GameControlView` has no rule"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:68:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:69:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:74:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:81:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_fake_record` has unannotated parameter `guild_id`"
   }
  ],
  "partial_notes": [
@@ -49,11 +193,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_doubt_buttons.py:17:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

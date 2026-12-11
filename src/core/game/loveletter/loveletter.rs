@@ -16,8 +16,22 @@
 //! 規定数は人数で変わる（2人: 3、3人: 2、4人: 2）。最大6ラウンドで打ち切り、
 //! その場合はトークン数→最終ラウンド勝者の順で決める。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -168,6 +182,131 @@ pub fn card_name(rank: i64) -> String {
 
 // UNIMPLEMENTED: function `build_deck` has unannotated parameter(s): rng (core/game/loveletter/loveletter.py:44:0)
 
-// UNIMPLEMENTED: class LoveLetterGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/loveletter/loveletter.py:50:0)
+pub struct LoveLetterGame {
+    pub players: Option<Value>,
+    pub rng: Option<Value>,
+    pub tokens: Option<Value>,
+    pub round_no: i64,
+    pub game_winner: Option<Value>,
+    pub last_round_winners: Option<Value>,
+    pub burn: Option<Value>,
+    pub removed: Option<Value>,
+    pub deck: Option<Value>,
+    pub hands: Option<Value>,
+    pub discards: Option<Value>,
+    pub alive: Option<Value>,
+    pub protected: Option<Value>,
+    pub turn_index: Option<Value>,
+    pub round_over: bool,
+    pub round_winners: Option<Value>,
+    pub drawn: Option<Value>,
+}
+impl LoveLetterGame {
+    pub fn new(player_ids: Value, rng: Value) -> Self {
+        let mut __this = Self {
+            players: None,
+            rng: None,
+            tokens: None,
+            round_no: 0i64,
+            game_winner: None,
+            last_round_winners: None,
+            burn: None,
+            removed: None,
+            deck: None,
+            hands: None,
+            discards: None,
+            alive: None,
+            protected: None,
+            turn_index: None,
+            round_over: false,
+            round_winners: None,
+            drawn: None,
+        };
+        let mut ids = player_ids
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>();
+        if !({
+            let __cmp_0 = ((ids).len() as i64);
+            (2 <= __cmp_0) && (__cmp_0 <= 4)
+        }) {
+            __xlate_raise("ValueError", format!("{}", "2〜4人です"));
+        }
+        __this.players = Some(serde_json::json!(ids));
+        __this.rng = Some(serde_json::json!(__truthy(&rng) || random.Random()));
+        __this.tokens = Some(serde_json::json!(ids
+            .into_iter()
+            .map(|pid| (pid, 0))
+            .collect::<std::collections::HashMap<_, _>>(
+        )));
+        __this.round_no = 0;
+        __this.game_winner = None;
+        __this.last_round_winners = Some(serde_json::json!(vec![]));
+        __this.start_round();
+        __this
+    }
+    pub fn start_round(&mut self, first: bool) {
+        self.round_no += 1;
+        let mut deck = build_deck(self.rng);
+        self.burn = Some(serde_json::json!(deck.pop()));
+        self.removed = Some(serde_json::json!(vec![]));
+        if ((self.players).len() as i64) == 2 {
+            self.removed = Some(serde_json::json!((0..3)
+                .collect::<Vec<i64>>()
+                .into_iter()
+                .map(|_| deck.pop())
+                .collect::<Vec<_>>()));
+        }
+        self.deck = Some(serde_json::json!(deck));
+        self.hands = Some(serde_json::json!(self
+            .players
+            .into_iter()
+            .map(|pid| (pid, self.deck.pop()))
+            .collect::<std::collections::HashMap<_, _>>()));
+        self.discards = Some(serde_json::json!(self
+            .players
+            .into_iter()
+            .map(|pid| (pid, vec![]))
+            .collect::<std::collections::HashMap<_, _>>()));
+        self.alive = Some(serde_json::json!(self
+            .players
+            .into_iter()
+            .collect::<Vec<_>>()));
+        self.protected = Some(serde_json::json!(std::collections::HashSet::new()));
+        if first || !((self.last_round_winners).is_some()) {
+            let mut starter = self.players[0 as usize];
+        } else {
+            let mut starter = self.last_round_winners[0 as usize];
+        }
+        self.turn_index = Some(serde_json::json!(self.players.index(starter)));
+        self.round_over = false;
+        self.round_winners = Some(serde_json::json!(vec![]));
+        self.drawn = None;
+    }
+    // UNIMPLEMENTED: return type of `current` cannot be determined uniquely from its return statements (core/game/loveletter/loveletter.py:86:4)
+    pub fn current_cards<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `current_cards` has unannotated parameter `player`")
+    }
+    // UNIMPLEMENTED: return type of `begin_turn` cannot be determined uniquely from its return statements (core/game/loveletter/loveletter.py:99:4)
+    pub fn legal_cards(&mut self) {
+        todo!("UNIMPLEMENTED: method `legal_cards` return type annotation has no Rust equivalent")
+    }
+    pub fn valid_targets<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `valid_targets` return type annotation has no Rust equivalent")
+    }
+    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `play` has unannotated parameter `target`")
+    }
+    pub fn _eliminate<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_eliminate` has unannotated parameter `player`")
+    }
+    pub fn _after_play<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_after_play` has unannotated parameter `event`")
+    }
+    pub fn _finish_round<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_finish_round` has unannotated parameter `winners`")
+    }
+}
 
 fn main() {}

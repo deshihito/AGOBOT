@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 24,
- "full": 14,
+ "full": 15,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
-  },
-  {
-   "src": "core/game/ito/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.ito.ito` has unresolved symbol(s): ItoSession"
   },
   {
    "src": "core/game/ito/cog.py:29:0",

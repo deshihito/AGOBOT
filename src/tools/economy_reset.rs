@@ -22,7 +22,11 @@
 //! ~/BOT-backups/economy-reset-<日時>/ に users.json（全行）/
 //! economy_pool.json / gambling.json / meta.json を保存する。
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
+
+use serde_json::Value;
 
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -4061,11 +4065,33 @@ pub const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
-// UNIMPLEMENTED: class DbApiUsersIO: field `_db` has no usable type annotation (from the __init__ parameter) (tools/economy_reset.py:113:0)
+pub struct DbApiUsersIO {
+    pub _db: Option<Value>,
+}
+impl DbApiUsersIO {
+    pub fn new(db: Value) -> Self {
+        let mut __this = Self { _db: None };
+        __this._db = Some(db);
+        __this
+    }
+    pub fn fetch_all(&mut self) {
+        todo!("UNIMPLEMENTED: method `fetch_all` return type annotation has no Rust equivalent")
+    }
+    pub fn set_balance(&mut self, user_id: String, balance: i64, debt: i64) {
+        self._db
+            .table("users")
+            .update(HashMap::from([
+                ("balance".to_string(), (balance as i64)),
+                ("debt".to_string(), (debt as i64)),
+            ]))
+            .eq("user_id", user_id)
+            .execute();
+    }
+}
 
 pub fn build_users_io() -> UsersIO {
     // project import `config` resolved via crate::
-    DbApiUsersIO::new(config.db_api)
+    DbApiUsersIO::new(serde_json::json!(config.db_api))
 }
 
 // UNIMPLEMENTED: function _read_json: return type annotation has no Rust equivalent in v1 (tools/economy_reset.py:153:0)

@@ -16,6 +16,10 @@
 //! 2. Muse dynamic credential surrogate for `custom.deepai-code`, when the
 //!    Muse connector helpers are importable (running inside Muse).
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -665,9 +669,237 @@ pub fn _machine_fingerprint() -> String {
 
 // UNIMPLEMENTED: function `_is_free` has unannotated parameter(s): value (code-harness/harness/deepai.py:62:0)
 
-// UNIMPLEMENTED: class DeepAIClient: field `_api_key` has no usable type annotation (from the __init__ parameter) (code-harness/harness/deepai.py:69:0)
+pub struct DeepAIClient {
+    pub _api_key: Option<String>,
+    pub _timeout: f64,
+    pub _instance: String,
+    pub _lane: Option<Value>,
+    pub _catalog: Option<Value>,
+    pub _surrogate_helper: Option<Value>,
+}
+impl DeepAIClient {
+    pub fn new(api_key: Option<String>, timeout: f64) -> Self {
+        let mut __this = Self {
+            _api_key: None,
+            _timeout: 0.0f64,
+            _instance: String::new(),
+            _lane: None,
+            _catalog: None,
+            _surrogate_helper: None,
+        };
+        __this._api_key = {
+            let __v = (api_key).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                {
+                    let __v = (std::env::var(&"DEEPAI_CODE_API_KEY").ok()).clone();
+                    if __v.is_some() {
+                        __v
+                    } else {
+                        std::env::var(&"DEEPAI_API_KEY").ok()
+                    }
+                }
+            }
+        };
+        __this._timeout = timeout;
+        __this._instance = __xlate_random_bytes(16 as usize)
+            .iter()
+            .map(|__b| format!("{:02x}", __b))
+            .collect::<String>();
+        __this._lane = None;
+        __this._catalog = None;
+        __this._surrogate_helper = None;
+        if !((__this._api_key).is_some()) {
+            __this._surrogate_helper =
+                Some(serde_json::json!(DeepAIClient::_load_surrogate_helper()));
+        }
+        __this
+    }
+    // UNIMPLEMENTED: return type of `_load_surrogate_helper` cannot be determined uniquely from its return statements (code-harness/harness/deepai.py:82:4)
+    pub fn _apply_auth<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `_apply_auth` has unannotated parameter `req`")
+    }
+    pub fn _call<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) {
+        todo!("UNIMPLEMENTED: method `_call` has unannotated parameter `payload`")
+    }
+    pub fn _resolve_lane(&mut self) -> String {
+        if (self._lane).is_some() {
+            return self._lane;
+        }
+        for cand in LANE_CANDIDATES.into_iter() {
+            let (mut status, mut _body, mut _h) = self._call("/models", cand);
+            if status == 426 {
+                continue;
+            }
+            if (301, 302).contains(&status) {
+                __xlate_raise(
+                    "DeepAIError|RuntimeError|Exception",
+                    format!("{}", "authentication failed (redirect from /models)"),
+                );
+            }
+            if status != 200 {
+                __xlate_raise(
+                    "DeepAIError|RuntimeError|Exception",
+                    format!("{}", format!("/models probe failed: HTTP {}", status)),
+                );
+            }
+            self._lane = Some(serde_json::json!(cand));
+            return cand;
+        }
+        __xlate_raise(
+            "DeepAIError|RuntimeError|Exception",
+            format!("{}", "no Theos lane candidate was accepted"),
+        );
+    }
+    pub fn _request<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_request` has unannotated parameter `payload`")
+    }
+    pub fn catalog<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `catalog` return type annotation has no Rust equivalent")
+    }
+    pub fn free_models(&mut self) {
+        todo!("UNIMPLEMENTED: method `free_models` return type annotation has no Rust equivalent")
+    }
+    pub fn ensure_free(&mut self, model: String) {
+        for m in self.catalog() {
+            if m.get("id") == model {
+                if m.get("api") == "openai-responses" {
+                    __xlate_raise(
+                        "NotFreeModelError|DeepAIError|RuntimeError|Exception",
+                        format!(
+                            "{}",
+                            format!("{} is a Responses-only model, not supported", model)
+                        ),
+                    );
+                }
+                if _is_free(m.get("theosPerRequest")) {
+                    return;
+                }
+                __xlate_raise("NotFreeModelError|DeepAIError|RuntimeError|Exception", format!("{}", format!("{} is a premier model (theosPerRequest={}); AGO CODE HARNESS is free-only", model, m.get("theosPerRequest"))));
+            }
+        }
+        __xlate_raise(
+            "NotFreeModelError|DeepAIError|RuntimeError|Exception",
+            format!(
+                "{}",
+                format!("{} not found in catalog; refusing (fail closed)", model)
+            ),
+        );
+    }
+    pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
+        for m in self.catalog() {
+            if m.get("id") == model {
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:215:16)
+                return Some(if value > 0 { value } else { () });
+            }
+        }
+        None
+    }
+    pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
+        self._catalog_int(model, "maxTokens")
+    }
+    pub fn model_context_window(&mut self, model: String) -> Option<i64> {
+        self._catalog_int(model, "contextWindow")
+    }
+    pub fn resolve_max_tokens<__T0, __T1, __T2>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+    ) -> i64 {
+        todo!("UNIMPLEMENTED: method `resolve_max_tokens` has unannotated parameter `messages`")
+    }
+    pub fn chat<__T0, __T1, __T2, __T3, __T4>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+    ) {
+        todo!("UNIMPLEMENTED: method `chat` has unannotated parameter `messages`")
+    }
+}
 
-// UNIMPLEMENTED: class GatewayClient: field `base_url` has no usable type annotation (from the __init__ parameter) (code-harness/harness/deepai.py:284:0)
+pub struct GatewayClient {
+    pub base_url: String,
+    pub token: String,
+    pub timeout: f64,
+    pub _models_cache: Value,
+}
+impl GatewayClient {
+    pub fn new(base_url: String, token: String, timeout: f64) -> Self {
+        let mut __this = Self {
+            base_url: String::new(),
+            token: String::new(),
+            timeout: 0.0f64,
+            _models_cache: serde_json::Value::Null,
+        };
+        __this.base_url = {
+            let __chars = "/";
+            base_url
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
+        __this.token = token;
+        __this.timeout = timeout;
+        __this._models_cache = serde_json::Value::Null;
+        __this
+    }
+    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_post` has unannotated parameter `payload`")
+    }
+    pub fn ensure_free(&mut self, model: String) {
+        let mut body = self._post(
+            "/internal/model/check",
+            HashMap::from([("model".to_string(), model)]),
+        );
+        if !(body.get("free")) {
+            __xlate_raise(
+                "NotFreeModelError|DeepAIError|RuntimeError|Exception",
+                format!(
+                    "{}",
+                    body.get("error") || !(format!("{} is not a free model", model)).is_empty()
+                ),
+            );
+        }
+    }
+    pub fn free_models(&mut self) {
+        todo!("UNIMPLEMENTED: method `free_models` return type annotation has no Rust equivalent")
+    }
+    pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
+        for m in self.free_models() {
+            if m.get("id") == model {
+                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:332:16)
+                return Some(if value > 0 { value } else { () });
+            }
+        }
+        None
+    }
+    pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
+        self._catalog_int(model, "maxTokens")
+    }
+    pub fn model_context_window(&mut self, model: String) -> Option<i64> {
+        self._catalog_int(model, "contextWindow")
+    }
+    pub fn chat<__T0, __T1, __T2, __T3, __T4>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+    ) {
+        todo!("UNIMPLEMENTED: method `chat` has unannotated parameter `messages`")
+    }
+}
 
 pub struct FakeDeepAIClient {
     pub calls: i64,

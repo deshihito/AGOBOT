@@ -2,21 +2,15 @@
  "source": "tests/test_silent_except_logging.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 17,
- "partial": 1,
+ "total": 649,
+ "full": 523,
+ "partial": 50,
  "unsupported": [
-  {
-   "src": "tests/test_silent_except_logging.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_silent_except_logging.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_silent_except_logging.py:11:0",
@@ -31,118 +25,442 @@
    "reason": "return type of `_http_exception` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_silent_except_logging.py:34:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:37:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_broken_db` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_silent_except_logging.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:43:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_silent_except_logging.py:80:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_silent_except_logging.py:93:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:50:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_silent_except_logging.py:112:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:56:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_silent_except_logging.py:140:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_silent_except_logging.py:159:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_silent_except_logging.py:68:23",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_silent_except_logging.py:179:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:210:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:239:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_name` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:267:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:280:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:298:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:314:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:328:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:346:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:356:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:372:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_silent_except_logging.py:392:4",
+   "src": "tests/test_silent_except_logging.py:73:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `jinrou_module.GlobalChannelProxy` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:74:8",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:85:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:87:8",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:97:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:99:23",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:103:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:105:8",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.assertLogs` (result) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:116:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:117:15",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:123:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:128:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:129:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:132:8",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:136:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:146:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:148:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:150:48",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:152:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:155:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:163:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:164:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:185:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:187:19",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:198:52",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:199:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:200:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:207:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:216:37",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:218:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MuteSettingView` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:221:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:224:49",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:226:35",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:230:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `raw_callback` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:233:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:271:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:273:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:276:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:287:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:294:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:302:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:305:43",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:310:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `end_game` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:318:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:320:17",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:322:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `CheckFailure` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:324:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `logs_error` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:332:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:335:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:337:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:338:18",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:341:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `notify_sender` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:350:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:360:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:364:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:368:45",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:368:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_error` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:376:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:378:27",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:379:17",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:384:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_echo_cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:386:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `cleanup` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -151,11 +469,294 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:67:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:70:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:84:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:98:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:101:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:121:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:122:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:125:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:131:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:144:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:145:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:150:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:186:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:189:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:190:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:198:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:214:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:220:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:223:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:224:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:225:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:228:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:239:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:244:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `_FakeGuessTable`"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:248:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `update` inferred as `_FakeGuessTable`"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:252:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `insert` inferred as `_FakeGuessTable`"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:256:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `eq` inferred as `_FakeGuessTable`"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:259:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:263:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:263:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:264:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:264:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:272:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:284:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:285:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:304:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:305:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:306:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:319:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:333:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:334:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:361:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:362:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:363:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:377:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:382:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_silent_except_logging.py:382:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

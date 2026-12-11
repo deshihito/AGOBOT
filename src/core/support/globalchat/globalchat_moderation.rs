@@ -4,6 +4,16 @@
 //!     {"ng_words": [...], "blocked_users": [user_id, ...], "blocked_guilds": [guild_id, ...]}
 //! /setup のグローバルチャットの画面から編集する。新しい SQL は使わない。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -362,6 +372,65 @@ pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -
     s["blocked_users"].contains(&user_id) || s["blocked_guilds"].contains(&source_guild_id)
 }
 
-// UNIMPLEMENTED: class RateLimiter: field `clock` has no usable type annotation (from the __init__ parameter) (core/support/globalchat/globalchat_moderation.py:96:0)
+pub struct RateLimiter {
+    pub clock: Option<Value>,
+    pub _hits: Option<Value>,
+    pub _until: HashMap<i64, f64>,
+    pub _strikes: Option<Value>,
+}
+impl RateLimiter {
+    pub fn new(limit: i64, window: f64, cooldown: f64, max_cooldown: f64, clock: Value) -> Self {
+        let mut __this = Self {
+            clock: None,
+            _hits: None,
+            _until: std::collections::HashMap::new(),
+            _strikes: None,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (core/support/globalchat/globalchat_moderation.py:105:8)
+        __this.clock = Some(clock);
+        __this._hits = Some(serde_json::json!(defaultdict(deque)));
+        __this._until = HashMap::new();
+        __this._strikes = Some(serde_json::json!(defaultdict(int)));
+        __this
+    }
+    pub fn check(&mut self, user_id: i64) -> (bool, f64, bool) {
+        let mut now = self.clock();
+        let mut until = self._until.get(&user_id).cloned().unwrap_or(0.0);
+        if now < until {
+            self._until.insert(
+                user_id,
+                (until + __truediv((self.cooldown as f64), 2.0)).min(now + self.max_cooldown),
+            );
+            return (
+                false,
+                self._until
+                    .get(&user_id)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                    .clone()
+                    - now,
+                false,
+            );
+        }
+        let mut hits = self._hits[user_id as usize];
+        while hits && now - hits[0 as usize] > self.window {
+            hits.popleft();
+        }
+        if ((hits).len() as i64) >= self.limit {
+            self._strikes[user_id as usize] += 1;
+            let mut length = std::cmp::min(
+                self.cooldown * self._strikes[user_id as usize],
+                self.max_cooldown,
+            );
+            self._until.insert(user_id, now + length);
+            hits.clear();
+            return (false, length, true);
+        }
+        if !(hits) && now - until > self.max_cooldown {
+            self._strikes.pop(user_id, ());
+        }
+        hits.push(now);
+        (true, 0.0, false)
+    }
+}
 
 fn main() {}

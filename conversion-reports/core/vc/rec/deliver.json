@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 152,
- "full": 116,
+ "full": 117,
  "partial": 11,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/rec/deliver.py:21:0",

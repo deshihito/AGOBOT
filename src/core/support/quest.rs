@@ -4,6 +4,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -204,6 +206,22 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -2508,7 +2526,118 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
     rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), None, None)).collect::<Vec<_>>()
 }
 
-// UNIMPLEMENTED: class QuestFetcher: field `session` has no usable type annotation (from the __init__ parameter) (core/support/quest.py:256:0)
+pub struct QuestFetcher {
+    pub session: Option<Value>,
+    pub _etag: Option<String>,
+    pub _last_modified: Option<String>,
+    pub _items: Option<Value>,
+    pub regions: Option<Value>,
+    pub _regions_etag: Option<Value>,
+    pub _next_allowed: f64,
+    pub _failures: i64,
+    pub last_ok: Option<f64>,
+    pub last_error: Option<String>,
+}
+impl QuestFetcher {
+    pub fn new(session: Value) -> Self {
+        let mut __this = Self {
+            session: None,
+            _etag: None,
+            _last_modified: None,
+            _items: None,
+            regions: None,
+            _regions_etag: None,
+            _next_allowed: 0.0f64,
+            _failures: 0i64,
+            last_ok: None,
+            last_error: None,
+        };
+        __this.session = Some(session);
+        __this._etag = None;
+        __this._last_modified = None;
+        __this._items = Some(serde_json::json!(vec![]));
+        __this.regions = Some(serde_json::json!({}));
+        __this._regions_etag = None;
+        __this._next_allowed = 0.0;
+        __this._failures = 0;
+        __this.last_ok = None;
+        __this.last_error = None;
+        __this
+    }
+    pub fn _defer(&mut self, seconds: f64) {
+        self._next_allowed = __xlate_monotonic() + seconds * __xlate_rand_uniform(1.0, 1.3);
+    }
+    pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
+        self._failures += 1;
+        let mut delay = if (retry_after).is_some() {
+            retry_after
+        } else {
+            std::cmp::min(3600, QUEST_POLL_SECONDS * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"))
+        };
+        self._defer(std::cmp::max(delay, QUEST_POLL_SECONDS));
+        self.last_error = Some(message);
+        QuestError::new(message)
+    }
+    pub async fn fetch(&mut self) -> Vec<QuestItem> {
+        let mut url = _quest_feed_url();
+        if !(!(url).is_empty()) {
+            __xlate_raise(
+                "QuestError|Exception|Exception",
+                format!("{}", "QUEST_FEED_URL のURLが不正です。"),
+            );
+        }
+        if __xlate_monotonic() < self._next_allowed {
+            return self._items.into_iter().collect::<Vec<_>>();
+        }
+        let mut headers = HashMap::from([
+            ("User-Agent".to_string(), QUEST_USER_AGENT),
+            (
+                "Accept".to_string(),
+                "application/json, application/rss+xml;q=0.9, */*;q=0.1",
+            ),
+        ]);
+        if (self._etag).is_some() {
+            headers["If-None-Match"] = serde_json::json!(self._etag);
+        }
+        if (self._last_modified).is_some() {
+            headers["If-Modified-Since"] = serde_json::json!(self._last_modified);
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:295:8)
+        if body.is_some() {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:330:12)
+            // UNIMPLEMENTED: assignment target is unsupported (core/support/quest.py:334:12)
+        }
+        self._failures = 0;
+        self.last_error = None;
+        self.last_ok = Some(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64(),
+        );
+        (self._fetch_regions()).await;
+        self._items.into_iter().collect::<Vec<_>>()
+    }
+    pub async fn _fetch_regions(&mut self) {
+        let mut headers = HashMap::from([
+            ("User-Agent".to_string(), QUEST_USER_AGENT),
+            ("Accept".to_string(), "application/json"),
+        ]);
+        if ({
+            let __v = (self._regions_etag).clone();
+            if __v.is_some() {
+                self.regions
+            } else {
+                __v
+            }
+        })
+        .is_some()
+        {
+            headers["If-None-Match"] = serde_json::json!(self._regions_etag);
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:347:8)
+    }
+}
 
 // UNIMPLEMENTED: function `get_quest_settings` has unannotated parameter(s): store (core/support/quest.py:371:0)
 

@@ -2,9 +2,9 @@
  "source": "core/game/wordwolf/cog.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 22,
- "partial": 4,
+ "total": 221,
+ "full": 188,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/wordwolf/cog.py:10:0",
@@ -25,10 +25,112 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/wordwolf/cog.py:32:0",
-   "node": "Class",
+   "src": "core/game/wordwolf/cog.py:57:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:58:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:58:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:60:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `cog` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `finish_recruitment` has unannotated parameter `lobby`"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:82:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:83:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sample` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:85:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:86:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `copy` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:97:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:97:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_content` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:98:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:98:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:101:8",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:105:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:114:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:116:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:116:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `end_game` has no rule"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:118:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `execute_challenge` has unannotated parameter `challenger`"
   },
   {
    "src": "core/game/wordwolf/cog.py:164:0",
@@ -79,6 +181,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:88:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:93:36",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:108:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

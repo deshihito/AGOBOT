@@ -2,27 +2,117 @@
  "source": "tests/test_worldbox_market_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 19,
- "partial": 8,
+ "total": 327,
+ "full": 266,
+ "partial": 11,
  "unsupported": [
   {
-   "src": "tests/test_worldbox_market_bridge.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_worldbox_market_bridge.py:28:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_market_op` has no rule"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:26:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_worldbox_market_bridge.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:65:0",
-   "node": "Class",
+   "src": "tests/test_worldbox_market_bridge.py:35:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_market_op` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:42:13",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `parse_market_op` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:69:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:72:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `records` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `load_one` has unannotated parameter `key`"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:75:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `set` has unannotated parameter `key`"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:79:0",
@@ -31,22 +121,190 @@
    "reason": "function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:99:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_worldbox_market_bridge.py:107:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:156:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_worldbox_market_bridge.py:108:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:185:4",
+   "src": "tests/test_worldbox_market_bridge.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:115:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ng_buy` has unannotated parameter(s): user_id, amount"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:124:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:127:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:136:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:137:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:147:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:148:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:152:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll_once` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:158:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:159:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:159:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MarketStore` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:162:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:165:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:167:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:173:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_convert` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:174:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:175:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:176:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:181:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_convert` has no rule"
   }
  ],
  "partial_notes": [
@@ -75,6 +333,18 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_worldbox_market_bridge.py:65:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:151:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_worldbox_market_bridge.py:19:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -90,6 +360,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

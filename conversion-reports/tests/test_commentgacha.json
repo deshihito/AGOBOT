@@ -2,21 +2,15 @@
  "source": "tests/test_commentgacha.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 25,
- "partial": 12,
+ "total": 817,
+ "full": 731,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_commentgacha.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_commentgacha.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_commentgacha.py:14:0",
@@ -37,10 +31,10 @@
    "reason": "function `make_author` has unannotated parameter(s): name, bot, user_id"
   },
   {
-   "src": "tests/test_commentgacha.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_commentgacha.py:31:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_commentgacha.py:34:0",
@@ -67,16 +61,382 @@
    "reason": "field `author` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_commentgacha.py:111:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_commentgacha.py:112:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_cog` has unannotated parameter `clock`"
   },
   {
-   "src": "tests/test_commentgacha.py:328:4",
+   "src": "tests/test_commentgacha.py:118:18",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_commentgacha.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:126:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:127:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:127:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:128:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:131:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:132:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:141:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:142:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:147:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:150:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:152:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:157:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:158:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:163:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:164:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:165:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:173:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:174:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:180:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:180:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_cog` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:181:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:182:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:183:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:185:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:186:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:198:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:202:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:203:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:204:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:218:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:222:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:235:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:237:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:247:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:248:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:249:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:254:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:255:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:256:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:264:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:267:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:276:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:279:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:290:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `recording` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_commentgacha.py:295:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:298:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:301:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:302:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:311:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:314:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_commentgacha.py:315:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_commentgacha.py:322:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_commentgacha.py:324:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -97,6 +457,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_commentgacha.py:29:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_commentgacha.py:86:0",
@@ -123,6 +489,12 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_commentgacha.py:190:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_commentgacha.py:11:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -138,6 +510,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -1785,8 +1785,14 @@ impl ModerationActionToggle {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         // UNIMPLEMENTED: assignment target is unsupported (core/support/logs.py:55:8)
-        __this.__base =
-            todo!("UNIMPLEMENTED: discord.ui.Button keyword 'label' type is not provable");
+        __this.__base = {
+            let __ui_0 = Some(todo!(
+                "UNIMPLEMENTED: discord UI method button_label has no rule"
+            ));
+            let __ui_1 = 2i64;
+            let __ui_2 = Some(row);
+            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+        };
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value {

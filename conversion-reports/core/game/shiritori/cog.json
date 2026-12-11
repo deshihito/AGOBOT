@@ -2,9 +2,9 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 242,
- "full": 219,
- "partial": 7,
+ "total": 282,
+ "full": 253,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:22:0",
@@ -67,10 +67,22 @@
    "reason": "function `check_answer` has unannotated parameter(s): prev, used"
   },
   {
-   "src": "core/game/shiritori/cog.py:119:0",
-   "node": "Class",
+   "src": "core/game/shiritori/cog.py:140:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `next_player` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:147:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `topic` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `eliminate` has unannotated parameter `uid`"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:158:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `accept` has unannotated parameter `uid`"
   },
   {
    "src": "core/game/shiritori/cog.py:171:0",
@@ -133,6 +145,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:119:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:129:25",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:137:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `alive` inferred as `Vec<Value>`"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:138:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/shiritori/cog.py:57:0",

@@ -2,19 +2,64 @@
  "source": "core/game/quiz/quiz_game.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 40,
- "partial": 0,
+ "total": 77,
+ "full": 69,
+ "partial": 1,
  "unsupported": [
+  {
+   "src": "core/game/quiz/quiz_game.py:32:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `add_player` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:40:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `current` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:45:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `next_question` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:53:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `submit` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:66:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `close_question` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:91:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `standings` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/quiz/quiz_game.py:96:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `winners` return type annotation has no Rust equivalent"
+  }
+ ],
+ "partial_notes": [
   {
    "src": "core/game/quiz/quiz_game.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `questions` has no usable type annotation (from the __init__ parameter)"
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   }
  ],
- "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

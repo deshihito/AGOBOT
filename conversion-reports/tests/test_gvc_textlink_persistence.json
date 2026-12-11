@@ -2,21 +2,15 @@
  "source": "tests/test_gvc_textlink_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 28,
- "partial": 12,
+ "total": 148,
+ "full": 105,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_gvc_textlink_persistence.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:23:0",
@@ -25,10 +19,10 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:33:0",
-   "node": "Class",
+   "src": "tests/test_gvc_textlink_persistence.py:39:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `url` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `delete` has unannotated parameter `reason`"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:43:0",
@@ -43,10 +37,130 @@
    "reason": "function `make_bot` has unannotated parameter(s): channels"
   },
   {
-   "src": "tests/test_gvc_textlink_persistence.py:56:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_textlink_persistence.py:58:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:60:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:61:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:62:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:62:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:63:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:64:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:65:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:69:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:71:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:73:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:74:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:75:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:76:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:79:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:79:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `RoomConfig` has no rule"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:79:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:81:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `add_link` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:90:0",
@@ -59,12 +173,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from TextLinkTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:194:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -97,6 +205,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:33:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_textlink_persistence.py:62:27",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:17:20",
@@ -132,6 +252,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 47,
- "full": 5,
+ "full": 6,
  "partial": 13,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, has_audio_source, remove_audio_source"
-  },
-  {
-   "src": "core/vc/music/ui.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/music/ui.py:33:0",

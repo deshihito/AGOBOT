@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 67,
- "full": 51,
+ "full": 52,
  "partial": 0,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.transcription.entry` has unresolved symbol(s): TranscriptionCog"
-  },
-  {
-   "src": "cogs/vc.py:74:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.buffer` has unresolved symbol(s): UserAudioBuffer"
   },
   {
    "src": "cogs/vc.py:80:0",

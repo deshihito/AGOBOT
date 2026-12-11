@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 788,
- "full": 673,
- "partial": 21,
+ "total": 923,
+ "full": 801,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/quest.py:5:0",
@@ -319,10 +319,34 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/quest.py:256:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `session` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/quest.py:274:80",
+   "node": "BinOp",
+   "rule": "py-pow-dynamic-exp",
+   "reason": "`**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"
+  },
+  {
+   "src": "core/support/quest.py:295:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/quest.py:330:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/quest.py:334:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/support/quest.py:347:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
    "src": "core/support/quest.py:371:0",
@@ -643,6 +667,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/quest.py:256:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/quest.py:286:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/quest.py:344:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/quest.py:843:8",

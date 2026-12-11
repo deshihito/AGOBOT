@@ -2,21 +2,15 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 25,
- "full": 9,
- "partial": 2,
+ "total": 349,
+ "full": 285,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_auto_defer.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_auto_defer.py:19:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_auto_defer.py:21:0",
@@ -31,16 +25,40 @@
    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt, defer_if_not_done, send_or_followup"
   },
   {
-   "src": "tests/test_auto_defer.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_holder` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_auto_defer.py:49:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.InteractionResponded` has no rule"
   },
   {
-   "src": "tests/test_auto_defer.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_auto_defer.py:49:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_holder` has no rule"
+  },
+  {
+   "src": "tests/test_auto_defer.py:55:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.InteractionResponded` has no rule"
+  },
+  {
+   "src": "tests/test_auto_defer.py:55:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_holder` has no rule"
+  },
+  {
+   "src": "tests/test_auto_defer.py:61:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.InteractionResponded` has no rule"
+  },
+  {
+   "src": "tests/test_auto_defer.py:61:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_holder` has no rule"
   },
   {
    "src": "tests/test_auto_defer.py:75:0",
@@ -61,34 +79,232 @@
    "reason": "function `on_error` has unannotated parameter(s): interaction, error, item"
   },
   {
-   "src": "tests/test_auto_defer.py:115:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_auto_defer.py:120:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `dispatch` has unannotated parameter `view`"
   },
   {
-   "src": "tests/test_auto_defer.py:204:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_auto_defer.py:125:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_auto_defer.py:227:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_auto_defer.py:127:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `slow` has unannotated parameter(s): interaction"
   },
   {
-   "src": "tests/test_auto_defer.py:246:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_auto_defer.py:142:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_auto_defer.py:272:4",
+   "src": "tests/test_auto_defer.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:147:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:149:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fast` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:153:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_auto_defer.py:153:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_auto_defer.py:154:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:158:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:160:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `respond_then_work` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:171:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `slow` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:176:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:179:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:181:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `slow` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:187:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:190:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:193:8",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@auto_defer_exempt` is unsupported by default"
+  },
+  {
+   "src": "tests/test_auto_defer.py:193:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `slow_modal_opener` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "tests/test_auto_defer.py:198:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:210:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+  },
+  {
+   "src": "tests/test_auto_defer.py:216:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlowModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_auto_defer.py:217:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_auto_defer.py:219:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:229:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:230:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:231:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_auto_defer.py:235:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:236:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `send_or_followup` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_auto_defer.py:238:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `send_or_followup` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_auto_defer.py:247:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_auto_defer.py:255:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_auto_defer.py:265:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_auto_defer.py:267:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_auto_defer.py:267:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_error` has no rule"
   }
  ],
  "partial_notes": [
@@ -103,11 +319,84 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_auto_defer.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_auto_defer.py:44:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_done` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_auto_defer.py:66:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_auto_defer.py:70:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `send` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_auto_defer.py:72:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_auto_defer.py:254:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

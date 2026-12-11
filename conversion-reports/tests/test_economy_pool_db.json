@@ -2,21 +2,15 @@
  "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 41,
- "partial": 6,
+ "total": 397,
+ "full": 309,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tests/test_economy_pool_db.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_economy_pool_db.py:21:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_economy_pool_db.py:25:0",
@@ -25,22 +19,46 @@
    "reason": "project import `core.general.circulation.economy_pool` has unresolved symbol(s): EconomyPoolStore"
   },
   {
-   "src": "tests/test_economy_pool_db.py:36:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_economy_pool_db.py:48:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_rpc` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:41:0",
-   "node": "Class",
+   "src": "tests/test_economy_pool_db.py:61:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `update` has unannotated parameter `values`"
   },
   {
-   "src": "tests/test_economy_pool_db.py:51:0",
-   "node": "Class",
+   "src": "tests/test_economy_pool_db.py:65:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `eq` has unannotated parameter `column`"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:73:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:79:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:81:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:82:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_economy_pool_db.py:89:8",
@@ -73,16 +91,322 @@
    "reason": "function `apply_rpc` has unannotated parameter(s): name, params"
   },
   {
-   "src": "tests/test_economy_pool_db.py:162:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:273:4",
+   "src": "tests/test_economy_pool_db.py:164:20",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:165:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:174:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:175:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:176:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:178:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_store` has unannotated parameter `client`"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:190:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:192:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:193:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:194:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:195:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:196:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:202:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pay_house` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:203:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:204:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:206:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:210:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refund_house` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:211:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:212:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:213:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:219:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:222:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:223:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:224:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refund` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:225:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:226:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:231:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:232:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:233:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:235:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:235:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:236:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:237:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:238:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:239:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:241:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:246:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:247:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:248:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:249:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:254:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pay_house` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:255:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:256:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:257:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:258:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:265:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:269:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -117,15 +441,64 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_economy_pool_db.py:36:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:41:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:47:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `_Response`"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:51:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:58:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `select` inferred as `_TableQuery`"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:69:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `execute` inferred as `_Response`"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:76:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_economy_pool_db.py:103:23",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_economy_pool_db.py:174:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

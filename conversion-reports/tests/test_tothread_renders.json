@@ -2,63 +2,195 @@
  "source": "tests/test_tothread_renders.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 16,
- "partial": 10,
+ "total": 172,
+ "full": 125,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_tothread_renders.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_tothread_renders.py:15:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_tothread_renders.py:22:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `result` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:104:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:130:4",
+   "src": "tests/test_tothread_renders.py:30:28",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `threading.current_thread` has no rule"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:33:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `assert_called_once_off_main` has unannotated parameter `case`"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:40:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.items.cog` has unresolved symbol(s): ItemsView"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:42:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:42:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:44:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:50:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:57:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.garden.cog` has unresolved symbol(s): GardenView"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:59:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:73:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.minesweeper.cog` has unresolved symbol(s): BoardPanel"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:74:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.minesweeper.minesweeper` has unresolved symbol(s): MinesweeperBoard"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:76:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:76:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MinesweeperBoard` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:77:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BoardPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:77:27",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:78:35",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:79:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:84:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:93:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:94:44",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:96:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:99:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:101:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:106:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.gambling.cog` has unresolved symbol(s): BlackjackView"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:118:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:120:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:125:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -99,6 +231,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_tothread_renders.py:22:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:29:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__call__` inferred as `Option<Value>`"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:42:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:77:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:114:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_tothread_renders.py:115:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_tothread_renders.py:18:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -114,6 +282,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

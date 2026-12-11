@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 3,
- "partial": 1,
+ "total": 87,
+ "full": 61,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_gambling.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_nav_opt_gambling.py:7:0",
    "node": "Function",
@@ -19,16 +13,124 @@
    "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_nav_opt_gambling.py:13:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nav_opt_gambling.py:15:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): _blackjack_embed, _dice_embed, _double_embed, _slot_embed"
   },
   {
-   "src": "tests/test_nav_opt_gambling.py:50:4",
+   "src": "tests/test_nav_opt_gambling.py:18:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:18:43",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_double_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:19:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_blackjack_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:19:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_dice_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:20:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:23:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): _slot_embed"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:25:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:26:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:29:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GAMBLING_RULES"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:36:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:39:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): BlackjackView, DiceView, DoubleView, SlotView"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:42:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:42:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:43:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:43:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:45:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:46:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -37,11 +139,36 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:18:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:35:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:42:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:44:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

@@ -2,21 +2,15 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 17,
- "partial": 9,
+ "total": 303,
+ "full": 227,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_memory_footprint.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_memory_footprint.py:18:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_memory_footprint.py:24:0",
@@ -37,16 +31,142 @@
    "reason": "project import `core.member_access` has unresolved symbol(s): bot_client_kwargs, build_intents, get_or_fetch_member, list_all_members"
   },
   {
-   "src": "tests/test_memory_footprint.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_memory_footprint.py:35:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bot_client_kwargs` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_memory_footprint.py:63:0",
-   "node": "Class",
+   "src": "tests/test_memory_footprint.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:37:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:39:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:40:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:40:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `Bot` has no rule"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:43:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:44:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:45:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:47:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:48:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:50:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:53:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_intents` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:72:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `fetch_members` has unannotated parameter `limit`"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:79:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_member` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:82:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `fetch_member` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_memory_footprint.py:89:0",
@@ -55,16 +175,82 @@
    "reason": "function `_member` has unannotated parameter(s): uid"
   },
   {
-   "src": "tests/test_memory_footprint.py:93:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_memory_footprint.py:96:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_memory_footprint.py:119:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_memory_footprint.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:103:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:109:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:110:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:115:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `list_all_members` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:128:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_memory_footprint.py:136:0",
@@ -73,22 +259,118 @@
    "reason": "function `_async_value` has unannotated parameter(s): value"
   },
   {
-   "src": "tests/test_memory_footprint.py:144:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:174:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:188:4",
+   "src": "tests/test_memory_footprint.py:148:15",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:148:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:155:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:155:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:160:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:161:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:166:73",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:167:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:167:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:171:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:176:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:180:15",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:182:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:184:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
   }
  ],
  "partial_notes": [
@@ -117,6 +399,42 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_memory_footprint.py:63:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:70:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:114:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:145:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:164:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:166:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_memory_footprint.py:21:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -132,6 +450,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

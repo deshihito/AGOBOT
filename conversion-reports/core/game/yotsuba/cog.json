@@ -34,7 +34,7 @@
    "src": "core/game/yotsuba/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.yotsuba.yotsuba` has unresolved symbol(s): YotsubaGame, placed_words"
+   "reason": "project import `core.game.yotsuba.yotsuba` has unresolved symbol(s): placed_words"
   },
   {
    "src": "core/game/yotsuba/cog.py:33:29",

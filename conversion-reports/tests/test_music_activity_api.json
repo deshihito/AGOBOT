@@ -2,9 +2,9 @@
  "source": "tests/test_music_activity_api.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 31,
- "partial": 10,
+ "total": 63,
+ "full": 39,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_music_activity_api.py:4:0",
@@ -19,16 +19,10 @@
    "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "tests/test_music_activity_api.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_music_activity_api.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_music_activity_api.py:35:4",
@@ -37,10 +31,16 @@
    "reason": "function `activity_snapshot` has unannotated parameter(s): guild_id, is_playing, now"
   },
   {
-   "src": "tests/test_music_activity_api.py:44:0",
-   "node": "Class",
+   "src": "tests/test_music_activity_api.py:52:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_guild` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:55:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
    "src": "tests/test_music_activity_api.py:59:0",
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:165:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -145,11 +139,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:44:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_music_activity_api.py:49:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_ready` inferred as `bool`"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

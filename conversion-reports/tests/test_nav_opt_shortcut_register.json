@@ -2,31 +2,95 @@
  "source": "tests/test_nav_opt_shortcut_register.py",
  "from": "python",
  "to": "rust",
- "total": 6,
- "full": 3,
- "partial": 0,
+ "total": 48,
+ "full": 35,
+ "partial": 3,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "src": "tests/test_nav_opt_shortcut_register.py:7:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_panels` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:6:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nav_opt_shortcut_register.py:32:4",
+   "src": "tests/test_nav_opt_shortcut_register.py:18:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:19:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:20:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:23:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:25:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:25:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:26:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:28:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:17:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:18:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:26:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

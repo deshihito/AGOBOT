@@ -2,15 +2,51 @@
  "source": "core/game/liardice/liardice.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 96,
- "partial": 1,
+ "total": 331,
+ "full": 317,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "core/game/liardice/liardice.py:49:0",
-   "node": "Class",
+   "src": "core/game/liardice/liardice.py:55:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.SystemRandom` has no rule"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:82:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:87:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:91:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randint` has no rule"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:95:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:116:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `challenge` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:143:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `index` has no rule"
   }
  ],
  "partial_notes": [
@@ -19,6 +55,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:49:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:56:42",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:70:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:86:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:91:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/liardice/liardice.py:91:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

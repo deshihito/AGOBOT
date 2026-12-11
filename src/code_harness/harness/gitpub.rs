@@ -12,6 +12,8 @@
 //!
 //! Both return result strings for the model ("OK: ..." / "ERROR: ...").
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -542,7 +544,7 @@ impl LocalGitBackend {
             return d;
         }
         let mut pushed = self.push(root);
-        if pushed.startswith("ERROR") {
+        if pushed.starts_with(&"ERROR") {
             return pushed;
         }
         let mut branch = _current_branch(d);
@@ -582,6 +584,84 @@ impl LocalGitBackend {
     }
 }
 
-// UNIMPLEMENTED: class GatewayGitBackend: field `base_url` has no usable type annotation (from the __init__ parameter) (code-harness/harness/gitpub.py:134:0)
+pub struct GatewayGitBackend {
+    pub base_url: String,
+    pub token: String,
+    pub timeout: f64,
+}
+impl GatewayGitBackend {
+    pub fn new(base_url: String, token: String, timeout: f64) -> Self {
+        let mut __this = Self {
+            base_url: String::new(),
+            token: String::new(),
+            timeout: 0.0f64,
+        };
+        __this.base_url = {
+            let __chars = "/";
+            base_url
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
+        __this.token = token;
+        __this.timeout = timeout;
+        __this
+    }
+    pub fn _post<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_post` has unannotated parameter `payload`")
+    }
+    pub fn push(
+        &mut self,
+        root: &PathBuf,
+        message: Option<String>,
+        repo: Option<String>,
+    ) -> String {
+        let (mut code, mut body) = self._post(
+            "/internal/git/push",
+            HashMap::from([("message".to_string(), message), ("repo".to_string(), repo)]),
+        );
+        if code != 200 {
+            return format!(
+                "ERROR: {}",
+                body.get("error") || !(format!("push failed (HTTP {})", code)).is_empty()
+            );
+        }
+        format!(
+            "OK: pushed branch {} ({})",
+            body.get("branch"),
+            body.get("pushed") || !(vec![]).is_empty().join(", ")
+        )
+    }
+    pub fn pull_request(
+        &mut self,
+        root: &PathBuf,
+        title: Option<String>,
+        body: Option<String>,
+        repo: Option<String>,
+    ) -> String {
+        let (mut code, mut resp) = self._post(
+            "/internal/git/pull-request",
+            HashMap::from([
+                ("title".to_string(), title),
+                ("body".to_string(), body),
+                ("repo".to_string(), repo),
+            ]),
+        );
+        if code != 200 {
+            return format!(
+                "ERROR: {}",
+                resp.get("error") || !(format!("PR creation failed (HTTP {})", code)).is_empty()
+            );
+        }
+        let mut urls = resp.get("pr_urls") || !(vec![]).is_empty();
+        format!("{}{}", "OK: pull request created: ", {
+            let __v = (urls.join(", ")).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "(no url returned)"
+            }
+        })
+    }
+}
 
 fn main() {}

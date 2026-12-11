@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 213,
- "full": 173,
- "partial": 21,
+ "total": 235,
+ "full": 189,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
@@ -43,10 +43,34 @@
    "reason": "inheritance from Protocol is not supported in v1"
   },
   {
-   "src": "tools/economy_reset.py:113:0",
-   "node": "Class",
+   "src": "tools/economy_reset.py:119:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_db` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `fetch_all` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "tools/economy_reset.py:138:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:138:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:138:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "tools/economy_reset.py:138:9",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
   },
   {
    "src": "tools/economy_reset.py:153:0",
@@ -157,6 +181,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tools/economy_reset.py:113:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tools/economy_reset.py:139:17",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tools/economy_reset.py:273:11",

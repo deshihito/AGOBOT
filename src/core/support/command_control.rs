@@ -27,6 +27,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -137,6 +139,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -157,7 +198,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -244,7 +306,46 @@ pub fn __data_RATE_MAX_WINDOW_SECONDS() -> &'static i64 {
 
 // UNIMPLEMENTED: function `mode_blocks` has unannotated parameter(s): settings (core/support/command_control.py:117:0)
 
-// UNIMPLEMENTED: class RateCounter: field `_clock` has no usable type annotation (from the __init__ parameter) (core/support/command_control.py:130:0)
+pub struct RateCounter {
+    pub _clock: Option<Value>,
+    pub _hits: Value,
+}
+impl RateCounter {
+    pub fn new(clock: Value) -> Self {
+        let mut __this = Self {
+            _clock: None,
+            _hits: serde_json::Value::Null,
+        };
+        __this._clock = Some(clock);
+        __this._hits = serde_json::json!({});
+        __this
+    }
+    pub fn _prune<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `_prune` has unannotated parameter `key`")
+    }
+    pub fn check_and_record(
+        &mut self,
+        guild_id: i64,
+        user_id: i64,
+        action_id: String,
+        count: i64,
+        window_seconds: i64,
+        now: Option<f64>,
+    ) -> Option<f64> {
+        now = if now.is_none() { self._clock() } else { now };
+        let mut key = (guild_id, user_id, action_id);
+        let mut hits = self._prune(key, (window_seconds as f64), now);
+        if ((hits).len() as i64) >= count {
+            return Some((0.0).max(window_seconds - (now - hits[0 as usize])));
+        }
+        hits.push(now);
+        self._hits[key] = serde_json::json!(hits);
+        None
+    }
+    pub fn reset(&mut self) {
+        self._hits.clear();
+    }
+}
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Verdict {
@@ -314,7 +415,7 @@ pub fn main() {
             (MODE_DENY.to_string(), "禁止リスト"),
             (MODE_ALLOW.to_string(), "許可リストのみ"),
         ]);
-        let mut _DEFAULT_COUNTER = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        let mut _DEFAULT_COUNTER = RateCounter::new(serde_json::json!(time.monotonic));
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

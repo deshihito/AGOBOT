@@ -2,21 +2,15 @@
  "source": "tests/test_server_assist_webhook.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 15,
- "partial": 9,
+ "total": 75,
+ "full": 52,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_webhook.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_server_assist_webhook.py:9:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_server_assist_webhook.py:15:0",
@@ -31,40 +25,40 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_webhook.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
+   "src": "tests/test_server_assist_webhook.py:29:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_webhook.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `name` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_webhook.py:39:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `webhooks` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_server_assist_webhook.py:32:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_webhook.py:42:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_webhooks` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `create_webhook` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_server_assist_webhook.py:52:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_webhook.py:48:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `permissions_for` has unannotated parameter `member`"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:59:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist_webhook.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_webhook.py:159:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -93,6 +87,36 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_server_assist_webhook.py:24:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:27:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:52:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_webhook.py:55:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_server_assist_webhook.py:12:15",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -108,6 +132,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

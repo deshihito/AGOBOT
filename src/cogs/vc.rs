@@ -43,7 +43,7 @@ pub use crate::core::vc::rec::entry::ensure_opus;
 
 // UNIMPLEMENTED: project import `core.vc.transcription.entry` has unresolved symbol(s): TranscriptionCog (cogs/vc.py:73:0)
 
-// UNIMPLEMENTED: project import `core.vc.transcription.buffer` has unresolved symbol(s): UserAudioBuffer (cogs/vc.py:74:0)
+pub use crate::core::vc::transcription::buffer::UserAudioBuffer;
 
 // UNIMPLEMENTED: project import `core.vc.voicechanger.entry` has unresolved symbol(s): VoiceChangerCog (cogs/vc.py:80:0)
 

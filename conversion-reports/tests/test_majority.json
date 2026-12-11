@@ -2,43 +2,161 @@
  "source": "tests/test_majority.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 3,
- "partial": 0,
+ "total": 135,
+ "full": 111,
+ "partial": 1,
  "unsupported": [
   {
-   "src": "tests/test_majority.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_majority.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.majority.majority` has unresolved symbol(s): MajoritySession"
-  },
-  {
-   "src": "tests/test_majority.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_majority.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_majority.py:55:4",
-   "node": "Call",
+   "src": "tests/test_majority.py:23:12",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:24:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_round` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:25:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:26:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:27:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:28:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:29:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tally` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:30:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:31:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:34:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:38:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:39:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_round` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:40:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:42:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_majority.py:46:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:47:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_player` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:48:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `next_round` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:49:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `submit` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:50:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tally` has no rule"
+  },
+  {
+   "src": "tests/test_majority.py:51:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_majority.py:22:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

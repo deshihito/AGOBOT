@@ -2,9 +2,9 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `a41e3e3`（PR #25 マージ済み）、
+エンジン：deshihito/code-xlate main `e481297`（PR #26 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
-変換時間：7.92 秒（922 本）
+変換時間：28.86 秒（922 本）
 
 ## 1. カバレッジ
 
@@ -12,11 +12,11 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 84,261 | 76,737 |
-| 変換済みノード | 72,336（85.85%） | 57,646（75.12%） |
-| うち full | 66,186 | 51,489 |
-| うち partial | 6,150 | 6,157 |
-| 未対応ノード | 11,925（14.15%） | 19,091（24.88%） |
+| 総ノード数 | 181,807 | 76,737 |
+| 変換済みノード | 157,326（86.53%） | 57,646（75.12%） |
+| うち full | 147,667 | 51,489 |
+| うち partial | 9,659 | 6,157 |
+| 未対応ノード | 24,481（13.47%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
@@ -26,37 +26,37 @@ PR #25 でdiscord UI配置パックを追加。
 
 | ノード | 件数 |
 |---|---|
-| Import | 3,322 |
-| Function | 2,595 |
-| Class | 2,288 |
-| MethodCall | 1,646 |
-| Call | 1,439 |
-| Try | 126 |
-| AnnAssign | 121 |
-| Slice | 70 |
-| Assign | 68 |
-| JoinedStr | 65 |
-| Decorator | 46 |
-| With | 44 |
+| Call | 10,204 |
+| MethodCall | 4,895 |
+| Function | 3,481 |
+| Import | 3,098 |
+| Class | 986 |
+| With | 835 |
+| Assign | 305 |
+| Try | 151 |
+| AnnAssign | 123 |
+| Slice | 104 |
+| JoinedStr | 71 |
+| Decorator | 49 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 712 | inheritance from unittest.TestCase is not supported in v1 |
-| 473 | keyword arguments are not supported |
-| 389 | import `discord` has no Rust mapping |
-| 354 | import `unittest` has no Rust mapping |
-| 353 | inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 |
-| 324 | module function `unittest.main` has no rule |
-| 266 | import `discord.ext` has no Rust mapping |
-| 155 | import `unittest.mock` has no Rust mapping |
-| 153 | method `get` has no rule |
+| 5,908 | argument type cannot be proven for assertion comparison |
+| 1,301 | keyword arguments are not supported |
+| 775 | `with` context manager is unsupported |
+| 398 | import `discord` has no Rust mapping |
+| 288 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
+| 287 | assignment target is unsupported |
+| 268 | import `discord.ext` has no Rust mapping |
+| 229 | method `get` has no rule |
+| 160 | unittest.mock is unsupported (mock patching requires indirection the converter does not model) |
+| 146 | isinstance target/class is not statically known |
 | 122 | inheritance from discord.ui.View is not supported in v1 |
 | 119 | function `setup` has unannotated parameter(s): bot |
 | 109 | inheritance from commands.Cog is not supported in v1 |
-| 89 | method `Draw` has no rule |
-| 86 | inheritance from discord.ui.Modal is not supported in v1 |
+| 104 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -68,8 +68,8 @@ PR #25 でdiscord UI配置パックを追加。
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。エラー 4,622 件（2026-12-06版 8,853 件、-48%）。
-- エラーのあるファイル 645 本、エラー 0 は 284 本（前回 198 本）。
+- 結果：失敗。エラー 13,524 件（2026-12-06版 8,853 件、-48%）。
+- エラーのあるファイル 664 本、エラー 0 は 265 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
 
@@ -77,11 +77,11 @@ PR #25 でdiscord UI配置パックを追加。
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 2,508 | 未解決の名前（未対応 import・未変換項目の参照） |
-| E0308 | 996 | 型不一致 |
-| E0599 | 344 | メソッドなし |
-| E0609 | 152 | フィールドなし |
-| E0277 | 240 | トレイト未実装 |
+| E0425 | 6,580 | 未解決の名前（未対応 import・未変換項目の参照） |
+| E0308 | 1,674 | 型不一致 |
+| E0599 | 1,694 | メソッドなし |
+| E0609 | 812 | フィールドなし |
+| E0277 | 1,128 | トレイト未実装 |
 | E0606 | 65 | 代入先が不正 |
 | その他 | 151 | E0433 / E0369 / E0434 / E0061 等 |
 

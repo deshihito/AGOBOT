@@ -2,21 +2,15 @@
  "source": "tests/test_jinrou_v2.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 30,
- "partial": 8,
+ "total": 231,
+ "full": 169,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "tests/test_jinrou_v2.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_jinrou_v2.py:13:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_jinrou_v2.py:20:0",
@@ -49,12 +43,6 @@
    "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): phase_summary_view"
   },
   {
-   "src": "tests/test_jinrou_v2.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.game` has unresolved symbol(s): JinrouGame"
-  },
-  {
    "src": "tests/test_jinrou_v2.py:30:0",
    "node": "Import",
    "rule": "project-import",
@@ -73,28 +61,244 @@
    "reason": "function `make_game` has unannotated parameter(s): guild, channel, n"
   },
   {
-   "src": "tests/test_jinrou_v2.py:56:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:86:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:123:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:138:4",
+   "src": "tests/test_jinrou_v2.py:58:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:59:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:68:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:68:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:69:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:69:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AdvancedSetupView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:70:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:70:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:71:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:71:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ReplayView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:72:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:72:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GlobalJoinView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:73:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:73:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `RoleCheckView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:74:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `NightActionView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:75:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:75:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ActionSelectView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:76:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PublicVoteView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:77:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ChairmanVoteView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:78:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `phase_summary_view` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:79:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `build_view` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:82:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:83:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:87:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `restore` has unannotated parameter `boundary`"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:108:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:110:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:111:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:115:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:116:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:117:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:118:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `text` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:119:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:120:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:125:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:126:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:128:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:129:30",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:130:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:132:53",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -115,6 +319,36 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:61:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:65:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:81:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:106:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_jinrou_v2.py:132:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_jinrou_v2.py:16:0",
@@ -138,6 +372,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

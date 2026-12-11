@@ -10,6 +10,10 @@
 //!
 //! 伝統ゲーム（パブリックドメイン）なのでルール自体の権利問題はない。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -23,6 +27,17 @@ fn __floordiv(a: i64, b: i64) -> i64 {
         q - 1
     } else {
         q
+    }
+}
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
     }
 }
 #[derive(Debug, Clone)]
@@ -153,6 +168,136 @@ pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
     count > pcount || (count == pcount && face > pface)
 }
 
-// UNIMPLEMENTED: class LiarDiceGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/liardice/liardice.py:49:0)
+pub struct LiarDiceGame {
+    pub players: Option<Value>,
+    pub rng: Option<Value>,
+    pub dice_count: Option<Value>,
+    pub hands: Option<Value>,
+    pub bid: Option<(i64, i64)>,
+    pub bidder: Option<i64>,
+    pub turn_index: Option<Value>,
+    pub round_starter: Option<Value>,
+    pub winner: Option<Value>,
+    pub last_result: Option<Value>,
+}
+impl LiarDiceGame {
+    pub fn new(players: Vec<i64>, rng: Value) -> Self {
+        let mut __this = Self {
+            players: None,
+            rng: None,
+            dice_count: None,
+            hands: None,
+            bid: None,
+            bidder: None,
+            turn_index: None,
+            round_starter: None,
+            winner: None,
+            last_result: None,
+        };
+        if ((players).len() as i64) < 2 {
+            __xlate_raise("ValueError", format!("{}", "2人以上必要です"));
+        }
+        __this.players = Some(serde_json::json!(players
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()));
+        __this.rng = Some(serde_json::json!(if rng.is_some() {
+            rng
+        } else {
+            random.SystemRandom()
+        }));
+        __this.dice_count = Some(serde_json::json!(__this
+            .players
+            .into_iter()
+            .map(|uid| (uid, DICE_START))
+            .collect::<std::collections::HashMap<_, _>>()));
+        __this.hands = Some(serde_json::json!({}));
+        __this.bid = None;
+        __this.bidder = None;
+        __this.turn_index = Some(serde_json::json!(0));
+        __this.round_starter = None;
+        __this.winner = None;
+        __this.last_result = None;
+        __this._roll_all();
+        __this.round_starter = Some(serde_json::json!(__this.players[0 as usize]));
+        __this
+    }
+    pub fn alive(&mut self) -> Vec<i64> {
+        self.players
+            .into_iter()
+            .filter(|uid| self.dice_count[uid] > 0)
+            .map(|uid| uid)
+            .collect::<Vec<_>>()
+    }
+    pub fn current(&mut self) -> i64 {
+        self.players[__pymod(self.turn_index, ((self.players).len() as i64))]
+    }
+    pub fn finished(&mut self) -> bool {
+        self.winner.is_some()
+    }
+    pub fn total_dice(&mut self) -> i64 {
+        self.dice_count.values().into_iter().sum::<i64>()
+    }
+    pub fn all_dice(&mut self) -> Vec<i64> {
+        let mut out: Vec<i64> = vec![];
+        for uid in self.alive() {
+            out.extend(self.hands.get(uid, vec![]));
+        }
+        out
+    }
+    pub fn _roll_all(&mut self) {
+        self.hands = Some(serde_json::json!(self
+            .alive()
+            .into_iter()
+            .map(|uid| (
+                uid,
+                (0..self.dice_count[uid])
+                    .collect::<Vec<i64>>()
+                    .into_iter()
+                    .map(|_| self.rng.randint(1, 6))
+                    .collect::<Vec<_>>()
+            ))
+            .collect::<std::collections::HashMap<_, _>>()));
+    }
+    pub fn _set_turn_to(&mut self, user_id: i64) {
+        self.turn_index = Some(serde_json::json!(self.players.index(user_id)));
+    }
+    pub fn _advance_turn(&mut self) {
+        for _ in 0..((self.players).len() as i64) {
+            self.turn_index = __pymod(self.turn_index + 1, ((self.players).len() as i64));
+            if self.dice_count[self.current()] > 0 {
+                return;
+            }
+        }
+    }
+    pub fn place_bid(&mut self, user_id: i64, count: i64, face: i64) -> bool {
+        if self.finished() || user_id != self.current() {
+            return false;
+        }
+        if self.bid.is_some() && self.bidder == user_id {
+            return false;
+        }
+        if !(is_legal_raise(self.bid, (count, face))) {
+            return false;
+        }
+        self.bid = Some((count, face));
+        self.bidder = Some(user_id);
+        self._advance_turn();
+        true
+    }
+    pub fn challenge<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `challenge` return type annotation has no Rust equivalent")
+    }
+    pub fn _next_alive(&mut self, user_id: i64) -> i64 {
+        let mut i = self.players.index(user_id);
+        for step in 1..((self.players).len() as i64) + 1 {
+            let mut cand = self.players[__pymod(i + step, ((self.players).len() as i64))];
+            if self.dice_count[cand] > 0 {
+                return cand;
+            }
+        }
+        user_id
+    }
+}
 
 fn main() {}

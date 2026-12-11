@@ -2,57 +2,159 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 16,
- "partial": 15,
+ "total": 659,
+ "full": 478,
+ "partial": 56,
  "unsupported": [
-  {
-   "src": "tests/test_safety_misc.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_safety_misc.py:24:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_safety_misc.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:35:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:36:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:75:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:59:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog, is_all_stats_allowed"
   },
   {
-   "src": "tests/test_safety_misc.py:96:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:63:49",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:143:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:162:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:67:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:69:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:81:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
+  },
+  {
+   "src": "tests/test_safety_misc.py:83:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:87:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:98:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.trigger` has unresolved symbol(s): VoiceTriggerCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:100:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:112:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:114:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:125:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:127:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:145:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
+  },
+  {
+   "src": "tests/test_safety_misc.py:148:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `channel_list_text` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:153:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
+  },
+  {
+   "src": "tests/test_safety_misc.py:155:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:156:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:173:0",
@@ -61,16 +163,70 @@
    "reason": "function `_vc` has unannotated parameter(s): member_ids"
   },
   {
-   "src": "tests/test_safety_misc.py:179:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:181:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel"
   },
   {
-   "src": "tests/test_safety_misc.py:206:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_impl` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_safety_misc.py:184:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:186:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:187:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:188:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:192:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): is_same_voice_channel"
+  },
+  {
+   "src": "tests/test_safety_misc.py:202:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:203:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:211:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:213:34",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_safety_misc.py:219:0",
@@ -79,22 +235,136 @@
    "reason": "function `_kwargs_text` has unannotated parameter(s): kwargs"
   },
   {
-   "src": "tests/test_safety_misc.py:235:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:236:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_interaction` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_safety_misc.py:291:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:253:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_skip_impl` has no rule"
   },
   {
-   "src": "tests/test_safety_misc.py:351:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:255:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:259:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_skip_impl` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:261:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:265:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `queue` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_safety_misc.py:271:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `queue_module.Queue` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:272:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `put` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:283:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_stop_impl` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:284:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:285:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:292:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_setup_cog` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_safety_misc.py:302:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `tests.test_role_shop` has unresolved symbol(s): _Member"
+  },
+  {
+   "src": "tests/test_safety_misc.py:304:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:328:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): DeleteProductView, RegisterRoleView"
+  },
+  {
+   "src": "tests/test_safety_misc.py:330:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:353:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.giveaway.cog` has unresolved symbol(s): RUNNING"
+  },
+  {
+   "src": "tests/test_safety_misc.py:355:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:357:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction` has unannotated parameter(s): user_id, manage_guild"
+  },
+  {
+   "src": "tests/test_safety_misc.py:365:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:366:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:368:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:374:0",
@@ -103,58 +373,388 @@
    "reason": "return type of `_block_only` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_safety_misc.py:385:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:386:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_make` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_safety_misc.py:426:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:404:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_misc.py:486:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_misc.py:428:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_safety_misc.py:507:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_misc.py:541:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_safety_misc.py:569:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_misc.py:617:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_misc.py:668:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_misc.py:711:4",
+   "src": "tests/test_safety_misc.py:433:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:434:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:435:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:436:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `j.Janken` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:437:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:440:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:441:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:444:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `game_fakes` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_safety_misc.py:449:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:450:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:451:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:452:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:453:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `j.Janken` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:456:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:457:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `j.JoinView` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:458:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:462:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:463:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:470:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:473:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `j.Janken` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:478:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:480:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:494:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:494:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all` has no rule"
+  },
+  {
+   "src": "tests/test_safety_misc.py:500:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:501:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:509:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.poker.cog` has unresolved symbol(s): _SHUFFLE_RNG"
+  },
+  {
+   "src": "tests/test_safety_misc.py:510:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.wordwolf.cog` has unresolved symbol(s): _RNG"
+  },
+  {
+   "src": "tests/test_safety_misc.py:512:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:513:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:516:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.lottery` has unresolved symbol(s): LotteryStore"
+  },
+  {
+   "src": "tests/test_safety_misc.py:518:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:526:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GachaCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:528:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:548:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_safety_misc.py:573:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:575:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:598:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): ClanCog"
+  },
+  {
+   "src": "tests/test_safety_misc.py:600:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:618:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_cog` has unannotated parameter `tmp`"
+  },
+  {
+   "src": "tests/test_safety_misc.py:629:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `tests.test_gacha` has unresolved symbol(s): _FixedRandom"
+  },
+  {
+   "src": "tests/test_safety_misc.py:631:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:653:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from random.Random is not supported in v1"
+  },
+  {
+   "src": "tests/test_safety_misc.py:657:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_misc.py:673:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:674:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:675:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:676:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:677:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:680:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
+  },
+  {
+   "src": "tests/test_safety_misc.py:682:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:684:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "tests/test_safety_misc.py:689:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:690:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:691:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:694:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.minesweeper.cog` has unresolved symbol(s): DifficultyPanel"
+  },
+  {
+   "src": "tests/test_safety_misc.py:697:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DifficultyPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:699:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction` has unannotated parameter(s): user_id"
+  },
+  {
+   "src": "tests/test_safety_misc.py:704:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:705:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_misc.py:707:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -213,6 +813,204 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_safety_misc.py:62:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:63:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:63:44",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_safety_misc.py:64:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:65:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:85:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_safety_misc.py:86:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_safety_misc.py:147:14",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_misc.py:183:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:194:13",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:195:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:196:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:197:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:198:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:199:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:200:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:201:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:206:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_misc.py:275:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:281:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:282:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:436:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:453:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:469:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:471:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:476:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_safety_misc.py:476:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:477:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_misc.py:492:21",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_safety_misc.py:499:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_safety_misc.py:541:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_misc.py:696:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_safety_misc.py:26:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -228,6 +1026,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

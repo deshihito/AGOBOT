@@ -2,37 +2,311 @@
  "source": "tests/test_nav_opt_round4.py",
  "from": "python",
  "to": "rust",
- "total": 7,
- "full": 3,
- "partial": 0,
+ "total": 215,
+ "full": 166,
+ "partial": 19,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_round4.py:7:0",
+   "src": "tests/test_nav_opt_round4.py:19:8",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): status_embed"
   },
   {
-   "src": "tests/test_nav_opt_round4.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:35:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nav_opt_round4.py:109:4",
+   "src": "tests/test_nav_opt_round4.py:21:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:22:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:24:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:25:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:26:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:29:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): status_embed"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:31:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:32:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:41:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): MiningView"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:49:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:50:53",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MiningView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:50:53",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MiningView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:50:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:57:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.circulation.cog` has unresolved symbol(s): STEAL_RULES, StealView"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:75:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `StealView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:76:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:80:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopView"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:81:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.items.cog` has unresolved symbol(s): ItemsView"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:83:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:83:41",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WorkshopView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:84:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:85:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:92:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.items.cog` has unresolved symbol(s): _items_embed"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:98:32",
+   "node": "BinOp",
+   "rule": "py-stdlib-datetime",
+   "reason": "binary operator `+` on datetime types (Some(\"__XlateDatetime\"), None) is unsupported"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:100:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_items_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_round4.py:23:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:25:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:39:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:43:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:44:25",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:46:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:50:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:55:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:64:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:65:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:76:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:83:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:84:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:88:8",
+   "node": "Import",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:89:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:94:14",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:95:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:97:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_nav_opt_round4.py:101:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

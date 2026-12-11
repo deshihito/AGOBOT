@@ -2,9 +2,9 @@
  "source": "core/game/hanabi/hanabi.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 41,
- "partial": 1,
+ "total": 239,
+ "full": 222,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/hanabi/hanabi.py:20:0",
@@ -13,10 +13,46 @@
    "reason": "function `build_deck` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/game/hanabi/hanabi.py:30:0",
-   "node": "Class",
+   "src": "core/game/hanabi/hanabi.py:35:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:60:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:85:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:86:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:89:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `play` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:107:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `discard` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:120:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `hint` has unannotated parameter `value`"
   }
  ],
  "partial_notes": [
@@ -25,9 +61,59 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:30:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:39:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:38:55",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:43:17",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:43:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:42:48",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:45:37",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/hanabi/hanabi.py:74:41",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

@@ -2,21 +2,15 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 31,
- "partial": 3,
+ "total": 409,
+ "full": 322,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "tests/test_music_panel_v2.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_music_panel_v2.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_music_panel_v2.py:10:0",
@@ -49,16 +43,142 @@
    "reason": "function `structure_signature` has unannotated parameter(s): layout"
   },
   {
-   "src": "tests/test_music_panel_v2.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_music_panel_v2.py:51:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_music_panel_v2.py:82:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_music_panel_v2.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:54:29",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:58:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:58:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:69:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:70:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:70:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:76:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:76:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_music_panel_v2.py:100:0",
@@ -67,34 +187,226 @@
    "reason": "return type of `_panel_state` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_music_panel_v2.py:111:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:126:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:188:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:221:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:274:4",
+   "src": "tests/test_music_panel_v2.py:114:22",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:130:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from SearchMixin is not supported in v1"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:143:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Cog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:145:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_panel_impl` has no rule"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:151:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:159:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from PanelMixin is not supported in v1"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:163:15",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:164:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:167:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:174:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from PanelMixin is not supported in v1"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:179:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Cog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:179:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_spatial_panel` has no rule"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:184:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:201:8",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from PanelMixin is not supported in v1"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:205:15",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:206:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:212:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:213:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:228:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_view` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:234:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:237:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:244:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:248:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:249:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:252:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): VoiceControlView"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:255:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:256:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:260:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.music.ui` has unresolved symbol(s): VoiceControlView"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:261:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:266:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:268:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:270:12",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -115,11 +427,114 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:111:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:113:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:116:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:121:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `send` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:155:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:156:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:197:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:198:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:233:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:243:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:247:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:253:17",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:264:14",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

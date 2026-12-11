@@ -2,27 +2,39 @@
  "source": "tests/test_hcd_icon_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 36,
- "partial": 7,
+ "total": 85,
+ "full": 70,
+ "partial": 10,
  "unsupported": [
   {
-   "src": "tests/test_hcd_icon_fixes.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:48:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_hcd_icon_fixes.py:63:4",
+   "src": "tests/test_hcd_icon_fixes.py:52:19",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:52:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `open` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:52:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:53:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `splitlines` has no rule"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:59:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -37,6 +49,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `sys` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:51:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_hcd_icon_fixes.py:53:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_hcd_icon_fixes.py:15:15",
@@ -54,6 +78,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

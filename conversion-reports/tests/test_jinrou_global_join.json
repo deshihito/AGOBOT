@@ -2,21 +2,15 @@
  "source": "tests/test_jinrou_global_join.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 29,
- "partial": 8,
+ "total": 188,
+ "full": 154,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "tests/test_jinrou_global_join.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_jinrou_global_join.py:17:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `__init__` has unannotated parameter(s): cid"
+   "src": "tests/test_jinrou_global_join.py:18:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_jinrou_global_join.py:24:0",
@@ -25,28 +19,124 @@
    "reason": "function `interaction` has unannotated parameter(s): uid, chan"
   },
   {
-   "src": "tests/test_jinrou_global_join.py:33:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_jinrou_global_join.py:35:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_jinrou_global_join.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_jinrou_global_join.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_jinrou_global_join.py:120:4",
+   "src": "tests/test_jinrou_global_join.py:36:20",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `J.JinrouGame` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:37:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:41:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `press` has unannotated parameter `uid`"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:53:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:68:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:73:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__new__` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:75:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `J.JinrouGame` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:76:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `J.JinrouGame` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:77:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:85:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:90:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `run_msg` has unannotated parameter `in_discussion`"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -75,6 +165,30 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_jinrou_global_join.py:16:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:39:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:84:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_jinrou_global_join.py:84:43",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_jinrou_global_join.py:10:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -90,6 +204,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

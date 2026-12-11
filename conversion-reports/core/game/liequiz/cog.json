@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 31,
- "full": 19,
+ "full": 20,
  "partial": 4,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/liequiz/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.liequiz.liequiz` has unresolved symbol(s): LieQuizSession"
   },
   {
    "src": "core/game/liequiz/cog.py:32:0",

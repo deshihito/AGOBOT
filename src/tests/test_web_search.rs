@@ -1,5 +1,24 @@
 //! core/general/web_search.py の SSRF 防御（IP/ポート/リダイレクト/サイズ）のテスト。
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -95,6 +114,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -187,12 +214,2321 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
+    use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+    unsafe fn clone(_: *const ()) -> RawWaker {
+        raw()
+    }
+    unsafe fn wake(_: *const ()) {}
+    unsafe fn wake_by_ref(_: *const ()) {}
+    unsafe fn drop(_: *const ()) {}
+    fn raw() -> RawWaker {
+        static VTABLE: RawWakerVTable = RawWakerVTable::new(clone, wake, wake_by_ref, drop);
+        RawWaker::new(std::ptr::null(), &VTABLE)
+    }
+    let waker = unsafe { Waker::from_raw(raw()) };
+    let mut cx = Context::from_waker(&waker);
+    let mut f = std::pin::pin!(f);
+    loop {
+        match f.as_mut().poll(&mut cx) {
+            Poll::Ready(v) => return v,
+            Poll::Pending => std::thread::yield_now(),
+        }
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateLogger {
+    name: String,
+}
+fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMap<String, i64>> {
+    static LEVELS: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<String, i64>>> =
+        std::sync::OnceLock::new();
+    LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
+}
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
+impl __XlateLogger {
+    fn new(name: impl AsRef<str>) -> Self {
+        Self {
+            name: name.as_ref().to_string(),
+        }
+    }
+    fn set_level(&self, level: i64) {
+        __xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .insert(self.name.clone(), level);
+    }
+    fn eff_level(&self) -> i64 {
+        *__xlate_logger_levels()
+            .lock()
+            .unwrap()
+            .get(&self.name)
+            .unwrap_or(&30)
+    }
+    fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
+            eprintln!("{}", msg.as_ref());
+        }
+    }
+    fn debug(&self, msg: impl AsRef<str>) {
+        self.emit(10, msg);
+    }
+    fn info(&self, msg: impl AsRef<str>) {
+        self.emit(20, msg);
+    }
+    fn warning(&self, msg: impl AsRef<str>) {
+        self.emit(30, msg);
+    }
+    fn error(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+    fn critical(&self, msg: impl AsRef<str>) {
+        self.emit(50, msg);
+    }
+    fn exception(&self, msg: impl AsRef<str>) {
+        self.emit(40, msg);
+    }
+}
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
+    }
+}
+fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha512(__data: &[u8]) -> Vec<u8> {
+    const K: [u64; 80] = [
+        0x428a2f98d728ae22,
+        0x7137449123ef65cd,
+        0xb5c0fbcfec4d3b2f,
+        0xe9b5dba58189dbbc,
+        0x3956c25bf348b538,
+        0x59f111f1b605d019,
+        0x923f82a4af194f9b,
+        0xab1c5ed5da6d8118,
+        0xd807aa98a3030242,
+        0x12835b0145706fbe,
+        0x243185be4ee4b28c,
+        0x550c7dc3d5ffb4e2,
+        0x72be5d74f27b896f,
+        0x80deb1fe3b1696b1,
+        0x9bdc06a725c71235,
+        0xc19bf174cf692694,
+        0xe49b69c19ef14ad2,
+        0xefbe4786384f25e3,
+        0x0fc19dc68b8cd5b5,
+        0x240ca1cc77ac9c65,
+        0x2de92c6f592b0275,
+        0x4a7484aa6ea6e483,
+        0x5cb0a9dcbd41fbd4,
+        0x76f988da831153b5,
+        0x983e5152ee66dfab,
+        0xa831c66d2db43210,
+        0xb00327c898fb213f,
+        0xbf597fc7beef0ee4,
+        0xc6e00bf33da88fc2,
+        0xd5a79147930aa725,
+        0x06ca6351e003826f,
+        0x142929670a0e6e70,
+        0x27b70a8546d22ffc,
+        0x2e1b21385c26c926,
+        0x4d2c6dfc5ac42aed,
+        0x53380d139d95b3df,
+        0x650a73548baf63de,
+        0x766a0abb3c77b2a8,
+        0x81c2c92e47edaee6,
+        0x92722c851482353b,
+        0xa2bfe8a14cf10364,
+        0xa81a664bbc423001,
+        0xc24b8b70d0f89791,
+        0xc76c51a30654be30,
+        0xd192e819d6ef5218,
+        0xd69906245565a910,
+        0xf40e35855771202a,
+        0x106aa07032bbd1b8,
+        0x19a4c116b8d2d0c8,
+        0x1e376c085141ab53,
+        0x2748774cdf8eeb99,
+        0x34b0bcb5e19b48a8,
+        0x391c0cb3c5c95a63,
+        0x4ed8aa4ae3418acb,
+        0x5b9cca4f7763e373,
+        0x682e6ff3d6b2b8a3,
+        0x748f82ee5defb2fc,
+        0x78a5636f43172f60,
+        0x84c87814a1f0ab72,
+        0x8cc702081a6439ec,
+        0x90befffa23631e28,
+        0xa4506cebde82bde9,
+        0xbef9a3f7b2c67915,
+        0xc67178f2e372532b,
+        0xca273eceea26619c,
+        0xd186b8c721c0c207,
+        0xeada7dd6cde0eb1e,
+        0xf57d4f7fee6ed178,
+        0x06f067aa72176fba,
+        0x0a637dc5a2c898a6,
+        0x113f9804bef90dae,
+        0x1b710b35131c471b,
+        0x28db77f523047d84,
+        0x32caab7b40c72493,
+        0x3c9ebe0a15c9bebc,
+        0x431d67c49c100d4c,
+        0x4cc5d4becb3e42b6,
+        0x597f299cfc657e2a,
+        0x5fcb6fab3ad6faec,
+        0x6c44198c4a475817,
+    ];
+    let mut h: [u64; 8] = [
+        0x6a09e667f3bcc908,
+        0xbb67ae8584caa73b,
+        0x3c6ef372fe94f82b,
+        0xa54ff53a5f1d36f1,
+        0x510e527fade682d1,
+        0x9b05688c2b3e6c1f,
+        0x1f83d9abfb41bd6b,
+        0x5be0cd19137e2179,
+    ];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u128) * 8;
+    msg.push(0x80);
+    while msg.len() % 128 != 112 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(128) {
+        let mut w = [0u64; 80];
+        for i in 0..16 {
+            let mut b = [0u8; 8];
+            b.copy_from_slice(&chunk[i * 8..i * 8 + 8]);
+            w[i] = u64::from_be_bytes(b);
+        }
+        for i in 16..80 {
+            let s0 = w[i - 15].rotate_right(1) ^ w[i - 15].rotate_right(8) ^ (w[i - 15] >> 7);
+            let s1 = w[i - 2].rotate_right(19) ^ w[i - 2].rotate_right(61) ^ (w[i - 2] >> 6);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh) =
+            (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
+        for i in 0..80 {
+            let s1 = e.rotate_right(14) ^ e.rotate_right(18) ^ e.rotate_right(41);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(28) ^ a.rotate_right(34) ^ a.rotate_right(39);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_sha1(__data: &[u8]) -> Vec<u8> {
+    let mut h: [u32; 5] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_be_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut w = [0u32; 80];
+        for i in 0..16 {
+            w[i] = u32::from_be_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        for i in 16..80 {
+            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+        for i in 0..80 {
+            let (f, k) = match i {
+                0..=19 => ((b & c) | (!b & d), 0x5a827999u32),
+                20..=39 => (b ^ c ^ d, 0x6ed9eba1),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8f1bbcdc),
+                _ => (b ^ c ^ d, 0xca62c1d6),
+            };
+            let tmp = a
+                .rotate_left(5)
+                .wrapping_add(f)
+                .wrapping_add(e)
+                .wrapping_add(k)
+                .wrapping_add(w[i]);
+            e = d;
+            d = c;
+            c = b.rotate_left(30);
+            b = a;
+            a = tmp;
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+    }
+    h.iter().flat_map(|x| x.to_be_bytes()).collect()
+}
+fn __xlate_md5(__data: &[u8]) -> Vec<u8> {
+    const S: [u32; 64] = [
+        7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5,
+        9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10,
+        15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+    ];
+    const K: [u32; 64] = [
+        0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613,
+        0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193,
+        0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d,
+        0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed,
+        0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122,
+        0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa,
+        0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244,
+        0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1,
+        0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb,
+        0xeb86d391,
+    ];
+    let (mut a0, mut b0, mut c0, mut d0) =
+        (0x67452301u32, 0xefcdab89u32, 0x98badcfeu32, 0x10325476u32);
+    let mut msg = __data.to_vec();
+    let bitlen = (__data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bitlen.to_le_bytes());
+    for chunk in msg.chunks_exact(64) {
+        let mut m = [0u32; 16];
+        for i in 0..16 {
+            m[i] = u32::from_le_bytes([
+                chunk[i * 4],
+                chunk[i * 4 + 1],
+                chunk[i * 4 + 2],
+                chunk[i * 4 + 3],
+            ]);
+        }
+        let (mut a, mut b, mut c, mut d) = (a0, b0, c0, d0);
+        for i in 0..64 {
+            let (f, g) = match i / 16 {
+                0 => ((b & c) | (!b & d), i),
+                1 => ((d & b) | (!d & c), (5 * i + 1) % 16),
+                2 => (b ^ c ^ d, (3 * i + 5) % 16),
+                _ => (c ^ (b | !d), (7 * i) % 16),
+            };
+            let tmp = d;
+            d = c;
+            c = b;
+            b = b.wrapping_add(
+                a.wrapping_add(f)
+                    .wrapping_add(K[i])
+                    .wrapping_add(m[g])
+                    .rotate_left(S[i]),
+            );
+            a = tmp;
+        }
+        a0 = a0.wrapping_add(a);
+        b0 = b0.wrapping_add(b);
+        c0 = c0.wrapping_add(c);
+        d0 = d0.wrapping_add(d);
+    }
+    [a0, b0, c0, d0]
+        .iter()
+        .flat_map(|x| x.to_le_bytes())
+        .collect()
+}
+fn __xlate_hash_digest(__algo: &str, __data: &[u8]) -> Vec<u8> {
+    match __algo {
+        "sha256" => __xlate_sha256(__data),
+        "sha512" => __xlate_sha512(__data),
+        "sha1" => __xlate_sha1(__data),
+        "md5" => __xlate_md5(__data),
+        _ => panic!("unsupported hash algorithm: {}", __algo),
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateHash {
+    algo: String,
+    data: Vec<u8>,
+    precomputed: Option<Vec<u8>>,
+}
+impl __XlateHash {
+    fn new(__algo: &str, __data: &[u8]) -> Self {
+        Self {
+            algo: __algo.to_string(),
+            data: __data.to_vec(),
+            precomputed: None,
+        }
+    }
+    fn update(&mut self, __data: &[u8]) {
+        self.data.extend_from_slice(__data);
+    }
+    fn digest(&self) -> Vec<u8> {
+        if let Some(__d) = &self.precomputed {
+            return __d.clone();
+        }
+        __xlate_hash_digest(&self.algo, &self.data)
+    }
+    fn hexdigest(&self) -> String {
+        self.digest().iter().map(|b| format!("{:02x}", b)).collect()
+    }
+}
+fn __xlate_hmac_digest(__algo: &str, __key: &[u8], __msg: &[u8]) -> Vec<u8> {
+    let __block = if __algo == "sha512" { 128 } else { 64 };
+    let mut __k = if __key.len() > __block {
+        __xlate_hash_digest(__algo, __key)
+    } else {
+        __key.to_vec()
+    };
+    __k.resize(__block, 0);
+    let __ipad: Vec<u8> = __k.iter().map(|b| b ^ 0x36).collect();
+    let __opad: Vec<u8> = __k.iter().map(|b| b ^ 0x5c).collect();
+    let mut __inner = __ipad;
+    __inner.extend_from_slice(__msg);
+    let __inner_hash = __xlate_hash_digest(__algo, &__inner);
+    let mut __outer = __opad;
+    __outer.extend_from_slice(&__inner_hash);
+    __xlate_hash_digest(__algo, &__outer)
+}
+fn __xlate_b64encode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    const STD: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const URL: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let __table = if __urlsafe { URL } else { STD };
+    let mut __out = Vec::new();
+    for __chunk in __data.chunks(3) {
+        let __b = [
+            __chunk[0] as u32,
+            *__chunk.get(1).unwrap_or(&0) as u32,
+            *__chunk.get(2).unwrap_or(&0) as u32,
+        ];
+        let __n = (__b[0] << 16) | (__b[1] << 8) | __b[2];
+        __out.push(__table[(__n >> 18) as usize & 63]);
+        __out.push(__table[(__n >> 12) as usize & 63]);
+        __out.push(if __chunk.len() > 1 {
+            __table[(__n >> 6) as usize & 63]
+        } else {
+            b'='
+        });
+        __out.push(if __chunk.len() > 2 {
+            __table[__n as usize & 63]
+        } else {
+            b'='
+        });
+    }
+    __out
+}
+fn __xlate_b64decode(__data: &[u8], __urlsafe: bool) -> Vec<u8> {
+    let __val = |__c: u8| -> Option<u32> {
+        match __c {
+            b'A'..=b'Z' => Some((__c - b'A') as u32),
+            b'a'..=b'z' => Some((__c - b'a' + 26) as u32),
+            b'0'..=b'9' => Some((__c - b'0' + 52) as u32),
+            b'+' | b'-' => Some(62),
+            b'/' | b'_' => Some(63),
+            _ => None,
+        }
+    };
+    let _ = __urlsafe;
+    let __clean: Vec<u8> = __data
+        .iter()
+        .copied()
+        .filter(|c| !c.is_ascii_whitespace())
+        .collect();
+    let mut __out = Vec::new();
+    for __chunk in __clean.chunks(4) {
+        let mut __vals = [0u32; 4];
+        let mut __pad = 0usize;
+        for (i, c) in __chunk.iter().enumerate() {
+            if *c == b'=' {
+                __pad += 1;
+            } else {
+                __vals[i] = __val(*c).unwrap_or(0);
+            }
+        }
+        let __n = (__vals[0] << 18) | (__vals[1] << 12) | (__vals[2] << 6) | __vals[3];
+        __out.push((__n >> 16) as u8);
+        if __pad < 2 {
+            __out.push((__n >> 8) as u8);
+        }
+        if __pad < 1 {
+            __out.push(__n as u8);
+        }
+    }
+    __out
+}
+fn __xlate_random_bytes(__n: usize) -> Vec<u8> {
+    use std::io::Read;
+    let mut __buf = vec![0u8; __n];
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut f| f.read_exact(&mut __buf))
+        .expect("failed to read /dev/urandom");
+    __buf
+}
+fn __xlate_uuid4() -> String {
+    let mut __b = __xlate_random_bytes(16);
+    __b[6] = (__b[6] & 0x0f) | 0x40;
+    __b[8] = (__b[8] & 0x3f) | 0x80;
+    format!(
+        "{:02x}{:02x}{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}",
+        __b[0], __b[1], __b[2], __b[3], __b[4], __b[5], __b[6], __b[7], __b[8], __b[9], __b[10],
+        __b[11], __b[12], __b[13], __b[14], __b[15]
+    )
+}
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+enum __XlatePyVal {
+    Null,
+    Bool(bool),
+    Int(i128),
+    Float(f64),
+    Str(String),
+    Bytes(Vec<u8>),
+    List(Vec<__XlatePyVal>),
+    Tuple(Vec<__XlatePyVal>),
+    Set(Vec<__XlatePyVal>),
+    Dict(Vec<(__XlatePyVal, __XlatePyVal)>),
+    Path(String),
+    Repr(String, String),
+}
+#[allow(dead_code)]
+enum __XlateCleanup {
+    Named(String),
+    Closure(Box<dyn FnMut()>),
+}
+#[allow(dead_code)]
+struct __XlateTestCase {
+    cleanups: Vec<__XlateCleanup>,
+    sub_failures: Vec<(String, String, String)>,
+    long_message: bool,
+    max_diff: Option<i64>,
+    test_id: String,
+}
+impl __XlateTestCase {
+    fn new() -> Self {
+        Self {
+            cleanups: Vec::new(),
+            sub_failures: Vec::new(),
+            long_message: true,
+            max_diff: None,
+            test_id: String::new(),
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateRaisedExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateRaisedExc {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.msg)
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateExcContext {
+    exception: __XlateRaisedExc,
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateLogRecord {
+    levelno: i64,
+    levelname: String,
+    name: String,
+    msg: String,
+}
+impl __XlateLogRecord {
+    fn get_message(&self) -> String {
+        self.msg.clone()
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateLogsContext {
+    output: Vec<String>,
+    records: Vec<__XlateLogRecord>,
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateWarning {
+    message: String,
+    category: String,
+}
+impl std::fmt::Display for __XlateWarning {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self.message)
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateWarnContext {
+    warning: __XlateWarning,
+    filename: String,
+    lineno: i64,
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateTestSummary {
+    success: bool,
+    tests_run: i64,
+    failures: i64,
+    errors: i64,
+    skipped: i64,
+}
+impl __XlateTestSummary {
+    fn was_successful(&self) -> bool {
+        self.success
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateTestProgram {
+    result: __XlateTestSummary,
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateTestOpts {
+    verbosity: i64,
+    failfast: bool,
+    buffer: bool,
+    names: Vec<String>,
+    patterns: Vec<String>,
+}
+fn __xlate_py_float_repr(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v < 0.0 {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __a = __v.abs();
+    if __a >= 1e16 || __a < 1e-4 {
+        let __s = format!("{:e}", __v);
+        if let Some((__m, __e)) = __s.split_once('e') {
+            let __exp: i64 = __e.parse().unwrap_or(0);
+            let __mant = if __m.contains('.') {
+                __m.to_string()
+            } else {
+                format!("{}.0", __m)
+            };
+            return format!(
+                "{}e{}{:02}",
+                __mant,
+                if __exp < 0 { "-" } else { "+" },
+                __exp.abs()
+            );
+        }
+        return __s;
+    }
+    let __s = format!("{}", __v);
+    if __s.contains('.') || __s.contains('e') {
+        __s
+    } else {
+        format!("{}.0", __s)
+    }
+}
+fn __xlate_py_str_repr(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_py_bytes_repr(__b: &[u8]) -> String {
+    let mut __out = String::from("b'");
+    for &__byte in __b {
+        match __byte {
+            b'\\' => __out.push_str("\\\\"),
+            b'\'' => __out.push_str("\\'"),
+            b'\n' => __out.push_str("\\n"),
+            b'\r' => __out.push_str("\\r"),
+            b'\t' => __out.push_str("\\t"),
+            0x20..=0x7e => __out.push(__byte as char),
+            _ => __out.push_str(&format!("\\x{:02x}", __byte)),
+        }
+    }
+    __out.push('\'');
+    __out
+}
+fn __xlate_py_repr(__v: &__XlatePyVal) -> String {
+    match __v {
+        __XlatePyVal::Null => "None".to_string(),
+        __XlatePyVal::Bool(__b) => {
+            if *__b {
+                "True".to_string()
+            } else {
+                "False".to_string()
+            }
+        }
+        __XlatePyVal::Int(__n) => format!("{}", __n),
+        __XlatePyVal::Float(__f) => __xlate_py_float_repr(*__f),
+        __XlatePyVal::Str(__s) => __xlate_py_str_repr(__s),
+        __XlatePyVal::Bytes(__b) => __xlate_py_bytes_repr(__b),
+        __XlatePyVal::List(__xs) => format!(
+            "[{}]",
+            __xs.iter()
+                .map(__xlate_py_repr)
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        __XlatePyVal::Tuple(__xs) => {
+            if __xs.len() == 1 {
+                format!("({},)", __xlate_py_repr(&__xs[0]))
+            } else {
+                format!(
+                    "({})",
+                    __xs.iter()
+                        .map(__xlate_py_repr)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                )
+            }
+        }
+        __XlatePyVal::Set(__xs) => {
+            if __xs.is_empty() {
+                "set()".to_string()
+            } else {
+                format!(
+                    "{{{}}}",
+                    __xs.iter()
+                        .map(__xlate_py_repr)
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                )
+            }
+        }
+        __XlatePyVal::Dict(__pairs) => format!(
+            "{{{}}}",
+            __pairs
+                .iter()
+                .map(|(__k, __val)| format!("{}: {}", __xlate_py_repr(__k), __xlate_py_repr(__val)))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ),
+        __XlatePyVal::Path(__p) => format!("PosixPath({})", __xlate_py_str_repr(__p)),
+        __XlatePyVal::Repr(__r, _) => __r.clone(),
+    }
+}
+fn __xlate_py_str(__v: &__XlatePyVal) -> String {
+    match __v {
+        __XlatePyVal::Str(__s) => __s.clone(),
+        __XlatePyVal::Path(__p) => __p.clone(),
+        _ => __xlate_py_repr(__v),
+    }
+}
+fn __xlate_py_type_name(__v: &__XlatePyVal) -> String {
+    match __v {
+        __XlatePyVal::Null => "NoneType".to_string(),
+        __XlatePyVal::Bool(_) => "bool".to_string(),
+        __XlatePyVal::Int(_) => "int".to_string(),
+        __XlatePyVal::Float(_) => "float".to_string(),
+        __XlatePyVal::Str(_) => "str".to_string(),
+        __XlatePyVal::Bytes(_) => "bytes".to_string(),
+        __XlatePyVal::List(_) => "list".to_string(),
+        __XlatePyVal::Tuple(_) => "tuple".to_string(),
+        __XlatePyVal::Set(_) => "set".to_string(),
+        __XlatePyVal::Dict(_) => "dict".to_string(),
+        __XlatePyVal::Path(_) => "PosixPath".to_string(),
+        __XlatePyVal::Repr(_, __t) => __t.clone(),
+    }
+}
+fn __xlate_py_num(__v: &__XlatePyVal) -> Option<f64> {
+    match __v {
+        __XlatePyVal::Bool(__b) => Some(if *__b { 1.0 } else { 0.0 }),
+        __XlatePyVal::Int(__n) => Some(*__n as f64),
+        __XlatePyVal::Float(__f) => Some(*__f),
+        _ => None,
+    }
+}
+fn __xlate_py_path_norm(__p: &str) -> String {
+    let __abs = __p.starts_with('/');
+    let mut __parts: Vec<&str> = Vec::new();
+    for __part in __p.split('/') {
+        match __part {
+            "" | "." => {}
+            ".." => {
+                if __parts.last().is_some_and(|__l| *__l != "..") {
+                    __parts.pop();
+                } else if !__abs {
+                    __parts.push("..");
+                }
+            }
+            __part => __parts.push(__part),
+        }
+    }
+    let __joined = __parts.join("/");
+    if __abs {
+        format!("/{}", __joined)
+    } else if __joined.is_empty() {
+        ".".to_string()
+    } else {
+        __joined
+    }
+}
+fn __xlate_py_eq(__a: &__XlatePyVal, __b: &__XlatePyVal) -> bool {
+    use __XlatePyVal::*;
+    match (__a, __b) {
+        (Null, Null) => true,
+        (Bool(__x), Bool(__y)) => __x == __y,
+        (Int(__x), Int(__y)) => __x == __y,
+        (Str(__x), Str(__y)) => __x == __y,
+        (Bytes(__x), Bytes(__y)) => __x == __y,
+        (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
+            __x.len() == __y.len()
+                && __x
+                    .iter()
+                    .zip(__y.iter())
+                    .all(|(__u, __w)| __xlate_py_eq(__u, __w))
+        }
+        (Set(__x), Set(__y)) => {
+            __x.len() == __y.len()
+                && __x
+                    .iter()
+                    .all(|__u| __y.iter().any(|__w| __xlate_py_eq(__u, __w)))
+        }
+        (Dict(__x), Dict(__y)) => {
+            __x.len() == __y.len()
+                && __x.iter().all(|(__k, __v)| {
+                    __y.iter()
+                        .any(|(__k2, __v2)| __xlate_py_eq(__k, __k2) && __xlate_py_eq(__v, __v2))
+                })
+        }
+        (Path(__x), Path(__y)) => __xlate_py_path_norm(__x) == __xlate_py_path_norm(__y),
+        (Repr(__x, _), Repr(__y, _)) => __x == __y,
+        _ => match (__xlate_py_num(__a), __xlate_py_num(__b)) {
+            (Some(__x), Some(__y)) => __x == __y,
+            _ => false,
+        },
+    }
+}
+fn __xlate_py_truthy(__v: &__XlatePyVal) -> bool {
+    match __v {
+        __XlatePyVal::Null => false,
+        __XlatePyVal::Bool(__b) => *__b,
+        __XlatePyVal::Int(__n) => *__n != 0,
+        __XlatePyVal::Float(__f) => *__f != 0.0,
+        __XlatePyVal::Str(__s) => !__s.is_empty(),
+        __XlatePyVal::Bytes(__b) => !__b.is_empty(),
+        __XlatePyVal::List(__xs) | __XlatePyVal::Tuple(__xs) | __XlatePyVal::Set(__xs) => {
+            !__xs.is_empty()
+        }
+        __XlatePyVal::Dict(__pairs) => !__pairs.is_empty(),
+        __XlatePyVal::Path(_) | __XlatePyVal::Repr(_, _) => true,
+    }
+}
+fn __xlate_py_cmp(__a: &__XlatePyVal, __b: &__XlatePyVal) -> Option<std::cmp::Ordering> {
+    use __XlatePyVal::*;
+    match (__a, __b) {
+        (Str(__x), Str(__y)) => Some(__x.cmp(__y)),
+        (Bytes(__x), Bytes(__y)) => Some(__x.cmp(__y)),
+        (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
+            for (__u, __w) in __x.iter().zip(__y.iter()) {
+                if !__xlate_py_eq(__u, __w) {
+                    return __xlate_py_cmp(__u, __w);
+                }
+            }
+            Some(__x.len().cmp(&__y.len()))
+        }
+        _ => {
+            let __x = __xlate_py_num(__a)?;
+            let __y = __xlate_py_num(__b)?;
+            __x.partial_cmp(&__y)
+        }
+    }
+}
+fn __xlate_py_from_json(__v: &serde_json::Value) -> __XlatePyVal {
+    match __v {
+        serde_json::Value::Null => __XlatePyVal::Null,
+        serde_json::Value::Bool(__b) => __XlatePyVal::Bool(*__b),
+        serde_json::Value::Number(__n) => {
+            if let Some(__i) = __n.as_i64() {
+                __XlatePyVal::Int(__i as i128)
+            } else if let Some(__u) = __n.as_u64() {
+                __XlatePyVal::Int(__u as i128)
+            } else {
+                __XlatePyVal::Float(__n.as_f64().unwrap_or(0.0))
+            }
+        }
+        serde_json::Value::String(__s) => __XlatePyVal::Str(__s.clone()),
+        serde_json::Value::Array(__xs) => {
+            __XlatePyVal::List(__xs.iter().map(__xlate_py_from_json).collect())
+        }
+        serde_json::Value::Object(__map) => __XlatePyVal::Dict(
+            __map
+                .iter()
+                .map(|(__k, __val)| (__XlatePyVal::Str(__k.clone()), __xlate_py_from_json(__val)))
+                .collect(),
+        ),
+    }
+}
+fn __xlate_assert_fail(__long: bool, __standard: String, __msg: Option<String>) -> ! {
+    let __text = match __msg {
+        Some(__m) => {
+            if __long && !__standard.is_empty() {
+                format!("{} : {}", __standard, __m)
+            } else {
+                __m
+            }
+        }
+        None => __standard,
+    };
+    __xlate_raise("AssertionError", __text)
+}
+fn __xlate_diff_caret(__a: &str, __b: &str) -> String {
+    // difflib-style caret line under the first differing position,
+    // as CPython's assertSequenceEqual/assertDictEqual emit it.
+    let __ac: Vec<char> = __a.chars().collect();
+    let __bc: Vec<char> = __b.chars().collect();
+    let mut __i = 0;
+    while __i < __ac.len() && __i < __bc.len() && __ac[__i] == __bc[__i] {
+        __i += 1;
+    }
+    format!("? {}^", " ".repeat(__i))
+}
+fn __xlate_eq_standard_msg(__a: &__XlatePyVal, __b: &__XlatePyVal) -> String {
+    use __XlatePyVal::*;
+    let __ra = __xlate_py_repr(__a);
+    let __rb = __xlate_py_repr(__b);
+    match (__a, __b) {
+        (Str(__x), Str(__y)) => {
+            if __x.contains('\n') || __y.contains('\n') {
+                let __xl: Vec<&str> = __x.split('\n').collect();
+                let __yl: Vec<&str> = __y.split('\n').collect();
+                // LCS line diff in ndiff notation (partial: difflib
+                // may choose a different alignment on repeats).
+                let __n = __xl.len();
+                let __m = __yl.len();
+                let mut __dp = vec![vec![0usize; __m + 1]; __n + 1];
+                for __i in (0..__n).rev() {
+                    for __j in (0..__m).rev() {
+                        __dp[__i][__j] = if __xl[__i] == __yl[__j] {
+                            __dp[__i + 1][__j + 1] + 1
+                        } else {
+                            __dp[__i + 1][__j].max(__dp[__i][__j + 1])
+                        };
+                    }
+                }
+                let mut __out = format!("{} != {}\n", __ra, __rb);
+                let (mut __i, mut __j) = (0, 0);
+                while __i < __n && __j < __m {
+                    if __xl[__i] == __yl[__j] {
+                        __out.push_str(&format!("  {}\n", __xl[__i]));
+                        __i += 1;
+                        __j += 1;
+                    } else if __dp[__i + 1][__j] >= __dp[__i][__j + 1] {
+                        __out.push_str(&format!("- {}\n", __xl[__i]));
+                        __i += 1;
+                    } else {
+                        __out.push_str(&format!("+ {}\n", __yl[__j]));
+                        __j += 1;
+                    }
+                }
+                while __i < __n {
+                    __out.push_str(&format!("- {}\n", __xl[__i]));
+                    __i += 1;
+                }
+                while __j < __m {
+                    __out.push_str(&format!("+ {}\n", __yl[__j]));
+                    __j += 1;
+                }
+                __out
+            } else {
+                format!("{} != {}\n- {}\n+ {}\n", __ra, __rb, __x, __y)
+            }
+        }
+        (List(__x), List(__y)) | (Tuple(__x), Tuple(__y)) => {
+            let __kind = if matches!(__a, List(_)) {
+                "Lists"
+            } else {
+                "Tuples"
+            };
+            let __singular = if matches!(__a, List(_)) {
+                "list"
+            } else {
+                "tuple"
+            };
+            let mut __out = format!("{} differ: {} != {}\n", __kind, __ra, __rb);
+            let __min = __x.len().min(__y.len());
+            let mut __first: Option<usize> = None;
+            for __i in 0..__min {
+                if !__xlate_py_eq(&__x[__i], &__y[__i]) {
+                    __first = Some(__i);
+                    break;
+                }
+            }
+            if let Some(__i) = __first {
+                __out.push_str(&format!(
+                    "\nFirst differing element {}:\n{}\n{}\n",
+                    __i,
+                    __xlate_py_repr(&__x[__i]),
+                    __xlate_py_repr(&__y[__i])
+                ));
+            }
+            if __x.len() > __y.len() {
+                __out.push_str(&format!(
+                    "\nFirst {} contains {} additional elements.\nFirst extra element {}:\n{}\n",
+                    __singular,
+                    __x.len() - __y.len(),
+                    __y.len(),
+                    __xlate_py_repr(&__x[__y.len()])
+                ));
+            } else if __y.len() > __x.len() {
+                __out.push_str(&format!(
+                    "\nSecond {} contains {} additional elements.\nFirst extra element {}:\n{}\n",
+                    __singular,
+                    __y.len() - __x.len(),
+                    __x.len(),
+                    __xlate_py_repr(&__y[__x.len()])
+                ));
+            }
+            __out.push_str(&format!("\n- {}\n", __ra));
+            if __first.is_some() {
+                __out.push_str(&format!("{}\n", __xlate_diff_caret(&__ra, &__rb)));
+            }
+            __out.push_str(&format!("\n+ {}", __rb));
+            if __first.is_some() {
+                __out.push_str(&format!("\n{}\n", __xlate_diff_caret(&__rb, &__ra)));
+            }
+            __out
+        }
+        (Dict(_), Dict(_)) => {
+            let mut __out = format!("{} != {}\n- {}\n", __ra, __rb, __ra);
+            // CPython adds caret lines only when the reprs share a
+            // differing position inside both (same key sets roughly);
+            // approximate by length equality of the shared prefix.
+            let __caret = __ra.len() == __rb.len();
+            if __caret {
+                __out.push_str(&format!("{}\n", __xlate_diff_caret(&__ra, &__rb)));
+            }
+            __out.push_str(&format!("\n+ {}", __rb));
+            if __caret {
+                __out.push_str(&format!("\n{}\n", __xlate_diff_caret(&__rb, &__ra)));
+            }
+            __out
+        }
+        (Set(__x), Set(__y)) => {
+            let __only_a: Vec<String> = __x
+                .iter()
+                .filter(|__u| !__y.iter().any(|__w| __xlate_py_eq(__u, __w)))
+                .map(__xlate_py_repr)
+                .collect();
+            let __only_b: Vec<String> = __y
+                .iter()
+                .filter(|__u| !__x.iter().any(|__w| __xlate_py_eq(__u, __w)))
+                .map(__xlate_py_repr)
+                .collect();
+            let mut __parts = Vec::new();
+            if !__only_a.is_empty() {
+                __parts.push(format!(
+                    "Items in the first set but not the second:\n{}",
+                    __only_a.join("\n")
+                ));
+            }
+            if !__only_b.is_empty() {
+                __parts.push(format!(
+                    "Items in the second set but not the first:\n{}",
+                    __only_b.join("\n")
+                ));
+            }
+            __parts.join("\n")
+        }
+        _ => format!("{} != {}", __ra, __rb),
+    }
+}
+fn __xlate_assert_eq(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
+    if !__xlate_py_eq(&__a, &__b) {
+        let __standard = __xlate_eq_standard_msg(&__a, &__b);
+        __xlate_assert_fail(__long, __standard, __msg);
+    }
+}
+fn __xlate_assert_ne(__a: __XlatePyVal, __b: __XlatePyVal, __long: bool, __msg: Option<String>) {
+    if __xlate_py_eq(&__a, &__b) {
+        __xlate_assert_fail(
+            __long,
+            format!("{} == {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
+            __msg,
+        );
+    }
+}
+fn __xlate_assert_true(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
+    if !__xlate_py_truthy(&__v) {
+        __xlate_assert_fail(
+            __long,
+            format!("{} is not true", __xlate_py_repr(&__v)),
+            __msg,
+        );
+    }
+}
+fn __xlate_assert_false(__v: __XlatePyVal, __long: bool, __msg: Option<String>) {
+    if __xlate_py_truthy(&__v) {
+        __xlate_assert_fail(
+            __long,
+            format!("{} is not false", __xlate_py_repr(&__v)),
+            __msg,
+        );
+    }
+}
+fn __xlate_py_contains(__container: &__XlatePyVal, __member: &__XlatePyVal) -> bool {
+    use __XlatePyVal::*;
+    match __container {
+        Str(__s) => match __member {
+            Str(__m) => __s.contains(__m.as_str()),
+            _ => __xlate_raise(
+                "TypeError",
+                format!(
+                    "'in <string>' requires string as left operand, not {}",
+                    __xlate_py_type_name(__member)
+                ),
+            ),
+        },
+        Bytes(__b) => match __member {
+            Bytes(__m) => {
+                if __m.is_empty() {
+                    true
+                } else {
+                    __b.windows(__m.len()).any(|__w| __w == __m.as_slice())
+                }
+            }
+            Int(__n) => __n >= &0 && __n <= &255 && __b.contains(&(*__n as u8)),
+            _ => __xlate_raise(
+                "TypeError",
+                format!(
+                    "a bytes-like object is required, not '{}'",
+                    __xlate_py_type_name(__member)
+                ),
+            ),
+        },
+        List(__xs) | Tuple(__xs) | Set(__xs) => __xs.iter().any(|__x| __xlate_py_eq(__x, __member)),
+        Dict(__pairs) => __pairs.iter().any(|(__k, _)| __xlate_py_eq(__k, __member)),
+        _ => __xlate_raise(
+            "TypeError",
+            format!(
+                "argument of type '{}' is not iterable",
+                __xlate_py_type_name(__container)
+            ),
+        ),
+    }
+}
+fn __xlate_assert_in(
+    __member: __XlatePyVal,
+    __container: __XlatePyVal,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    if !__xlate_py_contains(&__container, &__member) {
+        __xlate_assert_fail(
+            __long,
+            format!(
+                "{} not found in {}",
+                __xlate_py_repr(&__member),
+                __xlate_py_repr(&__container)
+            ),
+            __msg,
+        );
+    }
+}
+fn __xlate_assert_not_in(
+    __member: __XlatePyVal,
+    __container: __XlatePyVal,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    if __xlate_py_contains(&__container, &__member) {
+        __xlate_assert_fail(
+            __long,
+            format!(
+                "{} unexpectedly found in {}",
+                __xlate_py_repr(&__member),
+                __xlate_py_repr(&__container)
+            ),
+            __msg,
+        );
+    }
+}
+fn __xlate_assert_cmp(
+    __a: __XlatePyVal,
+    __b: __XlatePyVal,
+    __op: &str,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    let __ord = match __xlate_py_cmp(&__a, &__b) {
+        Some(__o) => __o,
+        None => {
+            let __sym = match __op {
+                "greater" => ">",
+                "greater_equal" => ">=",
+                "less" => "<",
+                _ => "<=",
+            };
+            __xlate_raise(
+                "TypeError",
+                format!(
+                    "'{}' not supported between instances of '{}' and '{}'",
+                    __sym,
+                    __xlate_py_type_name(&__a),
+                    __xlate_py_type_name(&__b)
+                ),
+            );
+        }
+    };
+    use std::cmp::Ordering::*;
+    let (__ok, __phrase) = match __op {
+        "greater" => (__ord == Greater, "not greater than"),
+        "greater_equal" => (__ord != Less, "not greater than or equal to"),
+        "less" => (__ord == Less, "not less than"),
+        _ => (__ord != Greater, "not less than or equal to"),
+    };
+    if !__ok {
+        __xlate_assert_fail(
+            __long,
+            format!(
+                "{} {} {}",
+                __xlate_py_repr(&__a),
+                __phrase,
+                __xlate_py_repr(&__b)
+            ),
+            __msg,
+        );
+    }
+}
+fn __xlate_assert_is_instance(
+    __v: __XlatePyVal,
+    __types: &[&str],
+    __negate: bool,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    let __actual = __xlate_py_type_name(&__v);
+    let __matches = |__expected: &str| -> bool {
+        if __expected == "object" {
+            return true;
+        }
+        if __expected == __actual {
+            return true;
+        }
+        match (__actual.as_str(), __expected) {
+            ("bool", "int") => true,
+            ("PosixPath", "Path" | "PurePath" | "PurePosixPath") => true,
+            _ => false,
+        }
+    };
+    let __is = __types.iter().any(|__t| __matches(__t));
+    let __class_repr = if __types.len() == 1 {
+        format!("<class '{}'>", __types[0])
+    } else {
+        format!(
+            "({})",
+            __types
+                .iter()
+                .map(|__t| format!("<class '{}'>", __t))
+                .collect::<Vec<_>>()
+                .join(", ")
+        )
+    };
+    if __is == __negate {
+        let __standard = if __negate {
+            format!(
+                "{} is an instance of {}",
+                __xlate_py_repr(&__v),
+                __class_repr
+            )
+        } else {
+            format!(
+                "{} is not an instance of {}",
+                __xlate_py_repr(&__v),
+                __class_repr
+            )
+        };
+        __xlate_assert_fail(__long, __standard, __msg);
+    }
+}
+fn __xlate_assert_almost_eq(
+    __a: __XlatePyVal,
+    __b: __XlatePyVal,
+    __places: Option<i64>,
+    __delta: Option<f64>,
+    __negate: bool,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    let (__x, __y) = match (__xlate_py_num(&__a), __xlate_py_num(&__b)) {
+        (Some(__x), Some(__y)) => (__x, __y),
+        _ => __xlate_raise(
+            "TypeError",
+            "assertAlmostEqual requires numeric arguments".to_string(),
+        ),
+    };
+    let __diff = (__x - __y).abs();
+    if let Some(__d) = __delta {
+        let __ok = if __negate {
+            __diff > __d
+        } else {
+            __diff <= __d
+        };
+        if !__ok {
+            let __standard = if __negate {
+                format!(
+                    "{} == {} within {} delta ({} difference)",
+                    __xlate_py_repr(&__a),
+                    __xlate_py_repr(&__b),
+                    __xlate_py_float_repr(__d),
+                    __xlate_py_float_repr(__diff)
+                )
+            } else {
+                format!(
+                    "{} != {} within {} delta ({} difference)",
+                    __xlate_py_repr(&__a),
+                    __xlate_py_repr(&__b),
+                    __xlate_py_float_repr(__d),
+                    __xlate_py_float_repr(__diff)
+                )
+            };
+            __xlate_assert_fail(__long, __standard, __msg);
+        }
+        return;
+    }
+    let __places = __places.unwrap_or(7);
+    let __factor = 10f64.powi(__places as i32);
+    let __rounded = (__diff * __factor).round() / __factor;
+    let __ok = if __negate {
+        __rounded != 0.0
+    } else {
+        __rounded == 0.0
+    };
+    if !__ok {
+        let __standard = if __negate {
+            format!(
+                "{} == {} within {} places",
+                __xlate_py_repr(&__a),
+                __xlate_py_repr(&__b),
+                __places
+            )
+        } else {
+            format!(
+                "{} != {} within {} places ({} difference)",
+                __xlate_py_repr(&__a),
+                __xlate_py_repr(&__b),
+                __places,
+                __xlate_py_float_repr(__diff)
+            )
+        };
+        __xlate_assert_fail(__long, __standard, __msg);
+    }
+}
+fn __xlate_assert_regex(
+    __text: String,
+    __pattern: String,
+    __negate: bool,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    let __re = match regex::Regex::new(&__pattern) {
+        Ok(__r) => __r,
+        Err(__e) => __xlate_raise("error", format!("{}", __e)),
+    };
+    match __re.find(&__text) {
+        Some(__m) => {
+            if __negate {
+                __xlate_assert_fail(
+                    __long,
+                    format!(
+                        "Regex matched: {} matches {} in {}",
+                        __xlate_py_str_repr(&__pattern),
+                        __xlate_py_str_repr(__m.as_str()),
+                        __xlate_py_str_repr(&__text)
+                    ),
+                    __msg,
+                );
+            }
+        }
+        None => {
+            if !__negate {
+                __xlate_assert_fail(
+                    __long,
+                    format!(
+                        "Regex didn't match: {} not found in {}",
+                        __xlate_py_str_repr(&__pattern),
+                        __xlate_py_str_repr(&__text)
+                    ),
+                    __msg,
+                );
+            }
+        }
+    }
+}
+fn __xlate_exc_payload(__payload: Box<dyn std::any::Any + Send>) -> (String, String) {
+    if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+        let __kind = __e
+            .kind
+            .split('|')
+            .next()
+            .unwrap_or("Exception")
+            .to_string();
+        return (__kind, __e.msg.clone());
+    }
+    if let Some(__s) = __payload.downcast_ref::<&str>() {
+        return ("RuntimeError".to_string(), __s.to_string());
+    }
+    if let Some(__s) = __payload.downcast_ref::<String>() {
+        let __kind = if __s.starts_with("index out of bounds") {
+            "IndexError"
+        } else if __s.starts_with("attempt to divide by zero") {
+            "ZeroDivisionError"
+        } else {
+            "RuntimeError"
+        };
+        return (__kind.to_string(), __s.clone());
+    }
+    ("RuntimeError".to_string(), "unknown panic".to_string())
+}
+fn __xlate_catch<F: FnOnce()>(__f: F) -> Result<(), (String, String)> {
+    __xlate_install_exc_hook();
+    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(__f)) {
+        Ok(()) => Ok(()),
+        Err(__payload) => Err(__xlate_exc_payload(__payload)),
+    }
+}
+async fn __xlate_catch_future<F: std::future::Future<Output = ()>>(
+    __f: F,
+) -> Result<(), (String, String)> {
+    __xlate_install_exc_hook();
+    let mut __f = std::pin::pin!(__f);
+    std::future::poll_fn(|__cx| {
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| __f.as_mut().poll(__cx))) {
+            Ok(std::task::Poll::Ready(())) => std::task::Poll::Ready(Ok(())),
+            Ok(std::task::Poll::Pending) => std::task::Poll::Pending,
+            Err(__payload) => std::task::Poll::Ready(Err(__xlate_exc_payload(__payload))),
+        }
+    })
+    .await
+}
+fn __xlate_skip(__reason: String) -> ! {
+    __xlate_raise("__XlateSkipTest", __reason)
+}
+fn __xlate_is_skip(__kind: &str) -> bool {
+    __kind == "__XlateSkipTest" || __kind == "SkipTest"
+}
+fn __xlate_exc_body(__kind: &str, __msg: &str) -> String {
+    // Partial traceback: header and final line match CPython, the
+    // frame list is not reproduced.
+    if __msg.is_empty() {
+        format!("Traceback (most recent call last):\n{}: \n", __kind)
+    } else {
+        format!(
+            "Traceback (most recent call last):\n{}: {}\n",
+            __kind, __msg
+        )
+    }
+}
+#[allow(dead_code)]
+struct __XlateTestResult {
+    verbosity: i64,
+    failfast: bool,
+    tests_run: i64,
+    failures: Vec<(String, String)>,
+    errors: Vec<(String, String)>,
+    skipped: i64,
+    expected_failures: i64,
+    unexpected: Vec<String>,
+    start: std::time::Instant,
+}
+impl __XlateTestResult {
+    fn new(__opts: &__XlateTestOpts) -> Self {
+        Self {
+            verbosity: __opts.verbosity,
+            failfast: __opts.failfast,
+            tests_run: 0,
+            failures: Vec::new(),
+            errors: Vec::new(),
+            skipped: 0,
+            expected_failures: 0,
+            unexpected: Vec::new(),
+            start: std::time::Instant::now(),
+        }
+    }
+    fn should_stop(&self) -> bool {
+        self.failfast
+            && (!self.failures.is_empty() || !self.errors.is_empty() || !self.unexpected.is_empty())
+    }
+    fn start_test(&self, __display: &str) {
+        use std::io::Write;
+        if self.verbosity > 1 {
+            eprint!("{} ... ", __display);
+            let _ = std::io::stderr().flush();
+        }
+    }
+    fn dot(&self, __ch: char) {
+        use std::io::Write;
+        if self.verbosity == 1 {
+            eprint!("{}", __ch);
+            let _ = std::io::stderr().flush();
+        }
+    }
+    fn verbose_word(&self, __word: &str) {
+        if self.verbosity > 1 {
+            eprintln!("{}", __word);
+        }
+    }
+    // outcome: ok | fail | error | skip | xfail | xpass
+    fn finish_test(
+        &mut self,
+        __display: &str,
+        __id: &str,
+        __outcome: &str,
+        __body: &str,
+        __skip_reason: &str,
+        __sub_failures: &[(String, String, String)],
+        __extra: &[(String, String, String)],
+    ) {
+        self.tests_run += 1;
+        let mut __sub_failed = false;
+        for (__label, __kind, __msg) in __sub_failures {
+            __sub_failed = true;
+            let __header = if __label.is_empty() {
+                __display.to_string()
+            } else {
+                format!("{} ({})", __display, __label)
+            };
+            self.failures
+                .push((__header, __xlate_exc_body(__kind, __msg)));
+        }
+        // CPython: a passing / expected-failure / unexpected-success
+        // outcome is suppressed when tearDown or cleanups error;
+        // other outcomes are reported alongside the extra outcomes.
+        let __suppress_main = (__outcome == "ok" && !__sub_failed && !__extra.is_empty())
+            || ((__outcome == "xfail" || __outcome == "xpass")
+                && __extra.iter().any(|(__k, _, _)| __k == "error"));
+        if !__suppress_main {
+            match __outcome {
+                "ok" => {
+                    if __sub_failed {
+                        for _ in __sub_failures {
+                            self.dot('F');
+                        }
+                        if self.verbosity > 1 {
+                            eprintln!();
+                            for (__label, _, _) in __sub_failures {
+                                if __label.is_empty() {
+                                    eprintln!("  {} ... FAIL", __display);
+                                } else {
+                                    eprintln!("  {} ({}) ... FAIL", __display, __label);
+                                }
+                            }
+                        }
+                    } else {
+                        self.dot('.');
+                        self.verbose_word("ok");
+                    }
+                }
+                "fail" => {
+                    self.dot('F');
+                    self.verbose_word("FAIL");
+                    self.failures
+                        .push((__display.to_string(), __body.to_string()));
+                }
+                "error" => {
+                    self.dot('E');
+                    self.verbose_word("ERROR");
+                    self.errors
+                        .push((__display.to_string(), __body.to_string()));
+                }
+                "skip" => {
+                    self.dot('s');
+                    self.skipped += 1;
+                    if self.verbosity > 1 {
+                        eprintln!("skipped {}", __xlate_py_str_repr(__skip_reason));
+                    }
+                }
+                "xfail" => {
+                    self.dot('x');
+                    self.expected_failures += 1;
+                    self.verbose_word("expected failure");
+                }
+                "xpass" => {
+                    self.dot('u');
+                    self.verbose_word("unexpected success");
+                    self.unexpected.push(__display.to_string());
+                }
+                _ => {}
+            }
+        }
+        for (__i, (__kind, __ebody, __ereason)) in __extra.iter().enumerate() {
+            let __word = match __kind.as_str() {
+                "error" => {
+                    self.dot('E');
+                    self.errors.push((__display.to_string(), __ebody.clone()));
+                    "ERROR".to_string()
+                }
+                "skip" => {
+                    self.dot('s');
+                    self.skipped += 1;
+                    format!("skipped {}", __xlate_py_str_repr(__ereason))
+                }
+                _ => continue,
+            };
+            if self.verbosity > 1 {
+                if __i == 0 && __suppress_main {
+                    eprintln!("{}", __word);
+                } else {
+                    eprintln!("{} ... {}", __display, __word);
+                }
+            }
+        }
+        let _ = __id;
+    }
+    fn class_error(&mut self, __display: &str, __kind: &str, __msg: &str) {
+        if __xlate_is_skip(__kind) {
+            self.skipped += 1;
+            if self.verbosity > 1 {
+                eprintln!("{} ... skipped {}", __display, __xlate_py_str_repr(__msg));
+            } else {
+                self.dot('s');
+            }
+            return;
+        }
+        if self.verbosity > 1 {
+            eprintln!("{} ... ERROR", __display);
+        } else {
+            self.dot('E');
+        }
+        self.errors
+            .push((__display.to_string(), __xlate_exc_body(__kind, __msg)));
+    }
+    fn failed_test(&mut self, __name: &str, __module: &str) {
+        self.tests_run += 1;
+        let __display = format!("{} (unittest.loader._FailedTest.{})", __name, __name);
+        if self.verbosity > 1 {
+            eprintln!("{} ... ERROR", __display);
+        } else {
+            self.dot('E');
+        }
+        self.errors.push((
+            __display,
+            format!(
+                "AttributeError: module '{}' has no attribute '{}'\n",
+                __module, __name
+            ),
+        ));
+    }
+    fn summary(&mut self) -> bool {
+        let __elapsed = self.start.elapsed().as_secs_f64();
+        if self.verbosity >= 1 {
+            eprintln!();
+        }
+        for (__title, __list) in [("ERROR", &self.errors), ("FAIL", &self.failures)] {
+            for (__header, __body) in __list.iter() {
+                eprintln!("{}", "=".repeat(70));
+                eprintln!("{}: {}", __title, __header);
+                eprintln!("{}", "-".repeat(70));
+                eprint!("{}", __body);
+                if !__body.ends_with('\n') {
+                    eprintln!();
+                }
+                eprintln!();
+            }
+        }
+        for __header in &self.unexpected {
+            eprintln!("{}", "=".repeat(70));
+            eprintln!("UNEXPECTED SUCCESS: {}", __header);
+        }
+        eprintln!("{}", "-".repeat(70));
+        eprintln!(
+            "Ran {} test{} in {:.3}s",
+            self.tests_run,
+            if self.tests_run == 1 { "" } else { "s" },
+            __elapsed
+        );
+        eprintln!();
+        let __no_tests = self.tests_run == 0
+            && self.skipped == 0
+            && self.failures.is_empty()
+            && self.errors.is_empty()
+            && self.unexpected.is_empty();
+        let __success = !__no_tests
+            && self.failures.is_empty()
+            && self.errors.is_empty()
+            && self.unexpected.is_empty();
+        let mut __infos: Vec<String> = Vec::new();
+        if !self.failures.is_empty() {
+            __infos.push(format!("failures={}", self.failures.len()));
+        }
+        if !self.errors.is_empty() {
+            __infos.push(format!("errors={}", self.errors.len()));
+        }
+        if self.skipped > 0 {
+            __infos.push(format!("skipped={}", self.skipped));
+        }
+        if self.expected_failures > 0 {
+            __infos.push(format!("expected failures={}", self.expected_failures));
+        }
+        if !self.unexpected.is_empty() {
+            __infos.push(format!("unexpected successes={}", self.unexpected.len()));
+        }
+        if __no_tests {
+            eprintln!("NO TESTS RAN");
+        } else if __success {
+            if __infos.is_empty() {
+                eprintln!("OK");
+            } else {
+                eprintln!("OK ({})", __infos.join(", "));
+            }
+        } else {
+            eprintln!("FAILED ({})", __infos.join(", "));
+        }
+        __success
+    }
+}
+fn __xlate_test_usage(__prog: &str) -> String {
+    format!(
+        "usage: {0} [-h] [-v] [-q] [--locals] [--durations N] [-f] [-c] [-b]\n                 [-k TESTNAMEPATTERNS]\n                 [tests ...]\n",
+        __prog
+    )
+}
+fn __xlate_parse_test_argv(
+    __argv: Option<Vec<String>>,
+    __verbosity: Option<i64>,
+    __failfast: Option<bool>,
+    __buffer: Option<bool>,
+) -> __XlateTestOpts {
+    let __raw: Vec<String> = match __argv {
+        Some(__a) => __a,
+        None => std::env::args().collect(),
+    };
+    let __prog_full = __raw
+        .first()
+        .cloned()
+        .unwrap_or_else(|| "unittest".to_string());
+    let __prog = __prog_full
+        .rsplit('/')
+        .next()
+        .unwrap_or(&__prog_full)
+        .to_string();
+    let mut __opts = __XlateTestOpts {
+        verbosity: __verbosity.unwrap_or(1),
+        failfast: __failfast.unwrap_or(false),
+        buffer: __buffer.unwrap_or(false),
+        names: Vec::new(),
+        patterns: Vec::new(),
+    };
+    let mut __verbose = false;
+    let mut __quiet = false;
+    let mut __i = 1;
+    let mut __positional_only = false;
+    while __i < __raw.len() {
+        let __arg = __raw[__i].clone();
+        __i += 1;
+        if __positional_only || !__arg.starts_with('-') || __arg == "-" {
+            __opts.names.push(__arg);
+            continue;
+        }
+        if __arg == "--" {
+            __positional_only = true;
+            continue;
+        }
+        if let Some(__long) = __arg.strip_prefix("--") {
+            let (__name, __value) = match __long.split_once('=') {
+                Some((__n, __v)) => (__n, Some(__v.to_string())),
+                None => (__long, None),
+            };
+            match __name {
+                "help" => {
+                    print!("{}\npositional arguments:\n  tests                a list of any number of test modules, classes and test\n                       methods.\n\noptions:\n  -h, --help           show this help message and exit\n  -v, --verbose        Verbose output\n  -q, --quiet          Quiet output\n  --locals             Show local variables in tracebacks\n  --durations N        Show the N slowest test cases (N=0 for all)\n  -f, --failfast       Stop on first fail or error\n  -c, --catch          Catch Ctrl-C and display results so far\n  -b, --buffer         Buffer stdout and stderr during tests\n  -k TESTNAMEPATTERNS  Only run tests which match the given substring\n\nExamples:\n  {1}                           - run default set of tests\n  {1} MyTestSuite               - run suite 'MyTestSuite'\n  {1} MyTestCase.testSomething  - run MyTestCase.testSomething\n  {1} MyTestCase                - run all 'test*' test methods\n                                       in MyTestCase\n\n", __xlate_test_usage(&__prog), __prog);
+                    std::process::exit(0);
+                }
+                "verbose" => __verbose = true,
+                "quiet" => __quiet = true,
+                "failfast" => __opts.failfast = true,
+                "catch" => {}
+                "buffer" => __opts.buffer = true,
+                "locals" => {}
+                "durations" => {
+                    if __value.is_none() {
+                        __i += 1;
+                    }
+                }
+                _ => {
+                    eprint!("{}", __xlate_test_usage(&__prog));
+                    eprintln!("{}: error: unrecognized arguments: {}", __prog, __arg);
+                    std::process::exit(2);
+                }
+            }
+            continue;
+        }
+        // short options, possibly combined
+        let __chars: Vec<char> = __arg[1..].chars().collect();
+        let mut __j = 0;
+        while __j < __chars.len() {
+            match __chars[__j] {
+                'h' => {
+                    print!("{}\npositional arguments:\n  tests                a list of any number of test modules, classes and test\n                       methods.\n\noptions:\n  -h, --help           show this help message and exit\n  -v, --verbose        Verbose output\n  -q, --quiet          Quiet output\n  --locals             Show local variables in tracebacks\n  --durations N        Show the N slowest test cases (N=0 for all)\n  -f, --failfast       Stop on first fail or error\n  -c, --catch          Catch Ctrl-C and display results so far\n  -b, --buffer         Buffer stdout and stderr during tests\n  -k TESTNAMEPATTERNS  Only run tests which match the given substring\n\nExamples:\n  {1}                           - run default set of tests\n  {1} MyTestSuite               - run suite 'MyTestSuite'\n  {1} MyTestCase.testSomething  - run MyTestCase.testSomething\n  {1} MyTestCase                - run all 'test*' test methods\n                                       in MyTestCase\n\n", __xlate_test_usage(&__prog), __prog);
+                    std::process::exit(0);
+                }
+                'v' => __verbose = true,
+                'q' => __quiet = true,
+                'f' => __opts.failfast = true,
+                'c' => {}
+                'b' => __opts.buffer = true,
+                'k' => {
+                    let __rest: String = __chars[__j + 1..].iter().collect();
+                    if !__rest.is_empty() {
+                        __opts.patterns.push(__rest);
+                    } else if __i < __raw.len() {
+                        __opts.patterns.push(__raw[__i].clone());
+                        __i += 1;
+                    } else {
+                        eprint!("{}", __xlate_test_usage(&__prog));
+                        eprintln!("{}: error: argument -k: expected one argument", __prog);
+                        std::process::exit(2);
+                    }
+                    break;
+                }
+                __other => {
+                    eprint!("{}", __xlate_test_usage(&__prog));
+                    eprintln!("{}: error: unrecognized arguments: -{}", __prog, __other);
+                    std::process::exit(2);
+                }
+            }
+            __j += 1;
+        }
+    }
+    if __verbose {
+        __opts.verbosity = 2;
+    }
+    if __quiet {
+        __opts.verbosity = 0;
+    }
+    __opts
+}
+fn __xlate_fnmatch(__pattern: &str, __text: &str) -> bool {
+    // Minimal fnmatch: * and ? wildcards.
+    let __p: Vec<char> = __pattern.chars().collect();
+    let __t: Vec<char> = __text.chars().collect();
+    fn __m(__p: &[char], __t: &[char]) -> bool {
+        if __p.is_empty() {
+            return __t.is_empty();
+        }
+        match __p[0] {
+            '*' => {
+                for __k in 0..=__t.len() {
+                    if __m(&__p[1..], &__t[__k..]) {
+                        return true;
+                    }
+                }
+                false
+            }
+            '?' => !__t.is_empty() && __m(&__p[1..], &__t[1..]),
+            __c => !__t.is_empty() && __t[0] == __c && __m(&__p[1..], &__t[1..]),
+        }
+    }
+    __m(&__p, &__t)
+}
+fn __xlate_test_selected(
+    __opts: &__XlateTestOpts,
+    __module: &str,
+    __class: &str,
+    __method: &str,
+) -> bool {
+    let __id = format!("{}.{}.{}", __module, __class, __method);
+    if !__opts.patterns.is_empty()
+        && !__opts
+            .patterns
+            .iter()
+            .any(|__p| __id.contains(__p.as_str()) || __xlate_fnmatch(__p, &__id))
+    {
+        return false;
+    }
+    if __opts.names.is_empty() {
+        return true;
+    }
+    __opts.names.iter().any(|__name| {
+        __name == __module
+            || __name == __class
+            || __name == &format!("{}.{}", __module, __class)
+            || __name == &format!("{}.{}", __class, __method)
+            || __name == &__id
+    })
+}
+fn __xlate_test_name_known(
+    __opts: &__XlateTestOpts,
+    __name: &str,
+    __module: &str,
+    __classes: &[(&str, &[&str])],
+) -> bool {
+    if __name == __module {
+        return true;
+    }
+    for (__class, __methods) in __classes {
+        if __name == *__class || __name == format!("{}.{}", __module, __class) {
+            return true;
+        }
+        for __method in __methods.iter() {
+            if __name == format!("{}.{}", __class, __method)
+                || __name == format!("{}.{}.{}", __module, __class, __method)
+            {
+                return true;
+            }
+        }
+    }
+    let _ = __opts;
+    false
+}
+thread_local! {
+    static __XLATE_WARN_CAPTURES: std::cell::RefCell<Vec<Vec<__XlateWarning>>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+fn __xlate_warn(__category: &str, __message: String) {
+    let __warning = __XlateWarning {
+        message: __message,
+        category: __category.to_string(),
+    };
+    let __captured = __XLATE_WARN_CAPTURES.with(|__caps| {
+        let mut __caps = __caps.borrow_mut();
+        if let Some(__top) = __caps.last_mut() {
+            __top.push(__warning.clone());
+            true
+        } else {
+            false
+        }
+    });
+    if !__captured {
+        eprintln!("{}: {}", __warning.category, __warning.message);
+    }
+}
+fn __xlate_warn_capture_begin() {
+    __XLATE_WARN_CAPTURES.with(|__caps| __caps.borrow_mut().push(Vec::new()));
+}
+fn __xlate_warn_capture_end() -> Vec<__XlateWarning> {
+    __XLATE_WARN_CAPTURES.with(|__caps| __caps.borrow_mut().pop().unwrap_or_default())
+}
+fn __xlate_warning_matches(__actual: &str, __expected: &str) -> bool {
+    __actual == __expected || __expected == "Warning" || __expected == "Exception"
+}
+fn __xlate_check_raises(
+    __res: Result<(), (String, String)>,
+    __match: &str,
+    __display: &str,
+    __regex: Option<String>,
+    __long: bool,
+    __msg: Option<String>,
+) -> __XlateExcContext {
+    match __res {
+        Ok(()) => {
+            __xlate_assert_fail(__long, format!("{} not raised", __display), __msg);
+        }
+        Err((__kind, __text)) => {
+            let __exc = __XlateExc {
+                kind: __kind.clone(),
+                msg: __text.clone(),
+            };
+            if !__xlate_exc_matches(&__exc, __match) {
+                __xlate_raise(&__kind, __text);
+            }
+            if let Some(__pattern) = __regex {
+                let __re = match regex::Regex::new(&__pattern) {
+                    Ok(__r) => __r,
+                    Err(__e) => __xlate_raise("error", format!("{}", __e)),
+                };
+                if !__re.is_match(&__text) {
+                    __xlate_assert_fail(
+                        __long,
+                        format!("{:?} does not match {:?}", __pattern, __text),
+                        __msg,
+                    );
+                }
+            }
+            __XlateExcContext {
+                exception: __XlateRaisedExc {
+                    kind: __kind,
+                    msg: __text,
+                },
+            }
+        }
+    }
+}
+fn __xlate_check_logs(
+    __res: Result<(), (String, String)>,
+    __records: Vec<(i64, String, String)>,
+    __target_name: String,
+    __level: i64,
+    __no_logs: bool,
+    __long: bool,
+) -> __XlateLogsContext {
+    if let Err((__kind, __msg)) = __res {
+        __xlate_raise(&__kind, __msg);
+    }
+    let __output: Vec<String> = __records
+        .iter()
+        .map(|(__lvl, __name, __msg)| {
+            format!("{}:{}:{}", __xlate_log_level_name(*__lvl), __name, __msg)
+        })
+        .collect();
+    if __no_logs {
+        if !__records.is_empty() {
+            __xlate_assert_fail(
+                __long,
+                format!(
+                    "Unexpected logs found: [{}]",
+                    __output
+                        .iter()
+                        .map(|__s| __xlate_py_str_repr(__s))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                None,
+            );
+        }
+    } else if __records.is_empty() {
+        __xlate_assert_fail(
+            __long,
+            format!(
+                "no logs of level {} or higher triggered on {}",
+                __xlate_log_level_name(__level),
+                __target_name
+            ),
+            None,
+        );
+    }
+    __XlateLogsContext {
+        output: __output,
+        records: __records
+            .into_iter()
+            .map(|(__lvl, __name, __msg)| __XlateLogRecord {
+                levelno: __lvl,
+                levelname: __xlate_log_level_name(__lvl),
+                name: __name,
+                msg: __msg,
+            })
+            .collect(),
+    }
+}
+fn __xlate_check_warns(
+    __res: Result<(), (String, String)>,
+    __warnings: Vec<__XlateWarning>,
+    __expected: &str,
+    __regex: Option<String>,
+    __long: bool,
+    __msg: Option<String>,
+) -> __XlateWarnContext {
+    if let Err((__kind, __text)) = __res {
+        __xlate_raise(&__kind, __text);
+    }
+    let __found = __warnings
+        .iter()
+        .find(|__w| __xlate_warning_matches(&__w.category, __expected));
+    match __found {
+        None => {
+            __xlate_assert_fail(__long, format!("{} not triggered", __expected), __msg);
+        }
+        Some(__w) => {
+            if let Some(__pattern) = __regex {
+                let __re = match regex::Regex::new(&__pattern) {
+                    Ok(__r) => __r,
+                    Err(__e) => __xlate_raise("error", format!("{}", __e)),
+                };
+                if !__re.is_match(&__w.message) {
+                    __xlate_assert_fail(
+                        __long,
+                        format!("{:?} does not match {:?}", __pattern, __w.message),
+                        __msg,
+                    );
+                }
+            }
+            __XlateWarnContext {
+                warning: __w.clone(),
+                filename: String::new(),
+                lineno: 0,
+            }
+        }
+    }
+}
+
+fn __xlate_assert_count_eq(
+    __a: __XlatePyVal,
+    __b: __XlatePyVal,
+    __long: bool,
+    __msg: Option<String>,
+) {
+    let __xs = match &__a {
+        __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        _ => vec![__a.clone()],
+    };
+    let __ys = match &__b {
+        __XlatePyVal::List(__v) | __XlatePyVal::Tuple(__v) | __XlatePyVal::Set(__v) => __v.clone(),
+        __XlatePyVal::Str(__s) => __s
+            .chars()
+            .map(|__c| __XlatePyVal::Str(__c.to_string()))
+            .collect(),
+        _ => vec![__b.clone()],
+    };
+    let mut __distinct: Vec<__XlatePyVal> = Vec::new();
+    for __x in __xs.iter().chain(__ys.iter()) {
+        if !__distinct.iter().any(|__d| __xlate_py_eq(__d, __x)) {
+            __distinct.push(__x.clone());
+        }
+    }
+    let mut __lines: Vec<String> = Vec::new();
+    for __d in &__distinct {
+        let __c1 = __xs.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
+        let __c2 = __ys.iter().filter(|__x| __xlate_py_eq(__x, __d)).count();
+        if __c1 != __c2 {
+            __lines.push(format!(
+                "First has {}, Second has {}:  {}",
+                __c1,
+                __c2,
+                __xlate_py_repr(__d)
+            ));
+        }
+    }
+    if !__lines.is_empty() {
+        __xlate_assert_fail(
+            __long,
+            format!("Element counts were not equal:\n{}", __lines.join("\n")),
+            __msg,
+        );
+    }
+}
 
 // UNIMPLEMENTED: import `socket` has no Rust mapping (tests/test_web_search.py:3:0)
 
-// UNIMPLEMENTED: import `unittest` has no Rust mapping (tests/test_web_search.py:4:0)
+// import unittest (mapped)
 
-// UNIMPLEMENTED: import `unittest.mock` has no Rust mapping (tests/test_web_search.py:5:0)
+// UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_web_search.py:5:0)
 
 // project import `core.general` resolved via crate::
 
@@ -226,19 +2562,543 @@ impl FakeContent {
     }
 }
 
-// UNIMPLEMENTED: class ChunkedContent: field `_chunks` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:32:0)
+pub struct ChunkedContent {
+    pub _chunks: Option<Value>,
+}
+impl ChunkedContent {
+    pub fn new(chunks: Value) -> Self {
+        let mut __this = Self { _chunks: None };
+        __this._chunks = Some(serde_json::json!(chunks
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>()));
+        __this
+    }
+    pub async fn read(&mut self, n: i64) -> Vec<u8> {
+        if !((self._chunks).is_some()) {
+            return Vec::<u8>::new();
+        }
+        self._chunks.pop(0)
+    }
+}
 
 // UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:42:0)
 
-// UNIMPLEMENTED: class FakeSession: field `_responses` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:65:0)
+pub struct FakeSession {
+    pub _responses: Option<Value>,
+    pub requested: Vec<Value>,
+}
+impl FakeSession {
+    pub fn new(responses: Value) -> Self {
+        let mut __this = Self {
+            _responses: None,
+            requested: Vec::new(),
+        };
+        __this._responses = Some(serde_json::json!(responses
+            .as_array()
+            .into_iter()
+            .flat_map(|__a| __a.iter().cloned())
+            .collect::<Vec<_>>()));
+        __this.requested = vec![];
+        __this
+    }
+    pub fn get<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `get` has unannotated parameter `url`")
+    }
+}
 
-// UNIMPLEMENTED: class UrlValidationTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_web_search.py:77:0)
+pub struct UrlValidationTest {
+    pub __base: __XlateTestCase,
+}
+impl UrlValidationTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_rejects_private_loopback_link_local_and_unsafe_urls" => {
+                            __xlate_catch(|| {
+                                self.test_rejects_private_loopback_link_local_and_unsafe_urls();
+                            })
+                        }
+                        "test_allows_public_http_and_https_on_default_ports" => {
+                            __xlate_catch(|| {
+                                self.test_allows_public_http_and_https_on_default_ports();
+                            })
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn test_rejects_private_loopback_link_local_and_unsafe_urls(&mut self) {
+        let mut cases = vec![
+            ("http://127.0.0.1/", "127.0.0.1"),
+            (
+                "http://169.254.169.254/latest/meta-data/",
+                "169.254.169.254",
+            ),
+            ("http://[::1]/", "::1"),
+            ("http://example.com:8080/", "93.184.216.34"),
+            ("http://user:pass@example.com/", "93.184.216.34"),
+            ("file:///etc/passwd", "93.184.216.34"),
+        ];
+        for (url, address) in cases {
+            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:88:12)
+        }
+    }
+    pub fn test_allows_public_http_and_https_on_default_ports(&mut self) {
+        for url in (
+            "http://example.com/",
+            "https://example.com/",
+            "https://example.com:443/",
+        )
+            .into_iter()
+        {
+            // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:96:12)
+        }
+    }
+}
 
-// UNIMPLEMENTED: class RedirectTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_web_search.py:103:0)
+pub struct RedirectTest {
+    pub __base: __XlateTestCase,
+}
+impl RedirectTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_redirect_to_private_is_rejected_before_second_request" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self
+                                        .test_redirect_to_private_is_rejected_before_second_request(
+                                        ))
+                                    .await;
+                                });
+                            })
+                        }
+                        "test_public_relative_redirect_is_followed" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_public_relative_redirect_is_followed()).await;
+                            });
+                        }),
+                        "test_oversized_body_is_rejected" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_oversized_body_is_rejected()).await;
+                            });
+                        }),
+                        "test_partial_chunks_are_read_to_eof" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_partial_chunks_are_read_to_eof()).await;
+                            });
+                        }),
+                        "test_streaming_body_limit_is_enforced" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_streaming_body_limit_is_enforced()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_redirect_to_private_is_rejected_before_second_request" => {
+                            __xlate_catch_future(async {
+                                (self.test_redirect_to_private_is_rejected_before_second_request())
+                                    .await;
+                            })
+                            .await
+                        }
+                        "test_public_relative_redirect_is_followed" => {
+                            __xlate_catch_future(async {
+                                (self.test_public_relative_redirect_is_followed()).await;
+                            })
+                            .await
+                        }
+                        "test_oversized_body_is_rejected" => {
+                            __xlate_catch_future(async {
+                                (self.test_oversized_body_is_rejected()).await;
+                            })
+                            .await
+                        }
+                        "test_partial_chunks_are_read_to_eof" => {
+                            __xlate_catch_future(async {
+                                (self.test_partial_chunks_are_read_to_eof()).await;
+                            })
+                            .await
+                        }
+                        "test_streaming_body_limit_is_enforced" => {
+                            __xlate_catch_future(async {
+                                (self.test_streaming_body_limit_is_enforced()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    // UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)
+    pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {
+        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new()]));
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:120:8)
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((session.requested).len() as i64) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &__xlate_index(&session.requested, 0 as i64)
+                    .get(0 as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+            ),
+            __XlatePyVal::Str("https://example.com/".to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_public_relative_redirect_is_followed(&mut self) {
+        let mut session = FakeSession::new(serde_json::json!(vec![
+            FakeResponse::new(),
+            FakeResponse::new()
+        ]));
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:140:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((session.requested).len() as i64) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &__xlate_index(&session.requested, 0 as i64)
+                    .get(0 as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+            ),
+            __XlatePyVal::Str("https://example.com/".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &__xlate_index(&session.requested, 1 as i64)
+                    .get(0 as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone(),
+            ),
+            __XlatePyVal::Str("https://example.com/next".to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_oversized_body_is_rejected(&mut self) {
+        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
+            200,
+            HashMap::from([("Content-Type".to_string(), "text/html")]),
+            "https://example.com/",
+            vec![120u8] * (crate::core::general::web_search::MAX_BODY_BYTES + 1),
+            (),
+            crate::core::general::web_search::MAX_BODY_BYTES + 1
+        )]));
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:158:8)
+    }
+    pub async fn test_partial_chunks_are_read_to_eof(&mut self) {
+        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
+            200,
+            HashMap::from([("Content-Type".to_string(), "text/html")]),
+            "https://example.com/",
+            Vec::<u8>::new(),
+            vec![
+                vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8],
+                vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8],
+                vec![
+                    60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8, 116u8, 109u8,
+                    108u8, 62u8
+                ]
+            ],
+            ()
+        )]));
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:171:8)
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_streaming_body_limit_is_enforced(&mut self) {
+        let mut half = __floordiv(crate::core::general::web_search::MAX_BODY_BYTES, 2) + 1;
+        let mut session = FakeSession::new(serde_json::json!(vec![FakeResponse::new(
+            200,
+            HashMap::from([("Content-Type".to_string(), "text/html")]),
+            "https://example.com/",
+            Vec::<u8>::new(),
+            vec![vec![120u8] * half, vec![120u8] * half],
+            ()
+        )]));
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:187:8)
+    }
+}
 
-// UNIMPLEMENTED: class PublicResolverTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_web_search.py:192:0)
+pub struct PublicResolverTest {
+    pub __base: __XlateTestCase,
+}
+impl PublicResolverTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_rejects_private_ip_from_actual_connector_resolution" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self
+                                        .test_rejects_private_ip_from_actual_connector_resolution(
+                                        ))
+                                    .await;
+                                });
+                            })
+                        }
+                        "test_accepts_public_ip_from_actual_connector_resolution" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self
+                                        .test_accepts_public_ip_from_actual_connector_resolution())
+                                    .await;
+                                });
+                            })
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_rejects_private_ip_from_actual_connector_resolution" => {
+                            __xlate_catch_future(async {
+                                (self.test_rejects_private_ip_from_actual_connector_resolution())
+                                    .await;
+                            })
+                            .await
+                        }
+                        "test_accepts_public_ip_from_actual_connector_resolution" => {
+                            __xlate_catch_future(async {
+                                (self.test_accepts_public_ip_from_actual_connector_resolution())
+                                    .await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (tests/test_web_search.py:193:4)
+    pub async fn test_rejects_private_ip_from_actual_connector_resolution(&mut self) {
+        let mut resolver = web_search.PublicResolver();
+        resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
+        let __ut_res_0 = __xlate_catch_future(async {
+            (resolver.resolve("attacker.example", 80, socket.AF_INET)).await;
+        })
+        .await;
+        let _ = __xlate_check_raises(
+            __ut_res_0,
+            "OSError",
+            "OSError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        resolver.close();
+    }
+    pub async fn test_accepts_public_ip_from_actual_connector_resolution(&mut self) {
+        let mut resolver = web_search.PublicResolver();
+        let mut records = vec![serde_json::json!({ "host": "93.184.216.34", "port": 80 })];
+        resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        resolver.close();
+    }
+}
 
-// UNIMPLEMENTED: class ResultUrlTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_web_search.py:218:0)
+pub struct ResultUrlTest {
+    pub __base: __XlateTestCase,
+}
+impl ResultUrlTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "test_unwraps_bing_base64_destination" => __xlate_catch(|| {
+                            self.test_unwraps_bing_base64_destination();
+                        }),
+                        "test_keeps_non_bing_tracking_url_when_destination_is_invalid" => {
+                            __xlate_catch(|| {
+                                self.test_keeps_non_bing_tracking_url_when_destination_is_invalid();
+                            })
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn test_unwraps_bing_base64_destination(&mut self) {
+        // import base64 (mapped)
+        let mut destination = "https://claude.com/";
+        let mut encoded = format!("{}{}", "a1", {
+            let __chars = "=";
+            __xlate_bytes_decode(&__xlate_b64encode(&destination.as_bytes().to_vec(), true))
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        });
+        let mut href = format!("{}{}", "https://www.bing.com/ck/a?u=", encoded);
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::general::web_search::_unwrap_result_url(
+                    href,
+                    "https://www.bing.com/search?q=claude".to_string(),
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str(destination.to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub fn test_keeps_non_bing_tracking_url_when_destination_is_invalid(&mut self) {
+        let mut href = "https://www.bing.com/ck/a?u=a1not-valid";
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::general::web_search::_unwrap_result_url(
+                    href.to_string(),
+                    "https://www.bing.com/search?q=test".to_string(),
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str(href.to_string()),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

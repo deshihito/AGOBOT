@@ -2,21 +2,15 @@
  "source": "tests/test_imakita.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 2,
- "partial": 1,
+ "total": 308,
+ "full": 246,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_imakita.py:2:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_imakita.py:3:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_imakita.py:5:0",
@@ -37,10 +31,10 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): FAILURE_MESSAGE, MODEL, ImakitaSummaryCog"
   },
   {
-   "src": "tests/test_imakita.py:10:0",
-   "node": "Class",
+   "src": "tests/test_imakita.py:15:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `messages` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `history` has unannotated parameter `limit`"
   },
   {
    "src": "tests/test_imakita.py:21:0",
@@ -49,16 +43,274 @@
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_imakita.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_imakita.py:30:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `make_client` has unannotated parameter `result`"
   },
   {
-   "src": "tests/test_imakita.py:149:4",
+   "src": "tests/test_imakita.py:37:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `completion` has unannotated parameter `text`"
+  },
+  {
+   "src": "tests/test_imakita.py:50:14",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:50:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:52:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:54:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:57:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:60:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:61:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:63:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:69:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:69:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `make_client` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:70:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:70:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:73:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:75:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:75:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:76:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:80:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (trigger, cog, response, _, error, client) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_imakita.py:101:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:101:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:103:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:105:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:106:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:111:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:111:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:114:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:116:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:116:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:123:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:123:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:125:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_imakita.py:128:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:129:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:136:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_imakita.py:136:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_imakita.py:138:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_imakita.py:142:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:143:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_imakita.py:144:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_imakita.py:145:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   }
  ],
  "partial_notes": [
@@ -67,11 +319,72 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_imakita.py:10:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_imakita.py:50:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:70:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:79:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_imakita.py:101:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:111:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:121:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:123:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:134:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_imakita.py:136:32",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

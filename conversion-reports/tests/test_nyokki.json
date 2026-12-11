@@ -2,16 +2,10 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 11,
- "partial": 4,
+ "total": 1130,
+ "full": 920,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "tests/test_nyokki.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_nyokki.py:12:0",
    "node": "Import",
@@ -28,7 +22,7 @@
    "src": "tests/test_nyokki.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): NyokkiSession, parse_declaration"
+   "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): parse_declaration"
   },
   {
    "src": "tests/test_nyokki.py:24:0",
@@ -49,28 +43,718 @@
    "reason": "function `make_session` has unannotated parameter(s): players, cpus, seed, start"
   },
   {
-   "src": "tests/test_nyokki.py:40:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nyokki.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nyokki.py:70:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:173:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nyokki.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:249:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nyokki.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:81:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:82:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:83:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:88:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:89:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:90:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:92:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:93:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:94:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:98:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:99:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:100:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:105:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:115:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:116:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:118:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:122:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:123:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:124:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:125:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:131:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:132:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:134:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:134:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:138:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:139:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:140:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:145:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:146:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:148:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:149:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:151:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:152:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:156:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:163:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:164:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:165:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:167:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:168:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:169:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:177:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:178:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:179:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:181:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:182:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:183:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:185:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:186:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:187:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:188:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:189:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:190:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:191:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:193:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:194:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:195:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:196:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:198:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:203:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:204:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:206:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:207:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:208:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:210:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:211:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:212:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:213:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:214:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:215:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:216:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:218:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_silent_round` has unannotated parameter `s`"
+  },
+  {
+   "src": "tests/test_nyokki.py:227:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:228:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:229:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:233:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:234:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:235:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:236:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:242:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:243:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:252:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `due_cpu` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:254:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:258:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cpu_number` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:262:60",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:264:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:269:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:271:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `due_cpu` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:272:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cpu_number` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:272:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `declare` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:273:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:275:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:276:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:278:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nyokki.py:285:0",
@@ -85,22 +769,364 @@
    "reason": "function `sleep` has unannotated parameter(s): delay"
   },
   {
-   "src": "tests/test_nyokki.py:306:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nyokki.py:369:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nyokki.py:422:4",
+   "src": "tests/test_nyokki.py:308:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:309:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:310:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:311:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:312:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:315:47",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:316:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_round` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:318:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Match` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:319:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_nyokki.py:321:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `say` has unannotated parameter `uid`"
+  },
+  {
+   "src": "tests/test_nyokki.py:328:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:329:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:333:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:334:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:337:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:339:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:340:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:341:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nyokki.py:341:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `say` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:342:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:343:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:346:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:349:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_message` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:350:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:355:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:356:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:357:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:358:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:358:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:364:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:365:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:366:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:371:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:372:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:373:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:378:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:379:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_Match` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:380:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_nyokki.py:381:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_run_match` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:382:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:383:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:384:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:390:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:391:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:392:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:393:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:394:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:399:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:400:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_recruit` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:402:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:402:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:403:22",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_nyokki.py:406:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `press` has unannotated parameter(s): label, user"
+  },
+  {
+   "src": "tests/test_nyokki.py:410:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:411:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:412:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nyokki.py:414:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tests/test_nyokki.py:417:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nyokki.py:418:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
+  },
+  {
+   "src": "tests/test_nyokki.py:418:57",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `texts` has no rule"
   }
  ],
  "partial_notes": [
@@ -123,15 +1149,130 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_nyokki.py:42:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_nyokki.py:53:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nyokki.py:69:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nyokki.py:251:49",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:253:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:253:36",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:257:30",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:262:45",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:271:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nyokki.py:279:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:279:48",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_nyokki.py:298:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `now` inferred as `f64`"
+  },
+  {
+   "src": "tests/test_nyokki.py:311:23",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_nyokki.py:312:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_nyokki.py:373:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nyokki.py:377:59",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_nyokki.py:394:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nyokki.py:402:18",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

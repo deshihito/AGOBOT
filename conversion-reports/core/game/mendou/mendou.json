@@ -2,15 +2,57 @@
  "source": "core/game/mendou/mendou.py",
  "from": "python",
  "to": "rust",
- "total": 19,
- "full": 16,
- "partial": 2,
+ "total": 336,
+ "full": 316,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "core/game/mendou/mendou.py:27:0",
-   "node": "Class",
+   "src": "core/game/mendou/mendou.py:33:15",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:34:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `shuffle` has no rule"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:40:33",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:69:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:92:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:100:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:121:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:127:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `accept` return type annotation has no Rust equivalent"
   }
  ],
  "partial_notes": [
@@ -25,9 +67,71 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:27:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:39:47",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "collections.Counter lowered to Vec<(String, i64)>"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:39:41",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:40:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:42:48",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "collections.Counter lowered to Vec<(String, i64)>"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:42:42",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:48:33",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:66:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:78:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/mendou/mendou.py:105:23",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

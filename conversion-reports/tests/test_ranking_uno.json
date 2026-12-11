@@ -2,16 +2,10 @@
  "source": "tests/test_ranking_uno.py",
  "from": "python",
  "to": "rust",
- "total": 6,
- "full": 3,
- "partial": 0,
+ "total": 91,
+ "full": 79,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_uno.py:3:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_ranking_uno.py:5:0",
    "node": "Import",
@@ -19,14 +13,78 @@
    "reason": "import `game_fakes` has no Rust mapping"
   },
   {
-   "src": "tests/test_ranking_uno.py:8:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_ranking_uno.py:12:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:13:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:14:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:15:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.Uno` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:15:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:24:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:25:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finish_game` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:26:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `finish_game` has no rule"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:27:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "tests/test_ranking_uno.py:14:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_ranking_uno.py:23:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

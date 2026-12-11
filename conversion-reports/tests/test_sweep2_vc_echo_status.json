@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 9,
- "full": 3,
+ "full": 5,
  "partial": 0,
  "unsupported": [
   {
-   "src": "tests/test_sweep2_vc_echo_status.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_sweep2_vc_echo_status.py:11:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_sweep2_vc_echo_status.py:13:0",
@@ -35,16 +29,13 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Base is not supported in v1"
-  },
-  {
-   "src": "tests/test_sweep2_vc_echo_status.py:31:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

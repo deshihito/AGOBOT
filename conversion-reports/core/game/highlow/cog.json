@@ -34,7 +34,7 @@
    "src": "core/game/highlow/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): HighLowGame, card_label"
+   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): card_label"
   },
   {
    "src": "core/game/highlow/cog.py:21:0",

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 21,
- "full": 7,
+ "full": 8,
  "partial": 3,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/shifter.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.legacy` has unresolved symbol(s): Responder"
   },
   {
    "src": "core/vc/voicechanger/shifter.py:12:0",

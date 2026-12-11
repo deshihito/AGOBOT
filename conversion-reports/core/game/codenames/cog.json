@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 79,
- "full": 56,
+ "full": 57,
  "partial": 6,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel"
-  },
-  {
-   "src": "core/game/codenames/cog.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.codenames.codenames` has unresolved symbol(s): CodenamesGame"
   },
   {
    "src": "core/game/codenames/cog.py:34:0",

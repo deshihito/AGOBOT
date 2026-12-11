@@ -2,8 +2,8 @@
  "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 35,
+ "total": 66,
+ "full": 38,
  "partial": 1,
  "unsupported": [
   {
@@ -25,10 +25,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/support/logs.py:53:0",
-   "node": "Call",
+   "src": "core/support/logs.py:56:31",
+   "node": "MethodCall",
    "rule": "py-discord-ui",
-   "reason": "discord.ui.Button keyword 'label' type is not provable"
+   "reason": "discord UI method button_label has no rule"
   },
   {
    "src": "core/support/logs.py:59:18",

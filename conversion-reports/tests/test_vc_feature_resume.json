@@ -2,21 +2,15 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 29,
- "partial": 13,
+ "total": 178,
+ "full": 127,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "tests/test_vc_feature_resume.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_vc_feature_resume.py:21:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_vc_feature_resume.py:30:0",
@@ -31,28 +25,76 @@
    "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_vc_feature_resume.py:51:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:69:0",
-   "node": "Class",
+   "src": "tests/test_vc_feature_resume.py:61:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `listening_sink` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `content`"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:103:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `members` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_vc_feature_resume.py:71:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:116:0",
-   "node": "Class",
+   "src": "tests/test_vc_feature_resume.py:82:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `listen` has unannotated parameter `sink`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:88:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `play` has unannotated parameter `source`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:96:11",
+   "node": "Compare",
+   "rule": "py-identity-cmp",
+   "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:99:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `move_to` has unannotated parameter `channel`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:105:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:109:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `connect` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:118:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:123:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:126:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_vc_feature_resume.py:130:0",
@@ -61,10 +103,28 @@
    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:140:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_vc_feature_resume.py:142:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:144:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:147:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:148:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_vc_feature_resume.py:151:0",
@@ -113,12 +173,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:492:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -159,6 +213,60 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_vc_feature_resume.py:49:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:54:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:58:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `mention` inferred as `String`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:65:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `webhooks` inferred as `Vec<__XlateNamespace>`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:69:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:76:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_connected` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:79:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_listening` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:103:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:116:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
    "src": "tests/test_vc_feature_resume.py:24:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -192,6 +300,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

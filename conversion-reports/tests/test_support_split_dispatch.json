@@ -2,21 +2,15 @@
  "source": "tests/test_support_split_dispatch.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 74,
- "partial": 19,
+ "total": 638,
+ "full": 482,
+ "partial": 57,
  "unsupported": [
-  {
-   "src": "tests/test_support_split_dispatch.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_support_split_dispatch.py:7:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_support_split_dispatch.py:13:0",
@@ -27,8 +21,8 @@
   {
    "src": "tests/test_support_split_dispatch.py:42:52",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_support_split_dispatch.py:46:0",
@@ -37,28 +31,574 @@
    "reason": "function `make_cog` has unannotated parameter(s): cogs"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:51:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_support_split_dispatch.py:54:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:81:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_support_split_dispatch.py:54:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:200:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_support_split_dispatch.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_split_dispatch.py:247:4",
+   "src": "tests/test_support_split_dispatch.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:63:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:65:19",
+   "node": "SetComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:71:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:74:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:83:52",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:86:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:87:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:92:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:95:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:96:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:101:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:104:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:105:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:107:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:111:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:112:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:113:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:118:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:119:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:120:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:123:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:126:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:129:28",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:130:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:131:21",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:136:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:138:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:142:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:142:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:145:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:146:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:147:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:150:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:154:25",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:154:58",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:156:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:159:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:163:39",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:165:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:166:8",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:166:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:167:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_mock` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:168:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:169:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:169:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:170:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_mock` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:171:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:172:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:176:38",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:178:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:179:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:179:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:181:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_mock` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:182:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:183:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:183:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:188:35",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:188:66",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:189:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:192:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:193:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:194:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:195:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:196:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dispatch` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:197:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:202:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:205:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:205:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BotFixerPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:206:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:207:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:207:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BotFixerPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:208:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:209:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:214:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `normalize_settings` has no rule"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:223:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:227:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.sns` has unresolved symbol(s): SnsNotifyPanel"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:239:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:239:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SnsNotifyPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:241:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:241:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SnsNotifyPanel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:242:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:243:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -153,6 +693,138 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_support_split_dispatch.py:54:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:59:17",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:70:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:72:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:83:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:84:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:92:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:93:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:101:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:102:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:110:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:116:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:128:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:134:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:141:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:143:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:153:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:155:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:187:17",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:190:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:218:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_split_dispatch.py:222:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_support_split_dispatch.py:10:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -168,6 +840,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

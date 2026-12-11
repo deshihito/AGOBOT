@@ -2,8 +2,8 @@
  "source": "tests/test_music_send_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 17,
+ "total": 90,
+ "full": 63,
  "partial": 6,
  "unsupported": [
   {
@@ -13,16 +13,10 @@
    "reason": "import `types` has runtime use (types) and is not erased"
   },
   {
-   "src": "tests/test_music_send_fallback.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_music_send_fallback.py:14:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_music_send_fallback.py:19:0",
@@ -55,10 +49,76 @@
    "reason": "function http_error: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_music_send_fallback.py:55:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_music_send_fallback.py:58:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:58:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_send_message` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:59:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:60:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:64:26",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:65:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:65:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_send_message` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:70:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:70:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_send_message` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:71:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_awaited_once` has no rule"
+  },
+  {
+   "src": "tests/test_music_send_fallback.py:72:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_awaited` has no rule"
   },
   {
    "src": "tests/test_music_send_fallback.py:17:33",
@@ -71,12 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "tests/test_music_send_fallback.py:76:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -107,5 +161,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

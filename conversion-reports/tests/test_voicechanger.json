@@ -2,9 +2,9 @@
  "source": "tests/test_voicechanger.py",
  "from": "python",
  "to": "rust",
- "total": 18,
- "full": 3,
- "partial": 1,
+ "total": 454,
+ "full": 343,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_voicechanger.py:8:0",
@@ -13,16 +13,10 @@
    "reason": "import `struct` has no Rust mapping"
   },
   {
-   "src": "tests/test_voicechanger.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_voicechanger.py:11:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_voicechanger.py:13:0",
@@ -43,22 +37,436 @@
    "reason": "function `_pcm` has unannotated parameter(s): frames, value"
   },
   {
-   "src": "tests/test_voicechanger.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_voicechanger.py:30:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AdaptiveWSOLAPitchShifter` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_voicechanger.py:61:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_voicechanger.py:33:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_voicechanger.py:119:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_voicechanger.py:37:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:39:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:39:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.frombuffer` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:39:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astype` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:41:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:46:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:51:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:52:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:55:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `process` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:57:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark_gap` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:69:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:70:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:71:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:74:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:77:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:77:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:78:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:79:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:82:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:82:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:83:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:85:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:87:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:87:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.frombuffer` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:87:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reshape` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:89:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:92:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:92:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:93:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:94:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:95:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `read` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:96:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:97:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:101:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:101:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:102:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `feed` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:107:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:108:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:108:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update_settings` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:109:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:111:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:112:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update_settings` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:113:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:116:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:120:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `resolve` has no determinable type"
+  },
+  {
+   "src": "tests/test_voicechanger.py:123:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:124:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:125:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:128:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:130:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:133:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:135:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:138:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resolve` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:139:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:140:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_voicechanger.py:143:0",
@@ -67,10 +475,10 @@
    "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_voicechanger.py:159:0",
-   "node": "Class",
+   "src": "tests/test_voicechanger.py:166:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send` has unannotated parameter `embed`"
   },
   {
    "src": "tests/test_voicechanger.py:176:0",
@@ -79,16 +487,142 @@
    "reason": "function `_cog` has unannotated parameter(s): sessions"
   },
   {
-   "src": "tests/test_voicechanger.py:184:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_voicechanger.py:188:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
   },
   {
-   "src": "tests/test_voicechanger.py:231:4",
+   "src": "tests/test_voicechanger.py:189:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:32",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:195:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:196:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:201:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:201:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:202:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:207:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:208:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:211:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:213:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:215:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:215:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:216:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:219:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:222:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `object` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_voicechanger.py:224:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_voicechanger.py:224:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_changer_impl` has no rule"
+  },
+  {
+   "src": "tests/test_voicechanger.py:225:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:226:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_voicechanger.py:227:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -97,11 +631,54 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_voicechanger.py:45:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_voicechanger.py:159:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_voicechanger.py:161:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:162:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:163:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:212:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:221:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

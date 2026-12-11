@@ -2,27 +2,15 @@
  "source": "tests/test_highlow_tie_flow.py",
  "from": "python",
  "to": "rust",
- "total": 11,
- "full": 3,
- "partial": 1,
+ "total": 130,
+ "full": 97,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_highlow_tie_flow.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_highlow_tie_flow.py:6:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.highlow.highlow` has unresolved symbol(s): HighLowGame"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:8:0",
@@ -37,16 +25,172 @@
    "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_highlow_tie_flow.py:23:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:77:4",
+   "src": "tests/test_highlow_tie_flow.py:25:21",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:26:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:27:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:28:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `HighLow` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:30:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_tie_panel` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:44:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:45:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:46:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:48:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:52:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:52:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:53:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:54:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:56:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:56:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:57:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:58:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:62:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:62:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:63:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:64:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:65:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:66:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:70:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:72:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:73:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,11 +199,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_highlow_tie_flow.py:28:27",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

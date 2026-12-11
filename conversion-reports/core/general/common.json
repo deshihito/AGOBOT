@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 305,
- "full": 285,
+ "full": 286,
  "partial": 14,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
-  },
-  {
-   "src": "core/general/common.py:32:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.libretranslate` has unresolved symbol(s): LibreTranslateClient"
   }
  ],
  "partial_notes": [

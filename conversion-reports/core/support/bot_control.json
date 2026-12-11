@@ -10,7 +10,7 @@
    "src": "core/support/bot_control.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS, RateCounter"
+   "reason": "project import `core.support.command_control` has unresolved symbol(s): RATE_MAX_WINDOW_SECONDS"
   },
   {
    "src": "core/support/bot_control.py:40:0",
@@ -51,8 +51,8 @@
   {
    "src": "core/support/bot_control.py:37:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `RateCounter` (no rule; not defined in this module)"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

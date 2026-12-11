@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -136,7 +138,34 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 // project import `core.general.circulation` resolved via crate::
 
-// UNIMPLEMENTED: class FakeKV: field `records` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_chat.py:9:0)
+pub struct FakeKV {
+    pub records: Option<Value>,
+    pub deleted: Vec<Value>,
+    pub set_calls: Vec<Value>,
+}
+impl FakeKV {
+    pub fn new(records: Value) -> Self {
+        let mut __this = Self {
+            records: None,
+            deleted: Vec::new(),
+            set_calls: Vec::new(),
+        };
+        __this.records = Some(serde_json::json!(records.clone()));
+        __this.deleted = vec![];
+        __this.set_calls = vec![];
+        __this
+    }
+    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_worldbox_chat.py:15:4)
+    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
+    }
+    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
+    }
+    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
+    }
+}
 
 // UNIMPLEMENTED: return type of `entry` cannot be determined uniquely from its return statements (tests/test_worldbox_chat.py:30:0)
 

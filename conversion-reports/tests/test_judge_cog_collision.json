@@ -2,9 +2,9 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 39,
- "partial": 12,
+ "total": 188,
+ "full": 145,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "import `types` has runtime use (types) and is not erased"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
   },
   {
    "src": "tests/test_judge_cog_collision.py:33:0",
@@ -61,16 +55,130 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_judge_cog_collision.py:47:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:126:4",
+   "src": "tests/test_judge_cog_collision.py:51:8",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `os.chdir` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:56:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `os.chdir` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:59:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:60:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:62:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_load_both` has unannotated parameter `order`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:84:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:85:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:86:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:95:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_cog` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:96:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_cog` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:97:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsInstance` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:98:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsInstance` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:100:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_listeners` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:100:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_listeners` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:101:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIn` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:103:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:115:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_cog` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:115:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsInstance` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:117:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_cog` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:116:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assertIsInstance` has no rule"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:120:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `close` has no rule"
   }
  ],
  "partial_notes": [
@@ -97,6 +205,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_install_needle_stub` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:100:33",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_judge_cog_collision.py:21:15",
@@ -132,6 +246,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

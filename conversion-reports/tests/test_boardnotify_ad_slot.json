@@ -2,9 +2,9 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 39,
- "partial": 12,
+ "total": 410,
+ "full": 327,
+ "partial": 32,
  "unsupported": [
   {
    "src": "tests/test_boardnotify_ad_slot.py:12:0",
@@ -13,16 +13,10 @@
    "reason": "import `itertools` has no Rust mapping"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
-  {
    "src": "tests/test_boardnotify_ad_slot.py:19:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest.mock` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:31:0",
@@ -40,7 +34,7 @@
    "src": "tests/test_boardnotify_ad_slot.py:35:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): FakeStore, use_store"
+   "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:36:0",
@@ -49,10 +43,28 @@
    "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:45:0",
-   "node": "Class",
+   "src": "tests/test_boardnotify_ad_slot.py:49:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:54:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_by_guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:57:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `update` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:63:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `section` has unannotated parameter `guild_id`"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:67:0",
@@ -67,40 +79,238 @@
    "reason": "function `ad_fields` has unannotated parameter(s): embed"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:78:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:124:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:157:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:186:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:199:4",
+   "src": "tests/test_boardnotify_ad_slot.py:83:28",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:84:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:85:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `itertools.count` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:88:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `monotonic` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:92:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:98:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:99:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:104:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:105:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:106:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:108:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:109:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:114:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:115:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:120:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:121:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:127:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:128:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:132:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `record` has unannotated parameter `cog`"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:139:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeDb` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:140:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `make_cog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:142:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sent_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:145:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:151:13",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `FakeDb` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:152:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `make_cog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:154:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `sent_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:160:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `use_store` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:166:50",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:172:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:173:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_member_remove` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:179:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:180:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:181:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_member_remove` has no rule"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:188:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:189:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRtaSettingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:190:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:194:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BumpRtaSettingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:195:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -133,6 +343,102 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:49:25",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:51:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:97:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:102:15",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:107:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:150:37",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:159:18",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:162:25",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:166:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:167:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:168:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:172:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:179:67",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:180:26",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:190:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:22:20",
@@ -168,6 +474,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

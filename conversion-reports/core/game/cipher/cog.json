@@ -22,7 +22,7 @@
    "src": "core/game/cipher/cog.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES, CipherGame, code_label"
+   "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES, code_label"
   },
   {
    "src": "core/game/cipher/cog.py:18:0",

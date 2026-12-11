@@ -11,6 +11,13 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -121,6 +128,45 @@ fn __xlate_logger_levels() -> &'static std::sync::Mutex<std::collections::HashMa
         std::sync::OnceLock::new();
     LEVELS.get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()))
 }
+#[allow(dead_code)]
+struct __XlateLogCapture {
+    target: Option<String>,
+    level: i64,
+    records: Vec<(i64, String, String)>,
+}
+fn __xlate_log_captures() -> &'static std::sync::Mutex<Vec<__XlateLogCapture>> {
+    static CAPTURES: std::sync::OnceLock<std::sync::Mutex<Vec<__XlateLogCapture>>> =
+        std::sync::OnceLock::new();
+    CAPTURES.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn __xlate_log_capture_begin(__target: Option<String>, __level: i64) {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .push(__XlateLogCapture {
+            target: __target,
+            level: __level,
+            records: Vec::new(),
+        });
+}
+fn __xlate_log_capture_end() -> Vec<(i64, String, String)> {
+    __xlate_log_captures()
+        .lock()
+        .unwrap()
+        .pop()
+        .map(|__c| __c.records)
+        .unwrap_or_default()
+}
+fn __xlate_log_level_name(__lvl: i64) -> String {
+    match __lvl {
+        10 => "DEBUG".to_string(),
+        20 => "INFO".to_string(),
+        30 => "WARNING".to_string(),
+        40 => "ERROR".to_string(),
+        50 => "CRITICAL".to_string(),
+        _ => format!("Level {}", __lvl),
+    }
+}
 impl __XlateLogger {
     fn new(name: impl AsRef<str>) -> Self {
         Self {
@@ -141,7 +187,28 @@ impl __XlateLogger {
             .unwrap_or(&30)
     }
     fn emit(&self, lvl: i64, msg: impl AsRef<str>) {
-        if lvl >= self.eff_level() {
+        // assertLogs capture: a matching capture replaces the
+        // handler chain (propagate=False in CPython), so matching
+        // records are recorded and not printed.
+        let mut __captured = false;
+        {
+            let mut __caps = __xlate_log_captures().lock().unwrap();
+            for __cap in __caps.iter_mut() {
+                let __matches = match &__cap.target {
+                    None => true,
+                    Some(__t) => &self.name == __t || self.name.starts_with(&format!("{}.", __t)),
+                };
+                if __matches {
+                    __captured = true;
+                    if lvl >= __cap.level {
+                        __cap
+                            .records
+                            .push((lvl, self.name.clone(), msg.as_ref().to_string()));
+                    }
+                }
+            }
+        }
+        if !__captured && lvl >= self.eff_level() {
             eprintln!("{}", msg.as_ref());
         }
     }
@@ -665,7 +732,130 @@ pub fn daily_answer(key: String) -> String {
 
 // UNIMPLEMENTED: return type of `check_guess` cannot be determined uniquely from its return statements (core/game/wordle/cog.py:83:0)
 
-// UNIMPLEMENTED: class WordleGame: field `host` has no usable type annotation (from the __init__ parameter) (core/game/wordle/cog.py:93:0)
+pub struct WordleGame {
+    pub host: Option<Value>,
+    pub answer: String,
+    pub mode: String,
+    pub daily: bool,
+    pub date_key: Option<Value>,
+    pub guesses: Vec<Value>,
+    pub winner: Option<Value>,
+    pub phase: String,
+    pub message: Option<Value>,
+    pub view: Option<Value>,
+    pub last_notice: Option<Value>,
+    pub finished: Option<Value>,
+    pub started_at: f64,
+}
+impl WordleGame {
+    pub fn new(
+        channel_id: Value,
+        guild_id: Value,
+        host: Value,
+        answer: String,
+        mode: String,
+    ) -> Self {
+        let mut __this = Self {
+            host: None,
+            answer: String::new(),
+            mode: String::new(),
+            daily: false,
+            date_key: None,
+            guesses: Vec::new(),
+            winner: None,
+            phase: String::new(),
+            message: None,
+            view: None,
+            last_notice: None,
+            finished: None,
+            started_at: 0.0f64,
+        };
+        // UNIMPLEMENTED: assignment target is unsupported (core/game/wordle/cog.py:95:8)
+        __this.host = Some(host);
+        __this.answer = answer;
+        __this.mode = mode;
+        __this.daily = false;
+        __this.date_key = None;
+        __this.guesses = vec![];
+        __this.winner = None;
+        __this.phase = "playing".to_string();
+        __this.message = None;
+        __this.view = None;
+        __this.last_notice = None;
+        __this.finished = Some(serde_json::json!(todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported")));
+        __this.started_at = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64();
+        __this
+    }
+    pub fn can_guess<__T0>(&mut self, __arg0: __T0) -> bool {
+        todo!("UNIMPLEMENTED: method `can_guess` has unannotated parameter `user_id`")
+    }
+    pub fn over(&mut self) -> bool {
+        self.winner.is_some() || ((self.guesses).len() as i64) >= MAX_GUESSES
+    }
+    pub fn letter_status(&mut self) {
+        todo!("UNIMPLEMENTED: method `letter_status` return type annotation has no Rust equivalent")
+    }
+    pub fn board_title(&mut self) -> String {
+        let mut mode = if self.mode.as_str() == "shared" {
+            "みんなで"
+        } else {
+            format!("ひとりで（{}）", self.host.display_name)
+        };
+        if self.daily {
+            mode += format!("・デイリー（{}）", self.date_key);
+        }
+        format!("Wordle（{}）", mode)
+    }
+    pub fn board_body(&mut self, reveal: bool) -> String {
+        let mut lines = self
+            .guesses
+            .iter()
+            .filter_map(|__comp_item| {
+                let (u, w, cols) = __comp_item.clone();
+                Some(format!(
+                    "{}　`{}`　{}",
+                    cols.join(""),
+                    w.upper(),
+                    __str_of(&getattr(u, "display_name", ""))
+                ))
+            })
+            .collect::<Vec<_>>();
+        lines += vec!["⬜⬜⬜⬜⬜".to_string()] * (MAX_GUESSES - ((self.guesses).len() as i64));
+        let mut st = self.letter_status();
+        let mut used = {
+            let __v = ({
+                let mut __v = st.clone();
+                __v.sort();
+                if false {
+                    __v.reverse();
+                }
+                __v
+            }
+            .into_iter()
+            .map(|c| format!("{}{}", c.upper(), st[c]))
+            .join(" "))
+            .clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "まだありません"
+            }
+        };
+        lines.push(format!("\n## 使った文字\n{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+        if reveal {
+            lines.push(format!("\n## 答え\n**{}**", self.answer.to_uppercase()));
+        } else {
+            lines.push(format!(
+                "\n-# 「推理する」で英単語5文字を入力（残り {} 回）",
+                MAX_GUESSES - ((self.guesses).len() as i64)
+            ));
+        }
+        lines.join("\n")
+    }
+}
 
 // UNIMPLEMENTED: class GuessModal: inheritance from discord.ui.Modal is not supported in v1 (core/game/wordle/cog.py:147:0)
 

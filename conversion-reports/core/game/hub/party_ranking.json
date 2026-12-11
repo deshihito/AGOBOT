@@ -2,9 +2,9 @@
  "source": "core/game/hub/party_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 77,
- "full": 61,
- "partial": 10,
+ "total": 140,
+ "full": 120,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/hub/party_ranking.py:35:0",
@@ -13,22 +13,40 @@
    "reason": "return type of `_default_client` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/hub/party_ranking.py:50:0",
-   "node": "Class",
+   "src": "core/game/hub/party_ranking.py:78:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_failed` has unannotated parameter `action`"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:99:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_run` has unannotated parameter `fn`"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:102:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `record_win` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:120:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `top` has unannotated parameter `guild_id`"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:133:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `monthly_top` has unannotated parameter `guild_id`"
   },
   {
    "src": "core/game/hub/party_ranking.py:172:4",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/game/hub/party_ranking.py:185:18",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/game/hub/party_ranking.py:32:11",
@@ -85,6 +103,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
+   "src": "core/game/hub/party_ranking.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/game/hub/party_ranking.py:179:0",

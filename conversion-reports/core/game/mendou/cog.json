@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 244,
- "full": 214,
+ "full": 215,
  "partial": 12,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/mendou/cog.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.mendou.mendou` has unresolved symbol(s): MendouGame"
   },
   {
    "src": "core/game/mendou/cog.py:43:26",

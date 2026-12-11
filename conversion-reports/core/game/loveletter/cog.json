@@ -34,7 +34,7 @@
    "src": "core/game/loveletter/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): NEEDS_TARGET, LoveLetterGame"
+   "reason": "project import `core.game.loveletter.loveletter` has unresolved symbol(s): NEEDS_TARGET"
   },
   {
    "src": "core/game/loveletter/cog.py:33:0",

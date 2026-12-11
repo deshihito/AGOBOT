@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 848,
- "full": 698,
- "partial": 28,
+ "total": 1078,
+ "full": 901,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/support/sns.py:5:0",
@@ -565,10 +565,136 @@
    "reason": "function `parse_fx_statuses` has unannotated parameter(s): payload"
   },
   {
-   "src": "core/support/sns.py:487:0",
-   "node": "Class",
+   "src": "core/support/sns.py:493:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `session` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_get` has unannotated parameter `params`"
+  },
+  {
+   "src": "core/support/sns.py:504:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:516:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `urlparse` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/sns.py:516:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lower` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:517:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `endswith` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:526:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/sns.py:528:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:528:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_get` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:537:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:537:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `decode` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:549:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/sns.py:549:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_get` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:560:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_fx_get_json` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/sns.py:578:56",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/sns.py:582:56",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `quote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/sns.py:586:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_github_headers` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/sns.py:593:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `_github_json` has unannotated parameter `params`"
+  },
+  {
+   "src": "core/support/sns.py:611:45",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/sns.py:611:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/sns.py:614:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `github_items` has unannotated parameter `options`"
+  },
+  {
+   "src": "core/support/sns.py:645:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `lookup` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/sns.py:668:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `poll` has unannotated parameter `sub`"
   },
   {
    "src": "core/support/sns.py:686:0",
@@ -847,6 +973,36 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/sns.py:487:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/sns.py:511:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:524:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:538:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/sns.py:543:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
    "src": "core/support/sns.py:1297:8",

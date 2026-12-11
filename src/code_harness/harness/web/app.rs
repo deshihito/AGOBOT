@@ -320,7 +320,7 @@ pub use crate::code_harness::harness::deepai::DeepAIError;
 
 pub use crate::code_harness::harness::web::pages::app_html;
 
-// UNIMPLEMENTED: project import `store` has unresolved symbol(s): Store (code-harness/harness/web/app.py:44:0)
+pub use crate::code_harness::harness::web::store::Store;
 
 pub fn __data_ROOT() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

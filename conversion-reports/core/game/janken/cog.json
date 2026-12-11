@@ -2,9 +2,9 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 74,
- "full": 52,
- "partial": 9,
+ "total": 238,
+ "full": 196,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:24:0",
@@ -43,16 +43,34 @@
    "reason": "function `auto_hand` has unannotated parameter(s): rng"
   },
   {
-   "src": "core/game/janken/cog.py:74:0",
-   "node": "Class",
+   "src": "core/game/janken/cog.py:114:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `record` has unannotated parameter `channel_id`"
   },
   {
-   "src": "core/game/janken/cog.py:148:0",
-   "node": "Class",
+   "src": "core/game/janken/cog.py:125:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `escrow` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `remove_user` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "core/game/janken/cog.py:136:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `clear_channel` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "core/game/janken/cog.py:150:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:165:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `name` has unannotated parameter `uid`"
   },
   {
    "src": "core/game/janken/cog.py:169:0",
@@ -133,6 +151,54 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/janken/cog.py:74:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/janken/cog.py:89:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:93:28",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/janken/cog.py:103:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/janken/cog.py:112:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/janken/cog.py:141:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `entries` inferred as `HashMap<i64, Value>`"
+  },
+  {
+   "src": "core/game/janken/cog.py:143:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/janken/cog.py:148:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   }
  ],
  "llm_filled": 0,

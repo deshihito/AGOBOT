@@ -2,21 +2,15 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 17,
- "partial": 10,
+ "total": 527,
+ "full": 445,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "tests/test_safety_money.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_safety_money.py:21:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
+   "rule": "py-stdlib-unittest",
+   "reason": "from unittest import mock is unsupported"
   },
   {
    "src": "tests/test_safety_money.py:25:0",
@@ -49,40 +43,28 @@
    "reason": "project import `core.general.panel` has unresolved symbol(s): PayConfirmView, PayModal"
   },
   {
-   "src": "tests/test_safety_money.py:44:0",
-   "node": "Class",
+   "src": "tests/test_safety_money.py:48:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `balances` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_safety_money.py:63:0",
-   "node": "Class",
+   "src": "tests/test_safety_money.py:68:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `_cogs` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_cog` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_safety_money.py:79:0",
-   "node": "Class",
+   "src": "tests/test_safety_money.py:71:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `fetch_user` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_safety_money.py:99:0",
-   "node": "Class",
+   "src": "tests/test_safety_money.py:95:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_safety_money.py:107:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `edits` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_safety_money.py:115:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `response` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `send_modal` has unannotated parameter `modal`"
   },
   {
    "src": "tests/test_safety_money.py:132:0",
@@ -103,58 +85,262 @@
    "reason": "function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store"
   },
   {
-   "src": "tests/test_safety_money.py:164:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_money.py:166:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_money.py:214:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_money.py:182:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_money.py:260:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_safety_money.py:198:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_money.py:303:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `pay_calls` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_safety_money.py:311:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_money.py:375:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_money.py:440:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_money.py:475:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_money.py:522:4",
+   "src": "tests/test_safety_money.py:216:16",
    "node": "Call",
    "rule": null,
-   "reason": "module function `unittest.main` has no rule"
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_money.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:223:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:226:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:227:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:230:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:247:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:261:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_safety_money.py:269:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:276:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:277:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_not_called` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:288:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:294:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:307:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `pay` has unannotated parameter `interaction`"
+  },
+  {
+   "src": "tests/test_safety_money.py:312:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_setup` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_safety_money.py:321:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PayModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_money.py:325:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:327:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:338:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PayConfirmView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_money.py:341:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:343:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:344:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:347:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:348:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:352:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PayConfirmView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_money.py:354:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:355:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:357:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:362:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PayConfirmView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_money.py:365:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:366:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_money.py:377:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:405:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:441:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `_modal` has unannotated parameter `side`"
+  },
+  {
+   "src": "tests/test_safety_money.py:452:16",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (modal, kwargs, cog, interaction, args) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_safety_money.py:467:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:468:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `assert_called_once_with` has no rule"
+  },
+  {
+   "src": "tests/test_safety_money.py:477:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_safety_money.py:502:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
@@ -201,6 +387,84 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_safety_money.py:44:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:63:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:79:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:99:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:107:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:115:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:117:20",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_money.py:125:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `original_response` inferred as `_FakeMessage`"
+  },
+  {
+   "src": "tests/test_safety_money.py:219:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_money.py:222:17",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_safety_money.py:303:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_safety_money.py:450:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_safety_money.py:451:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "tests/test_safety_money.py:23:0",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -210,6 +474,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

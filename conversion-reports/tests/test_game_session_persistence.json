@@ -2,16 +2,10 @@
  "source": "tests/test_game_session_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 13,
- "partial": 3,
+ "total": 72,
+ "full": 47,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_game_session_persistence.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unittest` has no Rust mapping"
-  },
   {
    "src": "tests/test_game_session_persistence.py:18:0",
    "node": "Import",
@@ -37,10 +31,40 @@
    "reason": "function `make_world` has unannotated parameter(s): channel_id, guild_id, user_ids"
   },
   {
-   "src": "tests/test_game_session_persistence.py:62:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_game_session_persistence.py:64:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:66:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:69:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:70:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cleanup` has no rule"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:79:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `reset_store` has no rule"
+  },
+  {
+   "src": "tests/test_game_session_persistence.py:81:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `wait_until` has unannotated parameter `predicate`"
   },
   {
    "src": "tests/test_game_session_persistence.py:97:0",
@@ -101,12 +125,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from StoreTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_game_session_persistence.py:448:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unittest.main` has no rule"
   }
  ],
  "partial_notes": [
@@ -131,5 +149,8 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "regex = \"1\"",
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

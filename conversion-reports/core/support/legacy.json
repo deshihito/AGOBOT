@@ -2,9 +2,9 @@
  "source": "core/support/legacy.py",
  "from": "python",
  "to": "rust",
- "total": 14,
- "full": 7,
- "partial": 3,
+ "total": 110,
+ "full": 88,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/legacy.py:18:0",
@@ -25,10 +25,76 @@
    "reason": "function `schedule_message_delete` has unannotated parameter(s): message"
   },
   {
-   "src": "core/support/legacy.py:45:0",
-   "node": "Class",
+   "src": "core/support/legacy.py:54:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/legacy.py:59:50",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/legacy.py:63:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/legacy.py:63:78",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/legacy.py:67:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/legacy.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `voice_client` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/support/legacy.py:75:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `attachments` return type annotation has no Rust equivalent"
+  },
+  {
+   "src": "core/support/legacy.py:80:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_done` has no rule"
+  },
+  {
+   "src": "core/support/legacy.py:83:39",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `is_done` has no rule"
+  },
+  {
+   "src": "core/support/legacy.py:84:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/legacy.py:84:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/legacy.py:86:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `send` has unannotated parameter `content`"
   }
  ],
  "partial_notes": [
@@ -49,6 +115,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/legacy.py:45:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/legacy.py:53:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `guild` inferred as `Value`"
+  },
+  {
+   "src": "core/support/legacy.py:62:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `user` inferred as `Value`"
+  },
+  {
+   "src": "core/support/legacy.py:66:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `channel` inferred as `Value`"
   }
  ],
  "llm_filled": 0,
