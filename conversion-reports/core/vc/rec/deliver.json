@@ -2,7 +2,7 @@
  "source": "core/vc/rec/deliver.py",
  "from": "python",
  "to": "rust",
- "total": 157,
+ "total": 152,
  "full": 116,
  "partial": 11,
  "unsupported": [
@@ -155,36 +155,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:185:15",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:185:15",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:185:15",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:185:52",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:185:52",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [

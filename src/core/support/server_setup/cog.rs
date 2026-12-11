@@ -51,6 +51,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -655,7 +656,7 @@ pub fn build_welcome_view(
     locale: String,
     kwargs: HashMap<String, Value>,
 ) -> WelcomeView {
-    WelcomeView::new(bot_name, locale, (), (), false, false)
+    WelcomeView::new(bot_name, locale, (), None, false, false)
 }
 
 // UNIMPLEMENTED: function `_welcomed_recently` has unannotated parameter(s): onboarding (core/support/server_setup/cog.py:277:0)

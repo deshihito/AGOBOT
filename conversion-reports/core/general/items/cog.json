@@ -2,8 +2,8 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 210,
- "full": 175,
+ "total": 208,
+ "full": 173,
  "partial": 10,
  "unsupported": [
   {

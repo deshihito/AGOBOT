@@ -2,16 +2,10 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 601,
- "full": 532,
- "partial": 32,
+ "total": 595,
+ "full": 533,
+ "partial": 34,
  "unsupported": [
-  {
-   "src": "tools/pr_overwrite_guard.py:39:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/pr_overwrite_guard.py:64:16",
    "node": "Starred",
@@ -77,54 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:128:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:129:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:129:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:130:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:130:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:131:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:131:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:133:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:135:4",
@@ -231,6 +177,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tools/pr_overwrite_guard.py:39:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tools/pr_overwrite_guard.py:40:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -331,6 +283,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tools/pr_overwrite_guard.py:133:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
   },
   {
    "src": "tools/pr_overwrite_guard.py:153:4",

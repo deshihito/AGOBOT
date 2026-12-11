@@ -53,6 +53,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -118,7 +119,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `argparse` has no Rust mapping (tools/export_commands.py:13:0)
+// import argparse (mapped)
 
 // import asyncio (mapped)
 
@@ -249,7 +250,7 @@ pub fn main() {
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        __xlate_raise("SystemExit", format!("{}", __py_main(())));
+        std::process::exit((__py_main(())) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

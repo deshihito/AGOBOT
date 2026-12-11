@@ -2,16 +2,10 @@
  "source": "tools/export_commands.py",
  "from": "python",
  "to": "rust",
- "total": 89,
+ "total": 90,
  "full": 60,
- "partial": 18,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "tools/export_commands.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/export_commands.py:15:0",
    "node": "Import",
@@ -74,6 +68,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "tools/export_commands.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "tools/export_commands.py:14:0",
    "node": "Import",
@@ -163,6 +163,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tools/export_commands.py:163:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

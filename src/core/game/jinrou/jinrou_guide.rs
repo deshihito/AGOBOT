@@ -47,6 +47,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -311,7 +312,7 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
 
 pub fn role_url(role: Option<String>) -> String {
     if (role).is_some() {
-        format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role, ()))
+        format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role, None))
     } else {
         ROLE_GUIDE_BASE_URL
     }

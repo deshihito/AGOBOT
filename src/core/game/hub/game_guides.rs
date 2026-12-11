@@ -58,6 +58,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -204,7 +205,14 @@ pub fn guide_for_discord(game_id: String, limit: i64) -> String {
         .splitlines()
     {
         if line.startswith("## ") {
-            if title.is_some() || current {
+            if {
+                let __v = (title.is_some()).clone();
+                if __v {
+                    __v
+                } else {
+                    current
+                }
+            } {
                 sections.push((title, current));
             }
             let (mut title, mut current) = (todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").strip(), vec![]);

@@ -64,6 +64,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -419,7 +420,7 @@ pub fn _safe_name(name: String) -> String {
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
     if ("Wild", "Wild+4").contains(&card) {
-        return ((), card);
+        return (None, card);
     }
     if format!("{}", card).contains("の") {
         let (mut color, mut value) = {
@@ -438,7 +439,7 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
         };
         return (color, value);
     }
-    ((), format!("{}", card))
+    (None, format!("{}", card))
 }
 
 // UNIMPLEMENTED: function `_draw_glyph` has unannotated parameter(s): draw (core/game/uno/board.py:107:0)

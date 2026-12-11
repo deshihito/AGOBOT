@@ -48,6 +48,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -579,7 +580,16 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
         let (mut stats, mut diffs) = (vec![], vec![]);
         for sub in child_repos(root) {
             let (mut s, mut d) = git_diff(&sub);
-            if s || d {
+            if !({
+                let __v = (s).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    d
+                }
+            })
+            .is_empty()
+            {
                 stats.push(format!(
                     "== {} ==\n{}",
                     sub.file_name()
@@ -587,7 +597,7 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
                         .unwrap_or_default(),
                     s
                 ));
-                if d {
+                if !(d).is_empty() {
                     diffs.push(format!(
                         "== {} ==\n{}",
                         sub.file_name()
@@ -613,10 +623,10 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
             "--exclude-standard".to_string(),
         ],
     );
-    if untracked.strip() {
-        stat += format!("{}{}", "\nUntracked:\n", untracked);
+    if !(untracked.trim().to_string()).is_empty() {
+        stat.push_str(&format!("{}{}", "\nUntracked:\n", untracked));
     }
-    (stat.strip(), diff)
+    (stat.trim().to_string(), diff)
 }
 
 // UNIMPLEMENTED: class AgentRunner: field `root` has no usable type annotation (from the __init__ parameter) (code-harness/harness/agent.py:89:0)

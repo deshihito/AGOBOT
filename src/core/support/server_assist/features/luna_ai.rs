@@ -78,6 +78,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -1805,7 +1806,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
                 .clone(),
         );
     }
-    let mut data: Option<Vec<u8>> = ();
+    let mut data: Option<Vec<u8>> = None;
     // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/luna_ai.py:1860:4)
     if data.is_none() {
         __data_logger().warning(&format!(

@@ -61,6 +61,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -1104,10 +1105,11 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
-        let mut x0 = margin_left + slot * hour + __truediv((slot - bar_w as f64), 2.0);
-        let mut x1 = x0 + bar_w;
+        let mut x0 =
+            ((margin_left as f64) + slot * (hour as f64) as f64) + __truediv(slot - bar_w, 2.0);
+        let mut x1 = (x0 as f64) + bar_w;
         let mut bar_h = if avg > 0.0 {
-            plot_h * __truediv(avg, (y_max as f64))
+            (plot_h as f64) * __truediv(avg, (y_max as f64))
         } else {
             0.0
         };
@@ -1122,7 +1124,7 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
             let mut bbox = draw.textbbox((0, 0), value);
             draw.text(
                 (
-                    x0 + __truediv((bar_w - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0),
+                    (x0 as f64) + __truediv(bar_w - (bbox[2 as usize] - bbox[0 as usize]), 2.0),
                     base_y - bar_h - 22,
                 ),
                 value,
@@ -1132,9 +1134,8 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
         let mut bbox = draw.textbbox((0, 0), hour_label);
         draw.text(
             (
-                margin_left
-                    + slot * hour
-                    + __truediv((slot - (bbox[2 as usize] - bbox[0 as usize]) as f64), 2.0),
+                ((margin_left as f64) + slot * (hour as f64) as f64)
+                    + __truediv(slot - (bbox[2 as usize] - bbox[0 as usize]), 2.0),
                 base_y + 8,
             ),
             hour_label,

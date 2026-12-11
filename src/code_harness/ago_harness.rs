@@ -42,6 +42,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -207,7 +208,10 @@ pub fn main() {
                 .map(|__s| __s.to_string_lossy().into_owned())
                 .unwrap_or_default();
         };
-        __xlate_raise("SystemExit", format!("{}", main()));
+        {
+            eprintln!("{}", main());
+            std::process::exit(1);
+        }
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

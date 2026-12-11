@@ -57,6 +57,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -902,7 +903,7 @@ pub fn encode_full_id(guild_id: i64, channel_id: i64, message_id: i64) -> String
     let mut base = ((BASE62).len() as i64);
     while (combined != 0) {
         let (mut combined, mut rem) = __xlate_divmod_i64(combined, base);
-        arr.push(BASE62[rem]);
+        arr.push(BASE62[rem as usize]);
     }
     arr.reverse();
     arr.join("")

@@ -2,16 +2,10 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 192,
- "full": 148,
- "partial": 17,
+ "total": 182,
+ "full": 149,
+ "partial": 19,
  "unsupported": [
-  {
-   "src": "deploy/write_build_status.py:19:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "deploy/write_build_status.py:33:28",
    "node": "Starred",
@@ -41,78 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function collect_prs: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "deploy/write_build_status.py:84:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:85:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:85:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:86:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:86:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:87:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:87:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:88:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:88:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:89:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:89:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:90:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
   },
   {
    "src": "deploy/write_build_status.py:102:10",
@@ -170,6 +92,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "deploy/write_build_status.py:19:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "deploy/write_build_status.py:20:0",
    "node": "Import",
@@ -229,6 +157,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "deploy/write_build_status.py:90:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
   },
   {
    "src": "deploy/write_build_status.py:102:10",

@@ -38,6 +38,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -713,7 +714,7 @@ impl WorkerMixin {
         for mid in expire {
             self._done.add(mid);
         }
-        if expire {
+        if !(expire).is_empty() {
             (self._mark_sent(expire)).await;
         }
     }

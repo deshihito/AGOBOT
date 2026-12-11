@@ -53,6 +53,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -763,10 +764,19 @@ impl DeliverMixin {
     pub fn format_time(seconds: i64) -> String {
         let (mut m, mut s) = __xlate_divmod_i64((seconds as i64), 60);
         let (mut h, mut m) = __xlate_divmod_i64(m, 60);
-        if h {
-            format!("{}:{}:{}", todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))
+        if (h != 0) {
+            format!(
+                "{}:{}:{}",
+                __xlate_pyformat_i64(h, "02d"),
+                __xlate_pyformat_i64(m, "02d"),
+                __xlate_pyformat_i64(s, "02d")
+            )
         } else {
-            format!("{}:{}", todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))
+            format!(
+                "{}:{}",
+                __xlate_pyformat_i64(m, "02d"),
+                __xlate_pyformat_i64(s, "02d")
+            )
         }
     }
 }

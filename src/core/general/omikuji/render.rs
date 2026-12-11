@@ -88,6 +88,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -628,14 +629,14 @@ pub fn kanji_number(number: i64) -> String {
     }
     let (mut tens, mut ones) = __xlate_divmod_i64(number, 10);
     let mut out = "";
-    if tens {
+    if (tens != 0) {
         out += (if tens > 1 {
             __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64)
         } else {
             ""
         }) + "十";
     }
-    if ones {
+    if (ones != 0) {
         out += __xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64);
     }
     out.to_string()

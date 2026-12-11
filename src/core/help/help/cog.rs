@@ -45,6 +45,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -674,8 +675,8 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
                     ("general".to_string(), "boardnotify_rta"),
                 ],
             ),
-            ("game".to_string(), vec![("game".to_string(), ())]),
-            ("voice".to_string(), vec![("vc".to_string(), ())]),
+            ("game".to_string(), vec![("game".to_string(), None)]),
+            ("voice".to_string(), vec![("vc".to_string(), None)]),
             (
                 "fun".to_string(),
                 vec![

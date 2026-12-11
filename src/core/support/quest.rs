@@ -50,6 +50,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -837,7 +838,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
         return items;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:242:4)
-    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), (), ())).collect::<Vec<_>>()
+    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), None, None)).collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: class QuestFetcher: field `session` has no usable type annotation (from the __init__ parameter) (core/support/quest.py:256:0)

@@ -2,7 +2,7 @@
  "source": "core/vc/music/panel.py",
  "from": "python",
  "to": "rust",
- "total": 324,
+ "total": 321,
  "full": 256,
  "partial": 16,
  "unsupported": [
@@ -145,12 +145,6 @@
    "reason": "method `get_state` has no rule"
   },
   {
-   "src": "core/vc/music/panel.py:79:27",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/vc/music/panel.py:80:22",
    "node": "MethodCall",
    "rule": null,
@@ -173,18 +167,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/panel.py:89:32",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/vc/music/panel.py:91:32",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/vc/music/panel.py:93:15",

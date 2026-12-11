@@ -105,7 +105,7 @@ pub fn __global__registry() -> &'static std::sync::Mutex<Option<GuildRegistry>> 
 
 pub fn get_registry() -> GuildRegistry {
     if __global__registry().lock().unwrap().clone().is_none() {
-        *__global__registry().lock().unwrap() = Some(GuildRegistry::new((), ()));
+        *__global__registry().lock().unwrap() = Some(GuildRegistry::new(None, None));
     }
     __global__registry().lock().unwrap().clone().unwrap()
 }

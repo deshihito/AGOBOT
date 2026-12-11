@@ -54,6 +54,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -1442,7 +1443,7 @@ pub fn render_miq_png(
         false,
         false,
         false,
-        (),
+        None,
         "bw".to_string(),
     )[0 as usize];
     let mut buf = __XlateBytesIO::new(Vec::new());

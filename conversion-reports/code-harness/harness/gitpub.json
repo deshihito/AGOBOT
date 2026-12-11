@@ -2,8 +2,8 @@
  "source": "code-harness/harness/gitpub.py",
  "from": "python",
  "to": "rust",
- "total": 253,
- "full": 216,
+ "total": 251,
+ "full": 221,
  "partial": 8,
  "unsupported": [
   {
@@ -49,52 +49,16 @@
    "reason": "function _resolve_repo: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "code-harness/harness/gitpub.py:74:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "code-harness/harness/gitpub.py:83:11",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "code-harness/harness/gitpub.py:89:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:89:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:90:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "code-harness/harness/gitpub.py:94:32",
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:97:48",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:101:42",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "code-harness/harness/gitpub.py:107:11",
@@ -119,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/gitpub.py:115:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "code-harness/harness/gitpub.py:116:8",

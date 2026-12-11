@@ -72,6 +72,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -349,8 +350,11 @@ pub fn render_miq_card_png(
     _miq_draw_name_units(
         img,
         d,
-        band[0 as usize] + 14,
-        __floordiv(band[1 as usize] + band[3 as usize], 2),
+        __xlate_index(&band, 0 as i64) + 14,
+        __floordiv(
+            __xlate_index(&band, 1 as i64) + __xlate_index(&band, 3 as i64),
+            2,
+        ),
         band_name,
         23,
         font_path,
@@ -360,17 +364,20 @@ pub fn render_miq_card_png(
     for i in 0..star_n {
         _miq_star5(
             d,
-            band[2 as usize] - 18 - i * 27,
-            __floordiv(band[1 as usize] + band[3 as usize], 2),
+            __xlate_index(&band, 2 as i64) - 18 - i * 27,
+            __floordiv(
+                __xlate_index(&band, 1 as i64) + __xlate_index(&band, 3 as i64),
+                2,
+            ),
             11,
             (245, 197, 66),
         );
     }
     let (mut ax0, mut ay0, mut ax1, mut ay1) = (
         ix0 + 12,
-        band[3 as usize] + 12,
+        __xlate_index(&band, 3 as i64) + 12,
         ix1 - 12,
-        band[3 as usize] + 334,
+        __xlate_index(&band, 3 as i64) + 334,
     );
     let mut av = ImageOps.fit(
         _miq_open_avatar(avatar_bytes).convert("RGB"),
@@ -423,8 +430,8 @@ pub fn render_miq_card_png(
             shd.polygon(vec![
                 (sx, 0),
                 (sx + 20, 0),
-                (sx + 20 - (ch * 0.45 as i64), ch),
-                (sx - (ch * 0.45 as i64), ch),
+                (sx + 20 - ((ch as f64) * 0.45 as i64), ch),
+                (sx - ((ch as f64) * 0.45 as i64), ch),
             ]);
         }
         img.paste(
@@ -1383,7 +1390,7 @@ pub fn render_miq_glass_png(
     let mut size = 54;
     while true {
         let mut chain = _miq_fallback_fonts(font_path, size);
-        let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, body_w);
+        let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, (body_w as f64));
         let mut lh = ((size as f64) * 1.42 as i64);
         if ((lines).len() as i64) * lh <= body_h || size <= 24 {
             break;
@@ -1399,8 +1406,8 @@ pub fn render_miq_glass_png(
         d = _miq_glass_draw_line(
             img,
             d,
-            body_x,
-            ty,
+            (body_x as f64),
+            (ty as f64),
             line,
             size,
             chain,

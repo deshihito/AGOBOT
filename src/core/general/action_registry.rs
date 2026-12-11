@@ -66,6 +66,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -620,7 +621,7 @@ pub fn make_action(
         genre,
         genre_label,
         "".to_string(),
-        (),
+        None,
         "safe".to_string(),
         "".to_string(),
     )

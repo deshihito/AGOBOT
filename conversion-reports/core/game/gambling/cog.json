@@ -2,7 +2,7 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 804,
+ "total": 802,
  "full": 740,
  "partial": 12,
  "unsupported": [
@@ -158,18 +158,6 @@
   },
   {
    "src": "core/game/gambling/cog.py:411:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:411:12",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:414:16",
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"

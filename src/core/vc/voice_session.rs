@@ -64,6 +64,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -320,7 +321,7 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
 
 pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
     static DATA: std::sync::OnceLock<HashMap<String, Option<String>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("stop".to_string(), ()), ("time_limit".to_string(), ()), ("idle".to_string(), "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected".to_string(), "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover".to_string(), "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave".to_string(), "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
+    DATA.get_or_init(|| HashMap::from([("stop".to_string(), None), ("time_limit".to_string(), None), ("idle".to_string(), "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected".to_string(), "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover".to_string(), "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave".to_string(), "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
 }
 
 pub fn feature_label(feature: String) -> String {

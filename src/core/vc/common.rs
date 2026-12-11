@@ -61,6 +61,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -386,10 +387,10 @@ pub fn format_elapsed(seconds: f64) -> String {
     seconds = std::cmp::max(0, (seconds as i64));
     let (mut hours, mut rest) = __xlate_divmod_i64(seconds, 3600);
     let (mut minutes, mut secs) = __xlate_divmod_i64(rest, 60);
-    if hours {
+    if (hours != 0) {
         return format!("{}時間{}分", hours, minutes);
     }
-    if minutes {
+    if (minutes != 0) {
         return format!("{}分{}秒", minutes, secs);
     }
     format!("{}秒", secs)

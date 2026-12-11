@@ -2,15 +2,15 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "1e97570613bc9d39b672bcccb3bb1064bd50f716",
+ "engine_commit": "90f7c7d08eb25789496652d2bd5bda21b6f733fa",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 82740,
- "full": 64622,
- "partial": 6064,
- "converted_nodes": 70686,
- "unsupported": 12054,
- "node_coverage_percent": 85.43,
+ "total_nodes": 82903,
+ "full": 64895,
+ "partial": 6125,
+ "converted_nodes": 71020,
+ "unsupported": 11883,
+ "node_coverage_percent": 85.67,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
@@ -22,11 +22,11 @@
  "unsupported_by_node": [
   [
    "Import",
-   3342
+   3332
   ],
   [
    "Function",
-   2513
+   2507
   ],
   [
    "Class",
@@ -34,27 +34,27 @@
   ],
   [
    "MethodCall",
-   1680
+   1607
   ],
   [
    "Call",
-   1502
+   1429
   ],
   [
    "Try",
-   123
+   126
   ],
   [
    "AnnAssign",
    121
   ],
   [
-   "JoinedStr",
-   75
+   "Slice",
+   69
   ],
   [
-   "Slice",
-   71
+   "JoinedStr",
+   65
   ],
   [
    "Assign",
@@ -136,7 +136,7 @@
   ],
   [
    "keyword arguments are not supported",
-   540
+   473
   ],
   [
    "import `discord` has no Rust mapping",
@@ -164,7 +164,7 @@
   ],
   [
    "method `get` has no rule",
-   140
+   147
   ],
   [
    "inheritance from discord.ui.View is not supported in v1",
@@ -195,10 +195,6 @@
    84
   ],
   [
-   "method `strip` has no rule",
-   78
-  ],
-  [
    "import `numpy` has no Rust mapping",
    77
   ],
@@ -207,8 +203,12 @@
    74
   ],
   [
+   "method `strip` has no rule",
+   70
+  ],
+  [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   71
+   69
   ],
   [
    "project import `core.support.legacy` has unresolved symbol(s): Responder",
@@ -240,14 +240,10 @@
   ],
   [
    "f-string format spec `,` on a value whose type is not statically known is unsupported",
-   51
+   49
   ],
   [
    "assignment target is unsupported",
-   48
-  ],
-  [
-   "method `add_argument` has no rule",
    48
   ],
   [
@@ -289,6 +285,10 @@
   [
    "method `rectangle` has no rule",
    35
+  ],
+  [
+   "import `copy` has no Rust mapping",
+   34
   ]
  ],
  "worst_files": [
@@ -347,13 +347,6 @@
    "full": 570,
    "partial": 21,
    "unsupported": 83
-  },
-  {
-   "file": "code-harness/harness/cli.py",
-   "total": 193,
-   "full": 113,
-   "partial": 3,
-   "unsupported": 77
   },
   {
    "file": "core/vc/music/autoplay.py",
@@ -426,24 +419,10 @@
    "unsupported": 53
   },
   {
-   "file": "core/game/gambling/cog.py",
-   "total": 804,
-   "full": 740,
-   "partial": 12,
-   "unsupported": 52
-  },
-  {
    "file": "core/game/rta/worker.py",
    "total": 306,
    "full": 242,
    "partial": 12,
-   "unsupported": 52
-  },
-  {
-   "file": "core/vc/music/panel.py",
-   "total": 324,
-   "full": 256,
-   "partial": 16,
    "unsupported": 52
   },
   {
@@ -461,11 +440,11 @@
    "unsupported": 51
   },
   {
-   "file": "scripts/sync_locales.py",
-   "total": 461,
-   "full": 361,
-   "partial": 49,
-   "unsupported": 51
+   "file": "core/game/gambling/cog.py",
+   "total": 802,
+   "full": 740,
+   "partial": 12,
+   "unsupported": 50
   },
   {
    "file": "tests/test_worldbox_discord.py",
@@ -473,6 +452,13 @@
    "full": 775,
    "partial": 86,
    "unsupported": 50
+  },
+  {
+   "file": "core/vc/music/panel.py",
+   "total": 321,
+   "full": 256,
+   "partial": 16,
+   "unsupported": 49
   },
   {
    "file": "tests/test_luna_ai.py",
@@ -501,6 +487,20 @@
    "full": 239,
    "partial": 8,
    "unsupported": 42
+  },
+  {
+   "file": "core/vc/globalvc/audio.py",
+   "total": 158,
+   "full": 104,
+   "partial": 13,
+   "unsupported": 41
+  },
+  {
+   "file": "api/app.py",
+   "total": 292,
+   "full": 198,
+   "partial": 55,
+   "unsupported": 39
   }
  ]
 }

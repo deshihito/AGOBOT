@@ -2,16 +2,10 @@
  "source": "code-harness/harness/cli.py",
  "from": "python",
  "to": "rust",
- "total": 193,
- "full": 113,
- "partial": 3,
+ "total": 401,
+ "full": 349,
+ "partial": 34,
  "unsupported": [
-  {
-   "src": "code-harness/harness/cli.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/cli.py:9:0",
    "node": "Import",
@@ -25,451 +19,109 @@
    "reason": "project import `deepai` has unresolved symbol(s): DeepAIClient"
   },
   {
-   "src": "code-harness/harness/cli.py:14:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_models` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:27:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_run` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_sessions` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:79:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_config` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_ui` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:97:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_cmd_web` has unannotated parameter(s): args"
-  },
-  {
-   "src": "code-harness/harness/cli.py:104:13",
+   "src": "code-harness/harness/cli.py:15:13",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "unknown function `DeepAIClient` (no rule; not defined in this module)"
   },
   {
-   "src": "code-harness/harness/cli.py:104:13",
+   "src": "code-harness/harness/cli.py:16:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "code-harness/harness/cli.py:22:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/cli.py:22:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "code-harness/harness/cli.py:29:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `profile` has no rule"
+  },
+  {
+   "src": "code-harness/harness/cli.py:40:58",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stat` has no rule"
+  },
+  {
+   "src": "code-harness/harness/cli.py:46:13",
    "node": "Call",
    "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
+   "reason": "unknown function `AgentRunner` (no rule; not defined in this module)"
   },
   {
-   "src": "code-harness/harness/cli.py:105:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "code-harness/harness/cli.py:47:4",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "code-harness/harness/cli.py:105:4",
+   "src": "code-harness/harness/cli.py:69:55",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_argument` has no rule"
+   "reason": "method `stat` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:106:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "code-harness/harness/cli.py:70:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "code-harness/harness/cli.py:106:10",
+   "src": "code-harness/harness/cli.py:74:28",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_subparsers` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:108:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:108:12",
+   "src": "code-harness/harness/cli.py:74:53",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_parser` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:109:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:109:4",
+   "src": "code-harness/harness/cli.py:75:17",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_argument` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:110:4",
+   "src": "code-harness/harness/cli.py:75:36",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_argument` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:111:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:111:4",
+   "src": "code-harness/harness/cli.py:75:58",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_argument` has no rule"
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "code-harness/harness/cli.py:112:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:112:4",
+   "src": "code-harness/harness/cli.py:86:25",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:113:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:113:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:114:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:114:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:116:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:116:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:117:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:117:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:118:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:118:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:119:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:119:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:121:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:121:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:123:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:124:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:124:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:126:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:126:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:127:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:127:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:128:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:128:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:129:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:129:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:131:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:131:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:132:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:132:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:133:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:133:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:134:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:134:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:136:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:136:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:137:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:137:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:138:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:138:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:139:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:139:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:140:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:140:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:142:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:142:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:143:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:143:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:144:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/cli.py:144:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_defaults` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:146:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
-  },
-  {
-   "src": "code-harness/harness/cli.py:147:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/cli.py:149:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `func` has no rule"
+   "reason": "method `to_dict` has no rule"
   }
  ],
  "partial_notes": [
+  {
+   "src": "code-harness/harness/cli.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "code-harness/harness/cli.py:5:0",
    "node": "Import",
@@ -487,6 +139,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/cli.py:21:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/cli.py:40:23",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+  },
+  {
+   "src": "code-harness/harness/cli.py:69:20",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "glob order is OS-dependent; pattern subset: *, ?, **"
+  },
+  {
+   "src": "code-harness/harness/cli.py:69:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/cli.py:146:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+  },
+  {
+   "src": "code-harness/harness/cli.py:153:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

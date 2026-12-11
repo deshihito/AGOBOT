@@ -40,6 +40,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -1025,9 +1026,9 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             entry.findtext("a:published"),
             thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty(),
             is_live,
-            (),
-            (),
-            (),
+            None,
+            None,
+            None,
         ));
     }
     (name, items)
@@ -1072,11 +1073,11 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             link,
             channel_title,
             node.findtext("pubDate"),
-            (),
+            None,
             false,
-            (),
-            (),
-            (),
+            None,
+            None,
+            None,
         ));
     }
     (channel_title, items)
@@ -1127,7 +1128,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), (), false, (), (), ()));
+            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), None, false, None, None, None));
         }
         return (title, items);
     }
@@ -1147,7 +1148,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
                 _sns_text(node.findtext("description"))
             }
         };
-        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), (), false, (), (), ()));
+        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), None, false, None, None, None));
     }
     (channel_title, items)
 }

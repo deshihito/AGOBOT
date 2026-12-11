@@ -69,6 +69,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -229,7 +230,7 @@ pub fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
 pub fn format_vc(seconds: i64) -> String {
     let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
     let (mut hours, mut minutes) = __xlate_divmod_i64(total_minutes, 60);
-    if hours {
+    if (hours != 0) {
         return format!("{}時間{}分", hours, minutes);
     }
     format!("{}分", minutes)
@@ -238,7 +239,7 @@ pub fn format_vc(seconds: i64) -> String {
 pub fn format_vc_compact(seconds: i64) -> String {
     let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
     let (mut hours, mut minutes) = __xlate_divmod_i64(total_minutes, 60);
-    if hours {
+    if (hours != 0) {
         return format!("{}h", hours);
     }
     format!("{}m", minutes)

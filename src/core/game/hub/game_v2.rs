@@ -51,6 +51,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -217,7 +218,7 @@ pub fn lobby_not_enough_text(min_players: i64) -> String {
 }
 
 pub fn text_panel(title: String, body: String) -> GamePanelView {
-    GamePanelView::new(title, body, (), ())
+    GamePanelView::new(title, body, (), None)
 }
 
 // UNIMPLEMENTED: function `safe_delete` has unannotated parameter(s): message (core/game/hub/game_v2.py:212:0)

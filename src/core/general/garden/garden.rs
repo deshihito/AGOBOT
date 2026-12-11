@@ -53,6 +53,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -341,7 +342,7 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
     {
         if points >= threshold {
             if index == 0 {
-                return (label, ());
+                return (label, None);
             }
             return (
                 label,

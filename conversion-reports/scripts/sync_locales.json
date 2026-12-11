@@ -2,16 +2,10 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 461,
- "full": 361,
- "partial": 49,
+ "total": 451,
+ "full": 377,
+ "partial": 54,
  "unsupported": [
-  {
-   "src": "scripts/sync_locales.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "scripts/sync_locales.py:22:0",
    "node": "Import",
@@ -121,186 +115,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "scripts/sync_locales.py:110:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:110:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:111:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:111:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:112:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:112:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:113:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:113:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:114:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:114:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:115:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:115:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:116:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:116:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:117:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:117:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:119:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:119:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:121:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:121:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:123:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:123:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:124:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:124:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:125:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:130:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:130:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:130:69",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:130:87",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:130:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "scripts/sync_locales.py:150:13",
    "node": "Call",
    "rule": null,
@@ -314,6 +128,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "scripts/sync_locales.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "scripts/sync_locales.py:10:0",
    "node": "Import",
@@ -423,6 +243,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "scripts/sync_locales.py:125:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+  },
+  {
    "src": "scripts/sync_locales.py:130:14",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -469,6 +295,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "scripts/sync_locales.py:166:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

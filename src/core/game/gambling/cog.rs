@@ -63,6 +63,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -964,7 +965,7 @@ impl _SessionPanel {
     }
     fn __classvar_last_result() -> Option<String> {
         static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+        DATA.get_or_init(|| None).clone()
     }
     // UNIMPLEMENTED: class variable `cog` without a value is unsupported (core/game/gambling/cog.py:150:4)
     // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/game/gambling/cog.py:151:4)
@@ -974,7 +975,7 @@ impl _SessionPanel {
     }
     fn __classvar__last_balance() -> Option<i64> {
         static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+        DATA.get_or_init(|| None).clone()
     }
     pub fn _build_embed(&self, balance: Option<i64>) -> __XlateEmbed {
         __xlate_raise("NotImplementedError", String::new());
@@ -1138,9 +1139,12 @@ pub fn _double_status_text(cog: GamblingCog, user_id: i64) -> String {
         return "セッションはありません。ベットして始められます。".to_string();
     }
     let (mut nominal, mut payable) = _double_payable(cog, session["bet"], session["multiplier"]);
-    let mut text = format!("BET: **{} AGO**／倍率: **{}**／現在価値: **{} AGO**／GO成功: **{} 回**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), _fmt_multiplier(session["multiplier"]), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), session["streak"]);
+    let mut text = format!("BET: **{} AGO**／倍率: **{}**／現在価値: **{} AGO**／GO成功: **{} 回**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), _fmt_multiplier(session["multiplier"]), __xlate_pyformat_i64(payable, ","), session["streak"]);
     if payable < nominal {
-        text.push_str(&format!("\n（倍率どおりは {} AGO／バンクロール不足で減額中）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")));
+        text.push_str(&format!(
+            "\n（倍率どおりは {} AGO／バンクロール不足で減額中）",
+            __xlate_pyformat_i64(nominal, ",")
+        ));
     }
     text
 }

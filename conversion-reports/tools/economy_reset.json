@@ -2,16 +2,10 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 222,
+ "total": 213,
  "full": 173,
- "partial": 17,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "tools/economy_reset.py:28:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/economy_reset.py:33:0",
    "node": "Import",
@@ -91,78 +85,6 @@
    "reason": "function `_print_summary` has unannotated parameter(s): summary"
   },
   {
-   "src": "tools/economy_reset.py:262:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:262:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:264:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:264:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:266:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:266:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:269:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:269:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:271:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:271:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:273:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:276:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `error` has no rule"
-  },
-  {
    "src": "tools/economy_reset.py:290:8",
    "node": "JoinedStr",
    "rule": "py-fstring",
@@ -201,6 +123,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tools/economy_reset.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tools/economy_reset.py:29:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -231,6 +159,18 @@
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tools/economy_reset.py:273:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+  },
+  {
+   "src": "tools/economy_reset.py:276:8",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "error exits via process::exit; SystemExit cannot be caught"
+  },
+  {
    "src": "tools/economy_reset.py:300:27",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -253,6 +193,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tools/economy_reset.py:315:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

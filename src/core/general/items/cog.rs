@@ -59,6 +59,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -904,13 +905,10 @@ pub fn _shop_line(row: PanelRow) -> String {
 pub fn _shop_lines() -> (Vec<String>, Vec<String>) {
     let (mut plain, mut consumables) = _shop_rows();
     (
-        plain
-            .into_iter()
-            .map(|row| _shop_line(row))
-            .collect::<Vec<_>>(),
+        plain.iter().map(|row| _shop_line(*row)).collect::<Vec<_>>(),
         consumables
-            .into_iter()
-            .map(|row| _shop_line(row))
+            .iter()
+            .map(|row| _shop_line(*row))
             .collect::<Vec<_>>(),
     )
 }

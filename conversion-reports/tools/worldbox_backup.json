@@ -2,16 +2,10 @@
  "source": "tools/worldbox_backup.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 122,
- "partial": 15,
+ "total": 147,
+ "full": 124,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "tools/worldbox_backup.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/worldbox_backup.py:24:0",
    "node": "Import",
@@ -29,84 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `restore_all` has unannotated parameter(s): data"
-  },
-  {
-   "src": "tools/worldbox_backup.py:103:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/worldbox_backup.py:103:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:104:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/worldbox_backup.py:104:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_subparsers` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:105:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:106:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/worldbox_backup.py:106:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:107:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_parser` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:108:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/worldbox_backup.py:108:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:109:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/worldbox_backup.py:109:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/worldbox_backup.py:110:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
   },
   {
    "src": "tools/worldbox_backup.py:115:36",
@@ -128,6 +44,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "tools/worldbox_backup.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "tools/worldbox_backup.py:17:0",
    "node": "Import",
@@ -157,6 +79,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tools/worldbox_backup.py:110:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
   }
  ],
  "llm_filled": 0,

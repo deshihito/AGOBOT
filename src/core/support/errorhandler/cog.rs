@@ -858,13 +858,13 @@ pub fn _with_usage(text: String, usage: Option<String>) -> String {
 pub fn classify(error: Exception, usage: Option<String>) -> (Option<String>, bool) {
     error = _unwrap(error);
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return ((), false);
+        return (None, false);
     }
     if is_unknown_interaction(error) {
-        return ((), false);
+        return (None, false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return ((), false);
+        return (None, false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (format!("{} 少し待ってからもう一度試してください（あと {} 秒）。", FAILED, todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported")), false);
@@ -958,7 +958,7 @@ pub fn classify(error: Exception, usage: Option<String>) -> (Option<String>, boo
             false,
         );
     }
-    ((), true)
+    (None, true)
 }
 
 pub fn unexpected_message(error_id: String) -> String {

@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/worker.py",
  "from": "python",
  "to": "rust",
- "total": 134,
+ "total": 135,
  "full": 102,
- "partial": 17,
+ "partial": 18,
  "unsupported": [
   {
    "src": "code-harness/harness/web/worker.py:20:0",
@@ -121,6 +121,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:57:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

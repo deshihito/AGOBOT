@@ -38,6 +38,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -232,10 +233,10 @@ pub fn test_extract_result_falls_back_to_stdout() {
     let mut stdout = "=== RESULT ===\nstatus: max_steps  steps: 40  seconds: 9.9\ntokens: {}\nartifacts: /nonexistent/run\n\n途中までのまとめ";
     let (mut status, mut text) =
         crate::core::general::ai::coder_service::_extract_result(stdout.to_string());
-    if !(status == "max_steps") {
+    if !(status.as_str() == "max_steps") {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(text == "途中までのまとめ") {
+    if !(text.as_str() == "途中までのまとめ") {
         __xlate_raise("AssertionError", String::new());
     }
 }

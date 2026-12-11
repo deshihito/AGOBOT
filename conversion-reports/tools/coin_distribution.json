@@ -2,16 +2,10 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 292,
- "full": 223,
- "partial": 32,
+ "total": 295,
+ "full": 229,
+ "partial": 35,
  "unsupported": [
-  {
-   "src": "tools/coin_distribution.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/coin_distribution.py:46:0",
    "node": "Function",
@@ -95,36 +89,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tools/coin_distribution.py:124:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/coin_distribution.py:124:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
-  },
-  {
-   "src": "tools/coin_distribution.py:125:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/coin_distribution.py:125:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/coin_distribution.py:129:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
   },
   {
    "src": "tools/coin_distribution.py:139:4",
@@ -231,6 +195,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tools/coin_distribution.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tools/coin_distribution.py:23:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -279,6 +249,12 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tools/coin_distribution.py:129:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
+  },
+  {
    "src": "tools/coin_distribution.py:134:19",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -301,6 +277,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "tools/coin_distribution.py:164:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

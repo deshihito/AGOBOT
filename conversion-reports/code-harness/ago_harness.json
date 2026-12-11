@@ -2,9 +2,9 @@
  "source": "code-harness/ago_harness.py",
  "from": "python",
  "to": "rust",
- "total": 13,
+ "total": 14,
  "full": 6,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "code-harness/ago_harness.py:8:0",
@@ -37,6 +37,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
+  },
+  {
+   "src": "code-harness/ago_harness.py:11:4",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
   }
  ],
  "llm_filled": 0,

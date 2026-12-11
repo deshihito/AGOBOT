@@ -67,6 +67,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -706,7 +707,7 @@ impl PanelMixin {
             let (_, mut filename, mut duration, _, _) = state["current_track"];
             let (mut m, mut s) = __xlate_divmod_i64((duration as i64), 60);
             let mut duration_str = if duration {
-                format!("{}:{}", m, todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))
+                format!("{}:{}", m, __xlate_pyformat_i64(s, "02d"))
             } else {
                 "不明"
             };
@@ -736,9 +737,19 @@ impl PanelMixin {
                 let mut ratio = (1.0).min(__truediv((elapsed as f64), (duration as f64)));
                 let mut filled = __xlate_round_f64(ratio * 16, None) as i64;
                 let mut progress_bar = format!("{}{}", "█" * filled, "░" * (16 - filled));
-                let mut progress_info = format!("`{}:{}` {} `{}`", elapsed_m, todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"), progress_bar, duration_str);
+                let mut progress_info = format!(
+                    "`{}:{}` {} `{}`",
+                    elapsed_m,
+                    __xlate_pyformat_i64(elapsed_s, "02d"),
+                    progress_bar,
+                    duration_str
+                );
             } else {
-                let mut progress_info = format!("`{}:{}` 再生位置を取得中", elapsed_m, todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"));
+                let mut progress_info = format!(
+                    "`{}:{}` 再生位置を取得中",
+                    elapsed_m,
+                    __xlate_pyformat_i64(elapsed_s, "02d")
+                );
             }
             let mut track_info = format!("**{}** `[{}]`", filename, duration_str);
             if state.get("current_auto") {

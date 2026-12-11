@@ -54,6 +54,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -194,7 +195,7 @@ pub fn __global__store() -> &'static std::sync::Mutex<Option<GuildSettings>> {
 
 pub fn get_store() -> GuildSettings {
     if __global__store().lock().unwrap().clone().is_none() {
-        *__global__store().lock().unwrap() = Some(GuildSettings::new(()));
+        *__global__store().lock().unwrap() = Some(GuildSettings::new(None));
     }
     __global__store().lock().unwrap().clone().unwrap()
 }

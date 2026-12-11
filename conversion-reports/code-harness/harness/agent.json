@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 214,
- "full": 183,
+ "full": 185,
  "partial": 9,
  "unsupported": [
   {
@@ -83,18 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:84:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:86:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "code-harness/harness/agent.py:89:0",

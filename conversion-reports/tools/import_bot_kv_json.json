@@ -2,16 +2,10 @@
  "source": "tools/import_bot_kv_json.py",
  "from": "python",
  "to": "rust",
- "total": 139,
- "full": 109,
- "partial": 10,
+ "total": 146,
+ "full": 115,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tools/import_bot_kv_json.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `argparse` has no Rust mapping"
-  },
   {
    "src": "tools/import_bot_kv_json.py:17:0",
    "node": "Import",
@@ -85,49 +79,31 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tools/import_bot_kv_json.py:137:13",
-   "node": "Call",
+   "src": "tools/import_bot_kv_json.py:141:55",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "method `home` has no rule"
   },
   {
-   "src": "tools/import_bot_kv_json.py:137:13",
-   "node": "Call",
+   "src": "tools/import_bot_kv_json.py:141:16",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "module function `argparse.ArgumentParser` has no rule"
+   "reason": "method `expanduser` has no rule"
   },
   {
    "src": "tools/import_bot_kv_json.py:138:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/import_bot_kv_json.py:138:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/import_bot_kv_json.py:144:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/import_bot_kv_json.py:144:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_argument` has no rule"
-  },
-  {
-   "src": "tools/import_bot_kv_json.py:145:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `parse_args` has no rule"
+   "rule": "py-stdlib-argparse",
+   "reason": "argparse value expression of unknown type (None) is unsupported"
   }
  ],
  "partial_notes": [
+  {
+   "src": "tools/import_bot_kv_json.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `argparse` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "tools/import_bot_kv_json.py:12:0",
    "node": "Import",
@@ -159,10 +135,34 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "tools/import_bot_kv_json.py:77:8",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
+  },
+  {
    "src": "tools/import_bot_kv_json.py:81:42",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tools/import_bot_kv_json.py:82:8",
+   "node": "Raise",
+   "rule": "py-raise",
+   "reason": "SystemExit exits via process::exit; it cannot be caught"
+  },
+  {
+   "src": "tools/import_bot_kv_json.py:141:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tools/import_bot_kv_json.py:145:11",
+   "node": "Call",
+   "rule": "py-stdlib-argparse",
+   "reason": "help/error exit via process::exit (SystemExit cannot be caught); terminal width comes from COLUMNS only; non-UTF8 argv is lossy"
   }
  ],
  "llm_filled": 0,

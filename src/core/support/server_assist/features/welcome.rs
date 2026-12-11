@@ -63,6 +63,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -578,8 +579,8 @@ pub fn _pick_card_font_path() -> Option<String> {
         return Some(_CARD_FONT_PATH);
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/support/server_assist/features/welcome.py:107:4)
-    let mut chosen: Option<String> = ();
-    let mut fallback: Option<String> = ();
+    let mut chosen: Option<String> = None;
+    let mut fallback: Option<String> = None;
     for path in __data__FONT_CANDIDATES().into_iter() {
         if !(path) || !(std::path::PathBuf::from(path).is_file()) {
             continue;

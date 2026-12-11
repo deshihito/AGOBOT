@@ -61,6 +61,7 @@ fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
             Some("UnicodeError")
         }
         "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
         "IndentationError" => Some("SyntaxError"),
         "TabError" => Some("IndentationError"),
         "BrokenPipeError"
@@ -722,7 +723,7 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             .unwrap();
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:103:4)
-    let mut pick: (Option<String>, bool) = ((), false);
+    let mut pick: (Option<String>, bool) = (None, false);
     for (cjk, paths) in ((true, _LEVELUP_CJK_FONTS), (false, _LEVELUP_LATIN_FONTS)) {
         for path in paths {
             if !(path) || !(std::path::Path::new(&path).exists()) {
@@ -745,7 +746,7 @@ pub fn _levelup_pick_display_font() -> Option<String> {
         return Some(_LEVELUP_DISPLAY_PICK);
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:132:4)
-    let mut chosen: Option<String> = ();
+    let mut chosen: Option<String> = None;
     for path in _LEVELUP_DISPLAY_FONTS {
         if !(path) || !(std::path::Path::new(&path).exists()) {
             continue;
