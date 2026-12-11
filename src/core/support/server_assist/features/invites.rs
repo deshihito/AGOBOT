@@ -112,6 +112,12 @@ pub fn _key(guild_id: i64, code: String) -> String {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.invites");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "招待トラッカー",
+        "新しいメンバーがどの招待リンクから参加したかを記録します。",
+        110,
+        __name__,
+    );
     let mut _primed: HashSet<i64> = std::collections::HashSet::new();
 }

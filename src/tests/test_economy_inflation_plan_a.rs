@@ -13,6 +13,101 @@
 //! - tools/economy_reset の dry-run 非書込・apply 後の状態・冪等性・
 //!   バックアップ/リストアの往復。
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.as_str();
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -61,7 +156,35 @@ pub use crate::core::game::gambling::cog::_double_status_text;
 
 // UNIMPLEMENTED: class PayHouseTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:135:0)
 
-// UNIMPLEMENTED: class _JackpotRng: field `_randoms` has no usable type annotation (from the __init__ parameter) (tests/test_economy_inflation_plan_a.py:193:0)
+pub struct _JackpotRng {
+    pub _uniform_value: f64,
+    pub _randoms: Vec<f64>,
+}
+impl _JackpotRng {
+    pub fn new(uniform_value: f64) -> Self {
+        Self {
+            _uniform_value: uniform_value,
+            _randoms: vec![0.99, 0.0],
+        }
+    }
+    // UNIMPLEMENTED: function `randint` has unannotated parameter(s): a, b (tests/test_economy_inflation_plan_a.py:200:4)
+    pub fn random(&self) -> f64 {
+        if !(self._randoms).is_empty() {
+            {
+                let __i = 0;
+                let __len = self._randoms.len() as i64;
+                let __pos = if __i < 0 { __len + __i } else { __i };
+                if __pos < 0 || __pos >= __len {
+                    __xlate_raise("IndexError", "pop index out of range".to_string());
+                }
+                self._randoms.remove(__pos as usize)
+            }
+        } else {
+            0.99
+        }
+    }
+    // UNIMPLEMENTED: function `uniform` has unannotated parameter(s): a, b (tests/test_economy_inflation_plan_a.py:206:4)
+}
 
 // UNIMPLEMENTED: class JackpotCapTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:210:0)
 
@@ -80,18 +203,31 @@ pub use crate::core::game::gambling::cog::_double_status_text;
 // UNIMPLEMENTED: class EconomyResetTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_economy_inflation_plan_a.py:456:0)
 
 pub fn main() {
-    {
-        let _ = 0;
-        let _ = std::env::current_exe()
-            .unwrap()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .parent()
-            .unwrap_or(std::path::Path::new(""))
-            .to_path_buf()
-            .to_string_lossy()
-            .into_owned();
-    };
-    unittest.main();
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        {
+            let _ = 0;
+            let _ = std::env::current_exe()
+                .unwrap()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf()
+                .to_string_lossy()
+                .into_owned();
+        };
+        unittest.main();
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

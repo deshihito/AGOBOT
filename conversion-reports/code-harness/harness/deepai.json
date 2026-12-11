@@ -2,8 +2,8 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 35,
+ "total": 70,
+ "full": 49,
  "partial": 8,
  "unsupported": [
   {
@@ -67,10 +67,22 @@
    "reason": "field `base_url` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "code-harness/harness/deepai.py:353:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
+   "src": "code-harness/harness/deepai.py:364:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function catalog: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:367:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function free_models: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "code-harness/harness/deepai.py:374:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `chat` has unannotated parameter(s): messages, tools"
   }
  ],
  "partial_notes": [

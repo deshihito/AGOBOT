@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 46,
- "full": 23,
+ "full": 27,
  "partial": 9,
  "unsupported": [
   {
@@ -59,30 +59,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_daily_report.py:26:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_daily_report.py:26:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_daily_report.py:27:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_daily_report.py:27:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_daily_report.py:176:4",

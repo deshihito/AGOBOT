@@ -2,9 +2,9 @@
  "source": "tests/test_globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 19,
- "partial": 8,
+ "total": 42,
+ "full": 24,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_globalchat_moderation.py:6:0",
@@ -37,10 +37,16 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_globalchat_moderation.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `hook` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_globalchat_moderation.py:72:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): cid, guild"
+  },
+  {
+   "src": "tests/test_globalchat_moderation.py:76:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `permissions_for` has unannotated parameter(s): member"
   },
   {
    "src": "tests/test_globalchat_moderation.py:83:0",
@@ -85,6 +91,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalchat_moderation.py:79:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `webhooks` inferred as `Vec<__XlateNamespace>`"
   },
   {
    "src": "tests/test_globalchat_moderation.py:12:4",

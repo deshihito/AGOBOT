@@ -40,7 +40,7 @@
    "src": "core/support/daily_report/store.py:152:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_report_lines` has unannotated parameter(s): status, now"
+   "reason": "function `build_report_lines` has unannotated parameter(s): status"
   }
  ],
  "partial_notes": [

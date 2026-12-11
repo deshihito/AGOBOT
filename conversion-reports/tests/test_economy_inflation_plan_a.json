@@ -2,9 +2,9 @@
  "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 17,
- "partial": 9,
+ "total": 65,
+ "full": 34,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:23:0",
@@ -67,10 +67,16 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_economy_inflation_plan_a.py:193:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_randoms` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_economy_inflation_plan_a.py:200:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `randint` has unannotated parameter(s): a, b"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:206:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `uniform` has unannotated parameter(s): a, b"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:210:0",
@@ -163,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:203:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `random` inferred as `f64`"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:26:0",

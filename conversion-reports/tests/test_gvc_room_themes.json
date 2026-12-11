@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 57,
+ "total": 74,
+ "full": 51,
  "partial": 12,
  "unsupported": [
   {
@@ -40,7 +40,7 @@
    "src": "tests/test_gvc_room_themes.py:137:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_gvc_room_themes.py:153:0",
@@ -65,30 +65,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:31:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:31:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.datetime` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:32:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:32:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.datetime` has no rule"
   },
   {
    "src": "tests/test_gvc_room_themes.py:351:4",

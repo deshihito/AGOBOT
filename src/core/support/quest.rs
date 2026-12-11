@@ -591,31 +591,34 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
         )
 }
 
-pub struct QuestRegion {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct QuestRegion {
+    pub is_global: bool,
+}
+impl std::fmt::Display for QuestRegion {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "QuestRegion(")?;
+        write!(
+            __f,
+            "is_global={}",
+            if self.is_global { "True" } else { "False" }
+        )?;
+        write!(__f, ")")
+    }
+}
 impl QuestRegion {
-    fn __classvar_include() -> HashSet<String> {
-        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::collections::HashSet::new())
-            .clone()
+    pub fn new(is_global: bool) -> Self {
+        Self { is_global }
     }
-    fn __classvar_exclude() -> HashSet<String> {
-        static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| std::collections::HashSet::new())
-            .clone()
-    }
-    pub const is_global: bool = false;
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/quest.py:56:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/quest.py:57:4)
     pub fn available_in(&self, countries: HashSet<String>) -> bool {
-        if !(!(QuestRegion::__classvar_include()).is_empty())
-            && !(!(QuestRegion::__classvar_exclude()).is_empty())
-            && !(QuestRegion::is_global)
-        {
+        if !(self.include) && !(self.exclude) && !(self.is_global) {
             return true;
         }
-        countries.iter().any(|c| {
-            !QuestRegion::__classvar_exclude().contains(&*c)
-                && (!(!(QuestRegion::__classvar_include()).is_empty())
-                    || QuestRegion::__classvar_include().contains(&*c))
-        })
+        countries
+            .iter()
+            .any(|c| !self.exclude.contains(&*c) && (!(self.include) || self.include.contains(&*c)))
     }
 }
 

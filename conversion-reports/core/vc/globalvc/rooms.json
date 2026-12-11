@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/rooms.py",
  "from": "python",
  "to": "rust",
- "total": 342,
- "full": 276,
+ "total": 332,
+ "full": 266,
  "partial": 21,
  "unsupported": [
   {
@@ -73,12 +73,6 @@
    "reason": "project import `core.vc.globalvc.themes` has unresolved symbol(s): theme_day, theme_for"
   },
   {
-   "src": "core/vc/globalvc/rooms.py:45:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "core/vc/globalvc/rooms.py:59:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -89,6 +83,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_room_from_dict` has unannotated parameter(s): data"
+  },
+  {
+   "src": "core/vc/globalvc/rooms.py:138:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/vc/globalvc/rooms.py:144:8",

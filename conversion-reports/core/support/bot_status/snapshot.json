@@ -2,8 +2,8 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 93,
- "full": 68,
+ "total": 91,
+ "full": 67,
  "partial": 5,
  "unsupported": [
   {
@@ -119,12 +119,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `write_snapshot` has unannotated parameter(s): bot, started_at"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:27:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.timezone` has no rule"
   }
  ],
  "partial_notes": [

@@ -690,6 +690,7 @@ impl MathImage {
 #[derive(Clone, Debug, PartialEq)]
 pub struct LatexResult {
     pub text: String,
+    pub images: Vec<MathImage>,
 }
 impl std::fmt::Display for LatexResult {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -699,14 +700,15 @@ impl std::fmt::Display for LatexResult {
             "text='{}'",
             self.text.replace('\\', "\\\\").replace('\'', "\\'")
         )?;
+        write!(__f, ", ")?;
+        write!(__f, "images={:?}", self.images)?;
         write!(__f, ")")
     }
 }
 impl LatexResult {
-    pub fn new(text: String) -> Self {
-        Self { text }
+    pub fn new(text: String, images: Vec<MathImage>) -> Self {
+        Self { text, images }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/ai/ai_latex.py:62:4)
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1112,7 +1114,7 @@ pub async fn _process(answer: String) -> LatexResult {
         && !answer.contains("\\(")
         && !answer.contains("\\begin")
     {
-        return LatexResult::new(answer);
+        return LatexResult::new(answer, Vec::new());
     }
     // UNIMPLEMENTED: annotated assignment `parts` has an unsupported type annotation (core/general/ai/ai_latex.py:290:4)
     for segment in _CODE_RE.split(answer) {

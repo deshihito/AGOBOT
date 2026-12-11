@@ -178,7 +178,7 @@
    "src": "core/game/chess/cog.py:409:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/chess/cog.py:437:0",

@@ -207,9 +207,9 @@ pub const NEW_MUSIC: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: class GenreListTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_split_entries.py:42:0)
 
-// UNIMPLEMENTED: class _FakeResponse: field `done` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:85:0)
+// UNIMPLEMENTED: class _FakeResponse: field `modal` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:85:0)
 
-// UNIMPLEMENTED: class _FakeInteraction: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:105:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `guild_id` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:105:0)
 
 // UNIMPLEMENTED: function `_hub` has unannotated parameter(s): cogs (tests/test_vc_split_entries.py:115:0)
 
@@ -233,7 +233,7 @@ pub fn _fake_music_cog() -> __XlateNamespace {
 
 // UNIMPLEMENTED: class DispatchTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_vc_split_entries.py:133:0)
 
-// UNIMPLEMENTED: class _FakeResponder: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:187:0)
+// UNIMPLEMENTED: class _FakeResponder: field `source` has no usable type annotation (from the __init__ parameter) (tests/test_vc_split_entries.py:187:0)
 
 // UNIMPLEMENTED: class ImplLandingTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_vc_split_entries.py:201:0)
 

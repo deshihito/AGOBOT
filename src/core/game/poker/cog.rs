@@ -178,7 +178,7 @@ pub fn chips_path() -> PathBuf {
 
 // UNIMPLEMENTED: class ChipCustodyStore: field `path` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:286:0)
 
-// UNIMPLEMENTED: class PokerTable: field `players` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:339:0)
+// UNIMPLEMENTED: class PokerTable: field `deck` has no usable type annotation (from the __init__ parameter) (core/game/poker/cog.py:339:0)
 
 // UNIMPLEMENTED: function `_panel_button` has unannotated parameter(s): label, style, callback (core/game/poker/cog.py:356:0)
 

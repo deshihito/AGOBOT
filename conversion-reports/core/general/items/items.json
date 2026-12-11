@@ -2,8 +2,8 @@
  "source": "core/general/items/items.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 277,
+ "total": 313,
+ "full": 276,
  "partial": 19,
  "unsupported": [
   {
@@ -64,25 +64,19 @@
    "src": "core/general/items/items.py:619:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fee_discount_handler` has unannotated parameter(s): definition, now"
+   "reason": "function `_fee_discount_handler` has unannotated parameter(s): definition"
   },
   {
    "src": "core/general/items/items.py:627:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handler` has unannotated parameter(s): definition, now"
+   "reason": "function `handler` has unannotated parameter(s): definition"
   },
   {
    "src": "core/general/items/items.py:657:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/general/items/items.py:42:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/items/items.py:139:0",

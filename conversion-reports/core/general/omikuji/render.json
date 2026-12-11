@@ -2,8 +2,8 @@
  "source": "core/general/omikuji/render.py",
  "from": "python",
  "to": "rust",
- "total": 260,
- "full": 228,
+ "total": 268,
+ "full": 243,
  "partial": 5,
  "unsupported": [
   {
@@ -17,48 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font"
-  },
-  {
-   "src": "core/general/omikuji/render.py:40:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `paper` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:41:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `ink` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:42:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `accent` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:43:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `watermark_tint` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:44:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `header` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:45:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `frame_outer_w` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/render.py:46:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `frame_inner_w` without a value is unsupported"
   },
   {
    "src": "core/general/omikuji/render.py:51:14",

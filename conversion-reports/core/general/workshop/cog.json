@@ -2,8 +2,8 @@
  "source": "core/general/workshop/cog.py",
  "from": "python",
  "to": "rust",
- "total": 140,
- "full": 110,
+ "total": 155,
+ "full": 126,
  "partial": 7,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2, edit_panel_v2, edit_panel_view, wrap_panel_view"
-  },
-  {
-   "src": "core/general/workshop/cog.py:70:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/workshop/cog.py:71:26",

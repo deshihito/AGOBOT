@@ -2,9 +2,9 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 197,
- "full": 155,
- "partial": 13,
+ "total": 195,
+ "full": 153,
+ "partial": 14,
  "unsupported": [
   {
    "src": "deploy/write_build_status.py:19:0",
@@ -116,12 +116,6 @@
   },
   {
    "src": "deploy/write_build_status.py:102:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `now` has no rule"
-  },
-  {
-   "src": "deploy/write_build_status.py:102:10",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
@@ -217,6 +211,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "deploy/write_build_status.py:102:10",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "deploy/write_build_status.py:130:4",

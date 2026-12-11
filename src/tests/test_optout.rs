@@ -128,7 +128,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: class FakeStore: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_optout.py:27:0)
+// UNIMPLEMENTED: class FakeStore: field `deleted` has no usable type annotation (from the __init__ parameter) (tests/test_optout.py:27:0)
 
 // UNIMPLEMENTED: class StoreTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_optout.py:45:0)
 

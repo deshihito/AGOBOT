@@ -127,7 +127,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:36:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:46:0)
+// UNIMPLEMENTED: class FakeGuild: field `role` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_leveling.py:46:0)
 
 // UNIMPLEMENTED: class LevelingRewardsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_leveling.py:60:0)
 

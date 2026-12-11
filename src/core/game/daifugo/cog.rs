@@ -368,7 +368,7 @@ pub fn card_label(card: String) -> String {
 
 // UNIMPLEMENTED: function titles: return type annotation has no Rust equivalent in v1 (core/game/daifugo/cog.py:104:0)
 
-// UNIMPLEMENTED: class DaifugoGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/daifugo/cog.py:115:0)
+// UNIMPLEMENTED: class DaifugoGame: field `turn` has no usable type annotation (from the __init__ parameter) (core/game/daifugo/cog.py:115:0)
 
 pub fn table_text(g: DaifugoGame) -> String {
     let mut table = if g.table {

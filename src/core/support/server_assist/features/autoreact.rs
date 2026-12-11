@@ -271,7 +271,13 @@ pub async fn drain() {
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.autoreact");
     let mut _SPLIT = __XlatePattern::new(&"[,、\\n]+");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "自動リアクション",
+        "指定チャンネルのメッセージに自動でリアクションを付けます。",
+        110,
+        __name__,
+    );
     // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:33:0)
     // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:34:0)
 }

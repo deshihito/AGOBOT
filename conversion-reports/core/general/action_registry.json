@@ -2,69 +2,39 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 801,
- "full": 721,
- "partial": 45,
+ "total": 817,
+ "full": 750,
+ "partial": 38,
  "unsupported": [
   {
-   "src": "core/general/action_registry.py:179:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `name` without a value is unsupported"
+   "src": "core/general/action_registry.py:183:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/general/action_registry.py:180:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
+   "src": "core/general/action_registry.py:184:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/general/action_registry.py:181:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `type` without a value is unsupported"
+   "src": "core/general/action_registry.py:222:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/general/action_registry.py:215:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `id` without a value is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:216:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `root` without a value is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:217:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `value` without a value is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:218:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:219:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `genre` without a value is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:220:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `genre_label` without a value is unsupported"
+   "src": "core/general/action_registry.py:223:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/general/action_registry.py:226:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `surfaces` has no determinable type"
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/general/action_registry.py:244:0",
@@ -95,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `discard` has no rule"
-  },
-  {
-   "src": "core/general/action_registry.py:371:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/action_registry.py:380:4",
@@ -225,30 +189,6 @@
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "core/general/action_registry.py:183:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/general/action_registry.py:184:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/general/action_registry.py:185:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/general/action_registry.py:186:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
    "src": "core/general/action_registry.py:192:17",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -265,24 +205,6 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/general/action_registry.py:222:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/general/action_registry.py:223:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/general/action_registry.py:224:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/general/action_registry.py:234:18",

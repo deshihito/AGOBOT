@@ -168,7 +168,7 @@ pub fn _clean_description(text: Option<String>) -> String {
 
 // UNIMPLEMENTED: function `_apply_meta` has unannotated parameter(s): entry, meta (core/help/help/command_catalog.py:277:0)
 
-// UNIMPLEMENTED: function `build_catalog` has unannotated parameter(s): bot, meta, categories, now (core/help/help/command_catalog.py:294:0)
+// UNIMPLEMENTED: function `build_catalog` has unannotated parameter(s): bot, meta, categories (core/help/help/command_catalog.py:294:0)
 
 pub const CATEGORY_FIELDS: (&str, &str, &str, &str) = ("id", "label", "description", "guide");
 

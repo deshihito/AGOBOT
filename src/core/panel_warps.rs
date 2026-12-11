@@ -22,18 +22,79 @@
 
 // import dataclasses (mapped)
 
-pub struct PanelWarp {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PanelWarp {
+    pub from_root: String,
+    pub from_genre: Option<String>,
+    pub to_root: String,
+    pub to_genre: Option<String>,
+    pub label: String,
+    pub landing: String,
+    pub scope: String,
+    pub anchor: Option<String>,
+}
+impl std::fmt::Display for PanelWarp {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PanelWarp(")?;
+        write!(
+            __f,
+            "from_root='{}'",
+            self.from_root.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "from_genre={:?}", self.from_genre)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "to_root='{}'",
+            self.to_root.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "to_genre={:?}", self.to_genre)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "label='{}'",
+            self.label.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "landing='{}'",
+            self.landing.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "scope='{}'",
+            self.scope.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "anchor={:?}", self.anchor)?;
+        write!(__f, ")")
+    }
+}
 impl PanelWarp {
-    // UNIMPLEMENTED: class variable `from_root` without a value is unsupported (core/panel_warps.py:29:4)
-    // UNIMPLEMENTED: class variable `from_genre` without a value is unsupported (core/panel_warps.py:30:4)
-    // UNIMPLEMENTED: class variable `to_root` without a value is unsupported (core/panel_warps.py:31:4)
-    // UNIMPLEMENTED: class variable `to_genre` without a value is unsupported (core/panel_warps.py:32:4)
-    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/panel_warps.py:33:4)
-    pub const landing: &'static str = "panel";
-    pub const scope: &'static str = "genre";
-    fn __classvar_anchor() -> Option<String> {
-        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+    pub fn new(
+        from_root: String,
+        from_genre: Option<String>,
+        to_root: String,
+        to_genre: Option<String>,
+        label: String,
+        landing: String,
+        scope: String,
+        anchor: Option<String>,
+    ) -> Self {
+        Self {
+            from_root,
+            from_genre,
+            to_root,
+            to_genre,
+            label,
+            landing,
+            scope,
+            anchor,
+        }
     }
 }
 
@@ -52,72 +113,144 @@ pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<Pan
 pub fn main() {
     let mut PANEL_WARPS: Vec<PanelWarp> = (
         PanelWarp::new(
-            "support",
+            "support".to_string(),
             "boardnotify",
-            "general",
+            "general".to_string(),
             "boardnotify_rta",
-            "RTAランキングへ移動",
-        ),
-        PanelWarp::new(
-            "general",
-            "boardnotify_rta",
-            "support",
-            "boardnotify",
-            "boardNotifyへ移動",
-        ),
-        PanelWarp::new("support", "notices", "general", "exp", "EXP・レベルへ移動"),
-        PanelWarp::new(
-            "general",
-            "exp",
-            "support",
-            "notices",
-            "レベルアップ通知へ移動",
-        ),
-        PanelWarp::new(
-            "vc",
-            "trigger",
-            "support",
-            "notices",
-            "音声トリガー設定へ移動",
-        ),
-        PanelWarp::new("support", "notices", "vc", "trigger", "音声トリガーへ移動"),
-        PanelWarp::new("vc", (), "support", "notices", "VC自動参加設定へ移動"),
-        PanelWarp::new("support", "notices", "vc", (), "VCパネルへ移動"),
-        PanelWarp::new(
-            "support",
-            "notices",
-            "vc",
-            "gvc_rooms",
-            "グローバルVCへ移動",
-        ),
-        PanelWarp::new(
-            "vc",
-            "gvc_rooms",
-            "support",
-            "notices",
-            "グローバルチャット設定へ移動",
-        ),
-        PanelWarp::new(
-            "general",
-            "money",
-            "general",
-            "boardnotify_rta",
-            "RTAランキングへ移動",
-        ),
-        PanelWarp::new(
-            "general",
-            "boardnotify_rta",
-            "general",
-            "money",
-            "マネーへ移動",
-        ),
-        PanelWarp::new(
-            "game",
+            "RTAランキングへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
             (),
-            "general",
-            "boardnotify_rta",
-            "RTAランキングへ移動",
         ),
-        PanelWarp::new("general", "boardnotify_rta", "game", (), "ゲームへ移動"),
+        PanelWarp::new(
+            "general".to_string(),
+            "boardnotify_rta",
+            "support".to_string(),
+            "boardnotify",
+            "boardNotifyへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            (),
+        ),
+        PanelWarp::new(
+            "support".to_string(),
+            "notices",
+            "general".to_string(),
+            "exp",
+            "EXP・レベルへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "levelup_notify",
+        ),
+        PanelWarp::new(
+            "general".to_string(),
+            "exp",
+            "support".to_string(),
+            "notices",
+            "レベルアップ通知へ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "levelup_notify",
+        ),
+        PanelWarp::new(
+            "vc".to_string(),
+            "trigger",
+            "support".to_string(),
+            "notices",
+            "音声トリガー設定へ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "voice_trigger",
+        ),
+        PanelWarp::new(
+            "support".to_string(),
+            "notices",
+            "vc".to_string(),
+            "trigger",
+            "音声トリガーへ移動".to_string(),
+            "panel".to_string(),
+            "action".to_string(),
+            "voice_trigger",
+        ),
+        PanelWarp::new(
+            "vc".to_string(),
+            (),
+            "support".to_string(),
+            "notices",
+            "VC自動参加設定へ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "vc_auto_start",
+        ),
+        PanelWarp::new(
+            "support".to_string(),
+            "notices",
+            "vc".to_string(),
+            (),
+            "VCパネルへ移動".to_string(),
+            "panel".to_string(),
+            "action".to_string(),
+            "vc_auto_start",
+        ),
+        PanelWarp::new(
+            "support".to_string(),
+            "notices",
+            "vc".to_string(),
+            "gvc_rooms",
+            "グローバルVCへ移動".to_string(),
+            "panel".to_string(),
+            "action".to_string(),
+            "globalchat",
+        ),
+        PanelWarp::new(
+            "vc".to_string(),
+            "gvc_rooms",
+            "support".to_string(),
+            "notices",
+            "グローバルチャット設定へ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "globalchat",
+        ),
+        PanelWarp::new(
+            "general".to_string(),
+            "money",
+            "general".to_string(),
+            "boardnotify_rta",
+            "RTAランキングへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            (),
+        ),
+        PanelWarp::new(
+            "general".to_string(),
+            "boardnotify_rta",
+            "general".to_string(),
+            "money",
+            "マネーへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            (),
+        ),
+        PanelWarp::new(
+            "game".to_string(),
+            (),
+            "general".to_string(),
+            "boardnotify_rta",
+            "RTAランキングへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "monthly_king",
+        ),
+        PanelWarp::new(
+            "general".to_string(),
+            "boardnotify_rta",
+            "game".to_string(),
+            (),
+            "ゲームへ移動".to_string(),
+            "panel".to_string(),
+            "genre".to_string(),
+            "monthly_king",
+        ),
     );
 }

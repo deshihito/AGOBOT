@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 14,
+ "full": 16,
  "partial": 6,
  "unsupported": [
   {
@@ -34,7 +34,7 @@
    "src": "tests/test_bump_rta_slowest.py:16:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `filters` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `orders` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:58:4",
@@ -52,7 +52,7 @@
    "src": "tests/test_bump_rta_slowest.py:65:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `tables` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `rpc_calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:157:0",
@@ -101,18 +101,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:8:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_slowest.py:8:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bump_rta_slowest.py:485:4",

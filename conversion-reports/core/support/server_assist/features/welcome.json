@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 611,
- "full": 528,
+ "total": 615,
+ "full": 533,
  "partial": 8,
  "unsupported": [
   {
@@ -437,12 +437,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:25:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:36:0",

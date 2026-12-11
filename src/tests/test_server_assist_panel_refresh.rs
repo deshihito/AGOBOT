@@ -127,7 +127,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:54:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:80:0)
+// UNIMPLEMENTED: class FakeGuild: field `normal` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:80:0)
 
 // UNIMPLEMENTED: class AssistPanelRefreshRegressionTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_panel_refresh.py:115:0)
 

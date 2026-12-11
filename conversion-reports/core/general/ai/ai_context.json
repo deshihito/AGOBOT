@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 573,
- "full": 490,
+ "total": 572,
+ "full": 491,
  "partial": 19,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:87:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/general/ai/ai_context.py:94:19",
@@ -383,12 +377,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_context` has unannotated parameter(s): ctx"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:40:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

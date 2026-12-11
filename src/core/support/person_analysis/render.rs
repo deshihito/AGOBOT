@@ -138,6 +138,9 @@ pub struct PersonCard {
     pub sent: i64,
     pub pagerank: f64,
     pub betweenness: Option<f64>,
+    pub hours: Vec<i64>,
+    pub peaks: Vec<i64>,
+    pub partners: Vec<PartnerRow>,
 }
 impl std::fmt::Display for PersonCard {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -167,6 +170,12 @@ impl std::fmt::Display for PersonCard {
         write!(__f, "pagerank={}", __xlate_fmt_f64(self.pagerank))?;
         write!(__f, ", ")?;
         write!(__f, "betweenness={:?}", self.betweenness)?;
+        write!(__f, ", ")?;
+        write!(__f, "hours={:?}", self.hours)?;
+        write!(__f, ", ")?;
+        write!(__f, "peaks={:?}", self.peaks)?;
+        write!(__f, ", ")?;
+        write!(__f, "partners={:?}", self.partners)?;
         write!(__f, ")")
     }
 }
@@ -181,6 +190,9 @@ impl PersonCard {
         sent: i64,
         pagerank: f64,
         betweenness: Option<f64>,
+        hours: Vec<i64>,
+        peaks: Vec<i64>,
+        partners: Vec<PartnerRow>,
     ) -> Self {
         Self {
             name,
@@ -192,11 +204,11 @@ impl PersonCard {
             sent,
             pagerank,
             betweenness,
+            hours,
+            peaks,
+            partners,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:72:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:73:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/render.py:74:4)
 }
 
 // UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:77:0)

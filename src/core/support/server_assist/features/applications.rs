@@ -171,7 +171,13 @@ pub fn main() {
         "denied".to_string(),
         "on_hold".to_string(),
     ]);
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "応募フォーム",
+        "スタッフ応募を受け付け、レビュー担当が承認・不承認を選べます。",
+        150,
+        __name__,
+    );
     let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/applications.py:33:0)
     // UNIMPLEMENTED: annotated assignment `_review_locks` has an unsupported type annotation (core/support/server_assist/features/applications.py:34:0)

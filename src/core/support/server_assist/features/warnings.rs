@@ -164,7 +164,13 @@ pub const ESCALATION_PRESETS: ((&str, i64), (&str, i64), (&str, i64), (&str, i64
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.warnings");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "警告",
+        "メンバーへの警告を記録し、ログとDMで通知します。",
+        100,
+        __name__,
+    );
     let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/warnings.py:34:0)
     // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/warnings.py:35:0)

@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 22,
- "partial": 10,
+ "total": 59,
+ "full": 28,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:14:0",
@@ -76,7 +76,7 @@
    "src": "tests/test_commentgacha_settings.py:191:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_commentgacha_settings.py:201:0",
@@ -91,10 +91,28 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:276:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `remote` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_commentgacha_settings.py:283:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:286:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `load_one` has unannotated parameter(s): key"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:289:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:292:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): key, wait"
   },
   {
    "src": "tests/test_commentgacha_settings.py:296:0",
@@ -145,6 +163,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:280:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_local` inferred as `Value`"
   },
   {
    "src": "tests/test_commentgacha_settings.py:19:4",

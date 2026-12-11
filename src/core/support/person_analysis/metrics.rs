@@ -572,6 +572,7 @@ pub struct PersonMetrics {
     pub betweenness: Option<f64>,
     pub cluster_label: Option<String>,
     pub cluster_size: i64,
+    pub partners: Vec<(i64, i64, i64)>,
 }
 impl std::fmt::Display for PersonMetrics {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -587,6 +588,8 @@ impl std::fmt::Display for PersonMetrics {
         write!(__f, "cluster_label={:?}", self.cluster_label)?;
         write!(__f, ", ")?;
         write!(__f, "cluster_size={}", self.cluster_size)?;
+        write!(__f, ", ")?;
+        write!(__f, "partners={:?}", self.partners)?;
         write!(__f, ")")
     }
 }
@@ -598,6 +601,7 @@ impl PersonMetrics {
         betweenness: Option<f64>,
         cluster_label: Option<String>,
         cluster_size: i64,
+        partners: Vec<(i64, i64, i64)>,
     ) -> Self {
         Self {
             sent,
@@ -606,9 +610,9 @@ impl PersonMetrics {
             betweenness,
             cluster_label,
             cluster_size,
+            partners,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/person_analysis/metrics.py:184:4)
 }
 
 pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMetrics {
@@ -616,7 +620,19 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
     let mut centrality = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut clusters = components(edges);
     let (mut label, mut size) = clusters.get(&user_id).cloned().unwrap_or(((), 0));
-    PersonMetrics::new()
+    PersonMetrics::new(
+        out_total(edges, user_id),
+        in_total(edges, user_id),
+        ranks.get(&user_id).cloned().unwrap_or(0.0),
+        if centrality.is_some() {
+            centrality.get(user_id, 0.0)
+        } else {
+            ()
+        },
+        label,
+        size,
+        top_partners(edges, user_id, 6),
+    )
 }
 
 fn main() {}

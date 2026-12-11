@@ -123,7 +123,13 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 pub fn test_coder_runs_harness_in_plan_mode_and_returns_reply() {
     // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_coder_service.py:8:4)
-    if !(result == crate::core::general::ai::coder_service::CoderReply::new()) {
+    if !(result
+        == crate::core::general::ai::coder_service::CoderReply::new(
+            "調査結果の回答",
+            "ago-code",
+            "main",
+        ))
+    {
         __xlate_raise("AssertionError", String::new());
     }
     let mut task = run.await_args.args[0 as usize];

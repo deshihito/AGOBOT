@@ -2,28 +2,23 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "22c98f841d8ae56aa744cca47fb7ded26981bc61",
+ "engine_commit": "87602681e6f1be4babdba4bc37c8dbfcec58db6c",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 79075,
- "full": 61083,
- "partial": 5115,
- "converted_nodes": 66198,
- "unsupported": 12877,
- "node_coverage_percent": 83.72,
+ "total_nodes": 80120,
+ "full": 62365,
+ "partial": 5124,
+ "converted_nodes": 67489,
+ "unsupported": 12631,
+ "node_coverage_percent": 84.23,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 925,
- "rustfmt_fail": 4,
- "rustfmt_failures": [
-  "src/core/general/action_registry.rs",
-  "src/core/general/mod.rs",
-  "src/core/mod.rs",
-  "src/lib.rs"
- ],
+ "rustfmt_ok": 929,
+ "rustfmt_fail": 0,
+ "rustfmt_failures": [],
  "unsupported_by_node": [
   [
    "Import",
@@ -31,35 +26,35 @@
   ],
   [
    "Function",
-   2506
+   2543
   ],
   [
    "Class",
-   2473
+   2445
   ],
   [
    "MethodCall",
-   1894
+   1886
   ],
   [
    "Call",
-   1814
-  ],
-  [
-   "Assign",
-   180
+   1685
   ],
   [
    "AnnAssign",
-   150
+   147
   ],
   [
    "Try",
-   117
+   120
   ],
   [
    "Slice",
    70
+  ],
+  [
+   "Assign",
+   61
   ],
   [
    "JoinedStr",
@@ -71,7 +66,7 @@
   ],
   [
    "Decorator",
-   44
+   46
   ],
   [
    "With",
@@ -91,19 +86,19 @@
   ],
   [
    "Yield",
-   6
+   8
   ],
   [
    "DictLit",
    6
   ],
   [
-   "BinOp",
-   5
-  ],
-  [
    "DictComp",
    3
+  ],
+  [
+   "BinOp",
+   2
   ],
   [
    "ListComp",
@@ -137,7 +132,7 @@
  "unsupported_by_reason": [
   [
    "keyword arguments are not supported",
-   797
+   720
   ],
   [
    "inheritance from unittest.TestCase is not supported in v1",
@@ -173,15 +168,11 @@
   ],
   [
    "method `get` has no rule",
-   131
+   133
   ],
   [
    "method `Choice` has no rule",
    131
-  ],
-  [
-   "field `id` has no usable type annotation (from the __init__ parameter)",
-   125
   ],
   [
    "function `setup` has unannotated parameter(s): bot",
@@ -194,6 +185,10 @@
   [
    "inheritance from commands.Cog is not supported in v1",
    109
+  ],
+  [
+   "field `id` has no usable type annotation (from the __init__ parameter)",
+   92
   ],
   [
    "inheritance from discord.ui.Modal is not supported in v1",
@@ -209,7 +204,7 @@
   ],
   [
    "method `strip` has no rule",
-   82
+   83
   ],
   [
    "import `numpy` has no Rust mapping",
@@ -284,16 +279,16 @@
    40
   ],
   [
-   "dataclass field with non-literal default or unsupported annotation",
-   39
-  ],
-  [
    "method `line` has no rule",
    38
   ],
   [
    "starred unpacking expression is unsupported",
    37
+  ],
+  [
+   "import `aiohttp` has no Rust mapping",
+   35
   ]
  ],
  "worst_files": [
@@ -320,17 +315,17 @@
   },
   {
    "file": "core/support/sns.py",
-   "total": 846,
-   "full": 695,
-   "partial": 22,
-   "unsupported": 129
+   "total": 849,
+   "full": 701,
+   "partial": 21,
+   "unsupported": 127
   },
   {
    "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 852,
-   "full": 689,
+   "total": 856,
+   "full": 694,
    "partial": 44,
-   "unsupported": 119
+   "unsupported": 118
   },
   {
    "file": "core/general/exp/levelup.py",
@@ -355,10 +350,10 @@
   },
   {
    "file": "core/support/quest.py",
-   "total": 675,
-   "full": 569,
-   "partial": 21,
-   "unsupported": 85
+   "total": 674,
+   "full": 570,
+   "partial": 17,
+   "unsupported": 87
   },
   {
    "file": "core/vc/music/autoplay.py",
@@ -376,10 +371,10 @@
   },
   {
    "file": "core/support/server_assist/features/welcome.py",
-   "total": 611,
-   "full": 528,
+   "total": 615,
+   "full": 533,
    "partial": 8,
-   "unsupported": 75
+   "unsupported": 74
   },
   {
    "file": "keep_alive.py",
@@ -390,10 +385,10 @@
   },
   {
    "file": "core/general/ai/ai_latex.py",
-   "total": 1054,
-   "full": 948,
+   "total": 1056,
+   "full": 951,
    "partial": 34,
-   "unsupported": 72
+   "unsupported": 71
   },
   {
    "file": "core/general/web_search.py",
@@ -403,13 +398,6 @@
    "unsupported": 67
   },
   {
-   "file": "core/general/ai/ai_context.py",
-   "total": 573,
-   "full": 490,
-   "partial": 19,
-   "unsupported": 64
-  },
-  {
    "file": "tests/test_worldbox_chat.py",
    "total": 568,
    "full": 484,
@@ -417,18 +405,18 @@
    "unsupported": 63
   },
   {
+   "file": "core/general/ai/ai_context.py",
+   "total": 572,
+   "full": 491,
+   "partial": 19,
+   "unsupported": 62
+  },
+  {
    "file": "tests/test_all_commands.py",
    "total": 445,
    "full": 342,
    "partial": 42,
    "unsupported": 61
-  },
-  {
-   "file": "core/support/server_analytics/render.py",
-   "total": 633,
-   "full": 557,
-   "partial": 17,
-   "unsupported": 59
   },
   {
    "file": "activity_media_worker.py",
@@ -445,13 +433,6 @@
    "unsupported": 57
   },
   {
-   "file": "core/game/rta/worker.py",
-   "total": 306,
-   "full": 242,
-   "partial": 11,
-   "unsupported": 53
-  },
-  {
    "file": "core/vc/music/state.py",
    "total": 164,
    "full": 96,
@@ -464,6 +445,20 @@
    "full": 365,
    "partial": 44,
    "unsupported": 53
+  },
+  {
+   "file": "core/game/rta/worker.py",
+   "total": 306,
+   "full": 243,
+   "partial": 11,
+   "unsupported": 52
+  },
+  {
+   "file": "core/support/server_analytics/render.py",
+   "total": 637,
+   "full": 565,
+   "partial": 20,
+   "unsupported": 52
   },
   {
    "file": "core/vc/transcription/dsp.py",
@@ -501,11 +496,11 @@
    "unsupported": 46
   },
   {
-   "file": "tests/test_luna_ai.py",
-   "total": 100,
-   "full": 39,
-   "partial": 15,
-   "unsupported": 46
+   "file": "core/vc/globalvc/rooms.py",
+   "total": 332,
+   "full": 266,
+   "partial": 21,
+   "unsupported": 45
   }
  ]
 }

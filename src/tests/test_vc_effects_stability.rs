@@ -128,7 +128,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub const CHUNK: i64 = 3840;
 
-// UNIMPLEMENTED: class FakeVC: field `_playing` has no usable type annotation (from the __init__ parameter) (tests/test_vc_effects_stability.py:28:0)
+// UNIMPLEMENTED: class FakeVC: field `fail_play` has no usable type annotation (from the __init__ parameter) (tests/test_vc_effects_stability.py:28:0)
 
 // UNIMPLEMENTED: class FakeBot: field `loop` has no usable type annotation (from the __init__ parameter) (tests/test_vc_effects_stability.py:50:0)
 

@@ -46,13 +46,13 @@
    "src": "tests/test_vc_split_entries.py:85:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `done` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `modal` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_split_entries.py:105:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `guild_id` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_split_entries.py:115:0",
@@ -112,7 +112,7 @@
    "src": "tests/test_vc_split_entries.py:187:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_split_entries.py:201:0",

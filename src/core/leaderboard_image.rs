@@ -166,18 +166,56 @@ pub const RANK_INKS: &[(i64, (i64, i64, i64))] = &[
 
 pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-pub struct BoardRow {}
-impl BoardRow {
-    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/leaderboard_image.py:51:4)
-    // UNIMPLEMENTED: class variable `value` without a value is unsupported (core/leaderboard_image.py:52:4)
-    fn __classvar_user_id() -> Option<i64> {
-        static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+#[derive(Clone, Debug, PartialEq)]
+pub struct BoardRow {
+    pub name: String,
+    pub value: String,
+    pub user_id: Option<i64>,
+    pub sub: String,
+    pub bar: Option<f64>,
+}
+impl std::fmt::Display for BoardRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "BoardRow(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "value='{}'",
+            self.value.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={:?}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "sub='{}'",
+            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "bar={:?}", self.bar)?;
+        write!(__f, ")")
     }
-    pub const sub: &'static str = "";
-    fn __classvar_bar() -> Option<f64> {
-        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+}
+impl BoardRow {
+    pub fn new(
+        name: String,
+        value: String,
+        user_id: Option<i64>,
+        sub: String,
+        bar: Option<f64>,
+    ) -> Self {
+        Self {
+            name,
+            value,
+            user_id,
+            sub,
+            bar,
+        }
     }
 }
 

@@ -2,40 +2,10 @@
  "source": "core/panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 133,
- "full": 113,
- "partial": 3,
+ "total": 171,
+ "full": 167,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/panel_warps.py:29:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `from_root` without a value is unsupported"
-  },
-  {
-   "src": "core/panel_warps.py:30:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `from_genre` without a value is unsupported"
-  },
-  {
-   "src": "core/panel_warps.py:31:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `to_root` without a value is unsupported"
-  },
-  {
-   "src": "core/panel_warps.py:32:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `to_genre` without a value is unsupported"
-  },
-  {
-   "src": "core/panel_warps.py:33:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
-  },
   {
    "src": "core/panel_warps.py:84:0",
    "node": "Function",
@@ -47,66 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_warp_panel` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/panel_warps.py:46:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:48:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:51:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:53:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:56:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:58:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:61:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:63:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:69:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/panel_warps.py:71:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [
@@ -115,12 +25,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/panel_warps.py:36:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/panel_warps.py:78:11",

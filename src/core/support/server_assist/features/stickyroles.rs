@@ -116,7 +116,13 @@ pub fn _key(guild_id: i64, user_id: i64) -> String {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.stickyroles");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "ロール復元",
+        "退出したメンバーのロールを保存し、再参加時に戻します。",
+        130,
+        __name__,
+    );
     let mut _entries: Option<KVStore> = ();
     let mut _cache: Option<HashMap<String, Vec<i64>>> = ();
 }

@@ -2,8 +2,8 @@
  "source": "tests/test_bot_status_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 36,
+ "total": 50,
+ "full": 34,
  "partial": 8,
  "unsupported": [
   {
@@ -47,30 +47,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:21:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:21:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.datetime` has no rule"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:22:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:22:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.datetime` has no rule"
   },
   {
    "src": "tests/test_bot_status_snapshot.py:139:4",

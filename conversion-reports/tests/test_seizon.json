@@ -64,7 +64,7 @@
    "src": "tests/test_seizon.py:80:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_record` has unannotated parameter(s): ts, signal"
+   "reason": "function `_record` has unannotated parameter(s): signal"
   },
   {
    "src": "tests/test_seizon.py:84:0",

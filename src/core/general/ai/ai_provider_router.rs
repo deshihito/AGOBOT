@@ -345,19 +345,90 @@ pub fn __data__cooldown_until() -> &'static HashMap<String, f64> {
     DATA.get_or_init(|| HashMap::new())
 }
 
-pub struct Route {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Route {
+    pub name: String,
+    pub model: String,
+    pub base_url: String,
+    pub api_key: String,
+}
+impl std::fmt::Display for Route {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Route(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "model='{}'",
+            self.model.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "base_url='{}'",
+            self.base_url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "api_key='{}'",
+            self.api_key.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Route {
-    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/general/ai/ai_provider_router.py:44:4)
-    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/ai_provider_router.py:45:4)
-    // UNIMPLEMENTED: class variable `base_url` without a value is unsupported (core/general/ai/ai_provider_router.py:46:4)
-    // UNIMPLEMENTED: class variable `api_key` without a value is unsupported (core/general/ai/ai_provider_router.py:47:4)
+    pub fn new(name: String, model: String, base_url: String, api_key: String) -> Self {
+        Self {
+            name,
+            model,
+            base_url,
+            api_key,
+        }
+    }
 }
 
-pub struct Answer {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Answer {
+    pub text: String,
+    pub provider: String,
+    pub model: String,
+}
+impl std::fmt::Display for Answer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Answer(")?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "provider='{}'",
+            self.provider.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "model='{}'",
+            self.model.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Answer {
-    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/general/ai/ai_provider_router.py:52:4)
-    // UNIMPLEMENTED: class variable `provider` without a value is unsupported (core/general/ai/ai_provider_router.py:53:4)
-    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/ai_provider_router.py:54:4)
+    pub fn new(text: String, provider: String, model: String) -> Self {
+        Self {
+            text,
+            provider,
+            model,
+        }
+    }
 }
 
 // UNIMPLEMENTED: class ProviderHTTPError: inheritance from RuntimeError is not supported in v1 (core/general/ai/ai_provider_router.py:57:0)

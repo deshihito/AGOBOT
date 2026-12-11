@@ -135,7 +135,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:60:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:73:0)
+// UNIMPLEMENTED: class FakeGuild: field `source` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:73:0)
 
 // UNIMPLEMENTED: class FakeBot: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:86:0)
 

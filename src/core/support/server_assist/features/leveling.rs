@@ -427,7 +427,13 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.leveling");
-        let mut FEATURE = Feature::new();
+        let mut FEATURE = Feature::new(
+            KEY,
+            "レベル報酬",
+            "既存EXPのレベルに応じて、ロールを自動付与します。",
+            40,
+            __name__,
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

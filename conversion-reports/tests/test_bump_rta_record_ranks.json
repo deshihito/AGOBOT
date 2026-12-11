@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 38,
- "full": 15,
+ "full": 17,
  "partial": 6,
  "unsupported": [
   {
@@ -40,7 +40,7 @@
    "src": "tests/test_bump_rta_record_ranks.py:33:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `filters` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `orders` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:80:4",
@@ -89,18 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:25:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:25:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:513:4",

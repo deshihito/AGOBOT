@@ -88,7 +88,7 @@
    "src": "tests/test_gvc_room_extras.py:169:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_gvc_room_extras.py:183:0",

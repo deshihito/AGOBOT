@@ -2,8 +2,8 @@
  "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total": 375,
- "full": 324,
+ "total": 402,
+ "full": 361,
  "partial": 6,
  "unsupported": [
   {
@@ -19,52 +19,10 @@
    "reason": "function `_record_dt` has unannotated parameter(s): record"
   },
   {
-   "src": "core/game/seizon/analysis.py:55:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `analysis_window` has unannotated parameter(s): now"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:65:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `averages` without a value is unsupported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:66:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `days` without a value is unsupported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:67:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `total` without a value is unsupported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:68:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `peak_hour` without a value is unsupported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:69:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `window_start` without a value is unsupported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:70:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `window_end` without a value is unsupported"
-  },
-  {
    "src": "core/game/seizon/analysis.py:73:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `average_hourly_profile` has unannotated parameter(s): records, now"
+   "reason": "function `average_hourly_profile` has unannotated parameter(s): records"
   },
   {
    "src": "core/game/seizon/analysis.py:111:0",
@@ -101,18 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:139:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:139:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/game/seizon/analysis.py:142:4",
@@ -269,12 +215,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:27:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

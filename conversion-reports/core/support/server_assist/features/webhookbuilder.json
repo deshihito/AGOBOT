@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/webhookbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 89,
+ "total": 126,
+ "full": 94,
  "partial": 7,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_webhook_cache` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:26:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

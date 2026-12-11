@@ -390,7 +390,7 @@ pub fn _tier_rows() -> Vec<PanelRow> {
                 Some(items_core.ITEM_DEFS[item_id]["name"])
             })
             .join("・");
-        rows.push(PanelRow::new(tier["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))));
+        rows.push(PanelRow::new(tier["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{}日）で消える使い捨て", tier["cycle_hours"], materials, tier["storage_hours"], tier["lifespan_cycles"], __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id), ".0f")), ()));
     }
     rows
 }
@@ -430,7 +430,12 @@ pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
         if crate::core::general::workshop::craft::craftable_item_ids().contains(&item_id)
             && count > 0
         {
-            Some(PanelRow::new(_item_name(item_id), format!("×{}", count)))
+            Some(PanelRow::new(
+                _item_name(item_id),
+                format!("×{}", count),
+                "",
+                (),
+            ))
         } else {
             None
         }

@@ -100,12 +100,51 @@ pub const RESTART_BACKOFF_MAX: f64 = 60.0;
 
 pub const FFMPEG_BEFORE_OPTIONS: &str = "-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5";
 
-pub struct Station {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Station {
+    pub id: String,
+    pub name: String,
+    pub desc: String,
+    pub url: String,
+}
+impl std::fmt::Display for Station {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Station(")?;
+        write!(
+            __f,
+            "id='{}'",
+            self.id.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "desc='{}'",
+            self.desc.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "url='{}'",
+            self.url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Station {
-    // UNIMPLEMENTED: class variable `id` without a value is unsupported (core/vc/radio.py:45:4)
-    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/vc/radio.py:46:4)
-    // UNIMPLEMENTED: class variable `desc` without a value is unsupported (core/vc/radio.py:47:4)
-    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/vc/radio.py:48:4)
+    pub fn new(id: String, name: String, desc: String, url: String) -> Self {
+        Self {
+            id,
+            name,
+            desc,
+            url,
+        }
+    }
 }
 
 pub const DEFAULT_STATION: &str = "groovesalad";
@@ -162,44 +201,44 @@ pub fn main() {
     let mut logger = __XlateLogger::new("core.vc.radio");
     let mut STATIONS: Vec<Station> = (
         Station::new(
-            "groovesalad",
-            "SomaFM Groove Salad",
-            "アンビエント",
-            "https://ice1.somafm.com/groovesalad-128-mp3",
+            "groovesalad".to_string(),
+            "SomaFM Groove Salad".to_string(),
+            "アンビエント".to_string(),
+            "https://ice1.somafm.com/groovesalad-128-mp3".to_string(),
         ),
         Station::new(
-            "lush",
-            "SomaFM Lush",
-            "チルアウト",
-            "https://ice1.somafm.com/lush-128-mp3",
+            "lush".to_string(),
+            "SomaFM Lush".to_string(),
+            "チルアウト".to_string(),
+            "https://ice1.somafm.com/lush-128-mp3".to_string(),
         ),
         Station::new(
-            "dronezone",
-            "SomaFM Drone Zone",
-            "ドローン／作業用",
-            "https://ice1.somafm.com/dronezone-128-mp3",
+            "dronezone".to_string(),
+            "SomaFM Drone Zone".to_string(),
+            "ドローン／作業用".to_string(),
+            "https://ice1.somafm.com/dronezone-128-mp3".to_string(),
         ),
         Station::new(
-            "poptron",
-            "SomaFM PopTron",
-            "エレクトロポップ",
-            "https://ice1.somafm.com/poptron-128-mp3",
+            "poptron".to_string(),
+            "SomaFM PopTron".to_string(),
+            "エレクトロポップ".to_string(),
+            "https://ice1.somafm.com/poptron-128-mp3".to_string(),
         ),
         Station::new(
-            "secretagent",
-            "SomaFM Secret Agent",
-            "ラウンジ／スパイジャズ",
-            "https://ice1.somafm.com/secretagent-128-mp3",
+            "secretagent".to_string(),
+            "SomaFM Secret Agent".to_string(),
+            "ラウンジ／スパイジャズ".to_string(),
+            "https://ice1.somafm.com/secretagent-128-mp3".to_string(),
         ),
         Station::new(
-            "nightride",
-            "Nightride FM",
-            "シンセウェーブ",
-            "https://stream.nightride.fm/nightride.mp3",
+            "nightride".to_string(),
+            "Nightride FM".to_string(),
+            "シンセウェーブ".to_string(),
+            "https://stream.nightride.fm/nightride.mp3".to_string(),
         ),
     );
     let mut STATION_BY_ID: HashMap<String, Station> = STATIONS
         .iter()
-        .map(|s| (Station::__classvar_id(), *s))
+        .map(|s| ((*s).id, *s))
         .collect::<std::collections::HashMap<_, _>>();
 }

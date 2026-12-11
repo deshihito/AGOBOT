@@ -96,7 +96,7 @@ impl _FakeMessage {
     }
 }
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_money_panel.py:109:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `response` has no usable type annotation (from the __init__ parameter) (tests/test_money_panel.py:109:0)
 
 // UNIMPLEMENTED: function `_build` has unannotated parameter(s): wallet (tests/test_money_panel.py:119:0)
 

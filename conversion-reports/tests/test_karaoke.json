@@ -52,7 +52,7 @@
    "src": "tests/test_karaoke.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_karaoke.py:84:0",

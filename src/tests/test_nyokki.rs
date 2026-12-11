@@ -38,7 +38,18 @@ pub use crate::core::game::nyokki::nyokki::WINDOW_SECONDS;
 
 // UNIMPLEMENTED: class ReactableMessage: inheritance from FakeChatMessage is not supported in v1 (tests/test_nyokki.py:285:0)
 
-// UNIMPLEMENTED: class VirtualClock: field `t` has no usable type annotation (from the __init__ parameter) (tests/test_nyokki.py:294:0)
+pub struct VirtualClock {
+    pub t: f64,
+}
+impl VirtualClock {
+    pub fn new() -> Self {
+        Self { t: 0.0 }
+    }
+    pub fn now(&self) -> f64 {
+        self.t
+    }
+    // UNIMPLEMENTED: function `sleep` has unannotated parameter(s): delay (tests/test_nyokki.py:301:4)
+}
 
 // UNIMPLEMENTED: class CogMessageTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_nyokki.py:306:0)
 

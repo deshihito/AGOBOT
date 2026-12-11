@@ -2,9 +2,9 @@
  "source": "core/vc/voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 161,
- "full": 122,
- "partial": 17,
+ "total": 167,
+ "full": 142,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/voice_session.py:27:0",
@@ -49,76 +49,34 @@
    "reason": "function `_has_humans` has unannotated parameter(s): channel"
   },
   {
-   "src": "core/vc/voice_session.py:104:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `feature` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:105:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `user_id` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:106:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `user_name` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:107:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `started_at` without a value is unsupported"
+   "src": "core/vc/voice_session.py:109:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/vc/voice_session.py:114:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `guild` without a value is unsupported"
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/vc/voice_session.py:115:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `feature` without a value is unsupported"
+   "src": "core/vc/voice_session.py:121:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/vc/voice_session.py:116:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `user_id` without a value is unsupported"
+   "src": "core/vc/voice_session.py:122:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
-   "src": "core/vc/voice_session.py:117:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `user_name` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:118:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `channel_id` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:119:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `started_at` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/voice_session.py:126:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/voice_session.py:126:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `dataclasses.field` has no rule"
+   "src": "core/vc/voice_session.py:123:4",
+   "node": "AnnAssign",
+   "rule": "py-dataclass-field",
+   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/vc/voice_session.py:137:0",
@@ -187,48 +145,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/vc/voice_session.py:108:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:109:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:120:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:121:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:122:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:123:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/vc/voice_session.py:126:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/vc/voice_session.py:62:18",

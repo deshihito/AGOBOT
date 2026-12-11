@@ -58,7 +58,7 @@
    "src": "tests/test_disboard_rta_notify_flow.py:212:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `tables` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `rpc_calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:231:0",

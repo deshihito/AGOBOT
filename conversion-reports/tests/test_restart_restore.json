@@ -2,9 +2,9 @@
  "source": "tests/test_restart_restore.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 29,
- "partial": 14,
+ "total": 67,
+ "full": 33,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tests/test_restart_restore.py:17:0",
@@ -37,10 +37,22 @@
    "reason": "field `fetched_message` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_restart_restore.py:59:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `connected` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_restart_restore.py:60:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "tests/test_restart_restore.py:67:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `disconnect` has unannotated parameter(s): force"
+  },
+  {
+   "src": "tests/test_restart_restore.py:72:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `move_to` has unannotated parameter(s): channel"
   },
   {
    "src": "tests/test_restart_restore.py:76:0",
@@ -157,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_restart_restore.py:64:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_connected` inferred as `bool`"
   },
   {
    "src": "tests/test_restart_restore.py:23:4",

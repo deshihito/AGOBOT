@@ -99,5 +99,11 @@ pub const MAX_ROLES: i64 = 10;
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.autorole");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "自動ロール",
+        "メンバーが参加したときに、指定したロールを自動で付与します。",
+        20,
+        __name__,
+    );
 }

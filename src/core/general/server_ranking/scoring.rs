@@ -216,9 +216,9 @@ pub fn _day_points(messages: i64, vc_seconds: i64, active_count: i64) -> i64 {
         + std::cmp::min(active_count, ACTIVE_CAP_PER_DAY) * ACTIVE_WEIGHT
 }
 
-// UNIMPLEMENTED: function `aggregate_guild` has unannotated parameter(s): snapshot, today (core/general/server_ranking/scoring.py:73:0)
+// UNIMPLEMENTED: function `aggregate_guild` has unannotated parameter(s): snapshot (core/general/server_ranking/scoring.py:73:0)
 
-// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): snapshots, today, opted_out (core/general/server_ranking/scoring.py:112:0)
+// UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): snapshots, opted_out (core/general/server_ranking/scoring.py:112:0)
 
 // UNIMPLEMENTED: function `paginate` has unannotated parameter(s): rows (core/general/server_ranking/scoring.py:145:0)
 

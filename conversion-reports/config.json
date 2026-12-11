@@ -2,8 +2,8 @@
  "source": "config.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 40,
+ "total": 53,
+ "full": 39,
  "partial": 10,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `load_dotenv` (no rule; not defined in this module)"
-  },
-  {
-   "src": "config.py:45:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.timezone` has no rule"
   }
  ],
  "partial_notes": [

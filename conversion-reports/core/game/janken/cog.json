@@ -52,7 +52,7 @@
    "src": "core/game/janken/cog.py:148:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `phase` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `escrow` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/janken/cog.py:169:0",

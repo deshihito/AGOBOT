@@ -131,7 +131,21 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub use crate::core::general::action_registry::ParamSpec;
 
-// UNIMPLEMENTED: class MemoryStore: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_shortcut_params.py:27:0)
+pub struct MemoryStore {
+    pub data: Value,
+}
+impl MemoryStore {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_shortcut_params.py:31:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_shortcut_params.py:34:4)
+    pub async fn ensure_loaded(&self) {
+        ()
+    }
+}
 
 // UNIMPLEMENTED: class ShortcutStorageV2Test: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_shortcut_params.py:41:0)
 

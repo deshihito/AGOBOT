@@ -64,7 +64,7 @@
    "src": "core/game/connect4/cog.py:103:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/connect4/cog.py:119:0",

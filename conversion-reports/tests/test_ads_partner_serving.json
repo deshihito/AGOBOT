@@ -2,8 +2,8 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 79,
+ "total": 116,
+ "full": 91,
  "partial": 11,
  "unsupported": [
   {
@@ -83,42 +83,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from AdsStateMixin, unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:29:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:29:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:30:10",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:30:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:31:8",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:31:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "tests/test_ads_partner_serving.py:213:4",

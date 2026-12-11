@@ -98,5 +98,11 @@ pub const KEY: &str = "serverlog";
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.serverlog");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "サーバーログ",
+        "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。",
+        80,
+        __name__,
+    );
 }

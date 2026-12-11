@@ -2,8 +2,8 @@
  "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 140,
+ "total": 161,
+ "full": 139,
  "partial": 15,
  "unsupported": [
   {
@@ -22,13 +22,13 @@
    "src": "core/general/market/market.py:140:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_empty_state` has unannotated parameter(s): now"
+   "reason": "function _empty_state: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/market/market.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_state` has unannotated parameter(s): raw, now"
+   "reason": "function `_clean_state` has unannotated parameter(s): raw"
   },
   {
    "src": "core/general/market/market.py:202:0",
@@ -40,13 +40,7 @@
    "src": "core/general/market/market.py:524:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `ohlc_buckets` has unannotated parameter(s): history, now"
-  },
-  {
-   "src": "core/general/market/market.py:41:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
+   "reason": "function `ohlc_buckets` has unannotated parameter(s): history"
   },
   {
    "src": "core/general/market/market.py:124:14",

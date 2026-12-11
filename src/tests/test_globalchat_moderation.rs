@@ -131,7 +131,16 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: class RateLimiterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_globalchat_moderation.py:36:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `hook` has no usable type annotation (from the __init__ parameter) (tests/test_globalchat_moderation.py:71:0)
+pub struct FakeChannel {
+    pub hook: __XlateNamespace,
+}
+impl FakeChannel {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): cid, guild (tests/test_globalchat_moderation.py:72:4)
+    // UNIMPLEMENTED: function `permissions_for` has unannotated parameter(s): member (tests/test_globalchat_moderation.py:76:4)
+    pub async fn webhooks(&self) -> Vec<__XlateNamespace> {
+        vec![self.hook]
+    }
+}
 
 // UNIMPLEMENTED: function `guild` has unannotated parameter(s): gid (tests/test_globalchat_moderation.py:83:0)
 

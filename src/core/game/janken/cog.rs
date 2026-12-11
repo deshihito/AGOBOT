@@ -137,7 +137,7 @@ pub fn escrow_path() -> PathBuf {
 
 // UNIMPLEMENTED: class EscrowLedger: field `path` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:74:0)
 
-// UNIMPLEMENTED: class JankenGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:148:0)
+// UNIMPLEMENTED: class JankenGame: field `escrow` has no usable type annotation (from the __init__ parameter) (core/game/janken/cog.py:148:0)
 
 // UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/janken/cog.py:169:0)
 

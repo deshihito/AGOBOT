@@ -10,7 +10,7 @@
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): FAILURE_MESSAGE, MODEL, ImakitaSummaryCog (tests/test_imakita.py:7:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_imakita.py:10:0)
+// UNIMPLEMENTED: class FakeChannel: field `messages` has no usable type annotation (from the __init__ parameter) (tests/test_imakita.py:10:0)
 
 // UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_imakita.py:21:0)
 

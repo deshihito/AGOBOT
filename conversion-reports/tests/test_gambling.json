@@ -112,7 +112,7 @@
    "src": "tests/test_gambling.py:732:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `deferred` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `modal` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_gambling.py:754:8",
@@ -130,7 +130,7 @@
    "src": "tests/test_gambling.py:768:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `response` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_gambling.py:779:0",

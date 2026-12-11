@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 18,
- "partial": 2,
+ "full": 20,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_new_services.py:1:0",
@@ -67,24 +67,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_disboard_rta_new_services.py:17:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:17:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:18:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `timestamp` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_new_services.py:246:4",
    "node": "Call",
    "rule": null,
@@ -103,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_new_services.py:18:18",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
   }
  ],
  "llm_filled": 0,

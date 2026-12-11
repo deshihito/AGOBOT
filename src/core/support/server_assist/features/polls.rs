@@ -337,7 +337,13 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.polls");
-        let mut FEATURE = Feature::new();
+        let mut FEATURE = Feature::new(
+            KEY,
+            "投票",
+            "質問と選択肢から投票を作り、結果をその場で集計します。",
+            70,
+            __name__,
+        );
         let mut _entries: Option<KVStore> = ();
         // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/polls.py:36:0)
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/polls.py:37:0)

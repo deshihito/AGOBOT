@@ -21,7 +21,7 @@
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_karaoke.py:51:0)
 
-// UNIMPLEMENTED: class _FakeResponder: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_karaoke.py:67:0)
+// UNIMPLEMENTED: class _FakeResponder: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_karaoke.py:67:0)
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): sessions (tests/test_karaoke.py:84:0)
 

@@ -34,13 +34,13 @@
    "src": "tests/test_vc_feature_resume.py:49:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `name` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_feature_resume.py:69:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `connected` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `listening_sink` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_feature_resume.py:103:0",

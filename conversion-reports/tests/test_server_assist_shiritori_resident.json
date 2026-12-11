@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 18,
+ "total": 39,
+ "full": 22,
  "partial": 7,
  "unsupported": [
   {
@@ -44,12 +44,6 @@
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:88:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_server_assist_shiritori_resident.py:94:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"

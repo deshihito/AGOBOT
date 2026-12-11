@@ -118,7 +118,7 @@
    "src": "core/game/poker/cog.py:339:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `deck` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/poker/cog.py:356:0",

@@ -2,105 +2,15 @@
  "source": "core/support/earthquake/feed.py",
  "from": "python",
  "to": "rust",
- "total": 266,
- "full": 224,
- "partial": 13,
+ "total": 278,
+ "full": 253,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/support/earthquake/feed.py:104:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_parse_jst` has unannotated parameter(s): value"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:120:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `pref` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:121:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `addr` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:122:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `scale` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:123:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `is_area` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:130:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `key` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:131:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `occurred_at` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:132:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `issue_time` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:133:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `issue_type` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:134:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `hypocenter_name` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:135:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `magnitude` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:136:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `depth_km` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:137:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `max_scale` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:138:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `domestic_tsunami` without a value is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:139:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:139:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `field` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/earthquake/feed.py:146:0",
@@ -148,13 +58,13 @@
    "src": "core/support/earthquake/feed.py:231:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `plan_posts` has unannotated parameter(s): state, now, fresh_window"
+   "reason": "function `plan_posts` has unannotated parameter(s): state"
   },
   {
    "src": "core/support/earthquake/feed.py:281:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `prune_state` has unannotated parameter(s): state, now, keep"
+   "reason": "function `prune_state` has unannotated parameter(s): state"
   },
   {
    "src": "core/support/earthquake/feed.py:301:0",
@@ -167,12 +77,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `.1f` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:18:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/earthquake/feed.py:61:0",
@@ -241,12 +145,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/earthquake/feed.py:139:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/support/earthquake/feed.py:216:34",

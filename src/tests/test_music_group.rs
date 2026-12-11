@@ -167,7 +167,7 @@ pub use crate::tests::test_all_commands::FakeDBAPI;
 
 // UNIMPLEMENTED: class FakeInteraction: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:100:0)
 
-// UNIMPLEMENTED: class FakeCtx: field `message` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:120:0)
+// UNIMPLEMENTED: class FakeCtx: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:120:0)
 
 // UNIMPLEMENTED: function `choice` has unannotated parameter(s): value (tests/test_music_group.py:138:0)
 

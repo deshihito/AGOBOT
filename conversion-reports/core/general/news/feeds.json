@@ -2,8 +2,8 @@
  "source": "core/general/news/feeds.py",
  "from": "python",
  "to": "rust",
- "total": 386,
- "full": 327,
+ "total": 469,
+ "full": 410,
  "partial": 15,
  "unsupported": [
   {
@@ -37,40 +37,28 @@
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "core/general/news/feeds.py:70:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `feed_key` without a value is unsupported"
-  },
-  {
-   "src": "core/general/news/feeds.py:71:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `title` without a value is unsupported"
-  },
-  {
-   "src": "core/general/news/feeds.py:72:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `link` without a value is unsupported"
-  },
-  {
-   "src": "core/general/news/feeds.py:73:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `published` without a value is unsupported"
-  },
-  {
    "src": "core/general/news/feeds.py:86:24",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `urlencode` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/news/feeds.py:89:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_seendate: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/news/feeds.py:91:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strptime` has no rule"
+  },
+  {
+   "src": "core/general/news/feeds.py:91:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/news/feeds.py:91:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:103:4",
@@ -115,10 +103,10 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/general/news/feeds.py:122:21",
-   "node": "Call",
+   "src": "core/general/news/feeds.py:124:42",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:130:0",
@@ -133,16 +121,40 @@
    "reason": "function `_child_text` has unannotated parameter(s): elem"
   },
   {
-   "src": "core/general/news/feeds.py:186:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_rfc822_date: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/news/feeds.py:187:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
   },
   {
-   "src": "core/general/news/feeds.py:198:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_iso_date: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/news/feeds.py:194:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/news/feeds.py:194:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
+  },
+  {
+   "src": "core/general/news/feeds.py:204:4",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
+  },
+  {
+   "src": "core/general/news/feeds.py:209:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/news/feeds.py:209:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:219:4",
@@ -211,12 +223,6 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/general/news/feeds.py:240:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/general/news/feeds.py:246:14",
    "node": "MethodCall",
    "rule": null,
@@ -245,12 +251,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/news/feeds.py:258:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/news/feeds.py:271:0",

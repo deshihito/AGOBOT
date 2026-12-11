@@ -781,7 +781,13 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.welcome");
-        let mut FEATURE = Feature::new();
+        let mut FEATURE = Feature::new(
+            KEY,
+            "参加・退出メッセージ",
+            "メンバーの参加・退出を、選んだチャンネルへお知らせします。",
+            10,
+            __name__,
+        );
         // UNIMPLEMENTED: annotated assignment `CARD_THEMES` has an unsupported type annotation (core/support/server_assist/features/welcome.py:36:0)
         let (mut CARD_W, mut CARD_H) = (1000, 360);
         let mut _REPO_ROOT = _repo_root();

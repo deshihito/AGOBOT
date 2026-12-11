@@ -223,11 +223,39 @@ pub const CACHE_TTL_SECONDS: f64 = 60.0;
 
 pub const HOUSE_SLOT_INTERVAL: i64 = 4;
 
-pub struct Creative {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Creative {
+    pub name: String,
+    pub text: String,
+    pub url: String,
+}
+impl std::fmt::Display for Creative {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Creative(")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "url='{}'",
+            self.url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Creative {
-    // UNIMPLEMENTED: class variable `name` without a value is unsupported (core/ads.py:56:4)
-    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/ads.py:57:4)
-    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/ads.py:58:4)
+    pub fn new(name: String, text: String, url: String) -> Self {
+        Self { name, text, url }
+    }
 }
 
 // UNIMPLEMENTED: function _get_kv: return type annotation has no Rust equivalent in v1 (core/ads.py:89:0)
@@ -315,7 +343,18 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.ads");
-        let mut CREATIVES: Vec<Creative> = vec![Creative::new(), Creative::new()];
+        let mut CREATIVES: Vec<Creative> = vec![
+            Creative::new(
+                "サーバー連携 募集中".to_string(),
+                "サーバー連携 募集中 — あなたのサーバーもこの広告枠に掲載できます".to_string(),
+                "https://agobot.app/dashboard/ads".to_string(),
+            ),
+            Creative::new(
+                "AGO BOT 公式サイト".to_string(),
+                "AGO BOT 公式サイト — 全機能の解説と導入はこちら".to_string(),
+                "https://agobot.app".to_string(),
+            ),
+        ];
         let mut _slot_counter = itertools.count();
         let mut _house_counter = itertools.count();
         let mut _partner_counter = itertools.count();

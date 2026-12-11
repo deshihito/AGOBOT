@@ -16,7 +16,7 @@
 
 // UNIMPLEMENTED: class FakeVoiceChannel: field `connect` has no usable type annotation (from the __init__ parameter) (tests/test_rta_role_panel_fixes.py:24:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_rta_role_panel_fixes.py:30:0)
+// UNIMPLEMENTED: class FakeGuild: field `voice_client` has no usable type annotation (from the __init__ parameter) (tests/test_rta_role_panel_fixes.py:30:0)
 
 // UNIMPLEMENTED: class SokuNukeRtaFixTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_rta_role_panel_fixes.py:51:0)
 

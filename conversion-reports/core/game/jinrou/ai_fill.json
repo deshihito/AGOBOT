@@ -2,16 +2,10 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 138,
- "partial": 8,
+ "total": 200,
+ "full": 160,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "core/game/jinrou/ai_fill.py:67:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `bot` has no usable type annotation (from the __init__ parameter)"
-  },
   {
    "src": "core/game/jinrou/ai_fill.py:93:0",
    "node": "Function",
@@ -235,6 +229,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:85:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `__repr__` inferred as `String`"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:277:10",

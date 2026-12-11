@@ -279,7 +279,7 @@ pub const TIMEOUT_CHOICES: (i64, i64, i64, i64, i64) = (0, 1, 5, 10, 60);
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.automod");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(KEY, "AutoMod", "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。", 70, __name__);
     // UNIMPLEMENTED: annotated assignment `_spam_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:36:0)
     // UNIMPLEMENTED: annotated assignment `_cross_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:46:0)
     let mut INVITE_RE = __XlatePattern::new(&format!(

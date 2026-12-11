@@ -132,7 +132,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_reactionroles.py:52:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_reactionroles.py:63:0)
+// UNIMPLEMENTED: class FakeGuild: field `role` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_reactionroles.py:63:0)
 
 // UNIMPLEMENTED: class ReactionRoleSettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_reactionroles.py:83:0)
 

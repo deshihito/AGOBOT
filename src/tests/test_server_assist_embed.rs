@@ -129,7 +129,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_embed.py:37:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_embed.py:48:0)
+// UNIMPLEMENTED: class FakeGuild: field `channel` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_embed.py:48:0)
 
 // UNIMPLEMENTED: class EmbedBuilderTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_embed.py:59:0)
 

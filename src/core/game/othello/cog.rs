@@ -117,7 +117,7 @@ pub const SELECT_PAGE_SIZE: i64 = 25;
 
 // UNIMPLEMENTED: function `render` has unannotated parameter(s): board (core/game/othello/cog.py:193:0)
 
-// UNIMPLEMENTED: class OthelloGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/othello/cog.py:199:0)
+// UNIMPLEMENTED: class OthelloGame: field `board` has no usable type annotation (from the __init__ parameter) (core/game/othello/cog.py:199:0)
 
 pub fn board_panel(title: String, body: String, filename: String) -> GamePanelView {
     board_image_panel(title, body, filename)

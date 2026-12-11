@@ -2,9 +2,9 @@
  "source": "tests/test_shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 12,
- "full": 3,
- "partial": 1,
+ "total": 20,
+ "full": 9,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_shortcuts.py:2:0",
@@ -37,10 +37,16 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2"
   },
   {
-   "src": "tests/test_shortcuts.py:12:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_shortcuts.py:16:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get` has unannotated parameter(s): guild_id, section"
+  },
+  {
+   "src": "tests/test_shortcuts.py:19:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
    "src": "tests/test_shortcuts.py:26:0",
@@ -61,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_shortcuts.py:22:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ensure_loaded` inferred as `()`"
   }
  ],
  "llm_filled": 0,

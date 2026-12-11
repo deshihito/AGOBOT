@@ -2,9 +2,9 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `22c98f8`（PR #17 マージ済み）、
+エンジン：deshihito/code-xlate main `8760268`（PR #18 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
-変換時間：4.8 秒（922 本）
+変換時間：8.7 秒（922 本）
 
 ## 1. カバレッジ
 
@@ -12,38 +12,38 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 79,075 | 76,737 |
-| 変換済みノード | 66,198（83.72%） | 57,646（75.12%） |
-| うち full | 61,083 | 51,489 |
-| うち partial | 5,115 | 6,157 |
-| 未対応ノード | 12,877（16.28%） | 19,091（24.88%） |
+| 総ノード数 | 80,120 | 76,737 |
+| 変換済みノード | 67,489（84.23%） | 57,646（75.12%） |
+| うち full | 62,365 | 51,489 |
+| うち partial | 5,124 | 6,157 |
+| 未対応ノード | 12,631（15.77%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #16 時点は 81.98% / 未対応 12,041 / cargo 3,965。PR #17 で可変長引数・SimpleNamespace・isinstance を追加し、variadic 関数の本体が計上対象になったため総ノード・未対応・cargo の絶対数は増えた（変換済み +11,403）。
+PR #17 時点は 83.72% / 未対応 12,877 / cargo 4,928。PR #18 で dataclass kwargs・フィールド型推論・datetime を追加。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
 | Import | 3,388 |
-| Function | 2,506 |
-| Class | 2,473 |
-| MethodCall | 1,894 |
-| Call | 1,814 |
-| Assign | 180 |
-| AnnAssign | 150 |
-| Try | 117 |
+| Function | 2,543 |
+| Class | 2,445 |
+| MethodCall | 1,886 |
+| Call | 1,685 |
+| AnnAssign | 147 |
+| Try | 120 |
 | Slice | 70 |
+| Assign | 61 |
 | JoinedStr | 55 |
 | Global | 55 |
-| Decorator | 44 |
+| Decorator | 46 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 797 | keyword arguments are not supported |
+| 720 | keyword arguments are not supported |
 | 712 | inheritance from unittest.TestCase is not supported in v1 |
 | 389 | import `discord` has no Rust mapping |
 | 354 | import `unittest` has no Rust mapping |
@@ -52,12 +52,12 @@ PR #16 時点は 81.98% / 未対応 12,041 / cargo 3,965。PR #17 で可変長�
 | 266 | import `discord.ext` has no Rust mapping |
 | 155 | import `unittest.mock` has no Rust mapping |
 | 136 | inheritance from discord.ui.View is not supported in v1 |
-| 131 | method `get` has no rule |
+| 133 | method `get` has no rule |
 | 131 | method `Choice` has no rule |
-| 125 | field `id` has no usable type annotation (from the __init__ parameter) |
 | 119 | function `setup` has unannotated parameter(s): bot |
 | 111 | inheritance from discord.ui.Button is not supported in v1 |
 | 109 | inheritance from commands.Cog is not supported in v1 |
+| 92 | field `id` has no usable type annotation (from the __init__ parameter) |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -69,8 +69,8 @@ PR #16 時点は 81.98% / 未対応 12,041 / cargo 3,965。PR #17 で可変長�
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。エラー 4,928 件（2026-12-06版 8,853 件、-55%）。
-- エラーのあるファイル 633 本、エラー 0 は 296 本（前回 198 本）。
+- 結果：失敗。エラー 4,887 件（2026-12-06版 8,853 件、-55%）。
+- エラーのあるファイル 631 本、エラー 0 は 298 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。
 
@@ -78,13 +78,13 @@ PR #16 時点は 81.98% / 未対応 12,041 / cargo 3,965。PR #17 で可変長�
 
 | コード | 件数 | 内容 |
 |---|---|---|
-| E0425 | 2,880 | 未解決の名前（未対応 import・未変換項目の参照） |
-| E0308 | 919 | 型不一致 |
-| E0599 | 407 | メソッドなし |
-| E0609 | 149 | フィールドなし |
-| E0277 | 227 | トレイト未実装 |
+| E0425 | 2,906 | 未解決の名前（未対応 import・未変換項目の参照） |
+| E0308 | 960 | 型不一致 |
+| E0599 | 316 | メソッドなし |
+| E0609 | 130 | フィールドなし |
+| E0277 | 233 | トレイト未実装 |
 | E0606 | 66 | 代入先が不正 |
-| その他 | 280 | E0433 / E0369 / E0658 等 |
+| その他 | 276 | E0433 / E0369 / E0658 等 |
 
 ## 4. 前回からの構成差分
 

@@ -2,8 +2,8 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 105,
+ "total": 142,
+ "full": 111,
  "partial": 12,
  "unsupported": [
   {
@@ -13,16 +13,10 @@
    "reason": "import `copy` has no Rust mapping"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:52:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_today_key` has unannotated parameter(s): now"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:56:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_empty_data` has unannotated parameter(s): now"
+   "reason": "function _empty_data: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:66:0",
@@ -119,12 +113,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `debug` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:35:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:45:14",

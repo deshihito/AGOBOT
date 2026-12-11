@@ -78,13 +78,61 @@ pub const SECTION_PREFIX: &str = "assist_";
 
 pub const FEATURE_PACKAGE: &str = "core.support.server_assist.features";
 
-pub struct Feature {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Feature {
+    pub key: String,
+    pub label: String,
+    pub description: String,
+    pub order: i64,
+    pub module_name: String,
+}
+impl std::fmt::Display for Feature {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Feature(")?;
+        write!(
+            __f,
+            "key='{}'",
+            self.key.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "label='{}'",
+            self.label.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "description='{}'",
+            self.description.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "order={}", self.order)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "module_name='{}'",
+            self.module_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Feature {
-    // UNIMPLEMENTED: class variable `key` without a value is unsupported (core/support/server_assist/__init__.py:28:4)
-    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/support/server_assist/__init__.py:29:4)
-    // UNIMPLEMENTED: class variable `description` without a value is unsupported (core/support/server_assist/__init__.py:30:4)
-    pub const order: i64 = 100;
-    pub const module_name: &'static str = "";
+    pub fn new(
+        key: String,
+        label: String,
+        description: String,
+        order: i64,
+        module_name: String,
+    ) -> Self {
+        Self {
+            key,
+            label,
+            description,
+            order,
+            module_name,
+        }
+    }
     // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/__init__.py:34:4)
 }
 
@@ -136,7 +184,7 @@ pub fn discover_features(refresh: bool) -> Vec<Feature> {
 
 pub fn find_feature(key: String) -> Option<Feature> {
     for feature in discover_features(false) {
-        if Feature::__classvar_key() == key {
+        if feature.key == key {
             return Some(feature);
         }
     }

@@ -310,7 +310,7 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:96:0)
+// UNIMPLEMENTED: class FakeMessage: field `content` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha.py:96:0)
 
 // UNIMPLEMENTED: class CommentGachaCogTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_commentgacha.py:111:0)
 

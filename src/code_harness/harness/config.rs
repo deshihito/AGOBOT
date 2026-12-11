@@ -151,6 +151,7 @@ pub struct AgentProfile {
     pub model: String,
     pub enabled: bool,
     pub max_steps: i64,
+    pub tools: Vec<String>,
     pub system_prompt_extra: String,
 }
 impl std::fmt::Display for AgentProfile {
@@ -182,6 +183,8 @@ impl std::fmt::Display for AgentProfile {
         write!(__f, ", ")?;
         write!(__f, "max_steps={}", self.max_steps)?;
         write!(__f, ", ")?;
+        write!(__f, "tools={:?}", self.tools)?;
+        write!(__f, ", ")?;
         write!(
             __f,
             "system_prompt_extra='{}'",
@@ -199,6 +202,7 @@ impl AgentProfile {
         model: String,
         enabled: bool,
         max_steps: i64,
+        tools: Vec<String>,
         system_prompt_extra: String,
     ) -> Self {
         Self {
@@ -207,10 +211,10 @@ impl AgentProfile {
             model,
             enabled,
             max_steps,
+            tools,
             system_prompt_extra,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:43:4)
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:47:4)
 }
 
@@ -264,23 +268,66 @@ impl GlobalSettings {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub struct HarnessConfig {}
+pub struct HarnessConfig {
+    pub main: AgentProfile,
+    pub subagents: Vec<AgentProfile>,
+    pub settings: GlobalSettings,
+}
 impl std::fmt::Display for HarnessConfig {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(__f, "HarnessConfig(")?;
+        write!(__f, "main={:?}", self.main)?;
+        write!(__f, ", ")?;
+        write!(__f, "subagents={:?}", self.subagents)?;
+        write!(__f, ", ")?;
+        write!(__f, "settings={:?}", self.settings)?;
         write!(__f, ")")
     }
 }
 impl HarnessConfig {
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:63:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:65:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (code-harness/harness/config.py:66:4)
+    pub fn new(main: AgentProfile, subagents: Vec<AgentProfile>, settings: GlobalSettings) -> Self {
+        Self {
+            main,
+            subagents,
+            settings,
+        }
+    }
     pub fn defaults() -> HarnessConfig {
         let mut cfg = cls();
         cfg.subagents = vec![
-            AgentProfile::new(),
-            AgentProfile::new(),
-            AgentProfile::new(),
+            AgentProfile::new(
+                "researcher".to_string(),
+                "research / investigation".to_string(),
+                "mimo-2.6-flash".to_string(),
+                true,
+                15,
+                READONLY_TOOLS.into_iter().collect::<Vec<_>>(),
+                "Investigate only. Do not edit files. Report concrete findings with file paths."
+                    .to_string(),
+            ),
+            AgentProfile::new(
+                "implementer".to_string(),
+                "implementation".to_string(),
+                "glm-5.3-flash".to_string(),
+                true,
+                40,
+                ALL_TOOLS.into_iter().collect::<Vec<_>>(),
+                "".to_string(),
+            ),
+            AgentProfile::new(
+                "reviewer".to_string(),
+                "diff review and test verification".to_string(),
+                "qwen-3.8-flash".to_string(),
+                true,
+                30,
+                vec![
+                    "list_files".to_string(),
+                    "read_file".to_string(),
+                    "search_code".to_string(),
+                    "run_command".to_string(),
+                ],
+                REVIEWER_EXTRA,
+            ),
         ];
         cfg
     }

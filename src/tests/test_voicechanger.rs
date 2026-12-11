@@ -26,7 +26,7 @@
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voicechanger.py:143:0)
 
-// UNIMPLEMENTED: class _FakeResponder: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_voicechanger.py:159:0)
+// UNIMPLEMENTED: class _FakeResponder: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_voicechanger.py:159:0)
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): sessions (tests/test_voicechanger.py:176:0)
 

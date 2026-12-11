@@ -159,7 +159,7 @@ pub use crate::core::vc::globalvc::rooms::RoomConfig;
 
 // UNIMPLEMENTED: class AutoLinkTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:141:0)
 
-// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_extras.py:169:0)
+// UNIMPLEMENTED: class FakeResponder: field `channel` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_room_extras.py:169:0)
 
 // UNIMPLEMENTED: class MembersImplTest: inheritance from RoomStateTestCase, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_gvc_room_extras.py:183:0)
 

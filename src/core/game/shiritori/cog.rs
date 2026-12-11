@@ -461,7 +461,7 @@ pub fn last_kana(word: String) -> String {
 
 // UNIMPLEMENTED: function `check_answer` has unannotated parameter(s): prev, used (core/game/shiritori/cog.py:102:0)
 
-// UNIMPLEMENTED: class ShiritoriGame: field `phase` has no usable type annotation (from the __init__ parameter) (core/game/shiritori/cog.py:119:0)
+// UNIMPLEMENTED: class ShiritoriGame: field `topic` has no usable type annotation (from the __init__ parameter) (core/game/shiritori/cog.py:119:0)
 
 pub fn topic_verdict(ok_votes: i64, ng_votes: i64) -> bool {
     ng_votes <= ok_votes

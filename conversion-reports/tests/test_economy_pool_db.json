@@ -2,8 +2,8 @@
  "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 42,
+ "total": 60,
+ "full": 41,
  "partial": 6,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:27:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_economy_pool_db.py:273:4",

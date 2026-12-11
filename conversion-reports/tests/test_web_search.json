@@ -2,8 +2,8 @@
  "source": "tests/test_web_search.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 3,
+ "total": 60,
+ "full": 48,
  "partial": 0,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_dns` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_web_search.py:17:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `_offset` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_web_search.py:32:0",
@@ -88,5 +82,7 @@
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

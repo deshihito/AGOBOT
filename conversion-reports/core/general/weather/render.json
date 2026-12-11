@@ -100,13 +100,13 @@
    "src": "core/general/weather/render.py:292:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `render_national_png` has unannotated parameter(s): entries, fetched_at"
+   "reason": "function `render_national_png` has unannotated parameter(s): entries"
   },
   {
    "src": "core/general/weather/render.py:305:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_national` has unannotated parameter(s): entries, fetched_at"
+   "reason": "function `_draw_national` has unannotated parameter(s): entries"
   }
  ],
  "partial_notes": [

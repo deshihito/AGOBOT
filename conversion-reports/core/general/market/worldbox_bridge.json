@@ -2,8 +2,8 @@
  "source": "core/general/market/worldbox_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 105,
- "full": 93,
+ "total": 103,
+ "full": 92,
  "partial": 7,
  "unsupported": [
   {
@@ -22,19 +22,13 @@
    "src": "core/general/market/worldbox_bridge.py:96:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_snapshot` has unannotated parameter(s): store, now"
+   "reason": "function `build_snapshot` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:126:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_kv` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:30:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

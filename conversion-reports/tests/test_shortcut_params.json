@@ -2,9 +2,9 @@
  "source": "tests/test_shortcut_params.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 21,
- "partial": 6,
+ "total": 48,
+ "full": 27,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
@@ -31,10 +31,16 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
   },
   {
-   "src": "tests/test_shortcut_params.py:27:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_shortcut_params.py:31:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get` has unannotated parameter(s): guild_id, section"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:34:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `update` has unannotated parameter(s): guild_id, section"
   },
   {
    "src": "tests/test_shortcut_params.py:41:0",
@@ -103,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_shortcut_params.py:37:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `ensure_loaded` inferred as `()`"
   },
   {
    "src": "tests/test_shortcut_params.py:19:4",

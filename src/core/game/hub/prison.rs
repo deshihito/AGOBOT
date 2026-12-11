@@ -570,7 +570,25 @@ pub fn format_remaining(seconds: f64) -> String {
     format!("約{}分", minutes)
 }
 
-// UNIMPLEMENTED: function `block_message` has unannotated parameter(s): now (core/game/hub/prison.py:353:0)
+pub fn block_message(
+    user_id: String,
+    now: Option<__XlateDatetime>,
+    store: Option<PrisonStore>,
+) -> Option<String> {
+    store = if store.is_some() {
+        store
+    } else {
+        shared_store()
+    };
+    let mut remaining = store.remaining_seconds(format!("{}", user_id), now);
+    if remaining <= 0 {
+        return None;
+    }
+    Some(format!(
+        "🚔 逮捕中です（釈放まであと{}）。マネー系の操作はできません。",
+        format_remaining(remaining)
+    ))
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

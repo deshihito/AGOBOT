@@ -138,5 +138,11 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.stats");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "サーバースタッツ",
+        "メンバー数・オンライン数・ブースト数をVC名に反映します。",
+        90,
+        __name__,
+    );
 }

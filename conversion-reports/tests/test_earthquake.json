@@ -2,9 +2,9 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 117,
- "full": 89,
- "partial": 10,
+ "total": 121,
+ "full": 93,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_earthquake.py:12:0",
@@ -31,16 +31,10 @@
    "reason": "project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog"
   },
   {
-   "src": "tests/test_earthquake.py:31:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fmt` has unannotated parameter(s): dt"
-  },
-  {
    "src": "tests/test_earthquake.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `make_report` has unannotated parameter(s): occurred, issued, name, magnitude, depth, max_scale, tsunami, points, code"
+   "reason": "function `make_report` has unannotated parameter(s): name, magnitude, depth, max_scale, tsunami, points, code"
   },
   {
    "src": "tests/test_earthquake.py:85:0",
@@ -151,6 +145,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_earthquake.py:32:11",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
    "src": "tests/test_earthquake.py:306:4",

@@ -277,6 +277,12 @@ pub fn _is_http_url(value: String) -> bool {
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.embedbuilder");
     let mut COLOR_RE = __XlatePattern::new(&"^#?([0-9a-fA-F]{6})$");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "埋め込みビルダー",
+        "タイトル・本文・色・フッター・画像・フィールドを指定してEmbedを投稿します。",
+        90,
+        __name__,
+    );
     // UNIMPLEMENTED: annotated assignment `_last_spec` has an unsupported type annotation (core/support/server_assist/features/embedbuilder.py:38:0)
 }

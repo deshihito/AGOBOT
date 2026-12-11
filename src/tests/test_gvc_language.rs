@@ -137,7 +137,7 @@ pub const ADMIN_ID: i64 = 424242;
 
 // UNIMPLEMENTED: class FakeBot: field `_admin_ids` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_language.py:33:0)
 
-// UNIMPLEMENTED: class FakeResponder: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_language.py:41:0)
+// UNIMPLEMENTED: class FakeResponder: field `channel` has no usable type annotation (from the __init__ parameter) (tests/test_gvc_language.py:41:0)
 
 // UNIMPLEMENTED: class StoreResetCase: inheritance from unittest.TestCase is not supported in v1 (tests/test_gvc_language.py:57:0)
 

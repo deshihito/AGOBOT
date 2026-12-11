@@ -2,9 +2,9 @@
  "source": "core/support/command_control.py",
  "from": "python",
  "to": "rust",
- "total": 99,
- "full": 76,
- "partial": 13,
+ "total": 101,
+ "full": 81,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/command_control.py:73:0",
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_clock` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/support/command_control.py:168:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `allowed` without a value is unsupported"
   },
   {
    "src": "core/support/command_control.py:173:0",
@@ -97,18 +91,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/support/command_control.py:169:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/support/command_control.py:170:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/support/command_control.py:42:18",

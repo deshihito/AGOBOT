@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autothread.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 52,
+ "total": 80,
+ "full": 57,
  "partial": 3,
  "unsupported": [
   {
@@ -125,12 +125,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_tasks` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:33:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

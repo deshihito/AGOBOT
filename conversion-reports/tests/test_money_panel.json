@@ -100,7 +100,7 @@
    "src": "tests/test_money_panel.py:109:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `response` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_money_panel.py:119:0",

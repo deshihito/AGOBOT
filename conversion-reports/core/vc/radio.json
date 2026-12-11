@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 68,
+ "total": 96,
+ "full": 77,
  "partial": 4,
  "unsupported": [
   {
@@ -35,30 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): VoiceBusy, get_manager"
-  },
-  {
-   "src": "core/vc/radio.py:45:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `id` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/radio.py:46:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `name` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/radio.py:47:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `desc` without a value is unsupported"
-  },
-  {
-   "src": "core/vc/radio.py:48:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/vc/radio.py:70:0",

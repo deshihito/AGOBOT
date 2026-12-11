@@ -106,7 +106,7 @@ pub fn default_path() -> PathBuf {
 
 // UNIMPLEMENTED: class DailyReportStore: inheritance from DirtyFlushMixin is not supported in v1 (core/support/daily_report/store.py:70:0)
 
-// UNIMPLEMENTED: function `build_report_lines` has unannotated parameter(s): status, now (core/support/daily_report/store.py:152:0)
+// UNIMPLEMENTED: function `build_report_lines` has unannotated parameter(s): status (core/support/daily_report/store.py:152:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.daily_report.store");

@@ -12,7 +12,21 @@
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): as_panel_v2 (tests/test_shortcuts.py:9:0)
 
-// UNIMPLEMENTED: class MemoryStore: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_shortcuts.py:12:0)
+pub struct MemoryStore {
+    pub data: Value,
+}
+impl MemoryStore {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_shortcuts.py:16:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_shortcuts.py:19:4)
+    pub async fn ensure_loaded(&self) {
+        ()
+    }
+}
 
 // UNIMPLEMENTED: class ShortcutTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_shortcuts.py:26:0)
 

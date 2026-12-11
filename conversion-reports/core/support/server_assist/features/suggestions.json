@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 27,
+ "total": 56,
+ "full": 32,
  "partial": 1,
  "unsupported": [
   {
@@ -137,12 +137,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:19:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:28:0",

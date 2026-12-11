@@ -2,8 +2,8 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 100,
- "full": 39,
+ "total": 111,
+ "full": 51,
  "partial": 15,
  "unsupported": [
   {
@@ -139,10 +139,10 @@
    "reason": "field `store` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_luna_ai.py:635:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `store` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_luna_ai.py:639:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `table` has unannotated parameter(s): name"
   },
   {
    "src": "tests/test_luna_ai.py:643:0",
@@ -197,12 +197,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_luna_ai.py:896:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `deleted` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_luna_ai.py:904:0",

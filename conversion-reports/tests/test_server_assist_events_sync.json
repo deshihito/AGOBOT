@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 47,
- "full": 25,
+ "full": 27,
  "partial": 9,
  "unsupported": [
   {
@@ -46,7 +46,7 @@
    "src": "tests/test_server_assist_events_sync.py:34:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `scheduled` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:42:0",
@@ -65,18 +65,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_events_sync.py:24:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_assist_events_sync.py:24:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:145:4",

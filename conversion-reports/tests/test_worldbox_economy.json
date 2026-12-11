@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 195,
- "full": 156,
- "partial": 6,
+ "total": 289,
+ "full": 238,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_worldbox_economy.py:11:0",
@@ -13,10 +13,46 @@
    "reason": "import `unittest` has no Rust mapping"
   },
   {
-   "src": "tests/test_worldbox_economy.py:20:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `fail_load` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_worldbox_economy.py:22:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:25:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:26:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:28:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:33:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `load_one` has unannotated parameter(s): key"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:36:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set` has unannotated parameter(s): key, value"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:42:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): key"
   },
   {
    "src": "tests/test_worldbox_economy.py:47:0",
@@ -25,16 +61,40 @@
    "reason": "inheritance from Exception is not supported in v1"
   },
   {
-   "src": "tests/test_worldbox_economy.py:53:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `none_on_positive` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_worldbox_economy.py:54:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `INSUFFICIENT` has no determinable type"
   },
   {
-   "src": "tests/test_worldbox_economy.py:96:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `pay_calls` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_worldbox_economy.py:57:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:58:8",
+   "node": "AnnAssign",
+   "rule": "py-ann-assign",
+   "reason": "annotated assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:63:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:82:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:110:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refund_house` has unannotated parameter(s): breakdown"
   },
   {
    "src": "tests/test_worldbox_economy.py:121:0",
@@ -211,6 +271,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:102:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `pay_house` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:114:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `add_loss` inferred as `Value`"
   },
   {
    "src": "tests/test_worldbox_economy.py:994:29",

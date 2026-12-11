@@ -116,7 +116,13 @@ pub fn _entry_store() -> KVStore {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.suggestions");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "提案箱",
+        "サーバーへの提案を募集し、賛成・反対の票を集めます。",
+        60,
+        __name__,
+    );
     let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/suggestions.py:28:0)
 }

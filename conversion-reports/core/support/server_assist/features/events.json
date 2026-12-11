@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 62,
+ "total": 116,
+ "full": 66,
  "partial": 15,
  "unsupported": [
   {
@@ -88,7 +88,7 @@
    "src": "core/support/server_assist/features/events.py:94:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `parse_start_time` has unannotated parameter(s): when_text, now"
+   "reason": "function `parse_start_time` has unannotated parameter(s): when_text"
   },
   {
    "src": "core/support/server_assist/features/events.py:124:0",
@@ -205,12 +205,6 @@
    "reason": "function `build_view` has unannotated parameter(s): cog"
   },
   {
-   "src": "core/support/server_assist/features/events.py:28:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/support/server_assist/features/events.py:37:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -221,12 +215,6 @@
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `_locks` has an unsupported type annotation"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:87:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

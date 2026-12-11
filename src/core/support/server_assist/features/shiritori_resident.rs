@@ -113,5 +113,11 @@ pub const MAX_CHANNELS: i64 = 5;
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.shiritori_resident");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "常駐しりとり",
+        "指定チャンネルの発言がそのまましりとりの手になる常駐モードです。",
+        145,
+        __name__,
+    );
 }

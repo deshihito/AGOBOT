@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/automod.py",
  "from": "python",
  "to": "rust",
- "total": 80,
- "full": 49,
+ "total": 84,
+ "full": 54,
  "partial": 7,
  "unsupported": [
   {
@@ -131,12 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:22:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/automod.py:36:0",

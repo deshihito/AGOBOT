@@ -112,7 +112,7 @@
    "src": "core/help/help/command_catalog.py:294:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_catalog` has unannotated parameter(s): bot, meta, categories, now"
+   "reason": "function `build_catalog` has unannotated parameter(s): bot, meta, categories"
   },
   {
    "src": "core/help/help/command_catalog.py:329:0",

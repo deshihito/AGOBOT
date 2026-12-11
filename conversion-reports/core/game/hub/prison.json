@@ -2,8 +2,8 @@
  "source": "core/game/hub/prison.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 93,
+ "total": 138,
+ "full": 117,
  "partial": 12,
  "unsupported": [
   {
@@ -49,10 +49,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "core/game/hub/prison.py:353:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `block_message` has unannotated parameter(s): now"
+   "src": "core/game/hub/prison.py:360:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remaining_seconds` has no rule"
   },
   {
    "src": "core/game/hub/prison.py:115:14",

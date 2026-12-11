@@ -10,7 +10,7 @@
    "src": "core/general/gauge/gauge.py:47:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `teams` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `rng` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [

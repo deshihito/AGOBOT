@@ -85,7 +85,7 @@ pub use crate::core::support::emojis::SUCCESS;
 
 // UNIMPLEMENTED: project import `core.game.jinrou.common` has unresolved symbol(s): * (core/game/jinrou/game.py:19:0)
 
-// UNIMPLEMENTED: class JinrouGame: field `is_running` has no usable type annotation (from the __init__ parameter) (core/game/jinrou/game.py:24:0)
+// UNIMPLEMENTED: class JinrouGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/jinrou/game.py:24:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.jinrou"));

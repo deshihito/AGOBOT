@@ -115,6 +115,46 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -298,23 +338,127 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
 
 // UNIMPLEMENTED: function `apply_pick_fruit` has unannotated parameter(s): plant (core/general/garden/garden.py:334:0)
 
-pub struct PlantStatus {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlantStatus {
+    pub species: String,
+    pub species_name: String,
+    pub stage: String,
+    pub stage_label: String,
+    pub seconds_to_next_stage: Option<i64>,
+    pub can_water: bool,
+    pub water_cooldown_left: i64,
+    pub fruit_ready: bool,
+    pub fruit_in_seconds: Option<i64>,
+    pub form_points: f64,
+    pub form_band: Option<String>,
+    pub points_to_next_band: Option<f64>,
+    pub can_prune: bool,
+    pub prune_cooldown_left: i64,
+    pub r#trait: Option<String>,
+}
+impl std::fmt::Display for PlantStatus {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PlantStatus(")?;
+        write!(
+            __f,
+            "species='{}'",
+            self.species.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "species_name='{}'",
+            self.species_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "stage='{}'",
+            self.stage.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "stage_label='{}'",
+            self.stage_label.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "seconds_to_next_stage={:?}",
+            self.seconds_to_next_stage
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "can_water={}",
+            if self.can_water { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "water_cooldown_left={}", self.water_cooldown_left)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "fruit_ready={}",
+            if self.fruit_ready { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "fruit_in_seconds={:?}", self.fruit_in_seconds)?;
+        write!(__f, ", ")?;
+        write!(__f, "form_points={}", __xlate_fmt_f64(self.form_points))?;
+        write!(__f, ", ")?;
+        write!(__f, "form_band={:?}", self.form_band)?;
+        write!(__f, ", ")?;
+        write!(__f, "points_to_next_band={:?}", self.points_to_next_band)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "can_prune={}",
+            if self.can_prune { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "prune_cooldown_left={}", self.prune_cooldown_left)?;
+        write!(__f, ", ")?;
+        write!(__f, "trait={:?}", self.r#trait)?;
+        write!(__f, ")")
+    }
+}
 impl PlantStatus {
-    // UNIMPLEMENTED: class variable `species` without a value is unsupported (core/general/garden/garden.py:348:4)
-    // UNIMPLEMENTED: class variable `species_name` without a value is unsupported (core/general/garden/garden.py:349:4)
-    // UNIMPLEMENTED: class variable `stage` without a value is unsupported (core/general/garden/garden.py:350:4)
-    // UNIMPLEMENTED: class variable `stage_label` without a value is unsupported (core/general/garden/garden.py:351:4)
-    // UNIMPLEMENTED: class variable `seconds_to_next_stage` without a value is unsupported (core/general/garden/garden.py:352:4)
-    // UNIMPLEMENTED: class variable `can_water` without a value is unsupported (core/general/garden/garden.py:353:4)
-    // UNIMPLEMENTED: class variable `water_cooldown_left` without a value is unsupported (core/general/garden/garden.py:354:4)
-    // UNIMPLEMENTED: class variable `fruit_ready` without a value is unsupported (core/general/garden/garden.py:355:4)
-    // UNIMPLEMENTED: class variable `fruit_in_seconds` without a value is unsupported (core/general/garden/garden.py:356:4)
-    // UNIMPLEMENTED: class variable `form_points` without a value is unsupported (core/general/garden/garden.py:357:4)
-    // UNIMPLEMENTED: class variable `form_band` without a value is unsupported (core/general/garden/garden.py:358:4)
-    // UNIMPLEMENTED: class variable `points_to_next_band` without a value is unsupported (core/general/garden/garden.py:359:4)
-    // UNIMPLEMENTED: class variable `can_prune` without a value is unsupported (core/general/garden/garden.py:360:4)
-    // UNIMPLEMENTED: class variable `prune_cooldown_left` without a value is unsupported (core/general/garden/garden.py:361:4)
-    // UNIMPLEMENTED: class variable `trait` without a value is unsupported (core/general/garden/garden.py:362:4)
+    pub fn new(
+        species: String,
+        species_name: String,
+        stage: String,
+        stage_label: String,
+        seconds_to_next_stage: Option<i64>,
+        can_water: bool,
+        water_cooldown_left: i64,
+        fruit_ready: bool,
+        fruit_in_seconds: Option<i64>,
+        form_points: f64,
+        form_band: Option<String>,
+        points_to_next_band: Option<f64>,
+        can_prune: bool,
+        prune_cooldown_left: i64,
+        r#trait: Option<String>,
+    ) -> Self {
+        Self {
+            species,
+            species_name,
+            stage,
+            stage_label,
+            seconds_to_next_stage,
+            can_water,
+            water_cooldown_left,
+            fruit_ready,
+            fruit_in_seconds,
+            form_points,
+            form_band,
+            points_to_next_band,
+            can_prune,
+            prune_cooldown_left,
+            r#trait,
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `plant_status` has unannotated parameter(s): plant (core/general/garden/garden.py:365:0)

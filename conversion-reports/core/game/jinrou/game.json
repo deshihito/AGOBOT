@@ -34,7 +34,7 @@
    "src": "core/game/jinrou/game.py:24:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `is_running` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [

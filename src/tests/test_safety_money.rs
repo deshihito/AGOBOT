@@ -62,7 +62,7 @@ pub use crate::core::support::messages::MARKET_INVALID_AMOUNT;
 
 // UNIMPLEMENTED: class _FakeMessage: field `edits` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:107:0)
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:115:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `response` has no usable type annotation (from the __init__ parameter) (tests/test_safety_money.py:115:0)
 
 // UNIMPLEMENTED: function `_user` has unannotated parameter(s): user_id, bot, name (tests/test_safety_money.py:132:0)
 

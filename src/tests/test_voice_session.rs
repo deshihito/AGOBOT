@@ -147,9 +147,31 @@ pub const BOT_ID: i64 = 1;
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voice_session.py:47:0)
 
-// UNIMPLEMENTED: class FakeTextChannel: field `mention` has no usable type annotation (from the __init__ parameter) (tests/test_voice_session.py:63:0)
+// UNIMPLEMENTED: class FakeTextChannel: field `plain_contents` has no usable type annotation (from the __init__ parameter) (tests/test_voice_session.py:63:0)
 
-// UNIMPLEMENTED: class FakeVC: field `disconnect_calls` has no usable type annotation (from the __init__ parameter) (tests/test_voice_session.py:90:0)
+pub struct FakeVC {
+    pub disconnect_calls: i64,
+    pub mode: String,
+}
+impl FakeVC {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): channel (tests/test_voice_session.py:91:4)
+    // UNIMPLEMENTED: return type of `is_connected` cannot be determined uniquely from its return statements (tests/test_voice_session.py:97:4)
+    // UNIMPLEMENTED: function `disconnect` has unannotated parameter(s): force (tests/test_voice_session.py:100:4)
+    // UNIMPLEMENTED: function `move_to` has unannotated parameter(s): channel (tests/test_voice_session.py:108:4)
+    // UNIMPLEMENTED: function `listen` has unannotated parameter(s): sink (tests/test_voice_session.py:111:4)
+    // UNIMPLEMENTED: return type of `is_listening` cannot be determined uniquely from its return statements (tests/test_voice_session.py:115:4)
+    pub fn stop_listening(&self) {
+        self.listening = false;
+    }
+    // UNIMPLEMENTED: function `play` has unannotated parameter(s): source, after (tests/test_voice_session.py:121:4)
+    pub fn stop(&self) {
+        self.playing = false;
+    }
+    // UNIMPLEMENTED: return type of `is_playing` cannot be determined uniquely from its return statements (tests/test_voice_session.py:127:4)
+    pub fn is_paused(&self) -> bool {
+        false
+    }
+}
 
 // UNIMPLEMENTED: class FakeVoiceChannel: field `members` has no usable type annotation (from the __init__ parameter) (tests/test_voice_session.py:134:0)
 

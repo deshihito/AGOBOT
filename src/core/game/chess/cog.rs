@@ -152,7 +152,7 @@ pub const PIECE_VALUES: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `render_board` has unannotated parameter(s): board, labels, selected (core/game/chess/cog.py:380:0)
 
-// UNIMPLEMENTED: class ChessGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/chess/cog.py:409:0)
+// UNIMPLEMENTED: class ChessGame: field `board` has no usable type annotation (from the __init__ parameter) (core/game/chess/cog.py:409:0)
 
 // UNIMPLEMENTED: function `_board_panel` has unannotated parameter(s): timeout (core/game/chess/cog.py:437:0)
 

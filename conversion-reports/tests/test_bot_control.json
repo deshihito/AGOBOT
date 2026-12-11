@@ -2,9 +2,9 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 53,
- "full": 31,
- "partial": 10,
+ "total": 65,
+ "full": 40,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_bot_control.py:13:0",
@@ -25,10 +25,16 @@
    "reason": "project import `core.support.command_control` has unresolved symbol(s): RateCounter"
   },
   {
-   "src": "tests/test_bot_control.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `data` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_bot_control.py:48:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set` has unannotated parameter(s): key, value, wait"
+  },
+  {
+   "src": "tests/test_bot_control.py:51:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): key, wait"
   },
   {
    "src": "tests/test_bot_control.py:55:0",
@@ -103,6 +109,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_bot_control.py:42:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_local` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_bot_control.py:45:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_all` inferred as `Value`"
   },
   {
    "src": "tests/test_bot_control.py:18:4",

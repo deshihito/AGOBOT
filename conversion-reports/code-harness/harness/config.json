@@ -2,16 +2,10 @@
  "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total": 148,
- "full": 124,
+ "total": 177,
+ "full": 160,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "code-harness/harness/config.py:43:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
   {
    "src": "code-harness/harness/config.py:47:4",
    "node": "Function",
@@ -19,46 +13,10 @@
    "reason": "function `from_dict` has unannotated parameter(s): d"
   },
   {
-   "src": "code-harness/harness/config.py:63:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "code-harness/harness/config.py:65:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "code-harness/harness/config.py:66:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "code-harness/harness/config.py:70:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `cls` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/config.py:72:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/config.py:77:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/config.py:80:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "code-harness/harness/config.py:88:4",

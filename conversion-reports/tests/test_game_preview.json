@@ -2,8 +2,8 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 11,
+ "total": 37,
+ "full": 15,
  "partial": 3,
  "unsupported": [
   {
@@ -97,10 +97,10 @@
    "reason": "field `calls` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_game_preview.py:210:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `started` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_game_preview.py:214:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
    "src": "tests/test_game_preview.py:219:0",

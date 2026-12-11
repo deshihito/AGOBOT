@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 97,
+ "total": 125,
+ "full": 102,
  "partial": 7,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/leveling.py:20:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

@@ -137,7 +137,24 @@ pub const SELF_ID: i64 = 1111;
 
 pub const TARGET_ID: i64 = 2222;
 
-// UNIMPLEMENTED: class FakeKV: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_bot_control.py:38:0)
+pub struct FakeKV {
+    pub data: Value,
+}
+impl FakeKV {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    pub fn load_local(&self) -> Value {
+        serde_json::json!({})
+    }
+    pub async fn load_all(&self) -> Value {
+        self.data
+    }
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_bot_control.py:48:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_bot_control.py:51:4)
+}
 
 // UNIMPLEMENTED: return type of `make_store` cannot be determined uniquely from its return statements (tests/test_bot_control.py:55:0)
 

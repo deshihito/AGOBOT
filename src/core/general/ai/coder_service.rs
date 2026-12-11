@@ -548,11 +548,43 @@ impl __XlatePattern {
 
 pub const TASK_PREAMBLE: &str = "あなたはAGO Coderです。次の質問に、日本語で簡潔に回答してください。このリポジトリを実際に読み取り調査した内容に基づいて答えてください。plan モードのため、ファイルの編集は行わず、調査結果と回答だけを最終テキストとして出力してください。\n\n質問: ";
 
-pub struct CoderReply {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct CoderReply {
+    pub text: String,
+    pub provider: String,
+    pub model: String,
+}
+impl std::fmt::Display for CoderReply {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "CoderReply(")?;
+        write!(
+            __f,
+            "text='{}'",
+            self.text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "provider='{}'",
+            self.provider.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "model='{}'",
+            self.model.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl CoderReply {
-    // UNIMPLEMENTED: class variable `text` without a value is unsupported (core/general/ai/coder_service.py:36:4)
-    // UNIMPLEMENTED: class variable `provider` without a value is unsupported (core/general/ai/coder_service.py:37:4)
-    // UNIMPLEMENTED: class variable `model` without a value is unsupported (core/general/ai/coder_service.py:38:4)
+    pub fn new(text: String, provider: String, model: String) -> Self {
+        Self {
+            text,
+            provider,
+            model,
+        }
+    }
 }
 
 pub fn _timeout_seconds() -> f64 {
@@ -766,7 +798,7 @@ pub async fn reply(prompt: String, user_id: i64) -> CoderReply {
     let mut profile = _profile_name();
     let mut task = format!("{}{}", TASK_PREAMBLE, prompt);
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/coder_service.py:138:4)
-    CoderReply::new()
+    CoderReply::new(text, "ago-code".to_string(), profile)
 }
 
 pub fn main() {

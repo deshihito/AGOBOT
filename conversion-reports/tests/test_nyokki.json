@@ -2,9 +2,9 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 23,
- "full": 4,
- "partial": 3,
+ "total": 31,
+ "full": 11,
+ "partial": 4,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:10:0",
@@ -79,10 +79,10 @@
    "reason": "inheritance from FakeChatMessage is not supported in v1"
   },
   {
-   "src": "tests/test_nyokki.py:294:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `t` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_nyokki.py:301:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `sleep` has unannotated parameter(s): delay"
   },
   {
    "src": "tests/test_nyokki.py:306:0",
@@ -121,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nyokki.py:298:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `now` inferred as `f64`"
   }
  ],
  "llm_filled": 0,

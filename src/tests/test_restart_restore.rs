@@ -147,7 +147,17 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: class FakeTextChannel: field `fetched_message` has no usable type annotation (from the __init__ parameter) (tests/test_restart_restore.py:45:0)
 
-// UNIMPLEMENTED: class FakeVC: field `connected` has no usable type annotation (from the __init__ parameter) (tests/test_restart_restore.py:59:0)
+pub struct FakeVC {
+    pub connected: bool,
+}
+impl FakeVC {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): channel (tests/test_restart_restore.py:60:4)
+    pub fn is_connected(&self) -> bool {
+        self.connected
+    }
+    // UNIMPLEMENTED: function `disconnect` has unannotated parameter(s): force (tests/test_restart_restore.py:67:4)
+    // UNIMPLEMENTED: function `move_to` has unannotated parameter(s): channel (tests/test_restart_restore.py:72:4)
+}
 
 // UNIMPLEMENTED: class FakeVoiceChannel: field `members` has no usable type annotation (from the __init__ parameter) (tests/test_restart_restore.py:76:0)
 

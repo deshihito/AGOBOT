@@ -2,8 +2,8 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 49,
+ "total": 86,
+ "full": 52,
  "partial": 9,
  "unsupported": [
   {
@@ -94,7 +94,7 @@
    "src": "tests/test_items_expansion.py:137:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_activate` has unannotated parameter(s): store, when"
+   "reason": "function `_activate` has unannotated parameter(s): store"
   },
   {
    "src": "tests/test_items_expansion.py:147:0",
@@ -149,18 +149,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_items_expansion.py:36:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:36:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_items_expansion.py:648:4",

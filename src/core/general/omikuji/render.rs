@@ -522,15 +522,59 @@ pub const CANVAS_W: i64 = 920;
 
 pub const CANVAS_H: i64 = 1980;
 
-pub struct _Theme {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct _Theme {
+    pub paper: (i64, i64, i64),
+    pub ink: (i64, i64, i64),
+    pub accent: (i64, i64, i64),
+    pub watermark_tint: (i64, i64, i64),
+    pub header: String,
+    pub frame_outer_w: i64,
+    pub frame_inner_w: i64,
+}
+impl std::fmt::Display for _Theme {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "_Theme(")?;
+        write!(__f, "paper={:?}", self.paper)?;
+        write!(__f, ", ")?;
+        write!(__f, "ink={:?}", self.ink)?;
+        write!(__f, ", ")?;
+        write!(__f, "accent={:?}", self.accent)?;
+        write!(__f, ", ")?;
+        write!(__f, "watermark_tint={:?}", self.watermark_tint)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "header='{}'",
+            self.header.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "frame_outer_w={}", self.frame_outer_w)?;
+        write!(__f, ", ")?;
+        write!(__f, "frame_inner_w={}", self.frame_inner_w)?;
+        write!(__f, ")")
+    }
+}
 impl _Theme {
-    // UNIMPLEMENTED: class variable `paper` without a value is unsupported (core/general/omikuji/render.py:40:4)
-    // UNIMPLEMENTED: class variable `ink` without a value is unsupported (core/general/omikuji/render.py:41:4)
-    // UNIMPLEMENTED: class variable `accent` without a value is unsupported (core/general/omikuji/render.py:42:4)
-    // UNIMPLEMENTED: class variable `watermark_tint` without a value is unsupported (core/general/omikuji/render.py:43:4)
-    // UNIMPLEMENTED: class variable `header` without a value is unsupported (core/general/omikuji/render.py:44:4)
-    // UNIMPLEMENTED: class variable `frame_outer_w` without a value is unsupported (core/general/omikuji/render.py:45:4)
-    // UNIMPLEMENTED: class variable `frame_inner_w` without a value is unsupported (core/general/omikuji/render.py:46:4)
+    pub fn new(
+        paper: (i64, i64, i64),
+        ink: (i64, i64, i64),
+        accent: (i64, i64, i64),
+        watermark_tint: (i64, i64, i64),
+        header: String,
+        frame_outer_w: i64,
+        frame_inner_w: i64,
+    ) -> Self {
+        Self {
+            paper,
+            ink,
+            accent,
+            watermark_tint,
+            header,
+            frame_outer_w,
+            frame_inner_w,
+        }
+    }
 }
 
 pub fn _rainbow_color(phase: f64) -> (i64, i64, i64) {

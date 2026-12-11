@@ -1773,7 +1773,13 @@ pub fn main() {
                 .collect::<std::collections::HashSet<_>>();
         let mut ICON_PATH = asset_path(vec!["luna_ai_icon.jpg".to_string()]);
         let mut ICON_B64_PATH = ICON_PATH.with_file_name(&"luna_ai_icon.jpg.b64");
-        let mut FEATURE = Feature::new();
+        let mut FEATURE = Feature::new(
+            KEY,
+            "Luna AI",
+            "指定チャンネルの会話に応答する常駐AIです。",
+            148,
+            __name__,
+        );
         let mut INTEGRATION_SYSTEM_PROMPT = format!("あなたは会話の記憶管理者です。既存の記憶ドキュメントと新しい会話ターンを統合し、更新後の記憶ドキュメント全体を Markdown で出力してください。\n- 会話に出た人物・話題・決定・約束・ネタ・未解決の話など、意味のある情報は落とさない\n- 落としてよいのは冗長な表現だけ\n- 全体は{}字以内。超えそうなら古い雑談の粒度を落として圧縮する\n- 出力は記憶ドキュメント本文のみ。前置きや説明は書かない", MEMORY_MAX_CHARS);
         let mut _PERSONA_ID_RE = __XlatePattern::new(&"^[A-Za-z0-9_-]{1,64}$");
         // UNIMPLEMENTED: annotated assignment `_rag_corpus` has an unsupported type annotation (core/support/server_assist/features/luna_ai.py:1033:0)

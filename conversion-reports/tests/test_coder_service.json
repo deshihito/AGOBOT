@@ -2,8 +2,8 @@
  "source": "tests/test_coder_service.py",
  "from": "python",
  "to": "rust",
- "total": 75,
- "full": 67,
+ "total": 77,
+ "full": 70,
  "partial": 1,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_coder_service.py:14:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_coder_service.py:24:4",

@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 36,
- "full": 23,
- "partial": 9,
+ "total": 46,
+ "full": 32,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/omikuji/store.py:32:0",
@@ -13,22 +13,22 @@
    "reason": "project import `fortunes` has unresolved symbol(s): draw_fortune, seeded_rng"
   },
   {
-   "src": "core/general/omikuji/store.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `jst_day` has unannotated parameter(s): now"
+   "src": "core/general/omikuji/store.py:53:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `astimezone` has no rule"
+  },
+  {
+   "src": "core/general/omikuji/store.py:53:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strftime` has no rule"
   },
   {
    "src": "core/general/omikuji/store.py:56:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `_path` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "core/general/omikuji/store.py:37:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/omikuji/store.py:53:19",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "core/general/omikuji/store.py:43:21",

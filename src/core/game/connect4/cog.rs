@@ -97,7 +97,7 @@ pub const CELL: i64 = 64;
 
 // UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/connect4/cog.py:85:0)
 
-// UNIMPLEMENTED: class Connect4Game: field `players` has no usable type annotation (from the __init__ parameter) (core/game/connect4/cog.py:103:0)
+// UNIMPLEMENTED: class Connect4Game: field `board` has no usable type annotation (from the __init__ parameter) (core/game/connect4/cog.py:103:0)
 
 // UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/connect4/cog.py:119:0)
 

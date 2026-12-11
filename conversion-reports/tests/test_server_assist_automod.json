@@ -52,13 +52,13 @@
    "src": "tests/test_server_assist_automod.py:46:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_automod.py:61:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_automod.py:72:0",

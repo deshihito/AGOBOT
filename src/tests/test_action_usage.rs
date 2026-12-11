@@ -9,7 +9,21 @@
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: class MemoryStore: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_action_usage.py:12:0)
+pub struct MemoryStore {
+    pub data: Value,
+}
+impl MemoryStore {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_action_usage.py:16:4)
+    // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_action_usage.py:19:4)
+    pub async fn ensure_loaded(&self) {
+        ()
+    }
+}
 
 pub const GUILD: i64 = 111;
 

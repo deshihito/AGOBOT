@@ -131,7 +131,24 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 // UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings, plan_auto_start (tests/test_vc_auto_start.py:24:0)
 
-// UNIMPLEMENTED: class FakeKV: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:31:0)
+pub struct FakeKV {
+    pub data: Value,
+}
+impl FakeKV {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    pub fn load_local(&self) -> Value {
+        serde_json::json!({})
+    }
+    pub async fn load_all(&self) -> Value {
+        self.data
+    }
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_vc_auto_start.py:41:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_vc_auto_start.py:44:4)
+}
 
 // UNIMPLEMENTED: return type of `make_store` cannot be determined uniquely from its return statements (tests/test_vc_auto_start.py:48:0)
 
@@ -151,11 +168,36 @@ pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 
 // UNIMPLEMENTED: class FakeSession: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:175:0)
 
-// UNIMPLEMENTED: class FakeTTSCog: field `read_channels` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:184:0)
+// UNIMPLEMENTED: class FakeTTSCog: field `fail` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:184:0)
 
-// UNIMPLEMENTED: class FakeTranscriptionCog: field `sessions` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:197:0)
+pub struct FakeTranscriptionCog {
+    pub sessions: Value,
+    pub calls: i64,
+}
+impl FakeTranscriptionCog {
+    pub fn new() -> Self {
+        Self {
+            sessions: serde_json::json!({}),
+            calls: 0,
+        }
+    }
+    // UNIMPLEMENTED: function `_transcribe_impl` has unannotated parameter(s): r, action, channel (tests/test_vc_auto_start.py:202:4)
+}
 
-// UNIMPLEMENTED: class FakeMusicCog: field `state` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:207:0)
+pub struct FakeMusicCog {
+    pub state: Value,
+    pub calls: i64,
+}
+impl FakeMusicCog {
+    pub fn new() -> Self {
+        Self {
+            state: serde_json::json!({}),
+            calls: 0,
+        }
+    }
+    // UNIMPLEMENTED: function `get_state` has unannotated parameter(s): guild_id (tests/test_vc_auto_start.py:212:4)
+    // UNIMPLEMENTED: function `_panel_impl` has unannotated parameter(s): r (tests/test_vc_auto_start.py:215:4)
+}
 
 // UNIMPLEMENTED: class FakeGlobalCog: field `manager` has no usable type annotation (from the __init__ parameter) (tests/test_vc_auto_start.py:220:0)
 

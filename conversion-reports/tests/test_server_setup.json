@@ -2,8 +2,8 @@
  "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 28,
+ "total": 59,
+ "full": 29,
  "partial": 8,
  "unsupported": [
   {
@@ -37,16 +37,28 @@
    "reason": "project import `tests.fake_kv_supabase` has unresolved symbol(s): FakeKVSupabase"
   },
   {
-   "src": "tests/test_server_setup.py:28:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `mention` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_setup.py:29:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): role_id, name, position"
+  },
+  {
+   "src": "tests/test_server_setup.py:33:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
+  },
+  {
+   "src": "tests/test_server_setup.py:36:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__lt__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_setup.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `mention` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_setup.py:60:0",
@@ -58,7 +70,7 @@
    "src": "tests/test_server_setup.py:67:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `top` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_setup.py:91:0",

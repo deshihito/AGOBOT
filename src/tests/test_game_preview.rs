@@ -48,7 +48,15 @@ pub use crate::core::game::hub::cog::GAME_COGS;
 
 // UNIMPLEMENTED: class _RecordingFollowup: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:202:0)
 
-// UNIMPLEMENTED: class _StubCog: field `started` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:210:0)
+pub struct _StubCog {
+    pub started: i64,
+}
+impl _StubCog {
+    pub fn new() -> Self {
+        Self { started: 0 }
+    }
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (tests/test_game_preview.py:214:4)
+}
 
 // UNIMPLEMENTED: class _StubBot: field `_cogs` has no usable type annotation (from the __init__ parameter) (tests/test_game_preview.py:219:0)
 

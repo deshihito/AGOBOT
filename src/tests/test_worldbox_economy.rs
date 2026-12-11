@@ -115,13 +115,77 @@ pub const OTHER: &str = "622222222222222222";
 
 pub const NEW_USER_BALANCE: i64 = 10000;
 
-// UNIMPLEMENTED: class FakeKV: field `fail_load` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:20:0)
+pub struct FakeKV {
+    pub fail_load: bool,
+    pub set_calls: i64,
+}
+impl FakeKV {
+    pub fn new() -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:22:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:25:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:26:8)
+        Self {
+            fail_load: false,
+            set_calls: 0,
+        }
+    }
+    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_worldbox_economy.py:28:4)
+    // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_worldbox_economy.py:33:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_worldbox_economy.py:36:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_worldbox_economy.py:42:4)
+}
 
 // UNIMPLEMENTED: class FakeRPCError: inheritance from Exception is not supported in v1 (tests/test_worldbox_economy.py:47:0)
 
-// UNIMPLEMENTED: class FakeWallet: field `none_on_positive` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:53:0)
+pub struct FakeWallet {
+    pub none_on_positive: bool,
+    pub none_on_positive_once: bool,
+    pub transfer_mode: String,
+}
+impl FakeWallet {
+    // UNIMPLEMENTED: class variable `INSUFFICIENT` has no determinable type (tests/test_worldbox_economy.py:54:4)
+    pub fn new() -> Self {
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:57:8)
+        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:58:8)
+        Self {
+            none_on_positive: false,
+            none_on_positive_once: false,
+            transfer_mode: "ok".to_string(),
+        }
+    }
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_worldbox_economy.py:63:4)
+    // UNIMPLEMENTED: function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount (tests/test_worldbox_economy.py:82:4)
+}
 
-// UNIMPLEMENTED: class FakeEconomyStore: field `pay_calls` has no usable type annotation (from the __init__ parameter) (tests/test_worldbox_economy.py:96:0)
+pub struct FakeEconomyStore {
+    pub pool: i64,
+    pub treasury: i64,
+    pub pay_calls: i64,
+}
+impl FakeEconomyStore {
+    pub fn new(pool: i64, treasury: i64) -> Self {
+        Self {
+            pool,
+            treasury,
+            pay_calls: 0,
+        }
+    }
+    pub fn pay_house(&self, amount: i64) -> Value {
+        self.pay_calls += 1;
+        let mut paid = std::cmp::min(amount, self.pool + self.treasury);
+        let mut from_pool = std::cmp::min(self.pool, paid);
+        self.pool -= from_pool;
+        self.treasury -= paid - from_pool;
+        serde_json::json!({ "paid": paid, "pool": from_pool, "treasury": paid - from_pool })
+    }
+    // UNIMPLEMENTED: function `refund_house` has unannotated parameter(s): breakdown (tests/test_worldbox_economy.py:110:4)
+    pub fn add_loss(&self, amount: i64) -> Value {
+        let mut pool_part = ((amount as f64) * 0.7 as i64);
+        self.pool += pool_part;
+        self.treasury += amount - pool_part;
+        serde_json::json!({ "pool": pool_part, "treasury": amount - pool_part })
+    }
+}
 
 // UNIMPLEMENTED: class WorkerCase: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_worldbox_economy.py:121:0)
 

@@ -2,8 +2,8 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 15,
+ "total": 41,
+ "full": 24,
  "partial": 3,
  "unsupported": [
   {
@@ -61,10 +61,22 @@
    "reason": "function `execute` has unannotated parameter(s): _statement"
   },
   {
-   "src": "tests/test_api_fast_html.py:51:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `opened` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_api_fast_html.py:55:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open` has unannotated parameter(s): wait"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:62:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@contextmanager` is unsupported by default"
+  },
+  {
+   "src": "tests/test_api_fast_html.py:63:8",
+   "node": "Yield",
+   "rule": null,
+   "reason": "expression Yield is not supported in v1"
   },
   {
    "src": "tests/test_api_fast_html.py:70:0",

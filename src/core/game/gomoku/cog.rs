@@ -103,7 +103,7 @@ pub const MARGIN: i64 = 40;
 
 // UNIMPLEMENTED: function `record_result` has unannotated parameter(s): g (core/game/gomoku/cog.py:121:0)
 
-// UNIMPLEMENTED: class GomokuGame: field `players` has no usable type annotation (from the __init__ parameter) (core/game/gomoku/cog.py:139:0)
+// UNIMPLEMENTED: class GomokuGame: field `board` has no usable type annotation (from the __init__ parameter) (core/game/gomoku/cog.py:139:0)
 
 // UNIMPLEMENTED: class MovePanel: inheritance from GamePanelView is not supported in v1 (core/game/gomoku/cog.py:155:0)
 

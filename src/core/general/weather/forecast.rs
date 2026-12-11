@@ -430,6 +430,255 @@ impl std::fmt::Display for __XlateDate {
         write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimezone {
+    offset_min: i64,
+}
+impl __XlateTimezone {
+    fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
+    fn from_timedelta(td: __XlateTimedelta) -> Self {
+        let mins = (td.total_us / 60_000_000) as i64;
+        if mins <= -1440 || mins >= 1440 {
+            __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
+        }
+        Self { offset_min: mins }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDatetime {
+    date: __XlateDate,
+    hour: i64,
+    minute: i64,
+    second: i64,
+    microsecond: i64,
+    offset_min: Option<i64>,
+}
+impl __XlateDatetime {
+    fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
+            __xlate_raise("ValueError", "datetime component out of range".to_string());
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn isoformat(&self) -> String {
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
+        let base = if self.microsecond != 0 {
+            format!("{}.{:06}", base, self.microsecond)
+        } else {
+            base
+        };
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+                let a = off.abs();
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+            None => base,
+        }
+    }
+    fn date(&self) -> __XlateDate {
+        self.date
+    }
+    fn timestamp(&self) -> f64 {
+        let days = self.date.to_ordinal() - 719163;
+        let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
+        let off = self.offset_min.unwrap_or(0) * 60;
+        (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
+    }
+    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+        let off = tz.map(|t| t.offset_min).unwrap_or(0);
+        let total = ts + (off * 60) as f64;
+        let days = total.div_euclid(86400.0) as i64;
+        let rem = total.rem_euclid(86400.0);
+        let date = __XlateDate::from_ordinal(days + 719163);
+        let hour = (rem / 3600.0) as i64;
+        let minute = ((rem % 3600.0) / 60.0) as i64;
+        let second = (rem % 60.0) as i64;
+        let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn now(tz: Option<__XlateTimezone>) -> Self {
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs_f64())
+            .unwrap_or(0.0);
+        Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
+    }
+    fn fromisoformat(s: &str) -> Self {
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let t = s.trim();
+        let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
+            Some((d, r)) => (d, Some(r)),
+            None => (t, None),
+        };
+        let dp: Vec<&str> = date_part.split('-').collect();
+        if dp.len() != 3 {
+            bad();
+        }
+        let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
+        let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
+        let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
+        let (mut hour, mut minute, mut second, mut microsecond) = (0i64, 0i64, 0i64, 0i64);
+        let mut offset_min: Option<i64> = None;
+        if let Some(rest) = rest {
+            let mut time_part = rest;
+            if let Some(stripped) = time_part.strip_suffix('Z') {
+                offset_min = Some(0);
+                time_part = stripped;
+            } else if let Some(pos) = time_part.rfind(|c| c == '+' || c == '-') {
+                if pos > 0 {
+                    let (tp, off) = time_part.split_at(pos);
+                    let sign = if off.starts_with('-') { -1 } else { 1 };
+                    let off = &off[1..];
+                    let parts: Vec<&str> = off.split(':').collect();
+                    let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
+                    offset_min = Some(sign * (oh * 60 + om));
+                    time_part = tp;
+                }
+            }
+            let tp: Vec<&str> = time_part.split(':').collect();
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
+            hour = tp[0].parse().unwrap_or_else(|_| bad());
+            minute = tp[1].parse().unwrap_or_else(|_| bad());
+            if tp.len() == 3 {
+                let (sec, frac) = match tp[2].split_once('.') {
+                    Some((a, b)) => (a, Some(b)),
+                    None => (tp[2], None),
+                };
+                second = sec.parse().unwrap_or_else(|_| bad());
+                if let Some(frac) = frac {
+                    let mut f = frac.to_string();
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
+                    microsecond = f[..6].parse().unwrap_or_else(|_| bad());
+                }
+            }
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
+        }
+    }
+    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+        let mut out = *self;
+        out.offset_min = tz.map(|t| t.offset_min);
+        out
+    }
+    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+        let ts = self.timestamp();
+        Self::from_timestamp(ts, Some(tz))
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        let mut out = String::new();
+        let mut chars = fmt.chars();
+        while let Some(c) = chars.next() {
+            if c != '%' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('Y') => out.push_str(&format!("{:04}", self.date.year)),
+                Some('m') => out.push_str(&format!("{:02}", self.date.month)),
+                Some('d') => out.push_str(&format!("{:02}", self.date.day)),
+                Some('H') => out.push_str(&format!("{:02}", self.hour)),
+                Some('M') => out.push_str(&format!("{:02}", self.minute)),
+                Some('S') => out.push_str(&format!("{:02}", self.second)),
+                Some('f') => out.push_str(&format!("{:06}", self.microsecond)),
+                Some('z') => {
+                    if let Some(off) = self.offset_min {
+                        let sign = if off < 0 { '-' } else { '+' };
+                        let a = off.abs();
+                        out.push_str(&format!("{}{:02}{:02}", sign, a / 60, a % 60));
+                    }
+                }
+                Some('%') => out.push('%'),
+                Some(other) => {
+                    out.push('%');
+                    out.push(other);
+                }
+                None => out.push('%'),
+            }
+        }
+        out
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn add(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() + rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn sub(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() - rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
+        __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::fmt::Display for __XlateDatetime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.isoformat().replace('T', " "))
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -449,42 +698,186 @@ pub const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
 
 // UNIMPLEMENTED: class WeatherFetchError: inheritance from RuntimeError is not supported in v1 (core/general/weather/forecast.py:32:0)
 
-pub struct DayForecast {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct DayForecast {
+    pub date: String,
+    pub weather_code: String,
+    pub weather_text: String,
+    pub pop: Option<i64>,
+    pub temp_min: Option<i64>,
+    pub temp_max: Option<i64>,
+}
+impl std::fmt::Display for DayForecast {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "DayForecast(")?;
+        write!(
+            __f,
+            "date='{}'",
+            self.date.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "weather_code='{}'",
+            self.weather_code.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "weather_text='{}'",
+            self.weather_text.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "pop={:?}", self.pop)?;
+        write!(__f, ", ")?;
+        write!(__f, "temp_min={:?}", self.temp_min)?;
+        write!(__f, ", ")?;
+        write!(__f, "temp_max={:?}", self.temp_max)?;
+        write!(__f, ")")
+    }
+}
 impl DayForecast {
-    // UNIMPLEMENTED: class variable `date` without a value is unsupported (core/general/weather/forecast.py:40:4)
-    // UNIMPLEMENTED: class variable `weather_code` without a value is unsupported (core/general/weather/forecast.py:41:4)
-    // UNIMPLEMENTED: class variable `weather_text` without a value is unsupported (core/general/weather/forecast.py:42:4)
-    // UNIMPLEMENTED: class variable `pop` without a value is unsupported (core/general/weather/forecast.py:43:4)
-    // UNIMPLEMENTED: class variable `temp_min` without a value is unsupported (core/general/weather/forecast.py:44:4)
-    // UNIMPLEMENTED: class variable `temp_max` without a value is unsupported (core/general/weather/forecast.py:45:4)
+    pub fn new(
+        date: String,
+        weather_code: String,
+        weather_text: String,
+        pop: Option<i64>,
+        temp_min: Option<i64>,
+        temp_max: Option<i64>,
+    ) -> Self {
+        Self {
+            date,
+            weather_code,
+            weather_text,
+            pop,
+            temp_min,
+            temp_max,
+        }
+    }
 }
 
-pub struct WeeklyDay {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct WeeklyDay {
+    pub date: String,
+    pub weather_code: String,
+    pub pop: Option<i64>,
+    pub temp_min: Option<i64>,
+    pub temp_max: Option<i64>,
+    pub reliability: String,
+}
+impl std::fmt::Display for WeeklyDay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "WeeklyDay(")?;
+        write!(
+            __f,
+            "date='{}'",
+            self.date.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "weather_code='{}'",
+            self.weather_code.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "pop={:?}", self.pop)?;
+        write!(__f, ", ")?;
+        write!(__f, "temp_min={:?}", self.temp_min)?;
+        write!(__f, ", ")?;
+        write!(__f, "temp_max={:?}", self.temp_max)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "reliability='{}'",
+            self.reliability.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl WeeklyDay {
-    // UNIMPLEMENTED: class variable `date` without a value is unsupported (core/general/weather/forecast.py:52:4)
-    // UNIMPLEMENTED: class variable `weather_code` without a value is unsupported (core/general/weather/forecast.py:53:4)
-    // UNIMPLEMENTED: class variable `pop` without a value is unsupported (core/general/weather/forecast.py:54:4)
-    // UNIMPLEMENTED: class variable `temp_min` without a value is unsupported (core/general/weather/forecast.py:55:4)
-    // UNIMPLEMENTED: class variable `temp_max` without a value is unsupported (core/general/weather/forecast.py:56:4)
-    pub const reliability: &'static str = "";
+    pub fn new(
+        date: String,
+        weather_code: String,
+        pop: Option<i64>,
+        temp_min: Option<i64>,
+        temp_max: Option<i64>,
+        reliability: String,
+    ) -> Self {
+        Self {
+            date,
+            weather_code,
+            pop,
+            temp_min,
+            temp_max,
+            reliability,
+        }
+    }
 }
 
-pub struct AreaForecast {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct AreaForecast {
+    pub office_code: String,
+    pub area_name: String,
+    pub point_name: String,
+    pub publishing_office: String,
+    pub report_datetime: Option<__XlateDatetime>,
+    pub fetched_at: __XlateDatetime,
+}
+impl std::fmt::Display for AreaForecast {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "AreaForecast(")?;
+        write!(
+            __f,
+            "office_code='{}'",
+            self.office_code.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "area_name='{}'",
+            self.area_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "point_name='{}'",
+            self.point_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "publishing_office='{}'",
+            self.publishing_office
+                .replace('\\', "\\\\")
+                .replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "report_datetime={:?}", self.report_datetime)?;
+        write!(__f, ", ")?;
+        write!(__f, "fetched_at={:?}", self.fetched_at)?;
+        write!(__f, ")")
+    }
+}
 impl AreaForecast {
-    // UNIMPLEMENTED: class variable `office_code` without a value is unsupported (core/general/weather/forecast.py:64:4)
-    // UNIMPLEMENTED: class variable `area_name` without a value is unsupported (core/general/weather/forecast.py:65:4)
-    // UNIMPLEMENTED: class variable `point_name` without a value is unsupported (core/general/weather/forecast.py:66:4)
-    // UNIMPLEMENTED: class variable `publishing_office` without a value is unsupported (core/general/weather/forecast.py:67:4)
-    // UNIMPLEMENTED: class variable `report_datetime` without a value is unsupported (core/general/weather/forecast.py:68:4)
-    // UNIMPLEMENTED: class variable `fetched_at` without a value is unsupported (core/general/weather/forecast.py:69:4)
-    fn __classvar_days() -> Vec<DayForecast> {
-        static DATA: std::sync::OnceLock<Vec<DayForecast>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+    pub fn new(
+        office_code: String,
+        area_name: String,
+        point_name: String,
+        publishing_office: String,
+        report_datetime: Option<__XlateDatetime>,
+        fetched_at: __XlateDatetime,
+    ) -> Self {
+        Self {
+            office_code,
+            area_name,
+            point_name,
+            publishing_office,
+            report_datetime,
+            fetched_at,
+        }
     }
-    fn __classvar_weekly() -> Vec<WeeklyDay> {
-        static DATA: std::sync::OnceLock<Vec<WeeklyDay>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
-    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/weather/forecast.py:70:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/general/weather/forecast.py:71:4)
 }
 
 pub fn weather_kind(weather_code: Option<String>) -> String {
@@ -529,17 +922,18 @@ pub fn _date_of(iso: String) -> String {
 
 // UNIMPLEMENTED: function `_daily_pops` has unannotated parameter(s): series (core/general/weather/forecast.py:162:0)
 
-// UNIMPLEMENTED: function `parse_forecast` has unannotated parameter(s): payload, fetched_at (core/general/weather/forecast.py:177:0)
+// UNIMPLEMENTED: function `parse_forecast` has unannotated parameter(s): payload (core/general/weather/forecast.py:177:0)
 
 // UNIMPLEMENTED: function `_parse_weekly` has unannotated parameter(s): report (core/general/weather/forecast.py:254:0)
 
-// UNIMPLEMENTED: function `fetch_forecast` has unannotated parameter(s): session, now (core/general/weather/forecast.py:285:0)
+// UNIMPLEMENTED: function `fetch_forecast` has unannotated parameter(s): session (core/general/weather/forecast.py:285:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.weather.forecast");
-        let mut JST = timezone(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
+        let mut JST =
+            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut TIMEOUT = aiohttp.ClientTimeout();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

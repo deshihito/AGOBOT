@@ -149,9 +149,9 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // UNIMPLEMENTED: class FakeMember: field `guild_permissions` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:41:0)
 
-// UNIMPLEMENTED: class FakeTextChannel: field `name` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:49:0)
+// UNIMPLEMENTED: class FakeTextChannel: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:49:0)
 
-// UNIMPLEMENTED: class FakeVC: field `connected` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:69:0)
+// UNIMPLEMENTED: class FakeVC: field `listening_sink` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:69:0)
 
 // UNIMPLEMENTED: class FakeVoiceChannel: field `members` has no usable type annotation (from the __init__ parameter) (tests/test_vc_feature_resume.py:103:0)
 

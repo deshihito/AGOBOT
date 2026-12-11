@@ -2,8 +2,8 @@
  "source": "tests/test_public_ranking_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 45,
- "full": 25,
+ "total": 42,
+ "full": 24,
  "partial": 8,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:19:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:19:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `datetime.datetime` has no rule"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:97:4",

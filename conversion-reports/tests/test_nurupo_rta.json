@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 66,
- "full": 35,
+ "full": 37,
  "partial": 11,
  "unsupported": [
   {
@@ -107,18 +107,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:35:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:35:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nurupo_rta.py:506:4",

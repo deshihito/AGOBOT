@@ -124,7 +124,7 @@
    "src": "core/game/othello/cog.py:199:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/othello/cog.py:220:11",

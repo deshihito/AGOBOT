@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/store.py",
  "from": "python",
  "to": "rust",
- "total": 71,
- "full": 49,
+ "total": 69,
+ "full": 48,
  "partial": 9,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/support/person_analysis/store.py:60:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_empty_guild` has unannotated parameter(s): now"
+   "reason": "function _empty_guild: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/person_analysis/store.py:68:0",
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `debug` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:32:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

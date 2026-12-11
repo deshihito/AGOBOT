@@ -132,7 +132,24 @@ pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, RateCounter, check, get_settings, guard, guard_message, is_manager, mode_blocks, normalize_settings (tests/test_command_control.py:23:0)
 
-// UNIMPLEMENTED: class FakeKV: field `data` has no usable type annotation (from the __init__ parameter) (tests/test_command_control.py:40:0)
+pub struct FakeKV {
+    pub data: Value,
+}
+impl FakeKV {
+    pub fn new() -> Self {
+        Self {
+            data: serde_json::json!({}),
+        }
+    }
+    pub fn load_local(&self) -> Value {
+        serde_json::json!({})
+    }
+    pub async fn load_all(&self) -> Value {
+        self.data
+    }
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_command_control.py:50:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_command_control.py:53:4)
+}
 
 // UNIMPLEMENTED: return type of `make_store` cannot be determined uniquely from its return statements (tests/test_command_control.py:57:0)
 

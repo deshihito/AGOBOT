@@ -72,7 +72,7 @@ pub use crate::core::game::gambling::cog::_fmt_multiplier;
 
 // UNIMPLEMENTED: class CogFlowTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_gambling.py:558:0)
 
-// UNIMPLEMENTED: class _FakeResponse: field `deferred` has no usable type annotation (from the __init__ parameter) (tests/test_gambling.py:732:0)
+// UNIMPLEMENTED: class _FakeResponse: field `modal` has no usable type annotation (from the __init__ parameter) (tests/test_gambling.py:732:0)
 
 pub struct _FakeFollowup {}
 impl _FakeFollowup {
@@ -96,7 +96,7 @@ impl _FakePanelMessage {
     }
 }
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_gambling.py:768:0)
+// UNIMPLEMENTED: class _FakeInteraction: field `response` has no usable type annotation (from the __init__ parameter) (tests/test_gambling.py:768:0)
 
 // UNIMPLEMENTED: function `_button` has unannotated parameter(s): view (tests/test_gambling.py:779:0)
 

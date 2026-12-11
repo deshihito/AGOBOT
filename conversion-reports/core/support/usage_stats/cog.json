@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 40,
- "full": 29,
+ "full": 32,
  "partial": 2,
  "unsupported": [
   {
@@ -29,24 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:39:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromisoformat` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:39:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `date` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:39:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/support/usage_stats/cog.py:44:0",

@@ -184,7 +184,13 @@ pub fn _entry_store() -> KVStore {
 
 pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.tempvoice");
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "一時VC",
+        "参加すると専用のボイスチャンネルを自動作成し、名前変更やロックができます。",
+        50,
+        __name__,
+    );
     let mut _entries: Option<KVStore> = ();
     // UNIMPLEMENTED: annotated assignment `_cache` has an unsupported type annotation (core/support/server_assist/features/tempvoice.py:30:0)
 }

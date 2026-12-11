@@ -99,6 +99,6 @@ pub fn points_for(center: i64, guess: i64) -> i64 {
     )
 }
 
-// UNIMPLEMENTED: class GaugeGame: field `teams` has no usable type annotation (from the __init__ parameter) (core/general/gauge/gauge.py:47:0)
+// UNIMPLEMENTED: class GaugeGame: field `rng` has no usable type annotation (from the __init__ parameter) (core/general/gauge/gauge.py:47:0)
 
 fn main() {}

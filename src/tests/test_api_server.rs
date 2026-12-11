@@ -34,7 +34,22 @@ impl _FakeConnection {
     }
 }
 
-// UNIMPLEMENTED: class _FakePool: field `opened` has no usable type annotation (from the __init__ parameter) (tests/test_api_server.py:54:0)
+pub struct _FakePool {
+    pub opened: bool,
+}
+impl _FakePool {
+    pub fn new(_kwargs: HashMap<String, Value>) -> Self {
+        Self { opened: false }
+    }
+    // UNIMPLEMENTED: function `open` has unannotated parameter(s): wait (tests/test_api_server.py:58:4)
+    pub fn close(&self) {
+        self.opened = false;
+    }
+    // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_server.py:65:4)
+    pub fn connection(&self, _kwargs: HashMap<String, Value>) {
+        // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_server.py:66:8)
+    }
+}
 
 // UNIMPLEMENTED: class APIServerSecurityTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_api_server.py:69:0)
 

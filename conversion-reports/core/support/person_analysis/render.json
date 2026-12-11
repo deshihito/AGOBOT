@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/render.py",
  "from": "python",
  "to": "rust",
- "total": 73,
- "full": 56,
+ "total": 76,
+ "full": 62,
  "partial": 3,
  "unsupported": [
   {
@@ -29,24 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
-  },
-  {
-   "src": "core/support/person_analysis/render.py:72:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/person_analysis/render.py:73:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/person_analysis/render.py:74:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
   },
   {
    "src": "core/support/person_analysis/render.py:77:0",

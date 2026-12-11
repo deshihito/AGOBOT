@@ -2,8 +2,8 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 46,
+ "total": 86,
+ "full": 64,
  "partial": 12,
  "unsupported": [
   {
@@ -19,10 +19,16 @@
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST, ItemError"
   },
   {
-   "src": "core/game/lottery.py:77:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `next_draw_time` has unannotated parameter(s): after"
+   "src": "core/game/lottery.py:80:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/lottery.py:80:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/game/lottery.py:86:0",

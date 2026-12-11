@@ -1235,14 +1235,62 @@ pub fn __data_ITEM_FORTUNES() -> &'static HashMap<String, HashMap<String, Vec<St
     })
 }
 
-pub struct Fortune {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fortune {
+    pub number: i64,
+    pub rank: String,
+    pub waka: (String, String),
+    pub summary: String,
+    pub items: Vec<(String, String)>,
+    pub format: String,
+}
+impl std::fmt::Display for Fortune {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Fortune(")?;
+        write!(__f, "number={}", self.number)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "rank='{}'",
+            self.rank.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "waka={:?}", self.waka)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "summary='{}'",
+            self.summary.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "items={:?}", self.items)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "format='{}'",
+            self.format.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
+    }
+}
 impl Fortune {
-    // UNIMPLEMENTED: class variable `number` without a value is unsupported (core/general/omikuji/fortunes.py:339:4)
-    // UNIMPLEMENTED: class variable `rank` without a value is unsupported (core/general/omikuji/fortunes.py:340:4)
-    // UNIMPLEMENTED: class variable `waka` without a value is unsupported (core/general/omikuji/fortunes.py:341:4)
-    // UNIMPLEMENTED: class variable `summary` without a value is unsupported (core/general/omikuji/fortunes.py:342:4)
-    // UNIMPLEMENTED: class variable `items` without a value is unsupported (core/general/omikuji/fortunes.py:343:4)
-    pub const format: &'static str = "normal";
+    pub fn new(
+        number: i64,
+        rank: String,
+        waka: (String, String),
+        summary: String,
+        items: Vec<(String, String)>,
+        format: String,
+    ) -> Self {
+        Self {
+            number,
+            rank,
+            waka,
+            summary,
+            items,
+            format,
+        }
+    }
     // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (core/general/omikuji/fortunes.py:347:4)
     // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): raw (core/general/omikuji/fortunes.py:358:4)
 }

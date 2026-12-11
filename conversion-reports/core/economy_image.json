@@ -2,9 +2,9 @@
  "source": "core/economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 76,
- "full": 53,
- "partial": 5,
+ "total": 81,
+ "full": 63,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/economy_image.py:20:0",
@@ -29,24 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint"
-  },
-  {
-   "src": "core/economy_image.py:47:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
-  },
-  {
-   "src": "core/economy_image.py:57:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
-  },
-  {
-   "src": "core/economy_image.py:58:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `value` without a value is unsupported"
   },
   {
    "src": "core/economy_image.py:67:0",
@@ -133,18 +115,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/economy_image.py:50:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/economy_image.py:60:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

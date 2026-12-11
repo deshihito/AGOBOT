@@ -118,6 +118,46 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -297,56 +337,131 @@ pub fn stop_hint(feature: String) -> String {
 
 // UNIMPLEMENTED: function `_has_humans` has unannotated parameter(s): channel (core/vc/voice_session.py:97:0)
 
-pub struct VoiceLease {}
-impl VoiceLease {
-    // UNIMPLEMENTED: class variable `feature` without a value is unsupported (core/vc/voice_session.py:104:4)
-    // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/vc/voice_session.py:105:4)
-    // UNIMPLEMENTED: class variable `user_name` without a value is unsupported (core/vc/voice_session.py:106:4)
-    // UNIMPLEMENTED: class variable `started_at` without a value is unsupported (core/vc/voice_session.py:107:4)
-    fn __classvar_cleanup() -> Option<Cleanup> {
-        static DATA: std::sync::OnceLock<Option<Cleanup>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
-    }
-    fn __classvar_text_channel() -> () {
-        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+#[derive(Clone, Debug)]
+pub struct VoiceLease {
+    pub feature: String,
+    pub user_id: i64,
+    pub user_name: String,
+    pub started_at: f64,
+    pub cleanup: Option<Cleanup>,
+}
+impl std::fmt::Display for VoiceLease {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "VoiceLease(")?;
+        write!(
+            __f,
+            "feature='{}'",
+            self.feature.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "user_name='{}'",
+            self.user_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "started_at={}", __xlate_fmt_f64(self.started_at))?;
+        write!(__f, ", ")?;
+        write!(__f, "cleanup={:?}", self.cleanup)?;
+        write!(__f, ")")
     }
 }
+impl VoiceLease {
+    pub fn new(
+        feature: String,
+        user_id: i64,
+        user_name: String,
+        started_at: f64,
+        cleanup: Option<Cleanup>,
+    ) -> Self {
+        Self {
+            feature,
+            user_id,
+            user_name,
+            started_at,
+            cleanup,
+        }
+    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:109:4)
+}
 
-pub struct VoiceSession {}
+#[derive(Clone, Debug)]
+pub struct VoiceSession {
+    pub feature: String,
+    pub user_id: i64,
+    pub user_name: String,
+    pub channel_id: Option<i64>,
+    pub started_at: f64,
+    pub cleanup: Option<Cleanup>,
+    pub idle_exempt: bool,
+    pub shared_leases: HashMap<String, VoiceLease>,
+}
+impl std::fmt::Display for VoiceSession {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "VoiceSession(")?;
+        write!(
+            __f,
+            "feature='{}'",
+            self.feature.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "user_name='{}'",
+            self.user_name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "channel_id={:?}", self.channel_id)?;
+        write!(__f, ", ")?;
+        write!(__f, "started_at={}", __xlate_fmt_f64(self.started_at))?;
+        write!(__f, ", ")?;
+        write!(__f, "cleanup={:?}", self.cleanup)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "idle_exempt={}",
+            if self.idle_exempt { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "shared_leases={:?}", self.shared_leases)?;
+        write!(__f, ")")
+    }
+}
 impl VoiceSession {
-    // UNIMPLEMENTED: class variable `guild` without a value is unsupported (core/vc/voice_session.py:114:4)
-    // UNIMPLEMENTED: class variable `feature` without a value is unsupported (core/vc/voice_session.py:115:4)
-    // UNIMPLEMENTED: class variable `user_id` without a value is unsupported (core/vc/voice_session.py:116:4)
-    // UNIMPLEMENTED: class variable `user_name` without a value is unsupported (core/vc/voice_session.py:117:4)
-    // UNIMPLEMENTED: class variable `channel_id` without a value is unsupported (core/vc/voice_session.py:118:4)
-    // UNIMPLEMENTED: class variable `started_at` without a value is unsupported (core/vc/voice_session.py:119:4)
-    fn __classvar_cleanup() -> Option<Cleanup> {
-        static DATA: std::sync::OnceLock<Option<Cleanup>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+    pub fn new(
+        feature: String,
+        user_id: i64,
+        user_name: String,
+        channel_id: Option<i64>,
+        started_at: f64,
+        cleanup: Option<Cleanup>,
+        idle_exempt: bool,
+        shared_leases: HashMap<String, VoiceLease>,
+    ) -> Self {
+        Self {
+            feature,
+            user_id,
+            user_name,
+            channel_id,
+            started_at,
+            cleanup,
+            idle_exempt,
+            shared_leases,
+        }
     }
-    fn __classvar_text_channel() -> () {
-        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
-    }
-    fn __classvar_vc() -> () {
-        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
-    }
-    fn __classvar_idle_task() -> () {
-        static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
-    }
-    pub const idle_exempt: bool = false;
-    fn __classvar_shared_leases() -> HashMap<String, VoiceLease> {
-        static DATA: std::sync::OnceLock<HashMap<String, VoiceLease>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| dataclasses.field()).clone()
-    }
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:114:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:121:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:122:4)
+    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/voice_session.py:123:4)
     pub fn guild_id(&self) -> i64 {
-        VoiceSession::__classvar_guild().id
+        self.guild.id
     }
     pub fn label(&self) -> String {
-        feature_label(VoiceSession::__classvar_feature())
+        feature_label(self.feature)
     }
 }
 

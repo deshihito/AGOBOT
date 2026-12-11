@@ -127,7 +127,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // UNIMPLEMENTED: class FakeMember: field `timeout` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings_escalation.py:49:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings_escalation.py:55:0)
+// UNIMPLEMENTED: class FakeGuild: field `_member` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_warnings_escalation.py:55:0)
 
 // UNIMPLEMENTED: class ApplyEscalationTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_warnings_escalation.py:67:0)
 

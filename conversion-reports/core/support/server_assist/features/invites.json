@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 23,
+ "total": 48,
+ "full": 28,
  "partial": 5,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:19:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

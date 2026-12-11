@@ -2,8 +2,8 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 22,
+ "total": 64,
+ "full": 33,
  "partial": 7,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `use_temp_settings` has unannotated parameter(s): test"
-  },
-  {
-   "src": "tests/test_news_notify.py:46:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_news_notify.py:52:0",
@@ -191,5 +185,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

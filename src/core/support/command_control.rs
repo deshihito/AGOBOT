@@ -221,16 +221,34 @@ pub const RATE_MAX_COUNT: i64 = 1000;
 
 // UNIMPLEMENTED: class RateCounter: field `_clock` has no usable type annotation (from the __init__ parameter) (core/support/command_control.py:130:0)
 
-pub struct Verdict {}
-impl Verdict {
-    // UNIMPLEMENTED: class variable `allowed` without a value is unsupported (core/support/command_control.py:168:4)
-    fn __classvar_reason() -> Option<String> {
-        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+#[derive(Clone, Debug, PartialEq)]
+pub struct Verdict {
+    pub allowed: bool,
+    pub reason: Option<String>,
+    pub retry_after: Option<f64>,
+}
+impl std::fmt::Display for Verdict {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "Verdict(")?;
+        write!(
+            __f,
+            "allowed={}",
+            if self.allowed { "True" } else { "False" }
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "reason={:?}", self.reason)?;
+        write!(__f, ", ")?;
+        write!(__f, "retry_after={:?}", self.retry_after)?;
+        write!(__f, ")")
     }
-    fn __classvar_retry_after() -> Option<f64> {
-        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+}
+impl Verdict {
+    pub fn new(allowed: bool, reason: Option<String>, retry_after: Option<f64>) -> Self {
+        Self {
+            allowed,
+            reason,
+            retry_after,
+        }
     }
 }
 

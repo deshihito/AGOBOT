@@ -128,5 +128,11 @@ pub fn main() {
     let mut logger = __XlateLogger::new("core.support.server_assist.features.autothread");
     // UNIMPLEMENTED: annotated assignment `_seen` has an unsupported type annotation (core/support/server_assist/features/autothread.py:30:0)
     // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autothread.py:31:0)
-    let mut FEATURE = Feature::new();
+    let mut FEATURE = Feature::new(
+        KEY,
+        "自動スレッド",
+        "指定したチャンネルの各メッセージにスレッドを作ります。",
+        80,
+        __name__,
+    );
 }

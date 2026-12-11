@@ -173,6 +173,44 @@ impl __XlateLogger {
         self.emit(50, msg);
     }
 }
+fn __xlate_repr_str(__s: &str) -> String {
+    let __quote = if __s.contains('\'') && !__s.contains('"') {
+        '"'
+    } else {
+        '\''
+    };
+    let mut __out = String::new();
+    __out.push(__quote);
+    for __c in __s.chars() {
+        match __c {
+            '\\' => __out.push_str("\\\\"),
+            '\n' => __out.push_str("\\n"),
+            '\r' => __out.push_str("\\r"),
+            '\t' => __out.push_str("\\t"),
+            __c if __c == __quote => {
+                __out.push('\\');
+                __out.push(__c);
+            }
+            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
+                __out.push_str(&format!("\\x{:02x}", __c as u32));
+            }
+            __c => __out.push(__c),
+        }
+    }
+    __out.push(__quote);
+    __out
+}
+fn __xlate_repr_vec_str(__xs: &[String]) -> String {
+    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
+    format!("[{}]", __parts.join(", "))
+}
+fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
+    let __parts: Vec<&str> = __xs
+        .iter()
+        .map(|__b| if *__b { "True" } else { "False" })
+        .collect();
+    format!("[{}]", __parts.join(", "))
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -266,7 +304,32 @@ pub const PERSONAS: &[&[(&str, &str)]] = &[
 
 pub const _STRENGTH_PATTERN: &[&str] = &["強", "中", "弱", "中", "弱", "強", "中"];
 
-// UNIMPLEMENTED: class VirtualPlayer: field `bot` has no usable type annotation (from the __init__ parameter) (core/game/jinrou/ai_fill.py:67:0)
+pub struct VirtualPlayer {
+    pub id: i64,
+    pub display_name: String,
+    pub name: String,
+    pub bot: bool,
+}
+impl VirtualPlayer {
+    pub fn new(player_id: i64, display_name: String) -> Self {
+        Self {
+            id: player_id,
+            display_name,
+            name: display_name,
+            bot: false,
+        }
+    }
+    pub fn mention(&self) -> String {
+        format!("🤖{}", self.display_name)
+    }
+    pub fn __repr__(&self) -> String {
+        format!(
+            "<VirtualPlayer id={} name={}>",
+            self.id,
+            __xlate_repr_str(&self.display_name)
+        )
+    }
+}
 
 // UNIMPLEMENTED: function `is_ai` has unannotated parameter(s): game, player_id (core/game/jinrou/ai_fill.py:93:0)
 

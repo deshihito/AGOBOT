@@ -94,7 +94,7 @@
    "src": "core/support/server_setup/cog.py:277:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_welcomed_recently` has unannotated parameter(s): onboarding, now"
+   "reason": "function `_welcomed_recently` has unannotated parameter(s): onboarding"
   },
   {
    "src": "core/support/server_setup/cog.py:292:0",

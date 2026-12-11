@@ -2,28 +2,10 @@
  "source": "core/general/ai/coder_service.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 246,
+ "total": 284,
+ "full": 256,
  "partial": 14,
  "unsupported": [
-  {
-   "src": "core/general/ai/coder_service.py:36:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `text` without a value is unsupported"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:37:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `provider` without a value is unsupported"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:38:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `model` without a value is unsupported"
-  },
   {
    "src": "core/general/ai/coder_service.py:79:12",
    "node": "Try",
@@ -101,12 +83,6 @@
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/coder_service.py:140:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/ai/coder_service.py:31:17",

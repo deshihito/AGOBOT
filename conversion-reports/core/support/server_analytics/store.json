@@ -2,8 +2,8 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 80,
+ "total": 111,
+ "full": 79,
  "partial": 13,
  "unsupported": [
   {
@@ -76,13 +76,13 @@
    "src": "core/support/server_analytics/store.py:196:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_prune_days` has unannotated parameter(s): days, today"
+   "reason": "function `_prune_days` has unannotated parameter(s): days"
   },
   {
    "src": "core/support/server_analytics/store.py:210:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_clean_data` has unannotated parameter(s): raw, today"
+   "reason": "function `_clean_data` has unannotated parameter(s): raw"
   },
   {
    "src": "core/support/server_analytics/store.py:228:0",
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `debug` has no rule"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:38:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

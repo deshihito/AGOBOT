@@ -52,27 +52,104 @@ pub const GRID: (i64, i64, i64) = (226, 230, 238);
 
 pub const DEFAULT_ACCENT: (i64, i64, i64) = (88, 101, 242);
 
-pub struct PanelRow {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct PanelRow {
+    pub label: String,
+    pub value: String,
+    pub sub: String,
+    pub bar: Option<f64>,
+}
+impl std::fmt::Display for PanelRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PanelRow(")?;
+        write!(
+            __f,
+            "label='{}'",
+            self.label.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "value='{}'",
+            self.value.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "sub='{}'",
+            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "bar={:?}", self.bar)?;
+        write!(__f, ")")
+    }
+}
 impl PanelRow {
-    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/economy_image.py:47:4)
-    pub const value: &'static str = "";
-    pub const sub: &'static str = "";
-    fn __classvar_bar() -> Option<f64> {
-        static DATA: std::sync::OnceLock<Option<f64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+    pub fn new(label: String, value: String, sub: String, bar: Option<f64>) -> Self {
+        Self {
+            label,
+            value,
+            sub,
+            bar,
+        }
     }
 }
 
-pub struct PanelHero {}
-impl PanelHero {
-    // UNIMPLEMENTED: class variable `label` without a value is unsupported (core/economy_image.py:57:4)
-    // UNIMPLEMENTED: class variable `value` without a value is unsupported (core/economy_image.py:58:4)
-    pub const sub: &'static str = "";
-    fn __classvar_user_id() -> Option<i64> {
-        static DATA: std::sync::OnceLock<Option<i64>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+#[derive(Clone, Debug, PartialEq)]
+pub struct PanelHero {
+    pub label: String,
+    pub value: String,
+    pub sub: String,
+    pub user_id: Option<i64>,
+    pub name: String,
+}
+impl std::fmt::Display for PanelHero {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "PanelHero(")?;
+        write!(
+            __f,
+            "label='{}'",
+            self.label.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "value='{}'",
+            self.value.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "sub='{}'",
+            self.sub.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "user_id={:?}", self.user_id)?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "name='{}'",
+            self.name.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ")")
     }
-    pub const name: &'static str = "";
+}
+impl PanelHero {
+    pub fn new(
+        label: String,
+        value: String,
+        sub: String,
+        user_id: Option<i64>,
+        name: String,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            sub,
+            user_id,
+            name,
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): draw, font (core/economy_image.py:67:0)

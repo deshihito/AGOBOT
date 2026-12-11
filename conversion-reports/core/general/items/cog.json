@@ -2,8 +2,8 @@
  "source": "core/general/items/cog.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 108,
+ "total": 139,
+ "full": 112,
  "partial": 7,
  "unsupported": [
   {
@@ -55,22 +55,10 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/general/items/cog.py:113:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
    "src": "core/general/items/cog.py:114:36",
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/items/cog.py:116:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/general/items/cog.py:117:36",

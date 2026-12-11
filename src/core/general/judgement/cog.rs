@@ -264,11 +264,12 @@ pub fn main() {
                                 || -> Option<()> {
                                     let mut needle = ();
                                     let mut NEEDLE_AVAILABLE = false;
-                                    __XlateLogger::new("core.general.judgement.cog")
-                                        .warning(&format!(
+                                    __XlateLogger::new("core.general.judgement.cog").warning(
+                                        &format!(
                                         "{}",
                                         "needle を読み込めなかったため、判定機能は無効になります"
-                                    ));
+                                    ),
+                                    );
                                     None
                                 },
                             ));

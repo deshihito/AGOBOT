@@ -9,6 +9,8 @@
 //! 氏名はメンションではなくプレーンテキスト（core/general/user_names.py
 //! の方針）。描画は純関数で、render_cached の LRU で再描画を抑える。
 
+use std::collections::HashMap;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -889,6 +891,9 @@ pub struct OverviewImage {
     pub member_count: Option<i64>,
     pub started_at: String,
     pub overview: Overview,
+    pub top_user_names: HashMap<i64, String>,
+    pub top_reacted_names: HashMap<i64, String>,
+    pub top_mentioned_names: HashMap<i64, String>,
 }
 impl std::fmt::Display for OverviewImage {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -908,6 +913,12 @@ impl std::fmt::Display for OverviewImage {
         )?;
         write!(__f, ", ")?;
         write!(__f, "overview={:?}", self.overview)?;
+        write!(__f, ", ")?;
+        write!(__f, "top_user_names={:?}", self.top_user_names)?;
+        write!(__f, ", ")?;
+        write!(__f, "top_reacted_names={:?}", self.top_reacted_names)?;
+        write!(__f, ", ")?;
+        write!(__f, "top_mentioned_names={:?}", self.top_mentioned_names)?;
         write!(__f, ")")
     }
 }
@@ -917,17 +928,20 @@ impl OverviewImage {
         member_count: Option<i64>,
         started_at: String,
         overview: Overview,
+        top_user_names: HashMap<i64, String>,
+        top_reacted_names: HashMap<i64, String>,
+        top_mentioned_names: HashMap<i64, String>,
     ) -> Self {
         Self {
             server_name,
             member_count,
             started_at,
             overview,
+            top_user_names,
+            top_reacted_names,
+            top_mentioned_names,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/render.py:97:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/render.py:98:4)
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/render.py:99:4)
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -936,6 +950,7 @@ pub struct HeatmapImage {
     pub started_at: String,
     pub period_start: String,
     pub period_end: String,
+    pub matrix: Vec<Vec<i64>>,
 }
 impl std::fmt::Display for HeatmapImage {
     fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -963,6 +978,8 @@ impl std::fmt::Display for HeatmapImage {
             "period_end='{}'",
             self.period_end.replace('\\', "\\\\").replace('\'', "\\'")
         )?;
+        write!(__f, ", ")?;
+        write!(__f, "matrix={:?}", self.matrix)?;
         write!(__f, ")")
     }
 }
@@ -972,15 +989,16 @@ impl HeatmapImage {
         started_at: String,
         period_start: String,
         period_end: String,
+        matrix: Vec<Vec<i64>>,
     ) -> Self {
         Self {
             server_name,
             started_at,
             period_start,
             period_end,
+            matrix,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/support/server_analytics/render.py:108:4)
 }
 
 // UNIMPLEMENTED: function `_period_text` has unannotated parameter(s): start, end (core/support/server_analytics/render.py:111:0)
@@ -1023,25 +1041,43 @@ pub fn _overview_version(data: OverviewImage) -> String {
                 ov.top_reacted.into_iter().collect::<Vec<_>>(),
                 ov.top_mentioned.into_iter().collect::<Vec<_>>(),
                 {
-                    let mut __v = data.top_user_names.items().clone();
+                    let mut __v = data
+                        .top_user_names
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<_>>()
+                        .clone();
                     __v.sort();
                     __v
                 }
-                .into_iter()
+                .iter()
+                .cloned()
                 .collect::<Vec<_>>(),
                 {
-                    let mut __v = data.top_reacted_names.items().clone();
+                    let mut __v = data
+                        .top_reacted_names
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<_>>()
+                        .clone();
                     __v.sort();
                     __v
                 }
-                .into_iter()
+                .iter()
+                .cloned()
                 .collect::<Vec<_>>(),
                 {
-                    let mut __v = data.top_mentioned_names.items().clone();
+                    let mut __v = data
+                        .top_mentioned_names
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<_>>()
+                        .clone();
                     __v.sort();
                     __v
                 }
-                .into_iter()
+                .iter()
+                .cloned()
                 .collect::<Vec<_>>()
             )
         )
@@ -1110,8 +1146,9 @@ pub fn _heatmap_version(data: HeatmapImage) -> String {
                 data.period_start,
                 data.period_end,
                 data.matrix
-                    .into_iter()
-                    .map(|row| row.into_iter().collect::<Vec<_>>())
+                    .iter()
+                    .cloned()
+                    .map(|row| row.iter().cloned().collect::<Vec<_>>())
                     .into_iter()
                     .collect::<Vec<_>>()
             )
@@ -1145,7 +1182,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
         data.server_name,
         subtexts,
     );
-    let mut matrix = data.matrix
+    let mut matrix = !(data.matrix).is_empty()
         || (0..7)
             .collect::<Vec<i64>>()
             .into_iter()

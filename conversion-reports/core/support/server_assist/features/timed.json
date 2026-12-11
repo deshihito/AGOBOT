@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/timed.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 50,
- "partial": 8,
+ "total": 156,
+ "full": 108,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/timed.py:11:0",
@@ -73,10 +73,28 @@
    "reason": "function `_normalize` has unannotated parameter(s): raw"
   },
   {
-   "src": "core/support/server_assist/features/timed.py:70:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function parse_relative_time: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/server_assist/features/timed.py:72:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:72:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `fullmatch` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:75:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:76:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `group` has no rule"
   },
   {
    "src": "core/support/server_assist/features/timed.py:83:0",
@@ -112,25 +130,25 @@
    "src": "core/support/server_assist/features/timed.py:148:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `due_schedules` has unannotated parameter(s): current, now"
+   "reason": "function `due_schedules` has unannotated parameter(s): current"
   },
   {
    "src": "core/support/server_assist/features/timed.py:162:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `send_due` has unannotated parameter(s): guild, current, now"
+   "reason": "function `send_due` has unannotated parameter(s): guild, current"
   },
   {
    "src": "core/support/server_assist/features/timed.py:197:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `due_reminders` has unannotated parameter(s): current, now"
+   "reason": "function `due_reminders` has unannotated parameter(s): current"
   },
   {
    "src": "core/support/server_assist/features/timed.py:206:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `send_due_reminders` has unannotated parameter(s): guild, current, now"
+   "reason": "function `send_due_reminders` has unannotated parameter(s): guild, current"
   },
   {
    "src": "core/support/server_assist/features/timed.py:250:0",
@@ -221,12 +239,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/support/server_assist/features/timed.py:37:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [
@@ -265,6 +277,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_assist/features/timed.py:77:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/timed.py:26:10",

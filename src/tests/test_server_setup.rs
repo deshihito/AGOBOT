@@ -131,13 +131,20 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // project import `core.support.server_setup` resolved via crate::
 
-// UNIMPLEMENTED: class FakeRole: field `mention` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:28:0)
+pub struct FakeRole {
+    pub mention: String,
+}
+impl FakeRole {
+    // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): role_id, name, position (tests/test_server_setup.py:29:4)
+    // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_setup.py:33:4)
+    // UNIMPLEMENTED: function `__lt__` has unannotated parameter(s): other (tests/test_server_setup.py:36:4)
+}
 
-// UNIMPLEMENTED: class FakeChannel: field `mention` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:40:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:40:0)
 
 // UNIMPLEMENTED: class FakeWebhook: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:60:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:67:0)
+// UNIMPLEMENTED: class FakeGuild: field `top` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:67:0)
 
 // UNIMPLEMENTED: class FakeResponse: field `edit_message` has no usable type annotation (from the __init__ parameter) (tests/test_server_setup.py:91:0)
 

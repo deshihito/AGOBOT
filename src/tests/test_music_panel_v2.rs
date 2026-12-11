@@ -201,7 +201,7 @@ pub fn fake_cog() -> __XlateNamespace {
 
 // UNIMPLEMENTED: return type of `_panel_state` cannot be determined uniquely from its return statements (tests/test_music_panel_v2.py:100:0)
 
-// UNIMPLEMENTED: class _FakeResponder: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_music_panel_v2.py:111:0)
+// UNIMPLEMENTED: class _FakeResponder: field `source` has no usable type annotation (from the __init__ parameter) (tests/test_music_panel_v2.py:111:0)
 
 // UNIMPLEMENTED: class MusicPanelImplDriveTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_music_panel_v2.py:126:0)
 

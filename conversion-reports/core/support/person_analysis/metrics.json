@@ -2,8 +2,8 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 583,
- "full": 517,
+ "total": 608,
+ "full": 543,
  "partial": 42,
  "unsupported": [
   {
@@ -127,12 +127,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:184:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
    "src": "core/support/person_analysis/metrics.py:189:12",
    "node": "Call",
    "rule": "py-call-default",
@@ -145,10 +139,10 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:193:11",
-   "node": "Call",
+   "src": "core/support/person_analysis/metrics.py:197:21",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "keyword arguments are not supported"
+   "reason": "method `get` has no rule"
   }
  ],
  "partial_notes": [

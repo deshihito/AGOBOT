@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 13,
+ "total": 39,
+ "full": 18,
  "partial": 1,
  "unsupported": [
   {
@@ -125,12 +125,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:28:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   }
  ],
  "partial_notes": [

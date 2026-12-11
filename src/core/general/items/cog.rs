@@ -405,9 +405,9 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
         let mut sub = format!("売却 {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
         if definition["kind"] == "consumable" {
             sub.push_str(&format!("／{}", definition["desc"]));
-            consumables.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))));
+            consumables.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, ()));
         } else {
-            plain.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))));
+            plain.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, ()));
         }
     }
     (plain, consumables)

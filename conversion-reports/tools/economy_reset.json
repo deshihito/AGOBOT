@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 223,
  "full": 176,
- "partial": 13,
+ "partial": 15,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:28:0",
@@ -175,18 +175,6 @@
    "reason": "method `home` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:300:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `now` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:300:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strftime` has no rule"
-  },
-  {
    "src": "tools/economy_reset.py:302:36",
    "node": "MethodCall",
    "rule": null,
@@ -235,6 +223,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tools/economy_reset.py:300:27",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tools/economy_reset.py:300:27",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
    "src": "tools/economy_reset.py:37:4",

@@ -2,9 +2,9 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 62,
- "full": 31,
- "partial": 11,
+ "total": 81,
+ "full": 42,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_voice_session.py:16:0",
@@ -46,13 +46,55 @@
    "src": "tests/test_voice_session.py:63:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `mention` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `plain_contents` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_voice_session.py:90:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `disconnect_calls` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_voice_session.py:91:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__init__` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "tests/test_voice_session.py:97:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `is_connected` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_voice_session.py:100:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `disconnect` has unannotated parameter(s): force"
+  },
+  {
+   "src": "tests/test_voice_session.py:108:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `move_to` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "tests/test_voice_session.py:111:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `listen` has unannotated parameter(s): sink"
+  },
+  {
+   "src": "tests/test_voice_session.py:115:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `is_listening` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_voice_session.py:121:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play` has unannotated parameter(s): source, after"
+  },
+  {
+   "src": "tests/test_voice_session.py:127:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `is_playing` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_voice_session.py:134:0",
@@ -157,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_voice_session.py:130:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_paused` inferred as `bool`"
   },
   {
    "src": "tests/test_voice_session.py:22:4",

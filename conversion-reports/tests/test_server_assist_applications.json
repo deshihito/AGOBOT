@@ -58,7 +58,7 @@
    "src": "tests/test_server_assist_applications.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `panel` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_applications.py:71:0",

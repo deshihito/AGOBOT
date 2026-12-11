@@ -2,9 +2,9 @@
  "source": "core/game/seizon/cog.py",
  "from": "python",
  "to": "rust",
- "total": 271,
- "full": 235,
- "partial": 10,
+ "total": 329,
+ "full": 296,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:28:0",
@@ -55,12 +55,6 @@
    "reason": "project import `core.leaderboard_image` has unresolved symbol(s): fetch_avatar_bytes, render_leaderboard_png"
   },
   {
-   "src": "core/game/seizon/cog.py:49:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fossil_age` has unannotated parameter(s): dt, now"
-  },
-  {
    "src": "core/game/seizon/cog.py:105:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -97,18 +91,6 @@
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/seizon/cog.py:159:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _parse_ts: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/seizon/cog.py:164:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _today: return type annotation has no Rust equivalent in v1"
-  },
-  {
    "src": "core/game/seizon/cog.py:200:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -124,7 +106,7 @@
    "src": "core/game/seizon/cog.py:218:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `compute_altitude` has unannotated parameter(s): records, now"
+   "reason": "function `compute_altitude` has unannotated parameter(s): records"
   },
   {
    "src": "core/game/seizon/cog.py:251:38",
@@ -149,12 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/game/seizon/cog.py:61:6",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `timezone` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/seizon/cog.py:74:0",
@@ -205,6 +181,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/seizon/cog.py:166:11",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "core/game/seizon/cog.py:238:4",

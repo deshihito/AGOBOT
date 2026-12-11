@@ -27,7 +27,7 @@
 
 // UNIMPLEMENTED: function `_cog` has unannotated parameter(s): users (tests/test_seizon.py:70:0)
 
-// UNIMPLEMENTED: function `_record` has unannotated parameter(s): ts, signal (tests/test_seizon.py:80:0)
+// UNIMPLEMENTED: function `_record` has unannotated parameter(s): signal (tests/test_seizon.py:80:0)
 
 // UNIMPLEMENTED: class CalculateTitleTests: inheritance from unittest.TestCase is not supported in v1 (tests/test_seizon.py:84:0)
 

@@ -2,57 +2,15 @@
  "source": "core/support/server_analytics/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 14,
+ "total": 35,
+ "full": 28,
  "partial": 2,
  "unsupported": [
-  {
-   "src": "core/support/server_analytics/metrics.py:18:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:19:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:25:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:26:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:27:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:28:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/support/server_analytics/metrics.py:29:4",
-   "node": "AnnAssign",
-   "rule": "py-dataclass-field",
-   "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
   {
    "src": "core/support/server_analytics/metrics.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_window` has unannotated parameter(s): snapshot, end"
+   "reason": "function `_window` has unannotated parameter(s): snapshot"
   },
   {
    "src": "core/support/server_analytics/metrics.py:43:0",
@@ -70,13 +28,13 @@
    "src": "core/support/server_analytics/metrics.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_overview` has unannotated parameter(s): snapshot, end"
+   "reason": "function `build_overview` has unannotated parameter(s): snapshot"
   },
   {
    "src": "core/support/server_analytics/metrics.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_heatmap` has unannotated parameter(s): snapshot, end"
+   "reason": "function `build_heatmap` has unannotated parameter(s): snapshot"
   }
  ],
  "partial_notes": [

@@ -86,7 +86,7 @@ pub use crate::core::support::emojis::THU;
 
 pub use crate::core::vc::voicechanger::common::CHANNELS;
 
-// UNIMPLEMENTED: class AdaptiveWSOLAPitchShifter: field `win_size` has no usable type annotation (from the __init__ parameter) (core/vc/voicechanger/shifter.py:23:0)
+// UNIMPLEMENTED: class AdaptiveWSOLAPitchShifter: field `prev_tail` has no usable type annotation (from the __init__ parameter) (core/vc/voicechanger/shifter.py:23:0)
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger"));

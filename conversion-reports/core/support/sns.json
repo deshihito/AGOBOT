@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 846,
- "full": 695,
- "partial": 22,
+ "total": 849,
+ "full": 701,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/sns.py:5:0",
@@ -95,18 +95,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from Exception is not supported in v1"
-  },
-  {
-   "src": "core/support/sns.py:163:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `kind` without a value is unsupported"
-  },
-  {
-   "src": "core/support/sns.py:164:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/support/sns.py:181:4",
@@ -787,12 +775,6 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/sns.py:165:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "core/support/sns.py:216:4",

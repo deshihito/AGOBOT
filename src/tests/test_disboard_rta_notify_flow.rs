@@ -52,7 +52,7 @@ pub const BOT_IDS: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: class FakeTable: field `_db` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:108:0)
 
-// UNIMPLEMENTED: class FakeDB: field `tables` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:212:0)
+// UNIMPLEMENTED: class FakeDB: field `rpc_calls` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:212:0)
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_disboard_rta_notify_flow.py:231:0)
 

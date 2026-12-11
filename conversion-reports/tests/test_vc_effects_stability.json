@@ -16,7 +16,7 @@
    "src": "tests/test_vc_effects_stability.py:28:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `_playing` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `fail_play` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_vc_effects_stability.py:50:0",

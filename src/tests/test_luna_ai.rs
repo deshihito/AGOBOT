@@ -162,7 +162,17 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakePostgrestQuery: field `store` has no usable type annotation (from the __init__ parameter) (tests/test_luna_ai.py:591:0)
 
-// UNIMPLEMENTED: class FakePostgrestClient: field `store` has no usable type annotation (from the __init__ parameter) (tests/test_luna_ai.py:635:0)
+pub struct FakePostgrestClient {
+    pub store: Value,
+}
+impl FakePostgrestClient {
+    pub fn new() -> Self {
+        Self {
+            store: serde_json::json!({}),
+        }
+    }
+    // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_luna_ai.py:639:4)
+}
 
 // UNIMPLEMENTED: class PersonaMemoryDbTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_luna_ai.py:643:0)
 
@@ -182,7 +192,17 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class SlimContextTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_luna_ai.py:875:0)
 
-// UNIMPLEMENTED: class FakeLoadingMessage: field `deleted` has no usable type annotation (from the __init__ parameter) (tests/test_luna_ai.py:896:0)
+pub struct FakeLoadingMessage {
+    pub deleted: bool,
+}
+impl FakeLoadingMessage {
+    pub fn new() -> Self {
+        Self { deleted: false }
+    }
+    pub async fn delete(&self) {
+        self.deleted = true;
+    }
+}
 
 // UNIMPLEMENTED: class FakeLoadingChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_luna_ai.py:904:0)
 

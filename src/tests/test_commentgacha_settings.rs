@@ -314,13 +314,29 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
+// UNIMPLEMENTED: class FakeMessage: field `content` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:191:0)
 
 // UNIMPLEMENTED: return type of `settings_dict` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:201:0)
 
 // UNIMPLEMENTED: class CogSettingsGateTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_commentgacha_settings.py:207:0)
 
-// UNIMPLEMENTED: class FakeKV: field `remote` has no usable type annotation (from the __init__ parameter) (tests/test_commentgacha_settings.py:276:0)
+pub struct FakeKV {
+    pub remote: Value,
+}
+impl FakeKV {
+    pub fn new() -> Self {
+        Self {
+            remote: serde_json::json!({}),
+        }
+    }
+    pub fn load_local(&self) -> Value {
+        serde_json::json!({})
+    }
+    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:283:4)
+    // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_commentgacha_settings.py:286:4)
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_commentgacha_settings.py:289:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_commentgacha_settings.py:292:4)
+}
 
 // UNIMPLEMENTED: class PanelTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_commentgacha_settings.py:296:0)
 

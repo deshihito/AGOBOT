@@ -70,7 +70,7 @@
    "src": "core/game/gomoku/cog.py:139:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `players` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `board` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/gomoku/cog.py:155:0",

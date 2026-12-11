@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 64,
- "partial": 8,
+ "total": 94,
+ "full": 71,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:22:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _load: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/game/wordle/cog.py:54:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `daily_key` has unannotated parameter(s): now"
   },
   {
    "src": "core/game/wordle/cog.py:63:11",
@@ -127,6 +121,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/wordle/cog.py:56:19",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/game/wordle/cog.py:56:11",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
    "src": "core/game/wordle/cog.py:51:8",

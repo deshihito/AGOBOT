@@ -70,7 +70,7 @@
    "src": "core/vc/voicechanger/shifter.py:23:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `win_size` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `prev_tail` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [

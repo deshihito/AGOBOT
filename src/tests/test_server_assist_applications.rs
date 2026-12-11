@@ -131,7 +131,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 // UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_applications.py:42:0)
 
-// UNIMPLEMENTED: class FakeGuild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_applications.py:54:0)
+// UNIMPLEMENTED: class FakeGuild: field `panel` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_applications.py:54:0)
 
 // UNIMPLEMENTED: class ApplicationSettingsTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_assist_applications.py:71:0)
 

@@ -823,13 +823,38 @@ pub fn _sns_github_token() -> String {
 
 // UNIMPLEMENTED: class SnsError: inheritance from Exception is not supported in v1 (core/support/sns.py:155:0)
 
-pub struct SnsMedia {}
+#[derive(Clone, Debug, PartialEq)]
+pub struct SnsMedia {
+    pub kind: String,
+    pub url: String,
+    pub thumbnail: Option<String>,
+}
+impl std::fmt::Display for SnsMedia {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "SnsMedia(")?;
+        write!(
+            __f,
+            "kind='{}'",
+            self.kind.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(
+            __f,
+            "url='{}'",
+            self.url.replace('\\', "\\\\").replace('\'', "\\'")
+        )?;
+        write!(__f, ", ")?;
+        write!(__f, "thumbnail={:?}", self.thumbnail)?;
+        write!(__f, ")")
+    }
+}
 impl SnsMedia {
-    // UNIMPLEMENTED: class variable `kind` without a value is unsupported (core/support/sns.py:163:4)
-    // UNIMPLEMENTED: class variable `url` without a value is unsupported (core/support/sns.py:164:4)
-    fn __classvar_thumbnail() -> Option<String> {
-        static DATA: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
-        DATA.get_or_init(|| ()).clone()
+    pub fn new(kind: String, url: String, thumbnail: Option<String>) -> Self {
+        Self {
+            kind,
+            url,
+            thumbnail,
+        }
     }
 }
 

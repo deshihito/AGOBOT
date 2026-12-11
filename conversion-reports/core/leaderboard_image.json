@@ -2,9 +2,9 @@
  "source": "core/leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 180,
- "partial": 5,
+ "total": 220,
+ "full": 187,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/leaderboard_image.py:19:0",
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): FONT_PATH, render_cached"
-  },
-  {
-   "src": "core/leaderboard_image.py:51:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `name` without a value is unsupported"
-  },
-  {
-   "src": "core/leaderboard_image.py:52:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `value` without a value is unsupported"
   },
   {
    "src": "core/leaderboard_image.py:58:0",
@@ -217,18 +205,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/leaderboard_image.py:53:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
-  },
-  {
-   "src": "core/leaderboard_image.py:55:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

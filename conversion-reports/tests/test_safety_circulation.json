@@ -2,8 +2,8 @@
  "source": "tests/test_safety_circulation.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 22,
+ "total": 51,
+ "full": 25,
  "partial": 10,
  "unsupported": [
   {
@@ -95,18 +95,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.TestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:31:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:31:5",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_circulation.py:478:4",

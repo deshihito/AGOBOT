@@ -70,7 +70,7 @@
    "src": "core/game/daifugo/cog.py:115:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `phase` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `turn` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "core/game/daifugo/cog.py:280:0",

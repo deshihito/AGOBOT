@@ -2,40 +2,10 @@
  "source": "core/general/omikuji/fortunes.py",
  "from": "python",
  "to": "rust",
- "total": 940,
- "full": 902,
+ "total": 946,
+ "full": 913,
  "partial": 26,
  "unsupported": [
-  {
-   "src": "core/general/omikuji/fortunes.py:339:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `number` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:340:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `rank` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:341:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `waka` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:342:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `summary` without a value is unsupported"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:343:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `items` without a value is unsupported"
-  },
   {
    "src": "core/general/omikuji/fortunes.py:347:4",
    "node": "Function",

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/embedbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 35,
+ "total": 67,
+ "full": 40,
  "partial": 8,
  "unsupported": [
   {
@@ -113,12 +113,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/embedbuilder.py:26:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:38:0",

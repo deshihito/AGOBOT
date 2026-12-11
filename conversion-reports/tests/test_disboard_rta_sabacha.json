@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 30,
- "full": 18,
- "partial": 2,
+ "full": 20,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_sabacha.py:1:0",
@@ -43,24 +43,6 @@
    "reason": "inheritance from unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_disboard_rta_sabacha.py:8:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:8:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `datetime` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:9:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `timestamp` has no rule"
-  },
-  {
    "src": "tests/test_disboard_rta_sabacha.py:99:4",
    "node": "Call",
    "rule": null,
@@ -79,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:9:18",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
   }
  ],
  "llm_filled": 0,

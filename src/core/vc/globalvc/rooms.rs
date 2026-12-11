@@ -186,6 +186,46 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_fmt_f64(__v: f64) -> String {
+    if __v.is_nan() {
+        return "nan".to_string();
+    }
+    if __v.is_infinite() {
+        return if __v.is_sign_negative() {
+            "-inf".to_string()
+        } else {
+            "inf".to_string()
+        };
+    }
+    if __v == 0.0 {
+        return if __v.is_sign_negative() {
+            "-0.0".to_string()
+        } else {
+            "0.0".to_string()
+        };
+    }
+    let __abs = __v.abs();
+    if __abs >= 1e16 || __abs < 1e-4 {
+        let __raw = format!("{:e}", __v);
+        if let Some((__mant, __exp_str)) = __raw.split_once('e') {
+            let __exp: i32 = __exp_str.parse().unwrap_or(0);
+            let __sign = if __exp < 0 { '-' } else { '+' };
+            let __exp_abs = __exp.abs();
+            return if __exp_abs < 10 {
+                format!("{}e{}0{}", __mant, __sign, __exp_abs)
+            } else {
+                format!("{}e{}{}", __mant, __sign, __exp_abs)
+            };
+        }
+        return __raw;
+    }
+    let __s = format!("{}", __v);
+    if !__s.contains('.') && !__s.contains('e') {
+        format!("{}.0", __s)
+    } else {
+        __s
+    }
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -460,6 +500,7 @@ pub struct RoomConfig {
     pub private: bool,
     pub password: String,
     pub description: String,
+    pub created_at: f64,
     pub permanent: bool,
     pub theme: String,
     pub theme_auto: bool,
@@ -498,6 +539,8 @@ impl std::fmt::Display for RoomConfig {
             "description='{}'",
             self.description.replace('\\', "\\\\").replace('\'', "\\'")
         )?;
+        write!(__f, ", ")?;
+        write!(__f, "created_at={}", __xlate_fmt_f64(self.created_at))?;
         write!(__f, ", ")?;
         write!(
             __f,
@@ -540,6 +583,7 @@ impl RoomConfig {
         private: bool,
         password: String,
         description: String,
+        created_at: f64,
         permanent: bool,
         theme: String,
         theme_auto: bool,
@@ -554,6 +598,7 @@ impl RoomConfig {
             private,
             password,
             description,
+            created_at,
             permanent,
             theme,
             theme_auto,
@@ -561,7 +606,6 @@ impl RoomConfig {
             language,
         }
     }
-    // UNIMPLEMENTED: dataclass field with non-literal default or unsupported annotation (core/vc/globalvc/rooms.py:45:4)
 }
 
 pub fn __data_ROOMS() -> &'static HashMap<String, RoomConfig> {
@@ -664,23 +708,7 @@ pub fn ensure_official_rooms() -> Vec<String> {
             if __data_ROOMS().contains_key(&name) {
                 continue;
             }
-            __data_ROOMS().insert(
-                name,
-                RoomConfig::new(
-                    name,
-                    0,
-                    0,
-                    0,
-                    false,
-                    "".to_string(),
-                    desc,
-                    true,
-                    "".to_string(),
-                    auto,
-                    false,
-                    code,
-                ),
-            );
+            __data_ROOMS().insert(name, RoomConfig::new());
             created.push(name);
         }
     }

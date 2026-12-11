@@ -2,8 +2,8 @@
  "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total": 165,
- "full": 138,
+ "total": 173,
+ "full": 151,
  "partial": 7,
  "unsupported": [
   {
@@ -11,24 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `itertools` has no Rust mapping"
-  },
-  {
-   "src": "core/ads.py:56:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `name` without a value is unsupported"
-  },
-  {
-   "src": "core/ads.py:57:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `text` without a value is unsupported"
-  },
-  {
-   "src": "core/ads.py:58:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `url` without a value is unsupported"
   },
   {
    "src": "core/ads.py:89:0",
@@ -83,18 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `create_task` has no rule"
-  },
-  {
-   "src": "core/ads.py:64:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/ads.py:69:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/ads.py:76:16",

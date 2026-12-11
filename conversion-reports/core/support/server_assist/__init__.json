@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/__init__.py",
  "from": "python",
  "to": "rust",
- "total": 94,
- "full": 68,
+ "total": 98,
+ "full": 75,
  "partial": 4,
  "unsupported": [
   {
@@ -23,24 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.channel_safety` has unresolved symbol(s): is_hidden_channel"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:28:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `key` without a value is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:29:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `label` without a value is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:30:4",
-   "node": "Assign",
-   "rule": "py-class-var",
-   "reason": "class variable `description` without a value is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:34:4",
