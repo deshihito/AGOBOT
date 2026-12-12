@@ -1463,7 +1463,7 @@ impl ContextResult {
         for link in self.links {
             let mut host = urlsplit({
                 let __v = (link.final_url).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     link.url
@@ -1471,11 +1471,13 @@ impl ContextResult {
             })
             .netloc;
             let mut label = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-            lines.push(if !((link.error).is_some()) {
-                format!("{} {}（{}）", SUCCESS, label, host)
-            } else {
-                format!("⚠️ {}: {}", host, link.error)
-            });
+            lines.push(
+                if !((link.error).as_ref().is_some_and(|__x| !__x.is_empty())) {
+                    format!("{} {}（{}）", SUCCESS, label, host)
+                } else {
+                    format!("⚠️ {}: {}", host, link.error)
+                },
+            );
         }
         if (self.history_count != 0) {
             lines.push(format!("💬 直近{}件の会話", self.history_count));
@@ -1490,7 +1492,7 @@ impl ContextResult {
 pub fn parse_options(prompt: String) -> ContextOptions {
     let mut history = 0;
     let mut r#match = __data__HISTORY_RE().search(&prompt);
-    if (r#match).is_some() {
+    if (r#match).as_ref().is_some_and(|__x| true) {
         history = if !(r#match.as_ref().unwrap().group(1)).is_empty() {
             std::cmp::min(
                 __xlate_parse_int(&r#match.as_ref().unwrap().group(1)),
@@ -1501,7 +1503,9 @@ pub fn parse_options(prompt: String) -> ContextOptions {
         };
         history = std::cmp::max(history, 1);
     }
-    let mut read_links = !((__data__NOLINK_RE().search(&prompt)).is_some());
+    let mut read_links = !((__data__NOLINK_RE().search(&prompt))
+        .as_ref()
+        .is_some_and(|__x| true));
     let mut cleaned = __data__NOLINK_RE().sub(&"", &__data__HISTORY_RE().sub(&"", &prompt));
     ContextOptions::new(cleaned.trim().to_string(), history, read_links)
 }
@@ -1510,7 +1514,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
     let mut urls: Vec<String> = vec![];
     for raw in __data__URL_RE().findall(&{
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1524,7 +1528,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
         if __truthy(
             &({
                 let __v = (url).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(!urls.contains(&(url)))).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
@@ -1741,7 +1745,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
     if __truthy(
         &({
             let __v = (description).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(&(!text.contains(&description))).unwrap()
             } else {
                 serde_json::to_value(&(__v)).unwrap()
@@ -1757,7 +1761,7 @@ pub fn _html_to_text(html: String) -> (String, String) {
     (title, text)
 }
 
-pub fn _normalize(text: String) -> String {
+pub fn _normalize(mut text: String) -> String {
     text = text.replace(&"\r", &"");
     text = __XlatePattern::new(&"[ \\t\\u3000]+").sub(&" ", &text);
     text = __XlatePattern::new(&" ?\\n ?").sub(&"\n", &text);
@@ -1778,16 +1782,16 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         __xlate_slice_vec(&body, None, Some(2048 as i64), None),
         re.IGNORECASE,
     );
-    if (meta).is_some() {
+    if (meta).as_ref().is_some_and(|__x| true) {
         candidates.push(meta.as_ref().unwrap().group(1).decode("ascii", "ignore"));
     }
-    candidates += vec![
+    candidates.extend(vec![
         "utf-8".to_string(),
         "cp932".to_string(),
         "euc-jp".to_string(),
-    ];
+    ]);
     for enc in candidates {
-        if !((enc).is_some()) {
+        if !((enc).as_ref().is_some_and(|__x| !__x.is_empty())) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_context.py:229:8)
@@ -1873,7 +1877,7 @@ pub async fn fetch_links(urls: Vec<String>) -> Vec<LinkResult> {
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_context.py:307:4)
 }
 
-pub fn _clip(text: String, limit: i64) -> String {
+pub fn _clip(mut text: String, limit: i64) -> String {
     text = text.trim().to_string();
     if ((text).chars().count() as i64) <= limit {
         text
@@ -1998,16 +2002,16 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
     let mut referenced = (_referenced_message(ctx)).await;
     if referenced.is_some() {
         let mut ref_text = _clip(
-            _message_text(&(serde_json::to_value(&(referenced)).unwrap())),
+            _message_text(&(referenced.clone().unwrap())),
             MAX_REPLY_CHARS,
         );
         if !(ref_text).is_empty() {
-            let mut who = _sanitize(referenced.author.display_name);
+            let mut who = _sanitize(referenced.clone().unwrap().author.display_name);
             blocks.push(format!("【返信元メッセージ: {}】\n{}", who, ref_text));
             result.reply_included = true;
         }
         if options.read_links {
-            for url in extract_urls(referenced.content || !("").is_empty()) {
+            for url in extract_urls(referenced.clone().unwrap().content || !("").is_empty()) {
                 if !urls.contains(&(url)) {
                     urls.push(url.clone());
                 }
@@ -2020,7 +2024,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
         for link in result.links {
             __data_logger().info(&format!("!ai link: {} -> {}", link.url, {
                 let __v = (link.error).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     format!("ok {}文字", ((link.text).chars().count() as i64))
@@ -2035,7 +2039,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 1, __x))
         {
-            if (link.error).is_some() {
+            if (link.error).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 blocks.push(format!(
                     "【参照リンク {}: {}】\n取得失敗: {}",
                     index, link.url, link.error
@@ -2066,7 +2070,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
                 index,
                 {
                     let __v = (link.final_url).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         link.url

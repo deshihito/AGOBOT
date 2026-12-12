@@ -2,8 +2,8 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 966,
- "full": 885,
+ "total": 975,
+ "full": 897,
  "partial": 62,
  "unsupported": [
   {
@@ -26,24 +26,6 @@
   },
   {
    "src": "tests/test_gvc_room_themes.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:122:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -379,7 +379,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"VOICE_RESTORE_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH

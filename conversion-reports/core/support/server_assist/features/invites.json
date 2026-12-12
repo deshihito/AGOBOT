@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/invites.py",
  "from": "python",
  "to": "rust",
- "total": 363,
- "full": 320,
- "partial": 27,
+ "total": 357,
+ "full": 314,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/invites.py:8:0",
@@ -41,24 +41,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:92:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:101:58",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/invites.py:102:55",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/invites.py:107:60",

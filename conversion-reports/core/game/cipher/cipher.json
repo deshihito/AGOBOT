@@ -2,7 +2,7 @@
  "source": "core/game/cipher/cipher.py",
  "from": "python",
  "to": "rust",
- "total": 563,
+ "total": 564,
  "full": 540,
  "partial": 18,
  "unsupported": [
@@ -11,6 +11,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `code_label` has unannotated parameter(s): code"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:54:47",
+   "node": "Name",
+   "rule": "py-module-value",
+   "reason": "stdlib module used as a value is unsupported outside method dispatch"
   },
   {
    "src": "core/game/cipher/cipher.py:88:31",

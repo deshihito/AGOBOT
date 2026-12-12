@@ -216,7 +216,7 @@
    "src": "core/game/nurupo_rta/cog.py:47:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `_normalize` inferred from same-module call sites/defaults: content: String"
+   "reason": "parameter type(s) of `_normalize` inferred from same-module call sites/defaults: content: Option<String>"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:49:11",
@@ -234,7 +234,7 @@
    "src": "core/game/nurupo_rta/cog.py:58:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `is_ga` inferred from same-module call sites/defaults: content: String"
+   "reason": "parameter type(s) of `is_ga` inferred from same-module call sites/defaults: content: Option<String>"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:73:0",

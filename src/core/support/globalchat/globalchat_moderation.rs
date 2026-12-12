@@ -501,10 +501,10 @@ pub const DEFAULT_NG_WORDS: (&str, &str, &str, &str, &str, &str, &str, &str, &st
     "discord.com/invite/",
 );
 
-pub fn normalize(text: String) -> String {
+pub fn normalize(mut text: String) -> String {
     text = __xlate_unicode_normalize(&"NFKC", &{
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -534,7 +534,7 @@ pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
         if __truthy(
             &({
                 let __v = (w).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(body.contains(&w))).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
@@ -553,7 +553,7 @@ pub fn parse_words(text: String) -> Vec<String> {
     let (mut seen, mut result) = (std::collections::HashSet::new(), vec![]);
     for part in {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -569,7 +569,7 @@ pub fn parse_words(text: String) -> Vec<String> {
         if __truthy(
             &({
                 let __v = (part).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(!seen.contains(&normalize(part)))).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
@@ -589,7 +589,7 @@ pub fn parse_ids(text: String) -> Vec<i64> {
     let mut result: Vec<i64> = Vec::new();
     for part in {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -616,33 +616,39 @@ pub fn parse_ids(text: String) -> Vec<i64> {
 }
 
 pub fn _int_list(value: &Value) -> Vec<i64> {
-    if (value.is_array()) {
-        {
-            let __v = (value);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
+    {
+        let __src: Vec<Value> = (if (value.is_array()) {
+            {
+                let __v = (value);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
             }
-            __items.into_iter()
-        }
-        .filter(|v| (v.is_i64() || v.is_u64()))
-        .map(|v| v)
-        .collect::<Vec<_>>()
-    } else {
-        {
-            let __src: Vec<String> = (vec![]);
-            __src
-                .into_iter()
-                .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                .collect::<Vec<Value>>()
-        }
+            .filter(|v| (v.is_i64() || v.is_u64()))
+            .map(|v| v)
+            .collect::<Vec<_>>()
+        } else {
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
+        });
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<Vec<i64>>()
     }
 }
 
@@ -762,7 +768,7 @@ impl RateLimiter {
         while __truthy(
             &({
                 let __v = (hits).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     serde_json::to_value(
                         &(now
                             - (hits)

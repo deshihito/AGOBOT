@@ -1439,7 +1439,7 @@ impl PlaybackMixin {
         Self {}
     }
     // UNIMPLEMENTED: return type of `check_queue` cannot be determined uniquely from its return statements (core/vc/music/playback.py:42:4)
-    // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction, text (core/vc/music/playback.py:228:4)
+    // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction (core/vc/music/playback.py:228:4)
     // UNIMPLEMENTED: function `_make_loop_track` has unannotated parameter(s): state (core/vc/music/playback.py:264:4)
     // UNIMPLEMENTED: function `play_next` has unannotated parameter(s): error (core/vc/music/playback.py:276:4)
     // UNIMPLEMENTED: function `_play_impl` has unannotated parameter(s): interaction, file (core/vc/music/playback.py:355:4)
@@ -1449,7 +1449,7 @@ impl PlaybackMixin {
     // UNIMPLEMENTED: function `_skip_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:603:4)
     // UNIMPLEMENTED: function `_loop_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:620:4)
     // UNIMPLEMENTED: function `_shuffle_impl` has unannotated parameter(s): interaction (core/vc/music/playback.py:629:4)
-    pub async fn _files_impl(&self, r: Responder, limit: i64) {
+    pub async fn _files_impl(&self, r: Responder, mut limit: i64) {
         limit = std::cmp::max(
             1,
             std::cmp::min(

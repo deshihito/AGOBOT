@@ -32,6 +32,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3429,14 +3434,14 @@ pub const BEATS: &[(&str, &str)] = &[
     ("paper", "rock"),
 ];
 
-// UNIMPLEMENTED: function judge: return type annotation has no Rust equivalent in v1 (core/game/janken/cog.py:52:0)
+// UNIMPLEMENTED: function `judge` has unannotated parameter(s): choices (core/game/janken/cog.py:52:0)
 
 // UNIMPLEMENTED: function `auto_hand` has unannotated parameter(s): rng (core/game/janken/cog.py:62:0)
 
 pub fn escrow_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"JANKEN_ESCROW_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             crate::core::support::data_paths::data_path("janken_escrow.json".to_string())
@@ -3972,10 +3977,96 @@ impl Janken {
             }
         }
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/janken/cog.py:246:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/janken/cog.py:246:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/janken/cog.py:277:4)
     // UNIMPLEMENTED: function `play_round` has unannotated parameter(s): channel, rng (core/game/janken/cog.py:294:4)
-    // UNIMPLEMENTED: function `_collect_wagers` has unannotated parameter(s): g (core/game/janken/cog.py:337:4)
+    pub async fn _collect_wagers(&self, mut g: JankenGame) -> bool {
+        let mut wallet = self._wallet();
+        if wallet.is_none() {
+            return false;
+        }
+        for uid in {
+            let __v = (g.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if ({
+                let __v = (uid != BOT_ID).clone();
+                if __v {
+                    (crate::core::game::hub::prison::block_message(__str_of(&uid), { None }, {
+                        None
+                    }))
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                } else {
+                    Some(serde_json::to_value(&(__v)).unwrap())
+                }
+            })
+            .as_ref()
+            .is_some_and(|__x| __truthy(__x))
+            {
+                return false;
+            }
+        }
+        let mut debited: Vec<Value> = Vec::new();
+        for uid in {
+            let __v = (g.players);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if uid == BOT_ID {
+                continue;
+            }
+            let mut result = (wallet
+                .clone()
+                .unwrap()
+                ._change_balance(__str_of(&uid), -g.wager))
+            .await;
+            if result == crate::core::general::wallet::cog::__data_INSUFFICIENT()
+                || result.is_none()
+            {
+                for paid_uid in debited {
+                    let mut refunded = (wallet
+                        .clone()
+                        .unwrap()
+                        ._change_balance(__str_of(&paid_uid), g.wager))
+                    .await;
+                    if refunded == crate::core::general::wallet::cog::__data_INSUFFICIENT()
+                        || refunded.is_none()
+                    {
+                        __data_logger().critical(&format!("janken: 徴収の巻き戻し返金に失敗しました。台帳に残し再起動時に返金します user={} amount={}", paid_uid, g.wager));
+                        continue;
+                    }
+                    self.escrow_ledger.remove_user(g.channel_id, paid_uid);
+                }
+                return false;
+            }
+            debited.push(uid.clone());
+            self.escrow_ledger
+                .record(g.channel_id, g.guild_id, g.wager, uid);
+        }
+        g.escrow = debited.clone();
+        true
+    }
     // UNIMPLEMENTED: function `_pay_winners` has unannotated parameter(s): g, winners (core/game/janken/cog.py:368:4)
     pub async fn _refund_orphaned(&self) {
         if self._refunded {

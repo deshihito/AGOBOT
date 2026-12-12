@@ -522,7 +522,7 @@ pub fn _start_room_playback(room_name: String) {
     }
 }
 
-pub fn _request_playback(vc: &Value) {
+pub fn _request_playback(mut vc: &Value) {
     let mut now = __xlate_monotonic();
     if now
         - vc.get("_gvc_last_kick")

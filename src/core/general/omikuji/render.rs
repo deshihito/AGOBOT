@@ -1365,7 +1365,7 @@ pub fn kanji_number(number: i64) -> String {
 
 // UNIMPLEMENTED: function `_draw_vertical` has unannotated parameter(s): font, fill (core/general/omikuji/render.py:124:0)
 
-pub fn _split_columns(text: String, max_columns: i64) -> Vec<String> {
+pub fn _split_columns(mut text: String, max_columns: i64) -> Vec<String> {
     text = text.replace(&" ", &"").replace(&"　", &"");
     if !(!(text).is_empty()) {
         return vec![];

@@ -469,10 +469,10 @@ impl UserAudioBuffer {
         let mut missing = 0;
         if rtp_timestamp.is_some() {
             if self._last_rtp_end.is_some() {
-                let mut diff = rtp_timestamp - self._last_rtp_end & 4294967295;
-                missing = (if diff < 2147483648 { diff } else { Some(0) }).unwrap();
+                let mut diff = rtp_timestamp.unwrap() - self._last_rtp_end & 4294967295;
+                missing = if diff < 2147483648 { diff } else { 0 };
             }
-            self._last_rtp_end = rtp_timestamp + n_samples & 4294967295;
+            self._last_rtp_end = Some(rtp_timestamp.unwrap() + n_samples & 4294967295);
         } else if self._last_arrival.is_some() {
             let mut gap = now - self._last_arrival - FRAME_SEC;
             if gap > 0.06 {

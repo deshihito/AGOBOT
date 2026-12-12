@@ -921,14 +921,18 @@ pub fn _http_json(
         .collect(),
     );
     let mut body = ();
-    if (token).is_some() {
-        headers["Authorization"] = serde_json::to_value(&(format!("Bearer {}", token))).unwrap();
+    if (token).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        headers["Authorization"] =
+            serde_json::to_value(&(format!("Bearer {}", token.clone().unwrap()))).unwrap();
     }
     if data.is_some() {
-        body = serde_json::to_string(&data).unwrap().as_bytes().to_vec();
+        body = serde_json::to_string(&data.clone().unwrap())
+            .unwrap()
+            .as_bytes()
+            .to_vec();
         headers["Content-Type"] = serde_json::to_value(&("application/json")).unwrap();
     } else if form.is_some() {
-        body = urllib.parse.urlencode(form).encode();
+        body = urllib.parse.urlencode(form.clone().unwrap()).encode();
         headers["Content-Type"] =
             serde_json::to_value(&("application/x-www-form-urlencoded")).unwrap();
     }
@@ -958,7 +962,7 @@ pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
             "{}{}",
             {
                 let __v = (proc.stdout).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()
@@ -966,7 +970,7 @@ pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
             },
             {
                 let __v = (proc.stderr).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()
@@ -1030,7 +1034,9 @@ impl WebApp {
             } else {
                 "".to_string()
             },
-            dev_login: (std::env::var(&"AGO_HARNESS_DEV_LOGIN").ok()).is_some(),
+            dev_login: (std::env::var(&"AGO_HARNESS_DEV_LOGIN").ok())
+                .as_ref()
+                .is_some_and(|__x| !__x.is_empty()),
             max_concurrent: _env_int("AGO_WEB_MAX_CONCURRENT".to_string(), 10),
             per_user: _env_int("AGO_WEB_PER_USER".to_string(), 3),
             daily_tasks: _env_int("AGO_WEB_DAILY_TASKS".to_string(), 20),
@@ -1075,8 +1081,8 @@ impl WebApp {
                 let _ = (());
                 None
             });
-            if (token).is_some() {
-                self.gateway.revoke((token).unwrap());
+            if (token).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                self.gateway.revoke(token.clone().unwrap());
             }
             let mut result_path = self.data.join("jobs").join(&jid).join("result.json");
             let mut result = serde_json::Value::Object(vec![].into_iter().collect());
@@ -1109,7 +1115,7 @@ impl WebApp {
             } else if __truthy(&(result)) {
                 let mut note = {
                     let __v = (__get(&result, "error")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(
@@ -1180,10 +1186,10 @@ impl WebApp {
     }
     pub fn _project_parallel_ok(&self, project_id: String) -> bool {
         let mut project = self.store.project(project_id);
-        if !((project).is_some()) {
+        if !((project).as_ref().is_some_and(|__x| __truthy(__x))) {
             return false;
         }
-        self.repo_units(project).iter().any(|u| {
+        self.repo_units(project.clone().unwrap()).iter().any(|u| {
             __truediv(
                 ((*u)
                     .get("dir")
@@ -1207,7 +1213,7 @@ impl WebApp {
                 __truthy(
                     &({
                         let __v = (**ln.trim().to_string()).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
@@ -1262,7 +1268,7 @@ impl WebApp {
             for ln in __xlate_splitlines(&diff) {
                 if ln.starts_with(&"+") && !(ln.starts_with(&"+++")) {
                     for pat in __data_SECRET_PATTERNS() {
-                        if (pat.search(&ln)).is_some() {
+                        if (pat.search(&ln)).as_ref().is_some_and(|__x| true) {
                             __xlate_raise(
                                 "ValueError",
                                 format!(
@@ -1296,18 +1302,27 @@ pub fn serve(port: i64) {
     );
     println!(
         "Discord login: {} / GitHub: {} / dev login: {} / fake model: {}",
-        if (std::env::var(&"DISCORD_CLIENT_ID").ok()).is_some() {
+        if (std::env::var(&"DISCORD_CLIENT_ID").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             "configured"
         } else {
             "NOT configured"
         },
-        if (std::env::var(&"GITHUB_CLIENT_ID").ok()).is_some() {
+        if (std::env::var(&"GITHUB_CLIENT_ID").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             "configured"
         } else {
             "NOT configured"
         },
         if app.dev_login { "ON" } else { "off" },
-        if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok()).is_some() {
+        if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             "ON"
         } else {
             "off"

@@ -82,7 +82,7 @@
    "src": "core/game/rta/helpers.py:86:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_white_embed` has unannotated parameter(s): description, title"
+   "reason": "function `_white_embed` has unannotated parameter(s): title"
   },
   {
    "src": "core/game/rta/helpers.py:91:0",

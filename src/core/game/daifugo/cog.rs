@@ -19,6 +19,16 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1599,7 +1609,7 @@ impl DaifugoGame {
 }
 
 pub fn table_text(g: DaifugoGame) -> String {
-    let mut table = if (g.table).is_some() {
+    let mut table = if (g.table).as_ref().is_some_and(|__x| __truthy(__x)) {
         label(g.table)
     } else {
         "（なし）".to_string()
@@ -1620,7 +1630,7 @@ pub fn table_text(g: DaifugoGame) -> String {
 // UNIMPLEMENTED: function `cards_specs` has unannotated parameter(s): cards (core/game/daifugo/cog.py:285:0)
 
 pub fn table_image(g: DaifugoGame) -> Option<Vec<u8>> {
-    if !((g.table).is_some()) {
+    if !((g.table).as_ref().is_some_and(|__x| __truthy(__x))) {
         return { None };
     }
     let mut specs = cards_specs(g.table);

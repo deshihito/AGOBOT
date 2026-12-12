@@ -673,7 +673,9 @@ pub fn build_directory_entry(
         let mut cid = __get(&ch, "id");
         let mut name = __get(&ch, "name");
         if !(cid.is_string())
-            || !((__data__CHANNEL_ID_RE().match_(&cid)).is_some())
+            || !((__data__CHANNEL_ID_RE().match_(&cid))
+                .as_ref()
+                .is_some_and(|__x| true))
             || seen.contains(&cid)
         {
             continue;
@@ -840,20 +842,23 @@ pub fn resolve_receive_channel_id(
         if directory.is_none() {
             return { None };
         }
-        let mut gid = directory.get("globalChatChannelId");
-        return if {
-            let __v =
-                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).clone();
+        let mut gid = __get(&directory.clone().unwrap(), "globalChatChannelId");
+        return (if {
+            let __v = (gid.is_string()).clone();
             if __v {
                 __data__CHANNEL_ID_RE().match_(&gid)
             } else {
                 __v
             }
         } {
-            gid
+            Some((gid).clone())
         } else {
-            ()
-        };
+            {
+                let _ = (());
+                None
+            }
+        })
+        .map(|__x| __str_of(&(__x)));
     }
     {
         None
@@ -863,13 +868,14 @@ pub fn resolve_receive_channel_id(
 pub fn is_relay_text(text: String) -> bool {
     (__data__RELAY_FORMAT_RE().match_(&{
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
         }
     }))
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| true)
 }
 
 pub fn sanitize_relay_text(text: String) -> String {
@@ -959,7 +965,7 @@ pub fn build_board_entry(
                     &(__xlate_slice_str(
                         &{
                             let __v = (name).clone();
-                            if !__v.is_empty() {
+                            if !(__v).is_empty() {
                                 __v
                             } else {
                                 "プレイヤー".to_string()

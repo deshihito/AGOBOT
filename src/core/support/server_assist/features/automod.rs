@@ -2716,12 +2716,312 @@ pub fn __data_LINK_RE() -> &'static __XlatePattern {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (max_mentions) escape into enclosing scope (core/support/server_assist/features/automod.py:54:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (caps_percent) escape into enclosing scope (core/support/server_assist/features/automod.py:58:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (timeout_minutes) escape into enclosing scope (core/support/server_assist/features/automod.py:62:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (spam_count) escape into enclosing scope (core/support/server_assist/features/automod.py:66:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cross_count) escape into enclosing scope (core/support/server_assist/features/automod.py:70:4)
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raid_users) escape into enclosing scope (core/support/server_assist/features/automod.py:74:4)
+    let mut max_mentions: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                max_mentions =
+                    (__get_or(&raw, "max_mentions", serde_json::to_value(&(5)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                max_mentions = 5;
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut caps_percent: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Value> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                caps_percent =
+                    (__get_or(&raw, "caps_percent", serde_json::to_value(&(70)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                caps_percent = 70;
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    let mut timeout_minutes: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_9: Option<Value> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                timeout_minutes =
+                    (__get_or(&raw, "timeout_minutes", serde_json::to_value(&(0)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_8 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_9 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                timeout_minutes = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_11 {
+                            Ok(__hr) => {
+                                __try_ret_9 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_10 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_10 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_10 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_10 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_9 {
+            return __v;
+        }
+    }
+    let mut spam_count: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_13: Option<Value> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                spam_count =
+                    (__get_or(&raw, "spam_count", serde_json::to_value(&(0)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_12 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_13 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                spam_count = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_15 {
+                            Ok(__hr) => {
+                                __try_ret_13 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_14 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_14 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_14 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_13 {
+            return __v;
+        }
+    }
+    let mut cross_count: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<Value> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                cross_count =
+                    (__get_or(&raw, "cross_count", serde_json::to_value(&(0)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                cross_count = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
+    let mut raid_users: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_21: Option<Value> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                raid_users =
+                    (__get_or(&raw, "raid_users", serde_json::to_value(&(0)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_20 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_21 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                raid_users = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_23 {
+                            Ok(__hr) => {
+                                __try_ret_21 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_22 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_22 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_22 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_22 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_21 {
+            return __v;
+        }
+    }
     serde_json::Value::Object(
         vec![
             (
@@ -2789,9 +3089,9 @@ pub fn settings(guild_id: i64) -> Value {
                 ("spam_count").to_string(),
                 serde_json::to_value(
                     &(if SPAM_COUNT_CHOICES.contains(&spam_count) {
-                        spam_count
+                        serde_json::to_value(&(spam_count)).unwrap()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -2800,9 +3100,9 @@ pub fn settings(guild_id: i64) -> Value {
                 ("cross_count").to_string(),
                 serde_json::to_value(
                     &(if CROSS_COUNT_CHOICES.contains(&cross_count) {
-                        cross_count
+                        serde_json::to_value(&(cross_count)).unwrap()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -2811,9 +3111,9 @@ pub fn settings(guild_id: i64) -> Value {
                 ("raid_users").to_string(),
                 serde_json::to_value(
                     &(if RAID_USER_CHOICES.contains(&raid_users) {
-                        raid_users
+                        serde_json::to_value(&(raid_users)).unwrap()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -2829,11 +3129,11 @@ pub fn detect_spam(
     current: &Value,
     guild_id: i64,
     user_id: i64,
-    now: Option<f64>,
+    mut now: Option<f64>,
 ) -> Option<String> {
     let mut limit = ({
         let __v = (__get(&current, "spam_count")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -2843,9 +3143,9 @@ pub fn detect_spam(
         return { None };
     }
     now = if now.is_none() {
-        Some(__xlate_monotonic())
+        __xlate_monotonic()
     } else {
-        now
+        now.unwrap()
     };
     if __len(&_spam_events) > 5000 {
         for key in _spam_events
@@ -2895,7 +3195,7 @@ pub fn detect_spam(
     while __truthy(
         &({
             let __v = (events).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 serde_json::to_value(
                     &(now
                         - ((events)
@@ -2921,7 +3221,7 @@ pub fn detect_spam(
     }
     let mut normalized = {
         let __v = (content).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -2990,11 +3290,11 @@ pub fn detect_cross_spam(
     guild_id: i64,
     user_id: i64,
     channel_id: i64,
-    now: Option<f64>,
+    mut now: Option<f64>,
 ) -> Option<String> {
     let mut cross_limit = ({
         let __v = (__get(&current, "cross_count")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3002,7 +3302,7 @@ pub fn detect_cross_spam(
     } as i64);
     let mut raid_limit = ({
         let __v = (__get(&current, "raid_users")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3013,7 +3313,7 @@ pub fn detect_cross_spam(
     }
     let mut normalized = {
         let __v = (content).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -3028,9 +3328,9 @@ pub fn detect_cross_spam(
         return { None };
     }
     now = if now.is_none() {
-        Some(__xlate_monotonic())
+        __xlate_monotonic()
     } else {
-        now
+        now.unwrap()
     };
     if __len(&_cross_events) > 5000 {
         for key in _cross_events
@@ -3080,7 +3380,7 @@ pub fn detect_cross_spam(
     while __truthy(
         &({
             let __v = (events).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 serde_json::to_value(
                     &(now
                         - ((events)
@@ -3191,7 +3491,7 @@ pub fn detect_cross_spam(
 pub fn detect_violation(content: String, mention_count: i64, current: &Value) -> Option<String> {
     let mut text = {
         let __v = (content).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -3199,7 +3499,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     };
     if {
         let __v = (__get(&current, "block_invites")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             __data_INVITE_RE().search(&text)
         } else {
             __v
@@ -3209,7 +3509,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     }
     if {
         let __v = (__get(&current, "block_links")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             __data_LINK_RE().search(&text)
         } else {
             __v
@@ -3219,7 +3519,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     }
     let mut max_mentions = ({
         let __v = (__get(&current, "max_mentions")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3238,7 +3538,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     }
     let mut caps_percent = ({
         let __v = (__get(&current, "caps_percent")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3334,7 +3634,7 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -3346,7 +3646,7 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
         "内容".to_string(),
         {
             let __v = (__xlate_slice_str(&content, None, Some(1000 as i64), None)).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "*本文なし*".to_string()
@@ -3387,7 +3687,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&("")).unwrap()))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 ""
@@ -3400,7 +3700,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 vec![]
@@ -3417,7 +3717,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     .cloned()
                     .unwrap_or(serde_json::to_value(&("")).unwrap()))
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     ""
@@ -3445,7 +3745,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     .cloned()
                     .unwrap_or(serde_json::to_value(&("")).unwrap()))
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     ""
@@ -3470,7 +3770,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/automod.py:241:4)
     let mut timeout_minutes = ({
         let __v = (__get(&current, "timeout_minutes")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3528,10 +3828,12 @@ impl AutoModTimeoutButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("タイムアウト".to_string());
-            let __ui_1 = 2i64;
-            let __ui_2 = Some(3);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_24 = Some("タイムアウト".to_string());
+            let __ui_25 = 2i64;
+            let __ui_26 = Some(3);
+            __XlateButton::new(
+                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
+            )
         };
         __this
     }
@@ -3616,10 +3918,12 @@ impl AutoModCrossSpamButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_3 = Some("横断連投".to_string());
-            let __ui_4 = 2i64;
-            let __ui_5 = Some(3);
-            __XlateButton::new(__ui_4, __ui_3, false, None, None, None, __ui_5, None, None)
+            let __ui_27 = Some("横断連投".to_string());
+            let __ui_28 = 2i64;
+            let __ui_29 = Some(3);
+            __XlateButton::new(
+                __ui_28, __ui_27, false, None, None, None, __ui_29, None, None,
+            )
         };
         __this
     }
@@ -3704,10 +4008,12 @@ impl AutoModRaidButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_6 = Some("コピペ荒らし".to_string());
-            let __ui_7 = 2i64;
-            let __ui_8 = Some(3);
-            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, __ui_8, None, None)
+            let __ui_30 = Some("コピペ荒らし".to_string());
+            let __ui_31 = 2i64;
+            let __ui_32 = Some(3);
+            __XlateButton::new(
+                __ui_31, __ui_30, false, None, None, None, __ui_32, None, None,
+            )
         };
         __this
     }
@@ -3792,11 +4098,11 @@ impl AutoModInvitesButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_9 = Some("招待リンク".to_string());
-            let __ui_10 = 2i64;
-            let __ui_11 = Some(4);
+            let __ui_33 = Some("招待リンク".to_string());
+            let __ui_34 = 2i64;
+            let __ui_35 = Some(4);
             __XlateButton::new(
-                __ui_10, __ui_9, false, None, None, None, __ui_11, None, None,
+                __ui_34, __ui_33, false, None, None, None, __ui_35, None, None,
             )
         };
         __this
@@ -3882,11 +4188,11 @@ impl AutoModLinksButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_12 = Some("外部リンク".to_string());
-            let __ui_13 = 2i64;
-            let __ui_14 = Some(4);
+            let __ui_36 = Some("外部リンク".to_string());
+            let __ui_37 = 2i64;
+            let __ui_38 = Some(4);
             __XlateButton::new(
-                __ui_13, __ui_12, false, None, None, None, __ui_14, None, None,
+                __ui_37, __ui_36, false, None, None, None, __ui_38, None, None,
             )
         };
         __this
@@ -3972,11 +4278,11 @@ impl AutoModSpamButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_15 = Some("連投検知".to_string());
-            let __ui_16 = 2i64;
-            let __ui_17 = Some(4);
+            let __ui_39 = Some("連投検知".to_string());
+            let __ui_40 = 2i64;
+            let __ui_41 = Some(4);
             __XlateButton::new(
-                __ui_16, __ui_15, false, None, None, None, __ui_17, None, None,
+                __ui_40, __ui_39, false, None, None, None, __ui_41, None, None,
             )
         };
         __this

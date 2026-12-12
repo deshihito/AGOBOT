@@ -3464,9 +3464,17 @@ impl RotateRoomThemesTest {
         self.tmp.cleanup();
     }
     pub fn test_only_auto_permanent_rooms_rotate(&mut self) {
-        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY1());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1()));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (changed)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("auto").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -3526,7 +3534,7 @@ impl RotateRoomThemesTest {
         );
     }
     pub fn test_same_day_is_stable_next_day_rotates(&mut self) {
-        crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY1());
+        crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1()));
         let mut first = crate::core::vc::globalvc::rooms::__global_ROOMS()
             .lock()
             .unwrap()
@@ -3535,8 +3543,16 @@ impl RotateRoomThemesTest {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "auto")))
             .clone()
             .theme;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY1())))
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
@@ -3554,9 +3570,17 @@ impl RotateRoomThemesTest {
             self.__base.long_message,
             None,
         );
-        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(__data_DAY2());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut changed = crate::core::vc::globalvc::rooms::rotate_room_themes(Some(__data_DAY2()));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (changed)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("auto").to_string())]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_ne(
             __XlatePyVal::Str(
@@ -3858,10 +3882,10 @@ impl AdminGateTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_4, __pyv_5)| {
+                .map(|(__pyk_10, __pyv_11)| {
                     (
-                        __XlatePyVal::Str((__pyk_4).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_10).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4364,10 +4388,10 @@ impl AdminDeleteTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_8, __pyv_9)| {
+                .map(|(__pyk_14, __pyv_15)| {
                     (
-                        __XlatePyVal::Str((__pyk_8).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_14).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_15)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4411,10 +4435,10 @@ impl AdminDeleteTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_12, __pyv_13)| {
+                .map(|(__pyk_18, __pyv_19)| {
                     (
-                        __XlatePyVal::Str((__pyk_12).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_18).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_19)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4458,10 +4482,10 @@ impl AdminDeleteTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_16, __pyv_17)| {
+                .map(|(__pyk_22, __pyv_23)| {
                     (
-                        __XlatePyVal::Str((__pyk_16).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_17)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_22).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_23)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4511,10 +4535,10 @@ impl AdminDeleteTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_20, __pyv_21)| {
+                .map(|(__pyk_26, __pyv_27)| {
                     (
-                        __XlatePyVal::Str((__pyk_20).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_21)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_26).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_27)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4558,10 +4582,10 @@ impl AdminDeleteTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_24, __pyv_25)| {
+                .map(|(__pyk_30, __pyv_31)| {
                     (
-                        __XlatePyVal::Str((__pyk_24).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_25)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_30).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_31)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4649,13 +4673,13 @@ impl ThemePoolExpansionTest {
             __XlatePyVal::Set(
                 (seen)
                     .iter()
-                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
                 (crate::core::vc::globalvc::themes::__data_THEME_POOL())
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_35| __XlatePyVal::Str((__pyv_35).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -4887,10 +4911,10 @@ impl GvcPermCommandTest {
                     .unwrap()
                     .clone())
                 .iter()
-                .map(|(__pyk_32, __pyv_33)| {
+                .map(|(__pyk_38, __pyv_39)| {
                     (
-                        __XlatePyVal::Str((__pyk_32).to_string()),
-                        __XlatePyVal::Repr(format!("{:?}", (__pyv_33)), "RoomConfig".to_string()),
+                        __XlatePyVal::Str((__pyk_38).to_string()),
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_39)), "RoomConfig".to_string()),
                     )
                 })
                 .collect(),
@@ -4919,7 +4943,7 @@ impl GvcPermCommandTest {
                     .map(|s| (*s).value)
                     .collect::<std::collections::HashSet<_>>())
                 .iter()
-                .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
+                .map(|__pyv_43| __XlatePyVal::Str((__pyv_43).to_string()))
                 .collect(),
             ),
             self.__base.long_message,

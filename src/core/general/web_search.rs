@@ -1057,14 +1057,29 @@ pub fn _unwrap_result_url(href: String, base_url: String) -> String {
     absolute
 }
 
-// UNIMPLEMENTED: function `_fetch_html` has unannotated parameter(s): session (core/general/web_search.py:103:0)
+pub async fn _fetch_html(session: FakeSession, url: String) -> (String, String) {
+    let mut current_url = url;
+    for _ in 0..MAX_REDIRECTS + 1 {
+        if !(_is_public_url(current_url)) {
+            __xlate_raise(
+                "WebSearchError|RuntimeError|Exception",
+                format!("{}", "公開HTTP(S) URL以外は取得できません。"),
+            );
+        }
+        // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/web_search.py:108:8)
+    }
+    __xlate_raise(
+        "WebSearchError|RuntimeError|Exception",
+        format!("{}", "リダイレクトが多すぎます。"),
+    );
+}
 
-pub async fn search(query: String, max_results: i64) -> Vec<HashMap<String, String>> {
+pub async fn search(mut query: String, mut max_results: i64) -> Vec<HashMap<String, String>> {
     query = __xlate_slice_str(
         &__XlatePattern::new(&"\\s+")
             .sub(&" ", &{
                 let __v = (query).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()
@@ -1172,7 +1187,7 @@ pub fn compact_documents(documents: Vec<HashMap<String, String>>) -> String {
             document.get("url").cloned().unwrap_or("".to_string()),
             {
                 let __v = (document.get("content").cloned()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     document.get("snippet").cloned().unwrap_or("".to_string())

@@ -112,7 +112,7 @@
    "src": "core/support/auth/cog.py:194:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `sync_category_perms` has unannotated parameter(s): category, role"
+   "reason": "function `sync_category_perms` has unannotated parameter(s): role"
   }
  ],
  "partial_notes": [

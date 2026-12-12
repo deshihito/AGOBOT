@@ -3007,7 +3007,7 @@ pub const PANEL_SETTINGS_ID: &str = "verify_button:settings";
 pub fn sanitize_webhook_name(name: Option<String>) -> String {
     let mut text = {
         let __v = (name).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -3025,7 +3025,7 @@ pub fn sanitize_webhook_name(name: Option<String>) -> String {
         .to_string();
     {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "名無し".to_string()
@@ -3195,8 +3195,8 @@ impl VerifyView {
         let mut button = {
             let __ui_17 = Some("認証を開始する".to_string());
             let __ui_18 = 3i64;
-            let __ui_19 = Some(if (role_id).is_some() {
-                format!("verify_button:{}", role_id)
+            let __ui_19 = Some(if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
+                format!("verify_button:{}", role_id.unwrap())
             } else {
                 PANEL_SETTINGS_ID.to_string()
             });
@@ -3294,7 +3294,7 @@ impl VerificationCog {
     // UNIMPLEMENTED: function `start_verification` has unannotated parameter(s): interaction (core/support/auth/cog.py:175:4)
 }
 
-// UNIMPLEMENTED: function `sync_category_perms` has unannotated parameter(s): category, role (core/support/auth/cog.py:194:0)
+// UNIMPLEMENTED: function `sync_category_perms` has unannotated parameter(s): role (core/support/auth/cog.py:194:0)
 
 pub async fn setup(bot: __XlateBot) {
     {

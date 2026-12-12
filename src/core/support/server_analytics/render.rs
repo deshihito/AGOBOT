@@ -1828,7 +1828,10 @@ pub fn _emoji_font() -> Option<bool> {
     {
         let _ = ({
             let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 ()
@@ -1867,7 +1870,24 @@ pub fn _draw_emoji_key(
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         return;
     }
-    let mut glyph = todo!("UNIMPLEMENTED: PIL Image.crop is unsupported (box shape not proven)");
+    let mut glyph = (canvas).crop(
+        {
+            let __pilbox_0 = bbox.clone().unwrap();
+            __pilbox_0.0
+        },
+        {
+            let __pilbox_0 = bbox.clone().unwrap();
+            __pilbox_0.1
+        },
+        {
+            let __pilbox_0 = bbox.clone().unwrap();
+            __pilbox_0.2
+        },
+        {
+            let __pilbox_0 = bbox.clone().unwrap();
+            __pilbox_0.3
+        },
+    );
     todo!("UNIMPLEMENTED: PIL Image.thumbnail is unsupported (resampling filter is not proven pixel-identical)");
     (img).paste(
         &(glyph),
@@ -2135,8 +2155,8 @@ pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
     let mut ov = data.overview;
     let mut height = 162 + 108 + 24 + 46 + 190 + 24 + 600 + 46 + 30;
     let mut img = __XlateImage::new("RGB", (BOARD_W), (height), {
-        let __pilcol_0 = BG;
-        __XlatePilColor::Tuple(vec![__pilcol_0.0, __pilcol_0.1, __pilcol_0.2])
+        let __pilcol_1 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
     });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut subtexts = vec![_period_text(ov.start, ov.end)];
@@ -2208,7 +2228,7 @@ pub fn _draw_snapshot(draw: __XlateImageDraw, ov: Overview, y: i64) -> i64 {
     y + band_h
 }
 
-pub fn _draw_trend(draw: __XlateImageDraw, ov: Overview, y: i64) -> i64 {
+pub fn _draw_trend(draw: __XlateImageDraw, ov: Overview, mut y: i64) -> i64 {
     let mut title_font = _font(28);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     y += 46;
@@ -2281,7 +2301,7 @@ pub fn _draw_rank_list(
     draw: __XlateImageDraw,
     img: __XlateImage,
     x0: i64,
-    y: i64,
+    mut y: i64,
     width: i64,
     title: String,
     rows: Vec<(String, String)>,
@@ -2314,8 +2334,8 @@ pub fn _draw_rank_list(
         let mut cy = y + index * row_h;
         if (index != 0) {
             (draw).line(&vec![((x0 + 14), (cy)), ((x0 + width - 14), (cy))], {
-                let __pilcol_1 = CARD_BORDER;
-                __XlatePilColor::Tuple(vec![__pilcol_1.0, __pilcol_1.1, __pilcol_1.2])
+                let __pilcol_2 = CARD_BORDER;
+                __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2])
             });
         }
         let mut rank_text = format!("{}.", index + 1);
@@ -2352,7 +2372,12 @@ pub fn _named_rows(
         .collect::<Vec<_>>()
 }
 
-pub fn _draw_lists(draw: __XlateImageDraw, img: __XlateImage, data: OverviewImage, y: i64) -> i64 {
+pub fn _draw_lists(
+    draw: __XlateImageDraw,
+    img: __XlateImage,
+    data: OverviewImage,
+    mut y: i64,
+) -> i64 {
     let mut ov = data.overview;
     let mut col_w = __floordiv(BOARD_W - MARGIN * 2 - 24, 2);
     let mut left_x = MARGIN;
@@ -2448,8 +2473,8 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     let mut grid_h = cell_h * 7;
     let mut height = grid_top + grid_h + 84 + MARGIN;
     let mut img = __XlateImage::new("RGB", (BOARD_W), (height), {
-        let __pilcol_2 = BG;
-        __XlatePilColor::Tuple(vec![__pilcol_2.0, __pilcol_2.1, __pilcol_2.2])
+        let __pilcol_3 = BG;
+        __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
     });
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut subtexts = vec![
@@ -2467,7 +2492,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     );
     let mut matrix = {
         let __v = (data.matrix).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             (0..7)

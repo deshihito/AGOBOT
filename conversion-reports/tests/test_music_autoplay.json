@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 590,
- "full": 540,
- "partial": 21,
+ "full": 539,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_music_autoplay.py:15:0",
@@ -253,6 +253,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_music_autoplay.py:162:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/vc/music/history.py:328:24",

@@ -6,6 +6,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2110,7 +2120,7 @@ impl FakeQuery {
                 serde_json::to_value(&(r#match)).unwrap(),
             )]);
         }
-        if (self.order_desc).is_some() {
+        if (self.order_desc).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut col, mut desc) = self.order_desc;
             r#match = {
                 let mut __v = r#match.clone();

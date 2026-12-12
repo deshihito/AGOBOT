@@ -2,6 +2,16 @@
 
 use std::path::PathBuf;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3509,7 +3519,10 @@ pub fn _cmd_models(args: __XlateArgs) -> i64 {
 
 pub fn _cmd_run(args: __XlateArgs) -> i64 {
     let (mut cfg, _) = load_config(args.clone().get_opt_string("config"));
-    let mut profile = if (args.clone().get_opt_string("profile")).is_some() {
+    let mut profile = if (args.clone().get_opt_string("profile"))
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
         cfg.profile((args.clone().get_opt_string("profile")).unwrap())
     } else {
         Some(cfg.main)
@@ -3524,14 +3537,22 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
         );
         return 2;
     }
-    if (args.clone().get_opt_string("model")).is_some() {
-        profile.model = args.clone().get_opt_string("model");
+    if (args.clone().get_opt_string("model"))
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
+        profile.as_mut().unwrap().model = (args.clone().get_opt_string("model")).unwrap();
     }
-    if (args.clone().get_opt_i64("max_steps")).is_some() {
-        profile.max_steps = args.clone().get_opt_i64("max_steps");
+    if (args.clone().get_opt_i64("max_steps"))
+        .as_ref()
+        .is_some_and(|__x| (*__x != 0))
+    {
+        profile.as_mut().unwrap().max_steps = (args.clone().get_opt_i64("max_steps")).unwrap();
     }
     let mut session_id = args.clone().get_opt_string("session");
-    if args.clone().get_bool("resume") && !((session_id).is_some()) {
+    if args.clone().get_bool("resume")
+        && !((session_id).as_ref().is_some_and(|__x| !__x.is_empty()))
+    {
         let mut sdir = std::path::PathBuf::from(args.clone().get_string("dir"))
             .canonicalize()
             .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone())
@@ -3566,12 +3587,10 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             Some(serde_json::to_value(&(__v)).unwrap())
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| __truthy(__x))
     {
-        println!(
-            "resuming session {}",
-            session_id.as_deref().unwrap_or("None")
-        );
+        println!("resuming session {}", session_id.clone().unwrap());
     }
     let mut runner = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:47:4)
@@ -3856,7 +3875,8 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
             None
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| !__x.is_empty())
     {
         args.clone().set_value(
             "config",

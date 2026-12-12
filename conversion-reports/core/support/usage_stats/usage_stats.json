@@ -2,9 +2,9 @@
  "source": "core/support/usage_stats/usage_stats.py",
  "from": "python",
  "to": "rust",
- "total": 608,
- "full": 549,
- "partial": 48,
+ "total": 623,
+ "full": 568,
+ "partial": 50,
  "unsupported": [
   {
    "src": "core/support/usage_stats/usage_stats.py:72:57",
@@ -19,46 +19,10 @@
    "reason": "function `__init__` has unannotated parameter(s): path"
   },
   {
-   "src": "core/support/usage_stats/usage_stats.py:176:22",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:176:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
    "src": "core/support/usage_stats/usage_stats.py:178:16",
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:182:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:182:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strftime` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:186:27",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
-   "src": "core/support/usage_stats/usage_stats.py:186:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strftime` has no rule"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:189:16",
@@ -231,10 +195,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/usage_stats/usage_stats.py:182:19",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
+  },
+  {
    "src": "core/support/usage_stats/usage_stats.py:184:21",
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:186:26",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
    "src": "core/support/usage_stats/usage_stats.py:188:23",

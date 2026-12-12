@@ -5,8 +5,22 @@
 //! - 勝利数は core/game/hub/party_ranking.py 経由で Supabase の party_game_record_win に送る。
 //!   関数がまだ無いときはメモリだけで数える（Bot を再起動すると消える）。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1060,6 +1074,69 @@ fn __xlate_chr(__n: i64) -> String {
     } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -3364,7 +3441,7 @@ pub fn __data_NG_CHARS() -> &'static Vec<String> {
 pub fn normalize_kana(text: String) -> String {
     let mut out = ({
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -3394,7 +3471,7 @@ pub fn contains_ng_char(text: String, char: String) -> bool {
 pub fn contains_ng(text: String, word: String) -> bool {
     {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -3474,8 +3551,41 @@ impl NGGame {
     pub fn hits<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
         todo!("UNIMPLEMENTED: method `hits` has unannotated parameter `uid`")
     }
-    pub fn deal<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `deal` has unannotated parameter `rng`")
+    pub fn deal(&mut self, rng: __XlateRandom) {
+        let mut pool = if self.mode.as_str() == "char" {
+            __data_NG_CHARS()
+        } else {
+            (NG_WORDS)
+                .iter()
+                .map(|__x| *__x.to_string())
+                .collect::<Vec<_>>()
+        };
+        let mut picked = rng.sample(&pool, __len(&self.players));
+        self.words = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (self.players);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .zip(picked.iter())
+                .map(|(__a, __b)| (__a.clone(), __b.clone()))
+                .collect::<Vec<_>>()
+                .into_iter()
+                .collect::<std::collections::HashMap<_, _>>()),
+            )
+            .unwrap(),
+        );
     }
 }
 
@@ -3496,7 +3606,7 @@ impl PlayPanel {
         __this.__base = GamePanelView::new(
             ("NGワード スタート！").to_string(),
             body,
-            game.seconds + 30,
+            (game.seconds + 30).map(|__x| (__x).as_f64().unwrap()),
             { None },
         );
         // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/support/ngword/cog.py:96:8)
@@ -3597,10 +3707,40 @@ impl NGWord {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/support/ngword/cog.py:123:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/support/ngword/cog.py:123:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/support/ngword/cog.py:156:4)
     // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/support/ngword/cog.py:180:4)
-    // UNIMPLEMENTED: function `handle_message` has unannotated parameter(s): message (core/support/ngword/cog.py:198:4)
+    pub async fn handle_message(&self, message: __XlateNamespace) -> bool {
+        let mut g = __get(
+            &self.games,
+            message
+                .get_attr("channel")
+                .get("id")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+        );
+        if g.is_none() || g.phase != "playing" {
+            return false;
+        }
+        let mut uid = message.get_attr("author").id;
+        if !g.players.contains(&uid) || g.out.contains(&uid) {
+            return false;
+        }
+        let mut word = g.words[uid];
+        if !(g.hits(uid, message.get_attr("content"))) {
+            return false;
+        }
+        g.out.push(uid);
+        let mut old = g
+            .get("last_notice")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if old.is_some() {
+            (safe_delete(old)).await;
+        }
+        g.last_notice = (message.get_attr("channel").send()).await;
+        true
+    }
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/support/ngword/cog.py:221:4)
 }
 

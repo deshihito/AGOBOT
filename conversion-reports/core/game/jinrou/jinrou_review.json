@@ -28,13 +28,13 @@
    "src": "core/game/jinrou/jinrou_review.py:50:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `note_divine` has unannotated parameter(s): game, seer_id, target_id, result"
+   "reason": "function `note_divine` has unannotated parameter(s): game, seer_id, target_id"
   },
   {
    "src": "core/game/jinrou/jinrou_review.py:57:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `record_night` has unannotated parameter(s): game, actions, cancelled, attacks, died"
+   "reason": "function `record_night` has unannotated parameter(s): game, actions, attacks, died"
   },
   {
    "src": "core/game/jinrou/jinrou_review.py:89:0",

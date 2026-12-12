@@ -2,9 +2,9 @@
  "source": "core/general/user_names.py",
  "from": "python",
  "to": "rust",
- "total": 71,
- "full": 58,
- "partial": 9,
+ "total": 96,
+ "full": 82,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/general/user_names.py:27:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `resolve_display_names` has unannotated parameter(s): bot, user_ids"
-  },
-  {
-   "src": "core/general/user_names.py:123:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `display_name` has unannotated parameter(s): bot, user_id"
   }
  ],
  "partial_notes": [
@@ -67,6 +61,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/user_names.py:123:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `display_name` inferred from same-module call sites/defaults: bot: FakeBot, user_id: i64"
+  },
+  {
+   "src": "core/general/user_names.py:126:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -2,9 +2,9 @@
  "source": "core/economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 81,
- "full": 63,
- "partial": 4,
+ "total": 109,
+ "full": 90,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/economy_image.py:22:0",
@@ -46,7 +46,7 @@
    "src": "core/economy_image.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `render_panel_png` has unannotated parameter(s): sections, accent, avatars"
+   "reason": "function `render_panel_png` has unannotated parameter(s): sections, avatars"
   },
   {
    "src": "core/economy_image.py:153:0",
@@ -58,37 +58,37 @@
    "src": "core/economy_image.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_panel` has unannotated parameter(s): sections, accent, avatars"
+   "reason": "function `_draw_panel` has unannotated parameter(s): sections, avatars"
   },
   {
    "src": "core/economy_image.py:248:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_hero` has unannotated parameter(s): avatars, accent"
+   "reason": "function `_draw_hero` has unannotated parameter(s): avatars"
   },
   {
    "src": "core/economy_image.py:274:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_row` has unannotated parameter(s): x, w, accent"
+   "reason": "function `_draw_row` has unannotated parameter(s): x, w"
   },
   {
    "src": "core/economy_image.py:308:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_chart_version` has unannotated parameter(s): buckets, ma, stats"
+   "reason": "function `_chart_version` has unannotated parameter(s): stats"
   },
   {
-   "src": "core/economy_image.py:320:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_market_chart_png` has unannotated parameter(s): buckets, ma"
+   "src": "core/economy_image.py:337:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/economy_image.py:341:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_chart` has unannotated parameter(s): buckets, ma, stats"
+   "reason": "function `_draw_chart` has unannotated parameter(s): stats"
   }
  ],
  "partial_notes": [
@@ -115,9 +115,17 @@
    "node": "Import",
    "rule": "py-pil",
    "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/economy_image.py:320:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `render_market_chart_png` inferred from same-module call sites/defaults: buckets: Vec<Value>, ma: Vec<Option<f64>>"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

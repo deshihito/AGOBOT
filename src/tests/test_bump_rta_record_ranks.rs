@@ -2693,7 +2693,7 @@ pub fn make_message() -> __XlateNamespace {
     ])
 }
 
-// UNIMPLEMENTED: return type of `sent_embed` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:252:0)
+// UNIMPLEMENTED: function `sent_embed` has unannotated parameter(s): cog (tests/test_bump_rta_record_ranks.py:252:0)
 
 pub struct RecordRanksTest {
     pub __base: __XlateTestCase,

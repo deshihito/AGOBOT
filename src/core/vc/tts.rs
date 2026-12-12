@@ -1488,7 +1488,7 @@ impl TTSSettings {
     }
 }
 
-pub fn resolve_sarashina_voice(value: String) -> String {
+pub fn resolve_sarashina_voice(mut value: String) -> String {
     value = value.trim().to_string().to_lowercase();
     if !(!(value).is_empty()) {
         __xlate_raise(
@@ -1542,7 +1542,7 @@ pub fn resolve_sarashina_voice(value: String) -> String {
     );
 }
 
-pub fn _tempo_filters(tempo: f64) -> Vec<String> {
+pub fn _tempo_filters(mut tempo: f64) -> Vec<String> {
     let mut filters: Vec<String> = vec![];
     while tempo > 2.0 {
         filters.push("atempo=2.0".to_string());
@@ -1564,18 +1564,18 @@ pub fn build_tts_filters(pitch: f64, speed: f64) -> String {
     };
     let mut filters: Vec<String> = vec![];
     if factor != 1.0 {
-        filters += vec![
+        filters.extend(vec![
             "aresample=48000".to_string(),
             format!(
                 "asetrate={}",
                 __xlate_round_f64(48000.0 * factor, None) as i64
             ),
             "aresample=48000".to_string(),
-        ];
+        ]);
     }
     let mut tempo = __truediv(speed, factor);
     if (tempo - 1.0).abs() >= 0.001 {
-        filters += _tempo_filters(tempo);
+        filters.extend(_tempo_filters(tempo));
     }
     filters.join(",")
 }

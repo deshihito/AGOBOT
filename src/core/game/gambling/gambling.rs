@@ -1304,9 +1304,8 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             }
             .all(|c| (*c.is_i64() || *c.is_u64()))
             {
-                hands.insert(
-                    format!("{}", uid),
-                    {
+                hands.insert(format!("{}", uid), {
+                    let __src: Vec<Value> = ({
                         let __v = (cards);
                         let mut __items: Vec<Value> = Vec::new();
                         if let Some(__o) = __v.as_object() {
@@ -1321,8 +1320,12 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
                         }
                         __items.into_iter()
                     }
-                    .collect::<Vec<_>>(),
-                );
+                    .collect::<Vec<_>>());
+                    __src
+                        .into_iter()
+                        .map(|__x| (__x).as_i64().unwrap())
+                        .collect::<Vec<i64>>()
+                });
             }
         }
     }
@@ -1452,7 +1455,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (state)
                     .get("sessions")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "sessions")))
-                    .clone()[format!("{}", uid)] = serde_json::to_value(&(cleaned)).unwrap();
+                    .clone()[format!("{}", uid)] =
+                    serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
             }
         }
     }
@@ -1464,7 +1468,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (state)
                     .get("duels")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "duels")))
-                    .clone()[format!("{}", key)] = serde_json::to_value(&(cleaned)).unwrap();
+                    .clone()[format!("{}", key)] =
+                    serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
             }
         }
     }
@@ -1474,7 +1479,7 @@ pub fn _clean_state(raw: &Value) -> Value {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GAMBLING_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH

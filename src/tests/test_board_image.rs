@@ -3645,7 +3645,8 @@ impl PanelConstructionTest {
     // UNIMPLEMENTED: return type of `owner` cannot be determined uniquely from its return statements (tests/test_board_image.py:204:4)
     pub fn test_minesweeper_panels(&mut self) {
         // project import `core.game.minesweeper.cog` resolved via crate::
-        // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_board_image.py:211:8)
+        use crate::core::game::hub::game_v2::count_buttons;
+        // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:211:8)
         use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
         for key in {
             let __t = (("easy".to_string(), "wide".to_string(), "expert".to_string()));
@@ -3653,12 +3654,21 @@ impl PanelConstructionTest {
         } {
             let mut panel = crate::core::game::minesweeper::cog::BoardPanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));
             assert_within_limits(panel);
-            todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_cmp(
+                __XlatePyVal::Int((count_buttons(panel)) as i128),
+                __XlatePyVal::Int((5) as i128),
+                "less_equal",
+                self.__base.long_message,
+                None,
+            );
         }
         let mut diff = crate::core::game::minesweeper::cog::DifficultyPanel::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner());
         assert_within_limits(diff);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((count_buttons(diff)) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_sudoku_panels(&mut self) {
@@ -3681,11 +3691,15 @@ impl PanelConstructionTest {
     }
     pub fn test_2048_panel(&mut self) {
         // UNIMPLEMENTED: project import `core.game.game2048.cog` has unresolved symbol(s): Board2048View (tests/test_board_image.py:241:8)
-        // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_board_image.py:242:8)
+        use crate::core::game::hub::game_v2::count_buttons;
+        // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_board_image.py:242:8)
         let mut view = Board2048View(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner());
         assert_within_limits(view);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((count_buttons(view)) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

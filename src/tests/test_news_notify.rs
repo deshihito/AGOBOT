@@ -3253,7 +3253,7 @@ impl NewsSettingsTest {
             777,
             crate::core::support::guild_settings::NEWS_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (
                         ("enabled").to_string(),
@@ -3294,7 +3294,9 @@ impl NewsSettingsTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
     }
@@ -3522,7 +3524,7 @@ impl FakeResponse {
         __this.headers = Some(
             ({
                 let __v = (headers).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -3990,7 +3992,7 @@ impl CustomFeedSettingsAsyncTest {
             888,
             crate::core::support::guild_settings::NEWS_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(
                     ("custom_feeds").to_string(),
                     serde_json::to_value(
@@ -4067,7 +4069,9 @@ impl CustomFeedSettingsAsyncTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         let mut settings = crate::core::support::guild_settings::news_settings(888);

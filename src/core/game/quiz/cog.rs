@@ -700,7 +700,7 @@ pub fn standings_text(session: QuizSession, names: Option<Value>, limit: i64) ->
             __str_of(&__get_or(
                 &{
                     let __v = (names).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                         __v.unwrap()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())

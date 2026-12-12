@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 947,
- "full": 889,
- "partial": 33,
+ "full": 888,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_server_ranking.py:16:0",
@@ -346,6 +346,12 @@
   },
   {
    "src": "tests/test_server_ranking.py:286:38",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_server_ranking.py:287:48",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

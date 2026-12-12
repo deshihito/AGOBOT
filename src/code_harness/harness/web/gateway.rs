@@ -695,7 +695,10 @@ pub struct ModelGateway {
 }
 impl ModelGateway {
     pub fn new() -> Self {
-        if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok()).is_some() {
+        if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             self.client = FakeDeepAIClient::new();
         } else {
             self.client = DeepAIClient::new({ None }, 120.0);
@@ -733,7 +736,7 @@ impl ModelGateway {
         drop(__lock_1);
     }
     pub fn valid(&self, token: Option<String>) -> bool {
-        if !((token).is_some()) {
+        if !((token).as_ref().is_some_and(|__x| !__x.is_empty())) {
             return false;
         }
         let __lock_2 = {
@@ -741,11 +744,11 @@ impl ModelGateway {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        return self._tokens.contains_key(&token);
+        return self._tokens.contains_key(&token.clone().unwrap());
         drop(__lock_2);
     }
     pub fn job_id_for(&self, token: Option<String>) -> Option<String> {
-        if !((token).is_some()) {
+        if !(!(token.clone().unwrap()).is_empty()) {
             return { None };
         }
         let __lock_3 = {
@@ -753,11 +756,11 @@ impl ModelGateway {
             __l.acquire();
             __XlateLockGuard { lock: __l }
         };
-        return self._tokens.get(&token).cloned();
+        return self._tokens.get(&token.clone().unwrap()).cloned();
         drop(__lock_3);
     }
     pub fn handle_models(&self, token: Option<String>) -> (i64, Value) {
-        if !(self.valid(token)) {
+        if !(self.valid(Some(token.clone().unwrap()))) {
             return (
                 401,
                 serde_json::Value::Object(

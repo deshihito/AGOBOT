@@ -115,6 +115,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
+}
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
     START
@@ -600,13 +609,14 @@ pub fn routes() -> Vec<Route> {
             .replace(&"-", &"_");
         if !((__XlatePattern::new(&"[a-z][a-z0-9_]*").fullmatch(&{
             let __v = (name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
             }
         }))
-        .is_some())
+        .as_ref()
+        .is_some_and(|__x| true))
             || seen.contains(&name)
         {
             continue;
@@ -624,7 +634,7 @@ pub fn routes() -> Vec<Route> {
                 .trim()
                 .to_string())
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
@@ -639,7 +649,7 @@ pub fn routes() -> Vec<Route> {
                 .trim()
                 .to_string())
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 logical_model()
@@ -651,7 +661,7 @@ pub fn routes() -> Vec<Route> {
                 .trim()
                 .to_string())
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 BASE_URLS
@@ -664,10 +674,10 @@ pub fn routes() -> Vec<Route> {
         };
         if !({
             let __v = (key).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 {
                     let __v = (model).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         base_url
                     } else {
                         __v
@@ -706,7 +716,7 @@ pub async fn fetch_kiosapi_models() -> Vec<Value> {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&"KIOSAPI_API_KEY")
@@ -759,7 +769,7 @@ pub async fn fetch_apinex_free_models() -> Vec<Value> {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&"APINEX_API_KEY")
@@ -852,7 +862,7 @@ pub async fn fetch_numes_models() -> Vec<Value> {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&"NUMES_API_KEY")
@@ -1012,7 +1022,7 @@ pub async fn chat_with_model(
     model: String,
     messages: Vec<Value>,
     max_tokens: i64,
-    reasoning_effort: Option<String>,
+    mut reasoning_effort: Option<String>,
 ) -> Answer {
     let mut name = provider
         .trim()
@@ -1026,7 +1036,7 @@ pub async fn chat_with_model(
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&format!("{}_API_KEY", name.to_uppercase()))
@@ -1041,7 +1051,7 @@ pub async fn chat_with_model(
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             BASE_URLS
@@ -1089,8 +1099,61 @@ pub async fn chat_with_model(
 }
 
 pub fn _retry_after(value: Option<String>) -> f64 {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_provider_router.py:284:4)
-    std::cmp::max(1, std::cmp::min(seconds, 300))
+    let mut seconds: f64 = 0.0f64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<f64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                seconds = if value.is_some() {
+                    __xlate_parse_float(&value.clone().unwrap())
+                } else {
+                    ((COOLDOWN_SECONDS) as f64)
+                };
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<f64> {
+                                seconds = ((COOLDOWN_SECONDS) as f64);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    std::cmp::max(1, (seconds).min(300))
 }
 
 pub async fn _call(
@@ -1133,7 +1196,7 @@ pub async fn _call(
     );
     if ({
         let __v = (reasoning_effort).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(
                 serde_json::to_value(
                     &(std::collections::HashSet::from([
@@ -1141,7 +1204,7 @@ pub async fn _call(
                         "medium".to_string(),
                         "high".to_string(),
                     ])
-                    .contains(&reasoning_effort)),
+                    .contains(&reasoning_effort.clone().unwrap())),
                 )
                 .unwrap(),
             )
@@ -1149,9 +1212,11 @@ pub async fn _call(
             (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| __truthy(__x))
     {
-        payload["reasoning_effort"] = serde_json::to_value(&(reasoning_effort)).unwrap();
+        payload["reasoning_effort"] =
+            serde_json::to_value(&(reasoning_effort.clone().unwrap())).unwrap();
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (content) escape into enclosing scope (core/general/ai/ai_provider_router.py:309:4)

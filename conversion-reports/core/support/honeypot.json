@@ -28,7 +28,7 @@
    "src": "core/support/honeypot.py:146:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_honeypot_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_honeypot_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/honeypot.py:163:4",

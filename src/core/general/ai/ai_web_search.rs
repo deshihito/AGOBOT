@@ -12,6 +12,9 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k)
         .and_then(|x| x.as_str())
@@ -243,7 +246,7 @@ pub async fn answer_with_web_search(
 ) -> (String, Vec<HashMap<String, String>>) {
     let mut resolved_model = {
         let __v = (model).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             crate::core::general::ai::ai_deepai_code::default_prefixed_model()
@@ -286,7 +289,7 @@ pub async fn answer_with_web_search(
         }
         __str_of(&{
             let __v = (content).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -309,18 +312,25 @@ pub async fn answer_with_web_search(
             max_tokens,
             { None },
             { None },
-            (),
+            { None },
         ))
         .await;
-        let mut message = r#final.get(
-            "choices",
-            vec![serde_json::Value::Object(vec![].into_iter().collect())],
-        )[0 as usize]
-            .get(
-                "message",
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            );
-        message_content(message)
+        let mut message = __get_or(
+            &(__get_or(
+                &r#final,
+                "choices",
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(vec![].into_iter().collect())]),
+                )
+                .unwrap(),
+            ))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+            "message",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
+        message_content(&(message))
     }
     for _ in 0..2 {
         let mut data = (crate::core::general::ai::ai_deepai_code::chat_completion(
@@ -329,20 +339,34 @@ pub async fn answer_with_web_search(
             max_tokens,
             { None },
             Some(vec![__data_WEB_SEARCH_TOOL()]),
-            "auto",
+            Some("auto".to_string()),
         ))
         .await;
-        let mut message = data.get(
-            "choices",
-            vec![serde_json::Value::Object(vec![].into_iter().collect())],
-        )[0 as usize]
-            .get(
-                "message",
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            );
-        let mut tool_calls = message.get("tool_calls") || !(vec![]).is_empty();
-        if !(tool_calls) {
-            let mut content = message_content(message);
+        let mut message = __get_or(
+            &(__get_or(
+                &data,
+                "choices",
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(vec![].into_iter().collect())]),
+                )
+                .unwrap(),
+            ))
+            .get((0) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+            "message",
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
+        let mut tool_calls = {
+            let __v = (__get(&message, "tool_calls")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        };
+        if !(__truthy(&(tool_calls))) {
+            let mut content = message_content(&(message));
             if !(content).is_empty() {
                 return (content, sources);
             }
@@ -351,12 +375,33 @@ pub async fn answer_with_web_search(
             }
             return ("".to_string(), sources);
         }
-        working_messages.push(message);
-        for call in tool_calls {
-            let mut function = call.get("function")
-                || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
-            if function.get("name") != "web_search" {
-                let mut result = serde_json::Value::Object(
+        working_messages.push(message.clone());
+        for call in {
+            let __v = (tool_calls);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            let mut function = {
+                let __v = (__get(&call, "function")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            };
+            let mut result: Value = serde_json::Value::Null;
+            if __get(&function, "name").as_str() != Some("web_search") {
+                result = serde_json::Value::Object(
                     vec![(
                         ("error").to_string(),
                         serde_json::to_value(&("許可されていないツールです。")).unwrap(),
@@ -375,7 +420,7 @@ pub async fn answer_with_web_search(
                     ),
                     (
                         ("tool_call_id").to_string(),
-                        serde_json::to_value(&(call.get("id", "web_search"))).unwrap(),
+                        serde_json::to_value(&(__get_str(&call, "id", "web_search"))).unwrap(),
                     ),
                     (
                         ("content").to_string(),

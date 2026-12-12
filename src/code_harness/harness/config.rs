@@ -5,11 +5,7 @@
 //! Agents and subagents are configured as profiles: model, limits, allowed
 //! tools and an extra system prompt.
 
-use std::collections::HashSet;
-
 use std::path::PathBuf;
-
-use serde_json::Value;
 
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
@@ -236,14 +232,7 @@ impl AgentProfile {
             system_prompt_extra,
         }
     }
-    pub fn from_dict(d: &Value) -> AgentProfile {
-        let mut known = AgentProfile
-            .__dataclass_fields__
-            .into_iter()
-            .map(|f| f)
-            .collect::<std::collections::HashSet<_>>();
-        todo!("UNIMPLEMENTED: keyword arguments are not supported")
-    }
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:47:4)
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -387,68 +376,7 @@ impl HarnessConfig {
         ];
         cfg
     }
-    pub fn from_dict(d: &Value) -> HarnessConfig {
-        let mut cfg = {
-            let _ = &HarnessConfig;
-            HarnessConfig::defaults()
-        };
-        if d.get("main").is_some() {
-            cfg.main = AgentProfile::from_dict(
-                (d).get("main")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "main")))
-                    .clone(),
-            );
-        }
-        if d.get("subagents").is_some() {
-            cfg.subagents = {
-                let __v = ((d)
-                    .get("subagents")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "subagents")))
-                    .clone());
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .map(|s| AgentProfile::from_dict(s))
-            .collect::<Vec<_>>();
-        }
-        if d.get("settings").is_some() {
-            let mut known = GlobalSettings
-                .__dataclass_fields__
-                .into_iter()
-                .map(|f| f)
-                .collect::<std::collections::HashSet<_>>();
-            cfg.settings = todo!("UNIMPLEMENTED: keyword arguments are not supported");
-        }
-        for prof in vec![
-            cfg.main,
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-        ] {
-            if !prof.tools.contains(&"list_files") {
-                prof.tools = vec![
-                    "list_files",
-                    todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-                ];
-            }
-        }
-        for prof in cfg.subagents {
-            if prof.name.as_str() == "reviewer"
-                && prof.system_prompt_extra.as_str() == _OLD_REVIEWER_EXTRA
-            {
-                prof.system_prompt_extra = __data_REVIEWER_EXTRA().clone();
-            }
-        }
-        cfg
-    }
+    // UNIMPLEMENTED: function `from_dict` has unannotated parameter(s): d (code-harness/harness/config.py:88:4)
     // UNIMPLEMENTED: function to_dict: return type annotation has no Rust equivalent in v1 (code-harness/harness/config.py:111:4)
     pub fn profile(&self, name: String) -> Option<AgentProfile> {
         if name == self.main.name {
@@ -466,12 +394,12 @@ impl HarnessConfig {
 }
 
 pub fn config_path(explicit: Option<String>) -> PathBuf {
-    if (explicit).is_some() {
-        return std::path::PathBuf::from(explicit);
+    if (explicit).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return std::path::PathBuf::from(explicit.clone().unwrap());
     }
     let mut env = std::env::var(&"AGO_HARNESS_CONFIG").ok();
-    if (env).is_some() {
-        return std::path::PathBuf::from(env);
+    if (env).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return std::path::PathBuf::from(env.clone().unwrap());
     }
     __truediv((Path.cwd() as f64), ("ago-harness.config.json" as f64))
 }

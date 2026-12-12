@@ -214,7 +214,10 @@ pub fn attachment_mime(attachment: &Value) -> String {
                         .cloned()
                         .unwrap_or(serde_json::to_value(&(())).unwrap()))
                     .clone();
-                    if false {
+                    if {
+                        let _ = (__v);
+                        false
+                    } {
                         __v
                     } else {
                         ""
@@ -230,7 +233,10 @@ pub fn attachment_mime(attachment: &Value) -> String {
                         .cloned()
                         .unwrap_or(serde_json::to_value(&(())).unwrap()))
                     .clone();
-                    if false {
+                    if {
+                        let _ = (__v);
+                        false
+                    } {
                         __v
                     } else {
                         ""

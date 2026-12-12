@@ -4085,7 +4085,7 @@ impl _FakeWallet {
             serde_json::to_value(
                 &({
                     let __v = (balances).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -4119,7 +4119,7 @@ impl _FakeBot {
             serde_json::to_value(
                 &({
                     let __v = (cogs).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -5954,7 +5954,7 @@ impl PityTest {
             __XlatePyVal::Str(
                 ({
                     let __v = (embed.description).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         __v.unwrap()
                     } else {
                         "".to_string()

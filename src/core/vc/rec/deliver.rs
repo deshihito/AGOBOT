@@ -1055,7 +1055,7 @@ impl DeliverMixin {
                     None,
                 ))
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "speaker".to_string()
@@ -1071,7 +1071,7 @@ impl DeliverMixin {
     }
     pub async fn encode(&self, pcm: Vec<u8>) -> (Option<Vec<u8>>, String) {
         let mut mp3 = (self.to_mp3(pcm)).await;
-        if (mp3).is_some() {
+        if (mp3).as_ref().is_some_and(|__x| !__x.is_empty()) {
             return (mp3, "mp3".to_string());
         }
         let mut r#loop = todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported");

@@ -636,7 +636,7 @@ pub fn _unauthorized(authorization: Option<String>) {
     };
     let mut provided = {
         let __v = (authorization).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -692,7 +692,7 @@ pub fn _adapt(value: &Value, column: String, types: HashMap<String, String>) -> 
 // UNIMPLEMENTED: function `_execute_rpc` has unannotated parameter(s): conn (api/app.py:290:0)
 
 // UNIMPLEMENTED: decorator `@asynccontextmanager` is unsupported by default (api/app.py:310:0)
-pub async fn lifespan(app: FastAPI) {
+pub async fn lifespan(mut app: FastAPI) {
     let mut dsn = {
         let __d = "".to_string();
         std::env::var(&"DATABASE_URL").unwrap_or(__d)

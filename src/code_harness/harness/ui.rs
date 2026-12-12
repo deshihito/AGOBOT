@@ -760,7 +760,7 @@ pub fn _start_run(
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut profile = {
                         let __v = (cfg.profile(profile_name)).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| true) {
                             __v.unwrap()
                         } else {
                             cfg.main

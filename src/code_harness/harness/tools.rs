@@ -1546,7 +1546,7 @@ pub fn is_denied(path: &PathBuf) -> bool {
     let mut name = path.name;
     __data_DENY_BASENAME_PATTERNS()
         .iter()
-        .any(|p| (*p.search(&name)).is_some())
+        .any(|p| (*p.search(&name)).as_ref().is_some_and(|__x| true))
 }
 
 pub fn _truncate(text: String, limit: i64) -> String {
@@ -1872,8 +1872,8 @@ impl ToolExecutor {
             "-F".to_string(),
             query,
         ];
-        if (glob).is_some() {
-            args += vec![Some("-g".to_string()), glob];
+        if (glob).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            args.extend(vec!["-g".to_string(), glob.clone().unwrap()]);
         }
         args.push(self.root.to_string_lossy().into_owned());
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (code-harness/harness/tools.py:168:8)
@@ -1882,7 +1882,7 @@ impl ToolExecutor {
             let mut m = __XlatePattern::new(&"^(.*?):\\d+:").match_(&line);
             if {
                 let __v = (m).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| true) {
                     is_denied(&(std::path::PathBuf::from(m.as_ref().unwrap().group(1))))
                 } else {
                     __v
@@ -1902,17 +1902,23 @@ impl ToolExecutor {
     }
     pub fn _search_fallback(&mut self, query: String, glob: Option<String>) -> String {
         let mut out: Vec<String> = Vec::new();
-        let mut pattern = if (glob).is_some() {
-            glob.replace("*", ".*")
+        let mut pattern = if (glob).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            Some(glob.clone().unwrap().replace(&"*", &".*"))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         for (dirpath, dirnames, filenames) in os.walk(self.root) {
             // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/tools.py:190:12)
             for r#fn in filenames {
                 let mut fp = std::path::PathBuf::from(dirpath).join(r#fn);
                 if is_denied(&(fp))
-                    || (pattern && !((__XlatePattern::new(&pattern).search(&r#fn)).is_some()))
+                    || (pattern
+                        && !((__XlatePattern::new(&pattern).search(&r#fn))
+                            .as_ref()
+                            .is_some_and(|__x| true)))
                 {
                     continue;
                 }
@@ -1944,7 +1950,7 @@ impl ToolExecutor {
             for token in __XlatePattern::new(&"[\\s'\\\";|&]+").split(&lowered) {
                 if {
                     let __v = (token).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         pat.search(
                             &std::path::Path::new(&token)
                                 .file_name()
@@ -1985,7 +1991,7 @@ impl ToolExecutor {
         let mut tail = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join("\n");
         format!("exit_code={}\n{}", proc.returncode, _truncate(tail, 8000))
     }
-    pub fn web_search(&mut self, query: String, max_results: i64) -> String {
+    pub fn web_search(&mut self, query: String, mut max_results: i64) -> String {
         if !(self.web_enabled) {
             return ("ERROR: web search is disabled in the harness settings").to_string();
         }

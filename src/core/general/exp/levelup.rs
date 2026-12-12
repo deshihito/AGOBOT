@@ -1335,7 +1335,7 @@ pub use crate::core::general::exp::exp::level_from_exp;
 
 pub const LEVELUP_SECTION: &str = "levelup_notify";
 
-// UNIMPLEMENTED: function get_levelup_settings: return type annotation has no Rust equivalent in v1 (core/general/exp/levelup.py:11:0)
+// UNIMPLEMENTED: function `get_levelup_settings` has unannotated parameter(s): store (core/general/exp/levelup.py:11:0)
 
 pub const _LEVELUP_SS: i64 = 2;
 
@@ -1372,7 +1372,7 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             pick = (path, cjk);
             break;
         }
-        if ((pick).0).is_some() {
+        if ((pick).0).as_ref().is_some_and(|__x| !__x.is_empty()) {
             break;
         }
     }
@@ -1441,7 +1441,7 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
     let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1562,7 +1562,7 @@ pub fn render_levelup_card(
     let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     let mut avatar = ();
-    if (avatar_bytes).is_some() {
+    if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_2: Option<Vec<u8>> = None;
@@ -1637,7 +1637,10 @@ pub fn render_levelup_card(
     let mut BOT_MARGIN = px(28.0);
     let mut bx = W - BOT_MARGIN - BOT_D;
     let mut by = BOT_MARGIN;
-    if (bot_avatar_bytes).is_some() {
+    if (bot_avatar_bytes)
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (bot_avatar) escape into enclosing scope (core/general/exp/levelup.py:308:8)
         if bot_avatar.is_some() {
             let mut bring_w = px(2.0);
@@ -1711,11 +1714,17 @@ pub fn render_levelup_card(
     todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     if xp_progress.is_some() {
-        let mut prog = (1.0).min((0.0).max((xp_progress as f64)));
+        let mut prog = (1.0).min((0.0).max((xp_progress.unwrap() as f64)));
+        let mut label: String = String::new();
         if xp_remain_chat.is_some() && xp_remain_vc.is_some() {
-            let mut label = format!("次のレベルまで あと {} EXP（チャット {} / VC {}）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
+            label = format!(
+                "次のレベルまで あと {} EXP（チャット {} / VC {}）",
+                __xlate_pyformat_i64(xp_remain_chat.unwrap() + xp_remain_vc.unwrap(), ","),
+                __xlate_pyformat_i64(xp_remain_chat.unwrap(), ","),
+                __xlate_pyformat_i64(xp_remain_vc.unwrap(), ",")
+            );
         } else {
-            let mut label = "次のレベルまで";
+            label = "次のレベルまで".to_string();
         }
         let mut pct_text = format!("{}%", __xlate_pyformat_f64(prog * 100.0, ".0f"));
         let mut label_size = px(21.0);
@@ -1792,7 +1801,7 @@ pub fn main() {
         let mut _LEVELUP_CJK_FONTS = (
             {
                 let __v = (std::env::var(&"LEVELUP_FONT_PATH").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "".to_string()
@@ -1823,7 +1832,7 @@ pub fn main() {
         let mut _LEVELUP_DISPLAY_FONTS = (
             {
                 let __v = (std::env::var(&"LEVELUP_DISPLAY_FONT_PATH").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "".to_string()

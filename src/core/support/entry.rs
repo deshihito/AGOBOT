@@ -730,7 +730,9 @@ pub const SNS_PLATFORM_ACTIONS: &[(&str, &str)] = &[
     ("sns_rss", "rss"),
 ];
 
-// UNIMPLEMENTED: function `edit_auth_panel_message` has unannotated parameter(s): interaction, panel (core/support/entry.py:126:0)
+pub async fn edit_auth_panel_message(interaction: __XlateNamespace, panel: __XlateObject) {
+    // UNIMPLEMENTED: except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/entry.py:128:4)
+}
 
 // UNIMPLEMENTED: class SupportCog: inheritance from SnsSupportMixin, QuestSupportMixin, LevelUpSupportMixin, AuthSupportMixin, RoleSupportMixin, LogSupportMixin, StickySupportMixin, HoneypotSupportMixin, BinjouSupportMixin, VcAutoStartSupportMixin, GlobalChatSupportMixin, BotFixerSupportMixin, CommentGachaSupportMixin, WorldBoxLinkSupportMixin, commands.Cog is not supported in v1 (core/support/entry.py:143:0)
 

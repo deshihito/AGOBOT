@@ -252,6 +252,105 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
+    }
+}
+struct __XlateRLock {
+    state: std::sync::Mutex<(Option<std::thread::ThreadId>, usize)>,
+    cv: std::sync::Condvar,
+}
+impl __XlateRLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new((None, 0)),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        loop {
+            match g.0 {
+                None => {
+                    *g = (Some(me), 1);
+                    return true;
+                }
+                Some(owner) if owner == me => {
+                    g.1 += 1;
+                    return true;
+                }
+                _ => {
+                    g = self.cv.wait(g).unwrap();
+                }
+            }
+        }
+    }
+    fn release(&self) {
+        let me = std::thread::current().id();
+        let mut g = self.state.lock().unwrap();
+        if g.0 != Some(me) {
+            __xlate_raise(
+                "RuntimeError",
+                "cannot release un-acquired lock".to_string(),
+            );
+        }
+        g.1 -= 1;
+        if g.1 == 0 {
+            g.0 = None;
+            self.cv.notify_one();
+        }
+    }
+    fn locked(&self) -> bool {
+        self.state.lock().unwrap().0.is_some()
+    }
+    fn _is_owned(&self) -> bool {
+        self.state.lock().unwrap().0 == Some(std::thread::current().id())
+    }
+}
+struct __XlateLockGuard {
+    lock: std::sync::Arc<__XlateLock>,
+}
+impl Drop for __XlateLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
+struct __XlateRLockGuard {
+    lock: std::sync::Arc<__XlateRLock>,
+}
+impl Drop for __XlateRLockGuard {
+    fn drop(&mut self) {
+        self.lock.release();
+    }
+}
 
 // from __future__ import annotations (compile-time only)
 
@@ -286,7 +385,7 @@ pub const GAMES: (&str, &str, &str, &str, &str) =
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ELO_RATINGS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -328,7 +427,7 @@ pub fn _clean_entry(raw: &Value) -> Value {
                 serde_json::to_value(
                     &({
                         let __v = (__get(&raw, "rating")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(STARTING_RATING)).unwrap()
@@ -342,7 +441,7 @@ pub fn _clean_entry(raw: &Value) -> Value {
                 serde_json::to_value(
                     &({
                         let __v = (__get(&raw, "wins")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -356,7 +455,7 @@ pub fn _clean_entry(raw: &Value) -> Value {
                 serde_json::to_value(
                     &({
                         let __v = (__get(&raw, "losses")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -370,7 +469,7 @@ pub fn _clean_entry(raw: &Value) -> Value {
                 serde_json::to_value(
                     &({
                         let __v = (__get(&raw, "draws")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -415,7 +514,7 @@ impl EloStore {
         if self._path == _DEFAULT_PATH {
             return (crate::core::support::data_paths::load_migrated(
                 &(self._path),
-                _STRAY_PATH,
+                &(_STRAY_PATH),
                 true,
             ))
             .unwrap();
@@ -451,7 +550,23 @@ impl EloStore {
         std::fs::rename(&tmp, &self._path).unwrap();
     }
     // UNIMPLEMENTED: function `_key` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:101:4)
-    // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:104:4)
+    pub fn get(&self, guild_id: i64, game: String, user_id: i64) -> Value {
+        let __lock_0 = {
+            let __l = (self._lock).clone();
+            __l.acquire();
+            __XlateLockGuard { lock: __l }
+        };
+        let mut entry = __get(&self._data, &{
+            let _ = &self;
+            EloStore::_key(guild_id, game, user_id)
+        });
+        return if entry.is_some() {
+            serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null)
+        } else {
+            _clean_entry(())
+        };
+        drop(__lock_0);
+    }
     // UNIMPLEMENTED: function `record_match` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:109:4)
     // UNIMPLEMENTED: function `record_draw` has unannotated parameter(s): guild_id, user_a, user_b (core/game/hub/elo.py:126:4)
     // UNIMPLEMENTED: function `top` has unannotated parameter(s): guild_id (core/game/hub/elo.py:141:4)

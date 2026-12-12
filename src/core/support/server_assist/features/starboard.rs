@@ -2606,8 +2606,58 @@ pub async fn _pop_entry(guild_id: i64, message_id: i64) -> Option<Value> {
 
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (threshold) escape into enclosing scope (core/support/server_assist/features/starboard.py:91:4)
-    let mut threshold = std::cmp::max(1, std::cmp::min(10, threshold));
+    let mut threshold: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                threshold =
+                    (__get_or(&raw, "threshold", serde_json::to_value(&(3)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                threshold = 3;
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    threshold = std::cmp::max(1, std::cmp::min(10, threshold));
     let mut emoji = __get(&raw, "emoji");
     if !(emoji.is_string()) || !(emoji.strip()) {
         emoji = DEFAULT_EMOJI;
@@ -2668,7 +2718,7 @@ pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -2679,7 +2729,56 @@ pub async fn _reaction_count(message: &Value, emoji: String, allow_self: bool) -
             ""
         }) == emoji
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (total) escape into enclosing scope (core/support/server_assist/features/starboard.py:111:12)
+            let mut total: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<i64> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                        total = (reaction.count as i64);
+                        None
+                    }));
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                        return Some(0);
+                                        None
+                                    }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return __v;
+                }
+            }
             if allow_self {
                 return total;
             }
@@ -2725,7 +2824,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -2758,7 +2857,10 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
             ()
         })
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             {
@@ -2768,8 +2870,8 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         }
     };
     let mut icon = _author_icon(message);
-    if (icon).is_some() {
-        embed.set_author(name.to_string(), None, icon.clone());
+    if (icon).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.set_author(name.to_string(), None, Some(icon.clone().unwrap()));
     } else {
         embed.set_author(name.to_string(), None, None);
     }
@@ -2798,7 +2900,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -2823,7 +2925,13 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         .next()
         .unwrap_or(());
     if image.is_some() {
-        embed.set_image(getattr(image, "url", "").to_string());
+        embed.set_image(
+            {
+                let _ = &image.clone().unwrap();
+                ""
+            }
+            .to_string(),
+        );
     }
     embed.set_footer(Some(format!("{} {}", emoji, count)), None);
     let mut created_at = message
@@ -2858,10 +2966,10 @@ impl StarboardSelfButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = Some("自己リアクション".to_string());
-            let __ui_1 = 2i64;
-            let __ui_2 = Some(3);
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, __ui_2, None, None)
+            let __ui_8 = Some("自己リアクション".to_string());
+            let __ui_9 = 2i64;
+            let __ui_10 = Some(3);
+            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
         };
         __this
     }
@@ -3054,10 +3162,12 @@ pub async fn _handle_locked(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
                 .clone()),
         ),
-        (current)
+        ((current)
             .get("allow_self")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self")))
-            .clone(),
+            .clone())
+        .as_bool()
+        .unwrap(),
     ))
     .await;
     let mut key_guild = guild.id;

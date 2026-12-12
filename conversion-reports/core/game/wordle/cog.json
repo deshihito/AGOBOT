@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 464,
- "full": 415,
- "partial": 19,
+ "total": 662,
+ "full": 602,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:22:0",
@@ -142,7 +142,7 @@
    "src": "core/game/wordle/cog.py:227:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `submit_guess` has unannotated parameter(s): interaction"
+   "reason": "return type of `submit_guess` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/wordle/cog.py:268:26",
@@ -163,10 +163,58 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/wordle/cog.py:289:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+   "src": "core/game/wordle/cog.py:293:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_channel() is unsupported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:296:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:309:54",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:309:69",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:318:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:320:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:328:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:328:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:333:8",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/wordle/cog.py:336:4",
@@ -267,6 +315,24 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/game/wordle/cog.py:289:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_restore_session` inferred from same-module call sites/defaults: channel_id: i64, entry: Value"
+  },
+  {
+   "src": "core/game/wordle/cog.py:308:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/game/wordle/cog.py:371:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -306,6 +372,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
+  "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
  ]
 }

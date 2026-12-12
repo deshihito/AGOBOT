@@ -2289,8 +2289,11 @@ impl TestHoshiBoardPrivacy {
                 .unwrap_or(serde_json::Value::Null)],
             { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((a).clone()),
+            __XlatePyVal::Bytes((b).clone()),
+            self.__base.long_message,
+            None,
         );
         let mut rows2 = vec![{
             let mut __d = serde_json::to_value(&(__xlate_index(&rows, 0 as i64)))
@@ -2300,7 +2303,14 @@ impl TestHoshiBoardPrivacy {
             }
             __d
         }];
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((a).clone()),
+            __XlatePyVal::Bytes(
+                (crate::core::game::hub::board_image::render_hoshi_board(rows2, { None })).clone(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

@@ -28,7 +28,7 @@
    "src": "core/game/shinkei/cog.py:40:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `deal` has unannotated parameter(s): rng"
+   "reason": "function deal: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/shinkei/cog.py:59:30",

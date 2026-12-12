@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/store.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 110,
- "partial": 19,
+ "total": 157,
+ "full": 129,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -35,48 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/earthquake/store.py:91:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/earthquake/store.py:98:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/earthquake/store.py:100:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/store.py:101:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/earthquake/store.py:104:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/store.py:104:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/store.py:105:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -127,6 +85,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/earthquake/store.py:96:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/support/earthquake/store.py:103:15",

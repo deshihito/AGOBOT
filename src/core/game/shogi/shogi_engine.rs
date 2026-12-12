@@ -429,7 +429,10 @@ impl ShogiGame {
             let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), file as i64);
             if ({
                 let __v = (p).clone();
-                if false {
+                if {
+                    let _ = (__v);
+                    false
+                } {
                     {
                         let __v = (p.color == color).clone();
                         if __v {
@@ -452,7 +455,8 @@ impl ShogiGame {
                     }
                 }
             })
-            .is_some()
+            .as_ref()
+            .is_some_and(|__x| *__x)
             {
                 return true;
             }
@@ -509,17 +513,17 @@ impl ShogiGame {
                 },
             )
     }
-    pub fn has_legal_move(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
+    pub fn has_legal_move(&mut self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({
             let __v = (color).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 self.turn
             }
         });
         let mut original_turn = self.turn;
-        self.turn = color;
+        self.turn = color.clone().unwrap();
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<bool> = None;
@@ -533,7 +537,7 @@ impl ShogiGame {
                             if !({
                                 let _ = (piece);
                                 false
-                            }) || piece.color != color
+                            }) || piece.color != color.clone().unwrap()
                             {
                                 continue;
                             }
@@ -588,16 +592,20 @@ impl ShogiGame {
         }
         unreachable!();
     }
-    pub fn is_checkmate(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
+    pub fn is_checkmate(&mut self, mut color: Option<Color>, validate_uchifuzume: bool) -> bool {
         color = Some({
-            let __v = (color).clone();
-            if __v.is_some() {
-                __v.unwrap()
+            let __v = (color.clone().unwrap()).clone();
+            if {
+                let _ = &(__v);
+                true
+            } {
+                __v
             } else {
                 self.turn
             }
         });
-        self.is_in_check((color).unwrap()) && !(self.has_legal_move(color, validate_uchifuzume))
+        self.is_in_check(color.clone().unwrap())
+            && !(self.has_legal_move(Some(color.clone().unwrap()), validate_uchifuzume))
     }
     pub fn legal_destinations<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `legal_destinations` return type annotation has no Rust equivalent")

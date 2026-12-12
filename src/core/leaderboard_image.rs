@@ -1073,11 +1073,11 @@ pub const _PLACEHOLDER_COLORS: (
 
 pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __XlateImage {
     let mut seed = if user_id.is_some() {
-        (user_id as i64)
+        (user_id.unwrap() as i64)
     } else {
         {
             let __v = (name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "?".to_string()
@@ -1099,7 +1099,7 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
         let __v = (__xlate_slice_str(
             &{
                 let __v = (name).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "?".to_string()
@@ -1112,7 +1112,7 @@ pub fn placeholder_avatar(user_id: Option<i64>, name: String, size: i64) -> __Xl
             None,
         ))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "?".to_string()
@@ -1131,7 +1131,7 @@ pub fn circle_avatar(
     size: i64,
 ) -> __XlateImage {
     let mut img = ();
-    if (avatar_bytes).is_some() {
+    if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<__XlateImage> = None;

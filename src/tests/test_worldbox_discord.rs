@@ -439,7 +439,7 @@ impl FakeKV {
             serde_json::to_value(
                 &({
                     let __v = (records).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -500,7 +500,7 @@ pub fn make_worker(
                 .clone(),
             || {
                 let __v = (guild_channels).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     {
                         let __src: Vec<(String, Vec<Value>)> = (__v.unwrap());
                         __src
@@ -520,7 +520,7 @@ pub fn make_worker(
             },
             || {
                 let __v = (global_ids).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     {
                         let __src: HashSet<String> = (__v.unwrap());
                         __src
@@ -624,29 +624,31 @@ pub fn test_build_directory_entry_caps_and_global() {
             .collect(),
         ),
     ];
-    channels += (0..150)
-        .collect::<Vec<i64>>()
-        .iter()
-        .map(|i| {
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("id").to_string(),
-                        serde_json::to_value(
-                            &(format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d"))),
-                        )
-                        .unwrap(),
-                    ),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(&(format!("ch{}", *i))).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )
-        })
-        .collect::<Vec<_>>();
+    channels.extend(
+        (0..150)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(
+                                &(format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d"))),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&(format!("ch{}", *i))).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )
+            })
+            .collect::<Vec<_>>(),
+    );
     let mut entry = crate::core::general::circulation::worldbox_discord::build_directory_entry(
         channels,
         std::collections::HashSet::from([GLOBAL_CID.to_string()]),

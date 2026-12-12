@@ -3097,7 +3097,7 @@ impl FakeInvite {
             serde_json::to_value(
                 &({
                     let __v = (inviter).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         FakeInviter::new(2)

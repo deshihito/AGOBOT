@@ -934,12 +934,12 @@ pub fn build_snapshot(
     member_count: &Value,
     latency_ms: &Value,
     started_at: Option<__XlateDatetime>,
-    now: Option<__XlateDatetime>,
+    mut now: Option<__XlateDatetime>,
     process_rss_mb: &Value,
     cached_member_count: &Value,
     cached_user_count: &Value,
 ) -> Value {
-    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
     let mut snapshot = serde_json::Value::Object(
         vec![
             (
@@ -950,9 +950,12 @@ pub fn build_snapshot(
                 ("started_at").to_string(),
                 serde_json::to_value(
                     &(if started_at.is_some() {
-                        started_at.isoformat()
+                        serde_json::to_value(&(started_at.clone().unwrap().isoformat())).unwrap()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -1121,7 +1124,10 @@ pub fn collect_snapshot(
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1302,9 +1308,9 @@ pub fn build_history(
     previous: &Value,
     snapshot: &Value,
     cmd_hours: &Value,
-    now: Option<__XlateDatetime>,
+    mut now: Option<__XlateDatetime>,
 ) -> Value {
-    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
     let mut today = now.astimezone(__data_JST()).date();
     let mut days: HashMap<String, HashMap<String, i64>> = HashMap::new();
     if (previous.is_object()) && (__get(&previous, "days").is_object()) {
@@ -1322,7 +1328,7 @@ pub fn build_history(
     let mut key = today.isoformat();
     let mut entry = {
         let __v = (days.get(&key).cloned()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             serde_json::to_value(&(__v.unwrap())).unwrap()
         } else {
             serde_json::Value::Object(
@@ -1417,7 +1423,7 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                         "hourly",
                     ))
                     .clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -1499,7 +1505,7 @@ pub async fn write_snapshot(
     let mut snapshot = collect_snapshot(bot, started_at, { None });
     let mut store = {
         let __v = (kv).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")

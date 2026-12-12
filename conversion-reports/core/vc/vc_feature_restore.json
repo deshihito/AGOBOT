@@ -2,9 +2,9 @@
  "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total": 176,
- "full": 153,
- "partial": 13,
+ "total": 190,
+ "full": 169,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/vc/vc_feature_restore.py:44:8",
@@ -17,30 +17,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:62:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:63:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:88:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (section) escape into enclosing scope"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:96:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/vc/vc_feature_restore.py:98:8",
@@ -64,7 +40,7 @@
    "src": "core/vc/vc_feature_restore.py:133:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_entry` has unannotated parameter(s): voice_channel_id, text_channel_id, user"
+   "reason": "function `build_entry` has unannotated parameter(s): user"
   }
  ],
  "partial_notes": [
@@ -112,6 +88,18 @@
   },
   {
    "src": "core/vc/vc_feature_restore.py:87:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:91:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/vc_feature_restore.py:92:15",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

@@ -648,14 +648,14 @@ pub fn palette(theme: Option<String>) -> Value {
     {
         let __v = (__get(&__data_THEMES(), &{
             let __v = (theme).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "".to_string()
             }
         }))
         .clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             (__data_THEMES())
@@ -732,7 +732,7 @@ pub fn get_theme(user_id: i64) -> String {
     DEFAULT_THEME.to_string()
 }
 
-pub async fn set_theme(user_id: i64, theme: String) -> String {
+pub async fn set_theme(user_id: i64, mut theme: String) -> String {
     if !__data_THEMES().get(&theme).is_some() {
         theme = DEFAULT_THEME.to_string();
     }

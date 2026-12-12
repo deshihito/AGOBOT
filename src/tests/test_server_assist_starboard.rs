@@ -2649,7 +2649,7 @@ impl FakeReaction {
             serde_json::to_value(
                 &({
                     let __v = (users).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         (2..2 + count)

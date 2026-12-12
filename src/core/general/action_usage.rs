@@ -166,7 +166,7 @@ pub async fn record_safely(
     guild_id: Option<i64>,
     user_id: Option<i64>,
     action_id: String,
-    store: &Value,
+    mut store: &Value,
 ) {
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/action_usage.py:125:4)
 }

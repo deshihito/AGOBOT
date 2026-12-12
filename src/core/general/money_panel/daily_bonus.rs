@@ -860,8 +860,8 @@ pub fn _clean_state(raw: &Value) -> Value {
 
 pub fn _default_path() -> PathBuf {
     let mut r#override = std::env::var(&"DAILY_BONUS_DATA_PATH").ok();
-    if (r#override).is_some() {
-        return std::path::PathBuf::from(r#override);
+    if (r#override).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return std::path::PathBuf::from(r#override.clone().unwrap());
     }
     std::env::current_exe()
         .unwrap()
@@ -891,7 +891,7 @@ impl DailyBonusStore {
         Self {
             path: {
                 let __v = (path).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| true) {
                     __v.unwrap()
                 } else {
                     _default_path()
@@ -1093,16 +1093,18 @@ impl DailyBonusStore {
             self.flush();
         }
     }
-    pub fn _day(now: Option<__XlateDatetime>) -> String {
+    pub fn _day(mut now: Option<__XlateDatetime>) -> String {
         now = Some({
             let __v = (now).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(crate::core::general::items::items::__data_JST()))
             }
         });
-        now.astimezone(crate::core::general::items::items::__data_JST())
+        now.clone()
+            .unwrap()
+            .astimezone(crate::core::general::items::items::__data_JST())
             .date()
             .isoformat()
     }
@@ -1123,7 +1125,7 @@ impl DailyBonusStore {
             == Some(
                 {
                     let _ = &self;
-                    DailyBonusStore::_day(now)
+                    DailyBonusStore::_day(Some(now.clone().unwrap()))
                 }
                 .as_str(),
             );
@@ -1137,7 +1139,7 @@ impl DailyBonusStore {
         };
         let mut day = {
             let _ = &self;
-            DailyBonusStore::_day(now)
+            DailyBonusStore::_day(Some(now.clone().unwrap()))
         };
         if __get(
             &(self._state)

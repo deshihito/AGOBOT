@@ -15,6 +15,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -352,7 +356,7 @@ pub const DEFAULT_MIN_SCALE: i64 = 30;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"EARTHQUAKE_FEED_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -373,7 +377,7 @@ impl PostedEvents {
     pub fn new(path: Option<PathBuf>) -> Self {
         Self {
             _path: if path.is_some() {
-                std::path::PathBuf::from(path)
+                std::path::PathBuf::from(path.clone().unwrap())
             } else {
                 default_path()
             },
@@ -405,22 +409,101 @@ impl PostedEvents {
         drop(__lock_0);
     }
     pub fn _read(&self) -> Value {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/earthquake/store.py:91:8)
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut raw: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_2: Option<Value> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    raw = serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&self._path).unwrap(),
+                    )
+                    .unwrap();
+                    None
+                }));
+            match __try_res_1 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_2 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    __data_logger().warning(&format!(
+                                        "地震情報の既読状態を読めませんでした: {}",
+                                        self._path
+                                    ));
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_5 {
+                                Ok(__hr) => {
+                                    __try_ret_2 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_3 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_3 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_3 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_3 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_2 {
+                return __v;
+            }
+        }
+        if !(raw.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
-        let mut posted = raw.get("posted");
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut posted = __get(&raw, "posted");
+        if !(posted.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
         serde_json::Value::Object(
             posted
-                .items()
-                .into_iter()
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (key, value) = __comp_item.clone();
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                        Some((format!("{}", key), serde_json::to_value(&(value)).unwrap()))
+                    if (value.is_object()) {
+                        Some((format!("{}", key), (value).clone()))
                     } else {
                         None
                     }
@@ -429,7 +512,7 @@ impl PostedEvents {
         )
     }
     pub fn save(&self, state: &Value) {
-        let __lock_1 = {
+        let __lock_6 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -453,9 +536,9 @@ impl PostedEvents {
         ));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_3: Option<()> = None;
-            let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_2 =
+            let mut __try_ret_8: Option<()> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_7 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
                         match std::fs::create_dir_all(
@@ -490,10 +573,10 @@ impl PostedEvents {
                     };
                     None
                 }));
-            match __try_res_2 {
+            match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_3 = __r;
+                        __try_ret_8 = __r;
                     } else {
                     }
                 }
@@ -501,39 +584,39 @@ impl PostedEvents {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<()> {
+                            let __h_res_10 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
                                     __data_logger().warning(&format!(
                                         "地震情報の既読状態を保存できませんでした: {}",
                                         self._path
                                     ));
                                     None
-                                },
-                            ));
-                            match __h_res_5 {
+                                }),
+                            );
+                            match __h_res_10 {
                                 Ok(__hr) => {
-                                    __try_ret_3 = __hr;
+                                    __try_ret_8 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_4 = Some(__hp);
+                                    __try_pend_9 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_4 = Some(__payload);
+                            __try_pend_9 = Some(__payload);
                         }
                     } else {
-                        __try_pend_4 = Some(__payload);
+                        __try_pend_9 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_4 {
+            if let Some(__p) = __try_pend_9 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_3 {
+            if let Some(__v) = __try_ret_8 {
                 return;
             }
         }
-        drop(__lock_1);
+        drop(__lock_6);
     }
 }
 

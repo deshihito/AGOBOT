@@ -19,6 +19,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -381,11 +385,64 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
         return Some((raw).clone());
     }
     if (raw.is_string()) {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/worldbox/link.py:37:8)
-        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            parsed
+        let mut parsed: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Option<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<Value>> {
+                    parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        return if (parsed.is_object()) {
+            Some(parsed)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
     }
     {
@@ -394,7 +451,10 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
 }
 
 pub fn is_channel_id(value: &Value) -> bool {
-    (value.is_string()) && (__data__CHANNEL_ID_RE().match_(&value)).is_some()
+    (value.is_string())
+        && (__data__CHANNEL_ID_RE().match_(&value))
+            .as_ref()
+            .is_some_and(|__x| true)
 }
 
 pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
@@ -402,21 +462,21 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     if data.is_none() {
         return ("none".to_string(), { None });
     }
-    let mut mode = data.get("mode");
-    if mode == "global" {
+    let mut mode = __get(&data.clone().unwrap(), "mode");
+    if mode.as_str() == Some("global") {
         return ("global".to_string(), { None });
     }
-    if mode == "channel" {
-        let mut channel_id = data.get("channelId");
+    if mode.as_str() == Some("channel") {
+        let mut channel_id = __get(&data.clone().unwrap(), "channelId");
         if is_channel_id(channel_id) {
             return ("channel".to_string(), channel_id);
         }
         return ("none".to_string(), { None });
     }
-    if mode == "none" {
+    if mode.as_str() == Some("none") {
         return ("none".to_string(), { None });
     }
-    let mut legacy = data.get("chatChannelId");
+    let mut legacy = __get(&data.clone().unwrap(), "chatChannelId");
     if is_channel_id(legacy) {
         return ("channel".to_string(), legacy);
     }
@@ -428,7 +488,7 @@ pub fn parse_union_events(raw: &Value) -> bool {
     if data.is_none() {
         return true;
     }
-    data.get("events") != false
+    __get(&data.clone().unwrap(), "events") != false
 }
 
 pub fn build_union_settings_record(
@@ -446,6 +506,7 @@ pub fn build_union_settings_record(
             ),
         );
     }
+    let mut stored_id: Option<String> = None;
     if mode.as_str() == "channel" {
         if !(is_channel_id(&(serde_json::to_value(&(channel_id)).unwrap()))) {
             __xlate_raise(
@@ -455,7 +516,10 @@ pub fn build_union_settings_record(
         }
         let mut stored_id: Option<String> = channel_id;
     } else {
-        let mut stored_id = ();
+        stored_id = {
+            let _ = (());
+            None
+        };
     }
     let mut payload: Value = serde_json::Value::Object(
         vec![
@@ -489,8 +553,8 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
                 .collect::<HashSet<String>>()
         };
     }
-    let mut inner = data.get("nations");
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    let mut inner = __get(&data.clone().unwrap(), "nations");
+    if !(inner.is_object()) {
         return {
             let __src: HashSet<Value> = (std::collections::HashSet::new());
             __src
@@ -499,13 +563,30 @@ pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
                 .collect::<HashSet<String>>()
         };
     }
-    inner
-        .into_iter()
-        .filter(|key| {
-            todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && key.isdigit()
-        })
+    {
+        let __src: HashSet<Value> = ({
+            let __v = (inner);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|key| (key.is_string()) && key.isdigit())
         .map(|key| key)
-        .collect::<std::collections::HashSet<_>>()
+        .collect::<std::collections::HashSet<_>>());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    }
 }
 
 // UNIMPLEMENTED: function `global_reuse_channel_id` has unannotated parameter(s): global_channel_ids (core/support/worldbox/link.py:122:0)
@@ -520,19 +601,25 @@ pub fn build_link_status_fields(
 ) -> Vec<(String, String)> {
     let mut fields: Vec<(String, String)> = vec![];
     if mode.as_str() == "channel" {
-        if (channel_name).is_some() {
+        if (channel_name).as_ref().is_some_and(|__x| !__x.is_empty()) {
             fields.push((
                 "状態".to_string(),
-                format!("専用チャンネル連携中: #{}", channel_name),
+                format!("専用チャンネル連携中: #{}", channel_name.clone().unwrap()),
             ));
         } else {
             fields.push(("状態".to_string(), "専用チャンネル連携中（連携先チャンネルが見つかりません。削除された可能性があります）".to_string()));
         }
     } else if mode.as_str() == "global" {
-        if (global_channel_name).is_some() {
+        if (global_channel_name)
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             fields.push((
                 "状態".to_string(),
-                format!("グローバルチャット流用中: #{}", global_channel_name),
+                format!(
+                    "グローバルチャット流用中: #{}",
+                    global_channel_name.clone().unwrap()
+                ),
             ));
         } else {
             fields.push(("状態".to_string(), "グローバルチャット流用中（このサーバーのグローバルチャット連携チャンネルが見つかりません）".to_string()));

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 663,
- "full": 591,
+ "total": 675,
+ "full": 606,
  "partial": 40,
  "unsupported": [
   {
@@ -49,22 +49,10 @@
    "reason": "function _lock_for: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_assist/features/starboard.py:91:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (threshold) escape into enclosing scope"
-  },
-  {
    "src": "core/support/server_assist/features/starboard.py:97:41",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:111:12",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (total) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:118:12",
@@ -74,12 +62,6 @@
   },
   {
    "src": "core/support/server_assist/features/starboard.py:122:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:152:28",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

@@ -2348,27 +2348,24 @@ pub fn _mining_embed(cog: CirculationCog, user_id: i64, result: Option<String>) 
         Some(CIRCULATION_COLOR),
         None,
     );
-    if (result).is_some() {
-        embed.add_field(
-            "結果".to_string(),
-            result.clone().unwrap_or_default(),
-            false,
-        );
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field("結果".to_string(), result.clone().unwrap(), false);
     }
+    let mut state: String = String::new();
     if status["session_left"] > 0 {
-        let mut state = format!(
+        state = format!(
             "**掘れます**（このセッションはあと {} 回）",
             status["session_left"]
         );
     } else if status["cooldown_remaining"] > 0 {
-        let mut state = format!(
+        state = format!(
             "次に掘れるまで {}",
             _fmt_minutes(status["cooldown_remaining"])
         );
     } else {
-        let mut state = "**いま掘れます**";
+        state = "**いま掘れます**".to_string();
     }
-    embed.add_field("状態".to_string(), format!("{}", state), false);
+    embed.add_field("状態".to_string(), state, false);
     embed.add_field("採掘プール".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
     embed
 }
@@ -2510,15 +2507,16 @@ pub fn _steal_embed(cog: CirculationCog, user_id: i64) -> __XlateEmbed {
         Some(CIRCULATION_COLOR),
         None,
     );
+    let mut state: String = String::new();
     if status["cooldown_remaining"] > 0 {
-        let mut state = format!(
+        state = format!(
             "次に実行できるまで {}",
             _fmt_minutes(status["cooldown_remaining"])
         );
     } else {
-        let mut state = "**いま実行できます**";
+        state = "**いま実行できます**".to_string();
     }
-    embed.add_field("状態".to_string(), format!("{}", state), false);
+    embed.add_field("状態".to_string(), state, false);
     embed.add_field(
         "今日の実行".to_string(),
         format!("{} / {} 回", status["today_count"], status["daily_limit"]),

@@ -417,7 +417,7 @@ pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<
         .lock()
         .unwrap()
         .clone()
-        .get(&room_name)
+        .get(&room_name.clone().unwrap())
         .cloned()
         .unwrap_or(vec![]);
     for link in links.into_iter().collect::<Vec<_>>() {
@@ -430,14 +430,14 @@ pub async fn _remove_text_link(channel_id: i64, delete_webhook: bool) -> Option<
     }
     if !(links) {
         {
-            let __ga0 = (room_name).unwrap();
+            let __ga0 = room_name.clone().unwrap();
             let __ga1 = ();
             let mut __g = __global_ROOM_TEXT_LINKS().lock().unwrap();
             __g.remove(&__ga0).unwrap_or(__ga1)
         };
     }
     _persist_text_links();
-    room_name
+    Some(room_name.clone().unwrap())
 }
 
 pub fn main() {

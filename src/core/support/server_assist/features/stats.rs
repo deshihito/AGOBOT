@@ -2458,7 +2458,7 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -2633,7 +2633,7 @@ pub async fn _runner(cog: &Value) {
     while true {
         for guild in {
             let __v = (getattr(cog.bot, "guilds", vec![])).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 vec![]

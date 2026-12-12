@@ -1226,8 +1226,11 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete (core/game/koikoi/cog.py:20:0)
 
 pub use crate::core::game::koikoi::koikoi::card_label;
+pub use crate::core::game::koikoi::koikoi::cpu_choose_capture;
+pub use crate::core::game::koikoi::koikoi::cpu_choose_play;
+pub use crate::core::game::koikoi::koikoi::cpu_decide;
 pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
-// UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate (core/game/koikoi/cog.py:21:0)
+// UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate (core/game/koikoi/cog.py:21:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -1263,7 +1266,7 @@ pub fn _cards_text(cards: Option<Value>) -> String {
             .collect::<Vec<_>>()
             .join("、"))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "なし".to_string()
@@ -1275,7 +1278,7 @@ pub fn _cards_text(cards: Option<Value>) -> String {
 
 // UNIMPLEMENTED: function `public_board_file` has unannotated parameter(s): members (core/game/koikoi/cog.py:65:0)
 
-// UNIMPLEMENTED: function `hand_image_data` has unannotated parameter(s): field_months (core/game/koikoi/cog.py:77:0)
+// UNIMPLEMENTED: function `hand_image_data` has unannotated parameter(s): hand, field_months (core/game/koikoi/cog.py:77:0)
 
 // UNIMPLEMENTED: function `hand_file` has unannotated parameter(s): pid (core/game/koikoi/cog.py:88:0)
 

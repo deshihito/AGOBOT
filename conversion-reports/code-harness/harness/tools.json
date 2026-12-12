@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1146,
- "full": 1024,
+ "full": 1025,
  "partial": 67,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:188:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:189:44",

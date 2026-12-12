@@ -1384,16 +1384,19 @@ impl PersonCard {
 
 // UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:77:0)
 
-pub fn render_person_card_png(card: PersonCard, avatars: Option<Value>) -> Vec<u8> {
+pub fn render_person_card_png(card: PersonCard, mut avatars: Option<Value>) -> Vec<u8> {
     avatars = Some({
         let __v = (avatars).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     });
-    let mut key = ("person_analysis".to_string(), _version_of(card, avatars));
+    let mut key = (
+        "person_analysis".to_string(),
+        _version_of(card, avatars.clone().unwrap()),
+    );
     render_cached(key, || _draw_card(card, avatars))
 }
 
@@ -1443,7 +1446,7 @@ pub fn _draw_tiles(draw: __XlateImageDraw, card: PersonCard, y: i64) -> i64 {
     y + TILE_H * 2 + TILE_GAP
 }
 
-pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, y: i64) -> i64 {
+pub fn _draw_hours(draw: __XlateImageDraw, card: PersonCard, mut y: i64) -> i64 {
     let mut title_font = _font(28);
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     y += SECTION_TITLE_H;

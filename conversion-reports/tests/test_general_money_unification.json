@@ -178,7 +178,7 @@
    "src": "tests/test_general_money_unification.py:226:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel, interaction, labels) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (panel, labels, interaction) escape into enclosing scope"
   },
   {
    "src": "tests/test_general_money_unification.py:241:12",

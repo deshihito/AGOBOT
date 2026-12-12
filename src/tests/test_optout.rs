@@ -4297,40 +4297,119 @@ impl StoreTest {
     }
     pub fn test_defaults_are_all_false(&mut self) {
         let mut store = FakeStore::new();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (crate::core::general::optout::get_optouts(42, Some(store)))
+                    .iter()
+                    .map(|(__pyk_2, __pyv_3)| {
+                        (
+                            __XlatePyVal::Str((__pyk_2).to_string()),
+                            __XlatePyVal::Bool(*(__pyv_3)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("commentgacha").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("imakita").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    Some(42),
+                    "commentgacha".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    { None },
+                    "commentgacha".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    Some(42),
+                    "unknown".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_set_and_read_back_per_user(&mut self) {
         let mut store = FakeStore::new();
-        (crate::core::general::optout::set_optout(42, "commentgacha".to_string(), true, store))
-            .await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        (crate::core::general::optout::set_optout(
+            42,
+            "commentgacha".to_string(),
+            true,
+            Some(store),
+        ))
+        .await;
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    Some(42),
+                    "commentgacha".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    Some(42),
+                    "imakita".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::general::optout::is_opted_out(
+                    Some(43),
+                    "commentgacha".to_string(),
+                    Some(store),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_clearing_all_removes_record(&mut self) {
         let mut store = FakeStore::new();
-        (crate::core::general::optout::set_optout(42, "imakita".to_string(), true, store)).await;
-        (crate::core::general::optout::set_optout(42, "imakita".to_string(), false, store)).await;
+        (crate::core::general::optout::set_optout(42, "imakita".to_string(), true, Some(store)))
+            .await;
+        (crate::core::general::optout::set_optout(42, "imakita".to_string(), false, Some(store)))
+            .await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (store.deleted)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("42").to_string())]),
@@ -4345,18 +4424,18 @@ impl StoreTest {
         );
     }
     pub async fn test_unknown_feature_rejected(&mut self) {
-        let __ut_res_2 = __xlate_catch_future(async {
+        let __ut_res_6 = __xlate_catch_future(async {
             (crate::core::general::optout::set_optout(
                 42,
                 "omikuji".to_string(),
                 true,
-                FakeStore::new(),
+                Some(FakeStore::new()),
             ))
             .await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_6,
             "ValueError",
             "ValueError",
             None,
@@ -4463,10 +4542,10 @@ impl PanelTest {
             __XlatePyVal::Dict(
                 (view.state)
                     .iter()
-                    .map(|(__pyk_5, __pyv_6)| {
+                    .map(|(__pyk_9, __pyv_10)| {
                         (
-                            __XlatePyVal::Str((__pyk_5).to_string()),
-                            __XlatePyVal::Bool(*(__pyv_6)),
+                            __XlatePyVal::Str((__pyk_9).to_string()),
+                            __XlatePyVal::Bool(*(__pyv_10)),
                         )
                     })
                     .collect(),
@@ -4497,7 +4576,7 @@ impl PanelTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("オプトアウト設定").to_string()),
             match &(view.embed().title) {
-                Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
+                Some(__pyv_12) => __XlatePyVal::Str((__pyv_12).to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -4582,8 +4661,8 @@ impl RegistryTest {
         let mut spec = registry.get("general:optout_settings".to_string(), { None });
         {
             let __v = match &(spec) {
-                Some(__pyv_10) => {
-                    __XlatePyVal::Repr(format!("{:?}", (__pyv_10)), "ActionSpec".to_string())
+                Some(__pyv_14) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_14)), "ActionSpec".to_string())
                 }
                 None => __XlatePyVal::Null,
             };

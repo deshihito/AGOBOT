@@ -1214,10 +1214,12 @@ impl NonogramBoard {
             )),
         )
         .unwrap();
-        (self.grid[r as usize])
+        ((self.grid[r as usize])
             .get((c) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
+            .clone())
+        .as_i64()
+        .unwrap()
     }
     pub fn set_cell(&mut self, r: i64, c: i64, value: i64) {
         self.grid[r as usize][c] = serde_json::to_value(&(value)).unwrap();

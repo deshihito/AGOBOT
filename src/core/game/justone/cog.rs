@@ -14,6 +14,21 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3613,7 +3628,13 @@ impl JustOne {
         __this.bot = bot.clone();
         __this.channels = serde_json::Value::Object(vec![].into_iter().collect());
         __this.messages = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.revealed = std::collections::HashSet::new();
+        __this.revealed = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| (__x).as_i64().unwrap())
+                .collect::<HashSet<i64>>()
+        };
         __this
     }
     pub fn __xlate_cog_meta(&self) -> serde_json::Value {
@@ -3634,7 +3655,7 @@ impl JustOne {
         if session.is_none() || self.revealed.contains(&channel_id) {
             return;
         }
-        if !(force) && !(session.all_hints_in()) {
+        if !(force) && !(session.clone().unwrap().all_hints_in()) {
             return;
         }
         {
@@ -3644,37 +3665,52 @@ impl JustOne {
         if channel.is_none() {
             return;
         }
-        let (mut kept, mut removed) = session.kept_hints();
+        let (mut kept, mut removed) = session.clone().unwrap().kept_hints();
         let mut lines = vec![format!(
             "提出されたヒント: {}件",
-            ((session.hints).len() as i64)
+            ((session.clone().unwrap().hints).len() as i64)
         )];
-        if removed {
+        if !(removed).is_empty() {
             lines.push(format!(
                 "{}{}",
                 "重複で消えたヒント: ",
-                (removed.into_iter().map(|h| format!("「{}」", h)))
-                    .collect::<Vec<_>>()
-                    .join("、")
+                (removed
+                    .iter()
+                    .cloned()
+                    .map(|h| format!("「{}」", __str_of(&h))))
+                .collect::<Vec<_>>()
+                .join("、")
             ));
         }
-        if kept {
+        if __truthy(&(kept)) {
             lines.push(format!(
                 "{}{}",
                 "残ったヒント: ",
-                (kept.values().into_iter().map(|h| format!("「{}」", h)))
-                    .collect::<Vec<_>>()
-                    .join(" ")
+                (kept
+                    .as_object()
+                    .unwrap()
+                    .values()
+                    .cloned()
+                    .collect::<Vec<serde_json::Value>>()
+                    .iter()
+                    .cloned()
+                    .map(|h| format!("「{}」", __str_of(&h))))
+                .collect::<Vec<_>>()
+                .join(" ")
             ));
         } else {
             lines.push("残ったヒントはありません…！".to_string());
         }
         lines.push(format!(
             "<@{}> さん、「回答する」からお題を当ててください（{}秒）。",
-            session.guesser, GUESS_SECONDS
+            session.clone().unwrap().guesser(),
+            GUESS_SECONDS
         ));
         let mut panel = GamePanelView::new(
-            format!("第{}ラウンド ヒント公開", session.round_index + 1),
+            format!(
+                "第{}ラウンド ヒント公開",
+                session.clone().unwrap().round_index + 1
+            ),
             lines.join("\n"),
             serde_json::to_value(&(600)).unwrap(),
             { None },

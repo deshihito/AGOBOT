@@ -262,10 +262,11 @@ pub use crate::core::vc::globalvc::common::*;
 
 pub use crate::core::vc::globalvc::audio::_JoinRefused;
 
+pub use crate::core::vc::globalvc::rooms::_can_delete_room;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _can_delete_room, _disconnect_and_cleanup, _room_members (core/vc/globalvc/manage.py:34:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _room_members (core/vc/globalvc/manage.py:34:0)
 
 pub use crate::core::vc::globalvc::themes::theme_day;
 pub use crate::core::vc::globalvc::themes::theme_for;

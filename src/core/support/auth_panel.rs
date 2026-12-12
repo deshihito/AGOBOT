@@ -2422,8 +2422,8 @@ impl AuthSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `show_auth_settings` has unannotated parameter(s): interaction (core/support/auth_panel.py:714:4)
-    // UNIMPLEMENTED: function `show_auth_question_settings` has unannotated parameter(s): interaction (core/support/auth_panel.py:738:4)
+    // UNIMPLEMENTED: return type of `show_auth_settings` cannot be determined uniquely from its return statements (core/support/auth_panel.py:714:4)
+    // UNIMPLEMENTED: return type of `show_auth_question_settings` cannot be determined uniquely from its return statements (core/support/auth_panel.py:738:4)
     // UNIMPLEMENTED: function `handle_auth_start` has unannotated parameter(s): interaction (core/support/auth_panel.py:763:4)
     // UNIMPLEMENTED: function `finish_auth_form` has unannotated parameter(s): interaction (core/support/auth_panel.py:836:4)
 }

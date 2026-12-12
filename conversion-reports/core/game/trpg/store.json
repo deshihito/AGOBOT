@@ -2,45 +2,15 @@
  "source": "core/game/trpg/store.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 110,
- "partial": 19,
+ "total": 151,
+ "full": 124,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/trpg/store.py:28:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `__init__` has unannotated parameter(s): path"
-  },
-  {
-   "src": "core/game/trpg/store.py:34:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/trpg/store.py:41:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/trpg/store.py:43:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/game/trpg/store.py:43:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/game/trpg/store.py:43:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/game/trpg/store.py:63:4",
@@ -109,6 +79,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/trpg/store.py:39:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/game/trpg/store.py:43:15",

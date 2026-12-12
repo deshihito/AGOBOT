@@ -2440,8 +2440,8 @@ pub fn channel_label(channel_id: &Value) -> String {
 }
 
 pub fn notice_line(notice: Option<String>) -> String {
-    if (notice).is_some() {
-        format!("\n\n**{}**", notice)
+    if (notice).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        format!("\n\n**{}**", notice.clone().unwrap())
     } else {
         "".to_string()
     }
@@ -2678,9 +2678,9 @@ impl AssistToggleButton {
         };
         __this.key = key.clone();
         __this.feature_label = if feature_label.is_some() {
-            feature_label
+            feature_label.clone().unwrap()
         } else {
-            Some(label)
+            label
         };
         __this.require = require.clone();
         __this.reopen = reopen;

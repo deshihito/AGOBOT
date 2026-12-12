@@ -3390,7 +3390,26 @@ impl FlashMentalArithmetic {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/flash/cog.py:35:2)
     // UNIMPLEMENTED: function `play` has unannotated parameter(s): interaction (core/game/flash/cog.py:39:2)
-    // UNIMPLEMENTED: function `_record_line` has unannotated parameter(s): user_id (core/game/flash/cog.py:104:2)
+    pub fn _record_line(
+        &self,
+        user_id: i64,
+        count: i64,
+        interval: f64,
+        digits: i64,
+        correct: bool,
+    ) -> String {
+        let mut entry = crate::core::game::hub::game_records::record_flash_safely(
+            user_id, count, digits, interval, correct,
+        );
+        if entry.is_none() {
+            return "".to_string();
+        }
+        format!(
+            "{}{}",
+            "\n",
+            crate::core::game::hub::game_records::format_flash_line(entry, count, digits, interval)
+        )
+    }
 }
 
 pub async fn setup(bot: __XlateBot) {

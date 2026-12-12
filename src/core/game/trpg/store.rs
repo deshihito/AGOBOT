@@ -342,7 +342,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"TRPG_CHARACTERS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -358,17 +358,93 @@ pub struct CharacterStore {
 impl CharacterStore {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/game/trpg/store.py:28:4)
     pub fn _load(&self) -> Value {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/game/trpg/store.py:34:8)
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut raw: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Value> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                    raw = serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(&self._path).unwrap(),
+                    )
+                    .unwrap();
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Value> {
+                                    __data_logger().exception(&format!("{}", "trpg store: キャラシートの読み込みに失敗しました。空から始めます"));
+                                    return Some(serde_json::Value::Object(
+                                        vec![].into_iter().collect(),
+                                    ));
+                                    None
+                                },
+                            ));
+                            match __h_res_4 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        if !(raw.is_object()) {
             return serde_json::Value::Object(vec![].into_iter().collect());
         }
         serde_json::Value::Object(
-            raw.items()
-                .into_iter()
+            raw.as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                        Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                    if (v.is_object()) {
+                        Some((format!("{}", k), (v).clone()))
                     } else {
                         None
                     }
@@ -379,9 +455,9 @@ impl CharacterStore {
     pub fn _save(&self) {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_6: Option<()> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
                         match std::fs::create_dir_all(
@@ -414,10 +490,10 @@ impl CharacterStore {
                     };
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_5 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_6 = __r;
                     } else {
                     }
                 }
@@ -425,7 +501,7 @@ impl CharacterStore {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     __data_logger().exception(&format!(
                                         "{}",
@@ -434,26 +510,26 @@ impl CharacterStore {
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_8 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_6 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_7 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_7 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_7 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_6 {
                 return;
             }
         }
@@ -462,7 +538,7 @@ impl CharacterStore {
         format!("{}:{}", (user_id as i64), pack_id)
     }
     pub fn get(&self, user_id: i64, pack_id: String) -> Option<Value> {
-        let __lock_4 = {
+        let __lock_9 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateRLockGuard { lock: __l }
@@ -479,11 +555,11 @@ impl CharacterStore {
                 None
             }
         };
-        drop(__lock_4);
+        drop(__lock_9);
     }
     // UNIMPLEMENTED: function `put` has unannotated parameter(s): character (core/game/trpg/store.py:63:4)
     pub fn delete(&self, user_id: i64, pack_id: String) -> bool {
-        let __lock_5 = {
+        let __lock_10 = {
             let __l = (self._lock).clone();
             __l.acquire();
             __XlateRLockGuard { lock: __l }
@@ -498,7 +574,7 @@ impl CharacterStore {
         // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/trpg/store.py:73:12)
         self._save();
         return true;
-        drop(__lock_5);
+        drop(__lock_10);
     }
 }
 
@@ -514,7 +590,7 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> CharacterStore {
-    let __lock_6 = {
+    let __lock_11 = {
         let __l = (__data__store_lock()).clone();
         __l.acquire();
         __XlateLockGuard { lock: __l }
@@ -523,7 +599,7 @@ pub fn get_store() -> CharacterStore {
         *__global__store().lock().unwrap() = Some(CharacterStore::new(()));
     }
     return (__global__store().lock().unwrap().clone()).unwrap();
-    drop(__lock_6);
+    drop(__lock_11);
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/trpg/store.py:90:0)

@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 491,
- "full": 431,
- "partial": 28,
+ "total": 498,
+ "full": 438,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/general/ai/ai_omnirush.py:58:40",
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:112:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (configured) escape into enclosing scope"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:134:7",

@@ -138,7 +138,7 @@ impl LibreTranslateClient {
             let __chars = "/";
             {
                 let __v = (base_url).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     std::env::var(&"LIBRETRANSLATE_URL")
@@ -149,7 +149,7 @@ impl LibreTranslateClient {
             .to_string()
         };
         __this.api_key = if api_key.is_some() {
-            api_key
+            Some(api_key.clone().unwrap())
         } else {
             Some(std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string()))
         };
@@ -182,7 +182,7 @@ impl LibreTranslateClient {
             .into_iter()
             .collect(),
         );
-        if (self.api_key).is_some() {
+        if (self.api_key).as_ref().is_some_and(|__x| !__x.is_empty()) {
             payload["api_key"] = serde_json::to_value(&(self.api_key)).unwrap();
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/libretranslate.py:31:8)

@@ -881,6 +881,7 @@ pub use crate::core::support::ticket::cog::_normalize_types;
 pub use crate::core::support::ticket::cog::_ticket_embed;
 pub use crate::core::support::ticket::cog::build_transcript;
 pub use crate::core::support::ticket::cog::format_ticket_types;
+pub use crate::core::support::ticket::cog::get_ticket_settings;
 pub use crate::core::support::ticket::cog::parse_ticket_types;
 pub use crate::core::support::ticket::cog::TicketAdvancedButton;
 pub use crate::core::support::ticket::cog::TicketAdvancedSettingsView;
@@ -901,7 +902,6 @@ pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): get_ticket_settings (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;

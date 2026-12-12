@@ -76,7 +76,7 @@
    "src": "core/game/bingo/cog.py:148:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_once` has unannotated parameter(s): channel"
+   "reason": "return type of `_draw_once` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/bingo/cog.py:177:4",

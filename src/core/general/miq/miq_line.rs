@@ -997,21 +997,25 @@ pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_emoji_width;
 pub use crate::core::general::miq::miq::_miq_fallback_fonts;
+pub use crate::core::general::miq::miq::_miq_fit;
 pub use crate::core::general::miq::miq::_miq_is_emoji_unit;
 pub use crate::core::general::miq::miq::_miq_is_image_attachment;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_sticker_renderable;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
+pub use crate::core::general::miq::miq::_miq_unit_font;
 pub use crate::core::general::miq::miq::_miq_units_width;
 pub use crate::core::general::miq::miq::miq_is_refusing;
 pub use crate::core::general::miq::miq::render_miq_png;
 pub use crate::core::general::miq::miq::_MIQ_EMOJI_SIZE;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_IMAGES;
 pub use crate::core::general::miq::miq::MIQ_LINE_MAX_MESSAGES;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap, miq_render_options, miq_resolve_format (core/general/miq/miq_line.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap, miq_render_options, miq_resolve_format (core/general/miq/miq_line.py:6:0)
 
 // project import `meme` resolved via crate::
 
+pub use crate::core::general::miq::miq_styles::_miq_date_str;
+pub use crate::core::general::miq::miq_styles::_miq_rng;
 pub use crate::core::general::miq::miq_styles::render_miq_blueprint_png;
 pub use crate::core::general::miq::miq_styles::render_miq_gif;
 pub use crate::core::general::miq::miq_styles::render_miq_luxury_png;
@@ -1023,7 +1027,7 @@ pub use crate::core::general::miq::miq_styles::render_miq_pixel_png;
 pub use crate::core::general::miq::miq_styles::render_miq_rpg_png;
 pub use crate::core::general::miq::miq_styles::render_miq_tate_png;
 pub use crate::core::general::miq::miq_styles::render_miq_xpost_png;
-// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng (core/general/miq/miq_line.py:19:0)
+// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_heart (core/general/miq/miq_line.py:19:0)
 
 pub use crate::core::general::miq::miq_cards::render_miq_card_png;
 pub use crate::core::general::miq::miq_cards::render_miq_dark_png;
@@ -1229,7 +1233,7 @@ pub fn _miq_unicode_emoji_supported() -> bool {
     }
     *__global__MIQ_UNICODE_EMOJI_SUPPORTED().lock().unwrap() = false;
     let mut path = _miq_emoji_font_path();
-    if (path).is_some() {
+    if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_MIQ_UNICODE_EMOJI_SUPPORTED) escape into enclosing scope (core/general/miq/miq_line.py:212:8)
     }
     __global__MIQ_UNICODE_EMOJI_SUPPORTED()
@@ -1254,8 +1258,8 @@ pub fn _miq_line_atom_width(
         return (size as f64);
     }
     if kind.as_str() == "uemoji" {
-        return if (emoji_path).is_some() {
-            _miq_emoji_width(payload, size, (emoji_path).unwrap())
+        return if (emoji_path).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            _miq_emoji_width(payload, size, emoji_path.clone().unwrap())
         } else {
             (size as f64)
         };

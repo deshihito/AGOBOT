@@ -2414,34 +2414,42 @@ impl InteractionCooldown {
         __this._last = HashMap::new();
         __this
     }
-    pub fn check(&mut self, user_id: i64, now: Option<f64>) -> bool {
+    pub fn check(&mut self, user_id: i64, mut now: Option<f64>) -> bool {
         now = Some(if now.is_none() {
             __xlate_monotonic()
         } else {
-            (now as f64)
+            (now.unwrap() as f64)
         });
         let mut last = self._last.get(&user_id).cloned();
-        if last.is_some() && now - last < self.window {
+        if last.is_some() && now.unwrap() - last.unwrap() < self.window {
             return false;
         }
-        self._last.insert(user_id, (now).unwrap());
+        self._last.insert(user_id, now.unwrap());
         true
     }
-    pub fn remaining(&mut self, user_id: i64, now: Option<f64>) -> f64 {
-        now = Some(if now.is_none() {
+    pub fn remaining(&mut self, user_id: i64, mut now: Option<f64>) -> f64 {
+        now = Some(if false {
             __xlate_monotonic()
         } else {
-            (now as f64)
+            (now.unwrap() as f64)
         });
         let mut last = self._last.get(&user_id).cloned();
         if last.is_none() {
             return 0.0;
         }
-        (0.0).max(self.window - (now - last))
+        (0.0).max(self.window - (now.unwrap() - last.unwrap()))
     }
 }
 
-// UNIMPLEMENTED: function `count_buttons` has unannotated parameter(s): view (core/game/hub/game_v2.py:69:0)
+pub fn count_buttons(view: GamePanelView) -> i64 {
+    let mut total = 0;
+    for item in todo!("UNIMPLEMENTED: discord UI method walk_children has no rule") {
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            total += 1;
+        }
+    }
+    total
+}
 
 // UNIMPLEMENTED: function `assert_within_limits` has unannotated parameter(s): view (core/game/hub/game_v2.py:78:0)
 
@@ -2531,23 +2539,33 @@ impl GamePanelView {
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/game/hub/game_v2.py:134:4)
     pub fn _rebuild(&self) {
         self.clone().clear_items();
-        if (self._notice).is_some() {
-            let mut text = if !(self._title).is_empty() {
+        let mut text: String = String::new();
+        if (self._notice).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            text = if !(self._title).is_empty() {
                 format!("## {}\n{}\n{}", self._title, self._notice, self._body)
             } else {
                 format!("{}\n{}", self._notice, self._body)
             };
         } else {
-            let mut text = if !(self._title).is_empty() {
+            text = if !(self._title).is_empty() {
                 format!("## {}\n{}", self._title, self._body)
             } else {
                 self._body
             };
         }
         let mut container = __XlateContainer::new(
-            vec![todo!(
-                "UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"
-            )],
+            vec![__XlateTextDisplay::new(
+                {
+                    let __v = (text).clone();
+                    if !(__v).is_empty() {
+                        __v
+                    } else {
+                        "​".to_string()
+                    }
+                },
+                None,
+            )
+            .into_item()],
             None,
             false,
             None,
@@ -2562,10 +2580,10 @@ impl GamePanelView {
     }
     pub fn set_content(&self, title: Option<String>, body: Option<String>) {
         if title.is_some() {
-            self._title = (title.clone()).unwrap();
+            self._title = title.clone().unwrap().clone();
         }
         if body.is_some() {
-            self._body = (body.clone()).unwrap();
+            self._body = body.clone().unwrap().clone();
         }
         self._rebuild();
     }
@@ -2660,6 +2678,6 @@ pub fn _page_starts(total: i64) -> Vec<i64> {
     starts
 }
 
-// UNIMPLEMENTED: function `paginate_labels` has unannotated parameter(s): labels (core/game/hub/game_v2.py:451:0)
+// UNIMPLEMENTED: function `paginate_labels` has unannotated parameter(s): labels, page (core/game/hub/game_v2.py:451:0)
 
 fn main() {}

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 323,
- "full": 290,
+ "full": 293,
  "partial": 26,
  "unsupported": [
   {
@@ -29,24 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `json.dump` has no rule"
-  },
-  {
-   "src": "core/general/money_panel/daily_bonus.py:125:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "core/general/money_panel/daily_bonus.py:125:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `date` has no rule"
-  },
-  {
-   "src": "core/general/money_panel/daily_bonus.py:125:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   }
  ],
  "partial_notes": [

@@ -2222,7 +2222,7 @@ impl GameFooterTest {
     }
     pub fn test_ranking_embed_has_no_footer(&mut self) {
         let mut embed = __xlate_block_on(crate::core::game::hub::cog::ranking_embed(
-            (),
+            { None },
             GAME_ORDER[0 as usize].to_string(),
             (),
         ));

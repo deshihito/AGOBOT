@@ -16,6 +16,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -135,6 +139,22 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -454,6 +474,76 @@ impl __XlateSelectOption {
             m.insert("emoji".to_string(), e.clone());
         }
         serde_json::Value::Object(m)
+    }
+}
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
     }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
@@ -3095,7 +3185,7 @@ pub fn _b64url_decode(text: String) -> Vec<u8> {
 pub fn _bgcut_signing_key() -> Option<Vec<u8>> {
     let mut key = {
         let __v = (std::env::var(&"BOT_API_KEY").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -3126,14 +3216,12 @@ pub fn create_bgcut_token(
         return { None };
     }
     let mut issued = (if now.is_none() {
-        Some(
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_secs_f64(),
-        )
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
     } else {
-        now
+        now.unwrap()
     } as i64);
     let mut expires_at = issued + __data_BG_CUTOUT_TTL_SECONDS();
     let mut payload = serde_json::to_string(&serde_json::Value::Object(
@@ -3156,7 +3244,7 @@ pub fn create_bgcut_token(
                 serde_json::to_value(
                     &({
                         let __v = (job_id).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                             __v.unwrap()
                         } else {
                             String::from_utf8(__xlate_b64encode(
@@ -3235,33 +3323,83 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
         )),
     }
     .digest();
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (given, payload) escape into enclosing scope (core/general/bg_cutout.py:148:4)
+    let mut given: Vec<u8> = Vec::new();
+    let mut payload: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<Value>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                given = _b64url_decode(__xlate_index(&parts, 2 as i64));
+                payload = serde_json::from_str::<serde_json::Value>(&__xlate_bytes_decode(
+                    &_b64url_decode(__xlate_index(&parts, 1 as i64)),
+                ))
+                .unwrap();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     if ((given).len() as i64) != ((expected).len() as i64) || !(given == expected) {
         return { None };
     }
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !(payload.is_object()) {
         return { None };
     }
-    let mut exp = payload.get("exp");
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-    {
+    let mut exp = __get(&payload, "exp");
+    if !((exp.is_i64() || exp.is_u64()) || exp.is_f64()) || (exp.is_boolean()) {
         return { None };
     }
     let mut current = if now.is_none() {
-        Some(
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_secs_f64(),
-        )
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
     } else {
-        now
+        now.unwrap()
     };
     if exp <= current {
         return { None };
     }
-    payload
+    Some(payload)
 }
 
 pub fn bgcut_public_url(token: String) -> String {
@@ -3305,19 +3443,19 @@ impl BgCutoutStartView {
     }
     pub fn new(cog: BgCutoutMixin, user_id: i64) -> Self {
         let __item_emoji: __XlateButton = {
-            let __ui_0 = Some("絵文字用".to_string());
-            let __ui_1 = 1i64;
-            __XlateButton::new(__ui_1, __ui_0, false, None, None, None, None, None, None)
+            let __ui_4 = Some("絵文字用".to_string());
+            let __ui_5 = 1i64;
+            __XlateButton::new(__ui_5, __ui_4, false, None, None, None, None, None, None)
         };
         let __item_sticker: __XlateButton = {
-            let __ui_2 = Some("スタンプ用".to_string());
-            let __ui_3 = 1i64;
-            __XlateButton::new(__ui_3, __ui_2, false, None, None, None, None, None, None)
+            let __ui_6 = Some("スタンプ用".to_string());
+            let __ui_7 = 1i64;
+            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, None, None, None)
         };
         let __item_cancel: __XlateButton = {
-            let __ui_4 = Some("キャンセル".to_string());
-            let __ui_5 = 2i64;
-            __XlateButton::new(__ui_5, __ui_4, false, None, None, None, None, None, None)
+            let __ui_8 = Some("キャンセル".to_string());
+            let __ui_9 = 2i64;
+            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, None, None, None)
         };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self {
@@ -3329,8 +3467,8 @@ impl BgCutoutStartView {
             user_id: 0i64,
         };
         __this.__base = {
-            let __ui_6 = Some(180 as f64);
-            __XlateView::new(__ui_6)
+            let __ui_10 = Some(180 as f64);
+            __XlateView::new(__ui_10)
         };
         __this.__base.init_children(vec![
             __item_emoji.clone().into_item(),
@@ -3397,15 +3535,17 @@ impl BgCutoutLinkView {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_7 = None;
-            __XlateView::new(__ui_7)
+            let __ui_11 = None;
+            __XlateView::new(__ui_11)
         };
         __this.clone().add_item(
             {
-                let __ui_8 = Some("背景透過ページを開く".to_string());
-                let __ui_9 = 5i64;
-                let __ui_10 = Some(url.clone());
-                __XlateButton::new(__ui_9, __ui_8, false, None, __ui_10, None, None, None, None)
+                let __ui_12 = Some("背景透過ページを開く".to_string());
+                let __ui_13 = 5i64;
+                let __ui_14 = Some(url.clone());
+                __XlateButton::new(
+                    __ui_13, __ui_12, false, None, __ui_14, None, None, None, None,
+                )
             }
             .into_item(),
         );
@@ -3456,7 +3596,43 @@ impl BgCutoutMixin {
         Self {}
     }
     // UNIMPLEMENTED: function `_bgcut_start` has unannotated parameter(s): interaction (core/general/bg_cutout.py:269:4)
-    // UNIMPLEMENTED: function `_bgcut_choose` has unannotated parameter(s): interaction (core/general/bg_cutout.py:292:4)
+    pub async fn _bgcut_choose(
+        &self,
+        interaction: _FakeInteraction,
+        purpose: String,
+        view: BgCutoutStartView,
+    ) {
+        let mut created = create_bgcut_token(
+            interaction.user.id,
+            purpose,
+            interaction.guild_id || (0 != 0),
+            if interaction.channel {
+                interaction.channel.id
+            } else {
+                0
+            },
+            { None },
+            { None },
+        );
+        view.clone().stop();
+        if created.is_none() {
+            crate::core::general::common::__data_logger().warning(&format!(
+                "{}",
+                "背景透過: BOT_API_KEY 未設定のためリンクを発行できません"
+            ));
+            (interaction.response.edit_message()).await;
+            (interaction.followup.send(
+                "リンク発行の基盤（BOT_API_KEY）が未設定のため、この環境では利用できません。",
+            ))
+            .await;
+            return;
+        }
+        let (mut token, mut _expires_at) = created.clone().unwrap();
+        let mut url = bgcut_public_url(token);
+        // UNIMPLEMENTED: assignment target is unsupported (core/general/bg_cutout.py:313:8)
+        (interaction.response.edit_message()).await;
+        (interaction.followup.send(format!("背景透過の処理ページです（有効期限：60分）。\n`{}`\n開いて画像やGIFを入れると、ブラウザの中で背景透過と圧縮を行います。完了後、そのままダウンロードするか、このチャンネルへ投稿できます。", url))).await;
+    }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=BG_CUTOUT_POLL_SECONDS)` is unsupported by default (core/general/bg_cutout.py:337:4)
     pub async fn _bgcut_result_poll(&self) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/bg_cutout.py:338:8)
@@ -3480,7 +3656,7 @@ impl BgCutoutMixin {
                     .unwrap()
                     .as_secs_f64()
             } else {
-                (now).unwrap()
+                now.unwrap()
             })
             .unwrap(),
         );
@@ -3513,7 +3689,7 @@ pub fn main() {
             let __chars = "/";
             {
                 let __v = (std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "https://agobot.app".to_string()

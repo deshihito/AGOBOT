@@ -2769,7 +2769,10 @@ impl KanaLogicTest {
             self.__base.long_message,
             None,
         );
-        g.accept(1, "ごりら");
+        g.accept(
+            Some(serde_json::to_value(&(1)).unwrap()),
+            Some(serde_json::Value::String(("ごりら").to_string())),
+        );
         __xlate_assert_eq(
             match &(g.next_player()) {
                 Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
@@ -2779,7 +2782,7 @@ impl KanaLogicTest {
             self.__base.long_message,
             None,
         );
-        g.eliminate(2);
+        g.eliminate(Some(serde_json::to_value(&(2)).unwrap()));
         __xlate_assert_eq(
             match &(g.next_player()) {
                 Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
@@ -2789,7 +2792,10 @@ impl KanaLogicTest {
             self.__base.long_message,
             None,
         );
-        g.accept(3, "らっこ");
+        g.accept(
+            Some(serde_json::to_value(&(3)).unwrap()),
+            Some(serde_json::Value::String(("らっこ").to_string())),
+        );
         __xlate_assert_eq(
             match &(g.next_player()) {
                 Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
@@ -2799,7 +2805,7 @@ impl KanaLogicTest {
             self.__base.long_message,
             None,
         );
-        g.eliminate(4);
+        g.eliminate(Some(serde_json::to_value(&(4)).unwrap()));
         __xlate_assert_eq(
             match &(g.next_player()) {
                 Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),

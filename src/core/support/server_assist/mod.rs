@@ -450,14 +450,15 @@ pub fn has_manage_permission(interaction: &Value) -> bool {
 }
 
 pub fn as_int(value: &Value) -> Option<i64> {
-    if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) {
+    (if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) {
         Some((value).clone())
     } else {
         {
             let _ = (());
             None
         }
-    }
+    })
+    .map(|__x| (__x).as_i64().unwrap())
 }
 
 pub fn register_persistent_views(cog: &Value, failure_log: String, view_factories: Vec<Value>) {
@@ -538,7 +539,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -634,7 +635,10 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
                             .cloned()
                             .unwrap_or(serde_json::to_value(&(())).unwrap()))
                         .clone();
-                        if false {
+                        if {
+                            let _ = (__v);
+                            false
+                        } {
                             __v
                         } else {
                             format!(
@@ -658,7 +662,10 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
                             .cloned()
                             .unwrap_or(serde_json::to_value(&(())).unwrap()))
                         .clone();
-                        if false {
+                        if {
+                            let _ = (__v);
+                            false
+                        } {
                             __v
                         } else {
                             member
@@ -702,7 +709,7 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
                             .cloned()
                             .unwrap_or(serde_json::to_value(&("")).unwrap()))
                         .clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             __v
                         } else {
                             ""

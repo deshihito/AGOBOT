@@ -11,6 +11,16 @@
 
 use std::collections::HashMap;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -118,6 +128,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_parse_float(s: &str) -> f64 {
+    match s.trim().parse::<f64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise(
+            "ValueError",
+            format!("could not convert string to float: '{}'", s),
+        ),
+    }
 }
 fn __xlate_monotonic() -> f64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -353,7 +372,7 @@ pub fn _base_url() -> String {
                 .to_string()
         })
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             DEFAULT_BASE_URL.to_string()
@@ -407,9 +426,18 @@ pub fn api_keys() -> Vec<String> {
         if candidate.is_none() {
             continue;
         }
-        let mut key = candidate.strip();
-        if key && !keys.contains(&(key)) {
-            keys.push(key);
+        let mut key = candidate.clone().unwrap().trim().to_string();
+        if __truthy(
+            &({
+                let __v = (key).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(!keys.contains(&(key)))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            keys.push(key.clone());
         }
     }
     keys
@@ -428,9 +456,62 @@ pub fn api_key() -> Option<String> {
 }
 
 pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
-    if (retry_after).is_some() {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/general/ai/sarashina.py:91:8)
-        return std::cmp::min(std::cmp::max(value, 0.0), MAX_KEY_COOLDOWN_SECONDS);
+    if (retry_after).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        let mut value: f64 = 0.0f64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<f64> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                    value = __xlate_parse_float(
+                        &format!("{}", retry_after.clone().unwrap())
+                            .trim()
+                            .to_string(),
+                    );
+                    None
+                }));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<f64> {
+                                    return Some(DEFAULT_KEY_COOLDOWN_SECONDS);
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        return ((value).max(0.0)).min(MAX_KEY_COOLDOWN_SECONDS);
     }
     DEFAULT_KEY_COOLDOWN_SECONDS
 }
@@ -619,7 +700,7 @@ pub fn main() {
                 .trim()
                 .to_string())
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "sarashina3.2-asr".to_string()
@@ -631,7 +712,7 @@ pub fn main() {
                 .trim()
                 .to_string())
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "sarashina3.2-tts".to_string()

@@ -988,7 +988,7 @@ pub fn normalize(text: String) -> String {
         &"NFKC",
         &format!("{}", {
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1036,15 +1036,28 @@ impl InsiderGame {
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         rng = Some({
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
             }
         });
-        __this.topic =
-            Some(serde_json::to_value(&((topic).is_some() || rng.choice(TOPICS))).unwrap());
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/insider/insider.py:46:8)
+        __this.topic = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (topic).clone();
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                        __v.unwrap()
+                    } else {
+                        rng.clone().unwrap().choice(TOPICS).to_string()
+                    }
+                }),
+            )
+            .unwrap(),
+        );
+        let __unpack_0 = rng.clone().unwrap().sample(&__this.players, 2);
+        __this.master = __unpack_0[0].clone();
+        __this.insider = __unpack_0[1].clone();
         __this.question_limit = question_limit;
         __this.answers_used = 0;
         __this.phase = "question".to_string();
@@ -1105,7 +1118,7 @@ impl InsiderGame {
         if self.phase.as_str() != "vote" {
             return {
                 let __v = (self.result).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "insider".to_string()

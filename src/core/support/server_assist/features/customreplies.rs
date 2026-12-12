@@ -3805,7 +3805,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     }
     let mut trigger = __str_of(&{
         let __v = (__get(&raw, "trigger")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3815,7 +3815,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     .to_string();
     let mut response = __str_of(&{
         let __v = (__get(&raw, "response")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3829,7 +3829,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     let mut role_id = __get(&raw, "role_id");
     let mut reaction = __str_of(&{
         let __v = (__get(&raw, "reaction")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3837,14 +3837,14 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     })
     .trim()
     .to_string();
-    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("trigger").to_string(), serde_json::to_value(&(__xlate_slice_str(&trigger, None, Some(100 as i64), None))).unwrap()), (("response").to_string(), serde_json::to_value(&(__xlate_slice_str(&response, None, Some(1500 as i64), None))).unwrap()), (("role_id").to_string(), serde_json::to_value(&(if ((role_id.is_i64() || role_id.is_u64())) && !((role_id.is_boolean())) { (role_id).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("match").to_string(), serde_json::to_value(&(if __get(&raw, "match").as_str() == Some("contains") { serde_json::Value::String(("contains").to_string()) } else { serde_json::Value::String(("exact").to_string()) })).unwrap()), (("reaction").to_string(), serde_json::to_value(&({ let __v = (__xlate_slice_str(&reaction, None, Some(32 as i64), None)).clone(); if !__v.is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("trigger").to_string(), serde_json::to_value(&(__xlate_slice_str(&trigger, None, Some(100 as i64), None))).unwrap()), (("response").to_string(), serde_json::to_value(&(__xlate_slice_str(&response, None, Some(1500 as i64), None))).unwrap()), (("role_id").to_string(), serde_json::to_value(&(if ((role_id.is_i64() || role_id.is_u64())) && !((role_id.is_boolean())) { (role_id).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("match").to_string(), serde_json::to_value(&(if __get(&raw, "match").as_str() == Some("contains") { serde_json::Value::String(("contains").to_string()) } else { serde_json::Value::String(("exact").to_string()) })).unwrap()), (("reaction").to_string(), serde_json::to_value(&({ let __v = (__xlate_slice_str(&reaction, None, Some(32 as i64), None)).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap())].into_iter().collect()))
 }
 
 pub fn _trigger_key(value: String) -> String {
     __xlate_casefold(
         &format!("{}", {
             let __v = (value).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -3864,7 +3864,7 @@ pub fn settings(guild_id: i64) -> Value {
     for item in {
         let __v = ({
             let __v = (__get(&raw, "replies")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -3887,8 +3887,19 @@ pub fn settings(guild_id: i64) -> Value {
         if normalized.is_none() {
             continue;
         }
-        let mut trigger_key = _trigger_key(__str_of(&(normalized["trigger"])));
-        let mut dedupe_key = (trigger_key, normalized["match"]);
+        let mut trigger_key = _trigger_key(__str_of(
+            &((normalized.clone().unwrap())
+                .get("trigger")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trigger")))
+                .clone()),
+        ));
+        let mut dedupe_key = (
+            trigger_key,
+            (normalized.clone().unwrap())
+                .get("match")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "match")))
+                .clone(),
+        );
         if seen_triggers.contains(&dedupe_key) {
             continue;
         }
@@ -3898,7 +3909,7 @@ pub fn settings(guild_id: i64) -> Value {
                 (__t.0, __str_of(&(__t.1)))
             });
         };
-        replies.push(normalized.clone());
+        replies.push(normalized.clone().unwrap().clone());
     }
     let mut min_role_id = __get(&raw, "min_role_id");
     serde_json::Value::Object(
@@ -3981,7 +3992,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
         .next()
         .unwrap_or(());
     if exact.is_some() {
-        return exact;
+        return Some(exact.clone().unwrap());
     }
     let mut contains = replies
         .iter()
@@ -4059,14 +4070,14 @@ pub fn _has_min_role(author: &Value, min_role_id: i64) -> bool {
     } {
         return true;
     }
-    { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !__v.is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == min_role_id)
+    { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == min_role_id)
 }
 
 pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
     if !(role_id.is_i64() || role_id.is_u64()) {
         return;
     }
-    if { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !__v.is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == role_id) {
+    if { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == role_id) {
         return;
     }
     let mut get_role = guild
@@ -4189,7 +4200,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -4236,7 +4247,12 @@ pub async fn on_message(cog: &Value, message: &Value) {
             let _ = &author;
             0
         },
-        __str_of(&reply["id"])
+        __str_of(
+            &(reply.clone().unwrap())
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+        )
     );
     let mut now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -4260,12 +4276,17 @@ pub async fn on_message(cog: &Value, message: &Value) {
         __global__last_sent().lock().unwrap().insert(__k, __v);
     }
     let mut response = format_template(
-        choose_response(__str_of(&(reply["response"]))),
+        choose_response(__str_of(
+            &((reply.clone().unwrap())
+                .get("response")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "response")))
+                .clone()),
+        )),
         author,
         guild,
     );
-    (_grant_role(guild, author, reply.get("role_id"))).await;
-    (_add_reaction(message, reply.get("reaction"))).await;
+    (_grant_role(guild, author, __get(&reply.clone().unwrap(), "role_id"))).await;
+    (_add_reaction(message, __get(&reply.clone().unwrap(), "reaction"))).await;
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/customreplies.py:224:4)
 }
 
@@ -4522,7 +4543,7 @@ impl CustomReplyRoleSelect {
         let mut current = __get(
             &{
                 let __v = (selected).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     serde_json::to_value(&(__v.unwrap())).unwrap()
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -5242,7 +5263,7 @@ impl CustomReplyReactionModal {
             let __ui_29 = Some("付けるリアクション（絵文字・空欄で解除）".to_string());
             let __ui_30 = Some(__str_of(&{
                 let __v = (__get(&reply, "reaction")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -5348,7 +5369,7 @@ impl CustomReplyModal {
         };
         __this.__base = {
             let __ui_33 = Some(
-                if (reply).is_some() {
+                if (reply).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     "カスタム返信を編集"
                 } else {
                     "カスタム返信を追加"
@@ -5366,7 +5387,7 @@ impl CustomReplyModal {
                     let __v = (__get(
                         &{
                             let __v = (reply).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 serde_json::to_value(&(__v.unwrap())).unwrap()
                             } else {
                                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -5375,7 +5396,7 @@ impl CustomReplyModal {
                         "trigger",
                     ))
                     .clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -5399,7 +5420,7 @@ impl CustomReplyModal {
                     let __v = (__get(
                         &{
                             let __v = (reply).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 serde_json::to_value(&(__v.unwrap())).unwrap()
                             } else {
                                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -5408,7 +5429,7 @@ impl CustomReplyModal {
                         "response",
                     ))
                     .clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -5479,7 +5500,7 @@ impl CustomReplyModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/customreplies.py:502:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/customreplies.py:502:4)
 }
 
 #[derive(Clone)]

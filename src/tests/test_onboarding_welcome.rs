@@ -5337,15 +5337,74 @@ impl ResendGuardTest {
     }
     pub fn test_recent_welcome_blocks_resend(&mut self) {
         let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc()));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::_welcomed_recently(
+                    serde_json::Value::Object(
+                        vec![(
+                            ("welcomed_at").to_string(),
+                            serde_json::to_value(
+                                &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0)))
+                                    .isoformat()),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    Some(now),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::_welcomed_recently(
+                    serde_json::Value::Object(
+                        vec![(
+                            ("welcomed_at").to_string(),
+                            serde_json::to_value(
+                                &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 30, 0, 0)))
+                                    .isoformat()),
+                            )
+                            .unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    Some(now),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::_welcomed_recently(
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    Some(now),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (crate::core::support::server_setup::cog::_welcomed_recently(
+                    serde_json::Value::Object(
+                        vec![(
+                            ("welcomed_at").to_string(),
+                            serde_json::to_value(&("not-a-date")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    Some(now),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

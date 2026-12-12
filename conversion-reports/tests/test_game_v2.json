@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 256,
- "full": 234,
+ "full": 235,
  "partial": 10,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_game_v2.py:9:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
    "src": "tests/test_game_v2.py:15:8",
@@ -41,12 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clone` has no rule"
-  },
-  {
-   "src": "tests/test_game_v2.py:24:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `count_buttons` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_v2.py:25:8",

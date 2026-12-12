@@ -3092,7 +3092,7 @@ pub async fn load_offline_bot() -> (__XlateBot, Value) {
         if __truthy(
             &({
                 let __v = (optional).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(importlib.util.find_spec(optional).is_none())).unwrap()
                 } else {
                     serde_json::Value::String((__v).to_string())
@@ -3140,7 +3140,7 @@ pub fn main() {
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        std::process::exit((__py_main(())) as i32);
+        std::process::exit((__py_main({ None })) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -871,7 +871,7 @@ impl ServerAssistCog {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:56:12)
         }
     }
-    // UNIMPLEMENTED: function `show_panel_edit` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:63:4)
+    // UNIMPLEMENTED: return type of `show_panel_edit` cannot be determined uniquely from its return statements (core/support/server_assist/cog.py:63:4)
     // UNIMPLEMENTED: function `show_feature` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:99:4)
     // UNIMPLEMENTED: function `show_feature_preset` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:118:4)
     // UNIMPLEMENTED: function `_delegate` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:148:4)

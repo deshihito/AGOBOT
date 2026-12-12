@@ -2872,7 +2872,7 @@ impl WorldBoxStateCog {
         let mut nation_role: Option<String> = { None };
         let mut members = {
             let __v = (_as_dict(&((self._nations.load_one("members".to_string())).await))).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -2880,7 +2880,7 @@ impl WorldBoxStateCog {
         };
         let mut nations = {
             let __v = (_as_dict(&((self._nations.load_one("nations".to_string())).await))).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())

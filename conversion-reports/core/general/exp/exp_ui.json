@@ -10,7 +10,7 @@
    "src": "core/general/exp/exp_ui.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `exp` has unresolved symbol(s): _as_int, _exp_ensure, _exp_load, _exp_root"
+   "reason": "project import `exp` has unresolved symbol(s): _as_int, _exp_load, _exp_root"
   },
   {
    "src": "core/general/exp/exp_ui.py:20:0",

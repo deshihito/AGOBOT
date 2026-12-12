@@ -58,7 +58,7 @@
    "src": "core/support/logs.py:218:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_activity_log_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_activity_log_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/logs.py:239:4",
@@ -154,7 +154,7 @@
    "src": "core/support/logs.py:449:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_vc_log_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_vc_log_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/logs.py:465:4",

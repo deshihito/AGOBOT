@@ -447,7 +447,7 @@ pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value>
                             &(format!("{}", {
                                 let __v =
                                     (names.get(&_as_int(__get(&*r, "user_id"))).cloned()).clone();
-                                if __v.is_some() {
+                                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                     __v.unwrap()
                                 } else {
                                     "".to_string()
@@ -573,7 +573,7 @@ pub fn pool_rta_boards(
             if slowest { -elapsed } else { elapsed },
             __str_of(&{
                 let __v = (__get(&item, "completed_at")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -617,7 +617,7 @@ pub fn _rta_board_entries(
                         &(format!("{}", {
                             let __v =
                                 (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 __v.unwrap()
                             } else {
                                 "".to_string()
@@ -649,7 +649,7 @@ pub fn _rta_board_entries(
                     serde_json::to_value(
                         &(__str_of(&{
                             let __v = (__get(&row, "service")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(service)).unwrap()
@@ -678,7 +678,7 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
     ) {
         let mut info = {
             let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -686,7 +686,7 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
         };
         let mut name = __str_of(&{
             let __v = (__get(&info, "name")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -750,14 +750,14 @@ pub fn build_snapshot(
     exp_rows: Vec<Value>,
     coin_rows: Vec<Value>,
     names: HashMap<i64, String>,
-    now: Option<__XlateDatetime>,
+    mut now: Option<__XlateDatetime>,
     bump_rows: Vec<Value>,
     up_rows: Vec<Value>,
     rta_boards: Option<HashMap<String, HashMap<String, Vec<Value>>>>,
     server_boards: Option<HashMap<String, Vec<Value>>>,
     server_guild_info: Option<HashMap<i64, Value>>,
 ) -> Value {
-    now = (now).is_some() || datetime.datetime.now(datetime.timezone.utc);
+    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
     let mut exp_entries: Vec<Value> = vec![];
     for row in __xlate_slice_vec(
         &exp_rows.iter().cloned().collect::<Vec<_>>(),
@@ -773,7 +773,7 @@ pub fn build_snapshot(
                     serde_json::to_value(
                         &(format!("{}", {
                             let __v = (names.get(&user_id).cloned()).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 __v.unwrap()
                             } else {
                                 "".to_string()
@@ -823,7 +823,7 @@ pub fn build_snapshot(
                     serde_json::to_value(
                         &(format!("{}", {
                             let __v = (names.get(&user_id).cloned()).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 __v.unwrap()
                             } else {
                                 "".to_string()
@@ -841,6 +841,7 @@ pub fn build_snapshot(
             .collect(),
         ));
     }
+    let mut rta: Value = serde_json::Value::Null;
     if rta_boards.is_some() {
         let mut fast_by_service: HashMap<String, Vec<Value>> = HashMap::new();
         let mut slow_by_service: HashMap<String, Vec<Value>> = HashMap::new();
@@ -859,15 +860,65 @@ pub fn build_snapshot(
             ]
             .into_iter()
         } {
-            let mut boards = rta_boards.get(service)
-                || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+            let mut boards = {
+                let __v = (rta_boards.clone().unwrap().get(service).cloned()).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    serde_json::to_value(&(__v.unwrap())).unwrap()
+                } else {
+                    serde_json::Value::Object(vec![].into_iter().collect())
+                }
+            };
             fast_by_service.insert(
                 service.to_string(),
-                boards.get("fast") || !(vec![]).is_empty().into_iter().collect::<Vec<_>>(),
+                {
+                    let __v = ({
+                        let __v = (__get(&boards, "fast")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>(),
             );
             slow_by_service.insert(
                 service.to_string(),
-                boards.get("slow") || !(vec![]).is_empty().into_iter().collect::<Vec<_>>(),
+                {
+                    let __v = ({
+                        let __v = (__get(&boards, "slow")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>(),
             );
         }
         let mut rta: Value = serde_json::Value::Object(
@@ -907,7 +958,7 @@ pub fn build_snapshot(
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "up")))
             .clone();
     } else {
-        let mut rta = serde_json::Value::Object(
+        rta = serde_json::Value::Object(
             vec![
                 (
                     ("fast").to_string(),
@@ -926,7 +977,7 @@ pub fn build_snapshot(
     }
     let mut guild_info = {
         let __v = (server_guild_info).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -944,7 +995,7 @@ pub fn build_snapshot(
                     let __v = (__get(
                         &{
                             let __v = (server_boards).clone();
-                            if __v.is_some() {
+                            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                                 serde_json::to_value(&(__v.unwrap())).unwrap()
                             } else {
                                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -953,7 +1004,7 @@ pub fn build_snapshot(
                         period,
                     ))
                     .clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         Some((__v).clone())
                     } else {
                         {
@@ -989,7 +1040,7 @@ pub fn build_snapshot(
                 ("up").to_string(),
                 serde_json::to_value(&(_rta_entries(legacy_up, names))).unwrap(),
             ),
-            (("rta").to_string(), serde_json::to_value(&(rta)).unwrap()),
+            (("rta").to_string(), (rta).clone()),
             (
                 ("servers").to_string(),
                 serde_json::to_value(&(servers)).unwrap(),
@@ -1102,7 +1153,7 @@ pub async fn write_snapshot(bot: &Value, kv: Option<KVStore>) -> Value {
     let mut snapshot = (collect_snapshot(bot)).await;
     let mut store = {
         let __v = (kv).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")

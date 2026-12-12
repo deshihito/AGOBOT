@@ -4767,7 +4767,7 @@ impl FakeStore {
         __this._by_guild = serde_json::Value::Object(
             {
                 let __v = (by_guild).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())

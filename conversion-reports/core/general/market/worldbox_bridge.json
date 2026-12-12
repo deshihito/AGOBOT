@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 519,
- "full": 456,
+ "full": 458,
  "partial": 18,
  "unsupported": [
   {
@@ -95,18 +95,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:115:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "core/general/market/worldbox_bridge.py:115:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
   },
   {
    "src": "core/general/market/worldbox_bridge.py:145:41",

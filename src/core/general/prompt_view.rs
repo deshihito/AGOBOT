@@ -2420,7 +2420,9 @@ impl OwnerPromptView {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/prompt_view.py:26:4)
+    pub async fn interaction_check(&self, interaction: _FakeInteraction) -> bool {
+        interaction.user.id == self.owner_id
+    }
     pub fn _disable_all(&self) {
         for child in self.clone().get_children() {
             child.clone().set_disabled(true);

@@ -736,7 +736,7 @@ impl Bingo {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/bingo/cog.py:104:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, lobby_msg (core/game/bingo/cog.py:119:4)
-    // UNIMPLEMENTED: function `_draw_once` has unannotated parameter(s): channel (core/game/bingo/cog.py:148:4)
+    // UNIMPLEMENTED: return type of `_draw_once` cannot be determined uniquely from its return statements (core/game/bingo/cog.py:148:4)
     // UNIMPLEMENTED: function `_draw_loop` has unannotated parameter(s): channel (core/game/bingo/cog.py:177:4)
 }
 

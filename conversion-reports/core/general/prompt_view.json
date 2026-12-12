@@ -2,21 +2,15 @@
  "source": "core/general/prompt_view.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 38,
- "partial": 3,
+ "total": 52,
+ "full": 46,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/general/prompt_view.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "core/general/prompt_view.py:26:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/prompt_view.py:40:8",
@@ -37,6 +31,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/prompt_view.py:26:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `interaction_check` inferred from same-module call sites/defaults: interaction: _FakeInteraction"
   },
   {
    "src": "core/general/prompt_view.py:30:8",

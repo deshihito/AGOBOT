@@ -2,52 +2,10 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 1117,
- "full": 1080,
- "partial": 29,
+ "total": 1231,
+ "full": 1200,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "core/general/garden/garden.py:134:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "core/general/garden/garden.py:389:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `format_duration` has unannotated parameter(s): seconds"
-  },
-  {
-   "src": "core/general/garden/garden.py:432:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (plant) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/garden/garden.py:448:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/garden/garden.py:452:33",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/garden/garden.py:452:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/garden/garden.py:454:16",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/general/garden/garden.py:485:0",
    "node": "Class",
@@ -175,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/garden/garden.py:389:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `format_duration` inferred from same-module call sites/defaults: seconds: Option<i64>"
   },
   {
    "src": "core/general/garden/garden.py:418:11",

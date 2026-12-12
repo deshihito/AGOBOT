@@ -1135,7 +1135,7 @@ impl Muted {
         __this.bot = bot.clone();
         __this.store = {
             let __v = (store).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
@@ -1285,10 +1285,10 @@ impl Muted {
         }
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:134:8)
     }
-    pub async fn unmute_expired(&self, now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
+    pub async fn unmute_expired(&self, mut now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
         now = Some({
             let __v = (now).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(__XlateTimezone::utc()))
@@ -1304,7 +1304,7 @@ impl Muted {
             .cloned()
             .collect::<Vec<_>>()
         {
-            if now < expire_time {
+            if now.clone().unwrap() < expire_time {
                 continue;
             }
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/muted/cog.py:147:12)

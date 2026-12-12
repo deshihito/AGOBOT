@@ -277,10 +277,10 @@ pub fn _meme_font_path() -> Option<String> {
         for (_key, _label, path) in fonts {
             if ({
                 let __v = (path).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     Some(
                         serde_json::to_value(
-                            &(std::path::PathBuf::from(path)
+                            &(std::path::PathBuf::from(path.clone().unwrap())
                                 .file_name()
                                 .map(|__s| __s.to_string_lossy().into_owned())
                                 .unwrap_or_default()
@@ -294,9 +294,10 @@ pub fn _meme_font_path() -> Option<String> {
                     (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
                 }
             })
-            .is_some()
+            .as_ref()
+            .is_some_and(|__x| __truthy(__x))
             {
-                return path;
+                return Some(path.clone().unwrap());
             }
         }
     }
@@ -341,7 +342,7 @@ pub fn render_meme_png(
             format!("{}", "上テキストと下テキストのどちらかは必要です"),
         );
     }
-    if !((image_bytes).is_some()) {
+    if !((image_bytes).as_ref().is_some_and(|__x| !__x.is_empty())) {
         __xlate_raise("ValueError", format!("{}", "ベース画像がありません"));
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (img) escape into enclosing scope (core/general/meme.py:69:4)

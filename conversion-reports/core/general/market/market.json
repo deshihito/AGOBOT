@@ -2,8 +2,8 @@
  "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total": 477,
- "full": 444,
+ "total": 480,
+ "full": 448,
  "partial": 30,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
-  },
-  {
-   "src": "core/general/market/market.py:530:13",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "core/general/market/market.py:533:8",

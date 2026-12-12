@@ -862,7 +862,7 @@ impl HoshiGame {
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.rng = {
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
@@ -913,7 +913,7 @@ impl HoshiGame {
             .map(|uid| *uid)
             .collect::<Vec<_>>()
     }
-    pub fn _start_round(&mut self, starter: i64) {
+    pub fn _start_round(&mut self, mut starter: i64) {
         let mut alive = self._alive();
         if !alive.contains(&(starter)) {
             starter = __xlate_index(&alive, 0 as i64);
@@ -1104,7 +1104,7 @@ impl HoshiGame {
             let __t = ((FLOWER.to_string(), BOMB.to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            pool += {
+            pool.extend({
                 let __seq = (vec![kind]);
                 let __n = (self
                     .owned
@@ -1121,8 +1121,8 @@ impl HoshiGame {
                     .cycle()
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
-            };
-            pool += {
+            });
+            pool.extend({
                 let __seq = (vec![kind]);
                 let __n = ({
                     let __v = kind;
@@ -1141,8 +1141,8 @@ impl HoshiGame {
                     .cycle()
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
-            };
-            pool += {
+            });
+            pool.extend({
                 let __seq = (vec![kind]);
                 let __n = (self
                     .flipped
@@ -1156,7 +1156,7 @@ impl HoshiGame {
                     .cycle()
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
-            };
+            });
         }
         if !(!(pool).is_empty()) {
             return { None };

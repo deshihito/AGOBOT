@@ -378,7 +378,7 @@ pub fn __data_RATE_MAX_WINDOW_SECONDS() -> &'static i64 {
     DATA.get_or_init(|| 7 * 24 * 60 * 60)
 }
 
-pub fn normalize_settings(raw: &Value) -> Value {
+pub fn normalize_settings(mut raw: &Value) -> Value {
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
@@ -397,7 +397,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     for item in {
         let __v = ({
             let __v = (__get(&raw, "actions")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -422,7 +422,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
                 if __v {
                     {
                         let __v = (item).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             {
                                 let __v = (!__data_SELF_ACTION_IDS().contains(&item)).clone();
                                 if __v {
@@ -535,7 +535,7 @@ pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
     );
     let mut listed = {
         let __v = (__get(&settings, "actions")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(vec![])).unwrap()
@@ -577,9 +577,13 @@ impl RateCounter {
         action_id: String,
         count: i64,
         window_seconds: i64,
-        now: Option<f64>,
+        mut now: Option<f64>,
     ) -> Option<f64> {
-        now = if now.is_none() { self._clock() } else { now };
+        now = if now.is_none() {
+            self._clock()
+        } else {
+            now.unwrap()
+        };
         let mut key = (guild_id, user_id, action_id);
         let mut hits = self._prune(key, (window_seconds as f64), now);
         if ((hits).len() as i64) >= count {
@@ -647,7 +651,7 @@ pub fn check(
     guild_id: i64,
     user_id: i64,
     manager: bool,
-    counter: Option<RateCounter>,
+    mut counter: Option<RateCounter>,
     now: Option<f64>,
 ) -> Verdict {
     if manager || __data_SELF_ACTION_IDS().contains(&action_id) {
@@ -659,7 +663,7 @@ pub fn check(
     let mut rule = __get(
         &{
             let __v = (__get(&settings, "rates")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -670,27 +674,32 @@ pub fn check(
     if __truthy(&(rule)) {
         counter = Some({
             let __v = (counter).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __data__DEFAULT_COUNTER()
             }
         });
-        let mut retry = counter.check_and_record(
+        let mut retry = counter.clone().unwrap().check_and_record(
             guild_id,
             user_id,
             action_id,
-            (rule)
+            ((rule)
                 .get("count")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone(),
-            (rule)
+                .clone())
+            .as_i64()
+            .unwrap(),
+            ((rule)
                 .get("window_seconds")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone(),
+                .clone())
+            .as_i64()
+            .unwrap(),
+            now,
         );
         if retry.is_some() {
-            return Verdict::new(false, Some("rate".to_string()), retry);
+            return Verdict::new(false, Some("rate".to_string()), Some(retry.unwrap()));
         }
     }
     Verdict::new(true, { None }, { None })

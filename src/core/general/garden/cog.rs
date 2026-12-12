@@ -925,17 +925,21 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     if plant.is_none() {
         return format!("**鉢{}**: 空き", index + 1);
     }
-    let mut status = crate::core::general::garden::garden::plant_status(
-        &(serde_json::to_value(&(plant)).unwrap()),
-        now,
-    );
+    let mut status =
+        crate::core::general::garden::garden::plant_status(&(plant.clone().unwrap()), now);
     let mut parts = vec![format!(
         "**鉢{}**: {}（{}）",
         index + 1,
         status.species_name,
         status.stage_label
     )];
-    if plant["species"].as_str() == Some("bonsai") {
+    if (plant.clone().unwrap())
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        == Some("bonsai")
+    {
         parts.push(format!("樹形: {}", status.r#trait));
         if status.stage == crate::core::general::garden::garden::STAGE_MATURE {
             let mut detail = format!(
@@ -943,7 +947,10 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
                 __xlate_pyformat_f64(status.form_points, ".0f"),
                 status.form_band
             );
-            if (status.points_to_next_band).is_some() {
+            if (status.points_to_next_band)
+                .as_ref()
+                .is_some_and(|__x| (*__x != 0.0))
+            {
                 detail.push_str(&format!("、あと{}で格が上がります", todo!("UNIMPLEMENTED: f-string format spec `.0f` on a value whose type is not statically known is unsupported")));
             }
             parts.push(detail.clone());
@@ -951,7 +958,10 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     }
     if status.fruit_ready {
         parts.push("実がなっています".to_string());
-    } else if (status.fruit_in_seconds).is_some() {
+    } else if (status.fruit_in_seconds)
+        .as_ref()
+        .is_some_and(|__x| (*__x != 0))
+    {
         parts.push(format!(
             "実まで{}",
             crate::core::general::garden::garden::format_duration(status.fruit_in_seconds)

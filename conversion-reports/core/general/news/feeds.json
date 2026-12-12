@@ -2,9 +2,9 @@
  "source": "core/general/news/feeds.py",
  "from": "python",
  "to": "rust",
- "total": 461,
- "full": 400,
- "partial": 16,
+ "total": 473,
+ "full": 413,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/news/feeds.py:17:0",
@@ -53,24 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/news/feeds.py:103:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/news/feeds.py:109:39",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/news/feeds.py:109:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:110:11",
@@ -319,6 +301,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/news/feeds.py:106:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/general/news/feeds.py:113:27",

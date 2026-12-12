@@ -3426,7 +3426,7 @@ impl WordWolfSession {
         let mut old = self.last_notice;
         if old.is_some() {
             self.last_notice = None;
-            (safe_delete(old)).await;
+            (safe_delete(old.clone().unwrap())).await;
         }
         self.last_notice = Some(serde_json::to_value(&((self.channel.send()).await)).unwrap());
     }

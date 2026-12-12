@@ -129,9 +129,10 @@ impl __XlateLogger {
 
 pub use crate::core::general::common::*;
 
+pub use crate::core::general::exp::exp::_exp_ensure;
 pub use crate::core::general::exp::exp::general_level;
 pub use crate::core::general::exp::exp::level_from_exp;
-// UNIMPLEMENTED: project import `exp` has unresolved symbol(s): _as_int, _exp_ensure, _exp_load, _exp_root (core/general/exp/exp_ui.py:17:0)
+// UNIMPLEMENTED: project import `exp` has unresolved symbol(s): _as_int, _exp_load, _exp_root (core/general/exp/exp_ui.py:17:0)
 
 pub use crate::core::general::exp::exp_board::paginate;
 pub use crate::core::general::exp::exp_board::render_card_png;

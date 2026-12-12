@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 114,
- "full": 66,
+ "full": 67,
  "partial": 29,
  "unsupported": [
   {
@@ -64,7 +64,7 @@
    "src": "core/general/entry.py:70:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_ensure, _exp_load, _exp_lock, _exp_root, _grant_chat_exp, _grant_vc_exp, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file, _store_fetch, _user_general_level"
+   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): _as_float, _as_int, _exp_load, _exp_lock, _exp_root, _iter_voice_user_channels, _iter_voice_user_ids, _merge_exp, _read_exp_file"
   },
   {
    "src": "core/general/entry.py:71:0",
@@ -76,31 +76,25 @@
    "src": "core/general/entry.py:72:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_fit, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_font, _miq_unit_width, _miq_wrap"
+   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): _MIQ_FONT_CMAP_CACHE, _MIQ_FONT_DEFS, _MIQ_FONT_OBJ_CACHE, _miq_contrast, _miq_draw_centered, _miq_line_message_has_media, _miq_load_font, _miq_lock, _miq_lum, _miq_mix, _miq_open_avatar, _miq_read_file, _miq_render_emoji_unit, _miq_root, _miq_save_png, _miq_unit_width, _miq_wrap"
   },
   {
    "src": "core/general/entry.py:73:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_draw_vertical, _miq_fit_vertical, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5, _miq_vertical_columns"
-  },
-  {
-   "src": "core/general/entry.py:74:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_cards` has unresolved symbol(s): _miq_pick_card_rarity, _miq_pick_ticket_palette"
+   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): _miq_draw_vertical, _miq_fit_vertical, _miq_heart, _miq_star4, _miq_star5, _miq_vertical_columns"
   },
   {
    "src": "core/general/entry.py:75:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_DIR, _miq_ago_images, _miq_line_atom_width, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str, _miq_line_wrap_atoms"
+   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): _MIQ_AGO_DIR, _miq_ago_images, _miq_line_avatar_image, _miq_line_draw_atoms, _miq_line_entry_atoms, _miq_line_field, _miq_line_media_image, _miq_line_split_segments, _miq_line_time_str"
   },
   {
    "src": "core/general/entry.py:76:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.meme` has unresolved symbol(s): _meme_fit, _meme_image_attachment"
+   "reason": "project import `core.general.meme` has unresolved symbol(s): _meme_image_attachment"
   },
   {
    "src": "core/general/entry.py:106:0",

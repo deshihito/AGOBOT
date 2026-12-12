@@ -4544,7 +4544,7 @@ pub fn _kiosapi_config() -> (String, String) {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&"KIOSAPI_API_KEY")
@@ -4657,9 +4657,18 @@ pub fn _sarashina_api_keys() -> Vec<String> {
         if candidate.is_none() {
             continue;
         }
-        let mut key = candidate.strip();
-        if key && !keys.contains(&(key)) {
-            keys.push(key);
+        let mut key = candidate.clone().unwrap().trim().to_string();
+        if __truthy(
+            &({
+                let __v = (key).clone();
+                if !(__v).is_empty() {
+                    serde_json::to_value(&(!keys.contains(&(key)))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            keys.push(key.clone());
         }
     }
     keys
@@ -4772,7 +4781,7 @@ pub async fn _sarashina_chat_stream(messages: Vec<Value>, max_tokens: i64, model
     let mut base_url = (_sarashina_config()).1;
     let mut payload = _sarashina_payload(messages, max_tokens, {
         let __v = (model).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             model_name()
@@ -4801,10 +4810,75 @@ pub fn _deepai_budget_from_catalog(
     max_tokens: i64,
 ) -> i64 {
     let mut fallback = std::cmp::max(max_tokens, DEEPAI_MIN_COMPLETION_TOKENS);
-    if !((entry).is_some()) {
+    if !((entry).as_ref().is_some_and(|__x| __truthy(__x))) {
         return fallback;
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (cap, window) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:428:4)
+    let mut cap: i64 = 0i64;
+    let mut window: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                cap = ({
+                    let __v = (__get(&entry.clone().unwrap(), "maxTokens")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                } as i64);
+                window = ({
+                    let __v = (__get(&entry.clone().unwrap(), "contextWindow")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                } as i64);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(fallback);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     if cap <= 0 && window <= 0 {
         return fallback;
     }
@@ -4835,7 +4909,7 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
     let mut bare = {
         let __s = &{
             let __v = (model).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -4858,7 +4932,7 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
 pub async fn _deepai_chat_stream(messages: Vec<Value>, max_tokens: i64, model: Option<String>) {
     let mut resolved_model = {
         let __v = (model).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             model_name()
@@ -4895,9 +4969,9 @@ pub async fn _chat_text(
     // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/support/server_assist/features/luna_ai.py:507:4)
     let mut finished = __xlate_monotonic();
     let mut ttft = if first_token_at.is_some() {
-        first_token_at - started
+        first_token_at.unwrap() - started
     } else {
-        Some(finished - started)
+        finished - started
     };
     (
         parts.join("").trim().to_string(),
@@ -4907,13 +4981,13 @@ pub async fn _chat_text(
 }
 
 pub fn validate_custom(
-    name: &Value,
-    persona: &Value,
-    icon_url: &Value,
+    mut name: &Value,
+    mut persona: &Value,
+    mut icon_url: &Value,
 ) -> (Option<Value>, Option<String>) {
     name = __str_of(&{
         let __v = (name).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -4923,7 +4997,7 @@ pub fn validate_custom(
     .to_string();
     persona = __str_of(&{
         let __v = (persona).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -4933,7 +5007,7 @@ pub fn validate_custom(
     .to_string();
     icon_url = __str_of(&{
         let __v = (icon_url).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -5031,9 +5105,9 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
             __v
         }
     } {
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:556:8)
+        cleaned.as_mut().unwrap()["id"] = serde_json::to_value(&(persona_id.clone())).unwrap();
     }
-    cleaned
+    Some(cleaned.clone().unwrap())
 }
 
 pub fn new_persona_id() -> String {
@@ -5045,13 +5119,22 @@ pub fn persona_key(custom: &Value) -> String {
     if cleaned.is_none() {
         return PERSONA_KEY_DEFAULT.to_string();
     }
-    cleaned.get("id") || !(PERSONA_KEY_LEGACY).is_empty()
+    __str_of(
+        &({
+            let __v = (__get(&cleaned.clone().unwrap(), "id")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String((PERSONA_KEY_LEGACY).to_string())
+            }
+        }),
+    )
 }
 
 pub fn with_persona_id(cleaned: &Value, existing_custom: &Value) -> Value {
     let mut result = serde_json::to_value(&(cleaned)).unwrap_or(serde_json::Value::Null);
     let mut existing = _normalize_custom(existing_custom);
-    if existing.is_some() && existing.get("id") {
+    if existing.is_some() && __truthy(&(__get(&existing.clone().unwrap(), "id"))) {
         // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:583:8)
     } else if !(result.get("id")) {
         // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:585:8)
@@ -5063,7 +5146,56 @@ pub fn _normalize_probability(raw: &Value) -> i64 {
     if (raw.is_boolean()) {
         return 100;
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:593:4)
+    let mut value: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<i64> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                value = (raw as i64);
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(100);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
     std::cmp::max(0, std::cmp::min(100, value))
 }
 
@@ -5079,7 +5211,7 @@ pub fn roll_reply(probability: &Value, rng: &Value) -> bool {
     draw * 100 < percent
 }
 
-pub fn normalize_settings(raw: &Value) -> Value {
+pub fn normalize_settings(mut raw: &Value) -> Value {
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
@@ -5117,9 +5249,9 @@ pub fn normalize_settings(raw: &Value) -> Value {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Value> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_9: Option<Value> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let mut parsed = (raw_channel as i64);
                 if parsed > 0 {
@@ -5127,10 +5259,10 @@ pub fn normalize_settings(raw: &Value) -> Value {
                 }
                 None
             }));
-        match __try_res_0 {
+        match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_9 = __r;
                 } else {
                 }
             }
@@ -5138,7 +5270,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 channel_id = {
                                     let _ = (());
@@ -5147,26 +5279,26 @@ pub fn normalize_settings(raw: &Value) -> Value {
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_9 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_10 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_10 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_9 {
             return __v;
         }
     }
@@ -5240,14 +5372,34 @@ pub fn effective_persona(custom: &Value) -> Value {
     }
     serde_json::Value::Object(
         vec![
-            (("name").to_string(), (cleaned["name"]).clone()),
-            (("system_prompt").to_string(), (cleaned["persona"]).clone()),
+            (
+                ("name").to_string(),
+                ((cleaned.clone().unwrap())
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone())
+                .clone(),
+            ),
+            (
+                ("system_prompt").to_string(),
+                ((cleaned.clone().unwrap())
+                    .get("persona")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "persona")))
+                    .clone())
+                .clone(),
+            ),
             (
                 ("icon_url").to_string(),
                 serde_json::to_value(
                     &({
-                        let __v = (cleaned["icon_url"]).clone();
-                        if __truthy(&__v) {
+                        let __v = ((cleaned.clone().unwrap())
+                            .get("icon_url")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "icon_url"))
+                            })
+                            .clone())
+                        .clone();
+                        if __truthy(&(__v)) {
                             Some(__v)
                         } else {
                             {
@@ -5261,8 +5413,15 @@ pub fn effective_persona(custom: &Value) -> Value {
             ),
             (
                 ("key").to_string(),
-                serde_json::to_value(&(cleaned.get("id") || !(PERSONA_KEY_LEGACY).is_empty()))
-                    .unwrap(),
+                ({
+                    let __v = (__get(&cleaned.clone().unwrap(), "id")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String((PERSONA_KEY_LEGACY).to_string())
+                    }
+                })
+                .clone(),
             ),
         ]
         .into_iter()
@@ -5305,7 +5464,7 @@ pub fn classify_message(
     }
     let mut text = __str_of(&{
         let __v = (content).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -5324,30 +5483,36 @@ pub fn classify_message(
 
 pub fn prune_reply_times(reply_times: &Value, now: f64, window: f64) -> Vec<f64> {
     {
-        let __v = ({
-            let __v = (reply_times).clone();
-            if __truthy(&__v) {
-                (__v).clone()
-            } else {
-                serde_json::to_value(&(vec![])).unwrap()
+        let __src: Vec<Value> = ({
+            let __v = ({
+                let __v = (reply_times).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
             }
-        });
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
+            __items.into_iter()
         }
-        __items.into_iter()
+        .filter(|t| now - (t as f64) < window)
+        .map(|t| t)
+        .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_f64().unwrap())
+            .collect::<Vec<f64>>()
     }
-    .filter(|t| now - (t as f64) < window)
-    .map(|t| t)
-    .collect::<Vec<_>>()
 }
 
 pub fn gate_state(
@@ -5405,7 +5570,7 @@ pub fn _reply_prefix(message: &Value) -> String {
     };
     if !(!(format!("{}", {
         let __v = (raw).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -5427,9 +5592,9 @@ pub fn _reply_prefix(message: &Value) -> String {
     let mut snippet = "";
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<String> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_13: Option<String> = None;
+        let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
                 snippet = __xlate_slice_str(
                     &crate::core::general::ai::ai_context::_message_text(resolved),
@@ -5441,10 +5606,10 @@ pub fn _reply_prefix(message: &Value) -> String {
                 .to_string();
                 None
             }));
-        match __try_res_4 {
+        match __try_res_12 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_13 = __r;
                 } else {
                 }
             }
@@ -5452,32 +5617,32 @@ pub fn _reply_prefix(message: &Value) -> String {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_15 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<String> {
                                 snippet = "";
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_15 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_13 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_14 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_14 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_14 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_14 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_13 {
             return __v;
         }
     }
@@ -5488,8 +5653,57 @@ pub fn _reply_prefix(message: &Value) -> String {
 }
 
 pub fn message_to_turn(message: &Value) -> Option<Value> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (text) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:761:4)
-    if !(text) {
+    let mut text: String = String::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_17: Option<Option<Value>> = None;
+        let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_16 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                text = crate::core::general::ai::ai_context::_message_text(message);
+                None
+            }));
+        match __try_res_16 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_17 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_19 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_19 {
+                            Ok(__hr) => {
+                                __try_ret_17 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_18 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_18 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_18 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_17 {
+            return __v;
+        }
+    }
+    if !(!(text).is_empty()) {
         return { None };
     }
     let mut author = message
@@ -5505,7 +5719,7 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
                         ""
                     })
                     .clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         "不明"
@@ -5544,9 +5758,33 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
     };
     let mut prefix = _reply_prefix(message);
     if !(prefix).is_empty() {
-        let mut text = format!("{}{}", prefix, text);
+        text = format!("{}{}", prefix, text);
     }
-    Some(serde_json::Value::Object(vec![(("author_name").to_string(), serde_json::to_value(&(name)).unwrap()), (("author_id").to_string(), serde_json::to_value(&(author_id)).unwrap()), (("is_luna").to_string(), serde_json::to_value(&(is_luna)).unwrap()), (("content").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(
+        vec![
+            (
+                ("author_name").to_string(),
+                serde_json::to_value(&(name)).unwrap(),
+            ),
+            (
+                ("author_id").to_string(),
+                serde_json::to_value(&(author_id)).unwrap(),
+            ),
+            (
+                ("is_luna").to_string(),
+                serde_json::to_value(&(is_luna)).unwrap(),
+            ),
+            (
+                ("content").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(&text, None, Some(TURN_MAX_CHARS as i64), None)),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    ))
 }
 
 pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
@@ -5568,7 +5806,7 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
             &(serde_json::to_value(
                 &(__str_of(&{
                     let __v = (__get(&turn, "author_name")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -5584,7 +5822,7 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
         if __truthy(
             &({
                 let __v = (name).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     {
                         let __v = (author_id.is_i64() || author_id.is_u64()).clone();
                         if __v {
@@ -5601,7 +5839,13 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
             {
                 ids_by_name
                     .entry(name)
-                    .or_insert(std::collections::HashSet::new())
+                    .or_insert({
+                        let __src: HashSet<Value> = (std::collections::HashSet::new());
+                        __src
+                            .into_iter()
+                            .map(|__x| (__x).as_i64().unwrap())
+                            .collect::<HashSet<i64>>()
+                    })
                     .clone()
                     .insert(author_id);
             };
@@ -5627,7 +5871,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
     let mut rows = {
         let __v = ({
             let __v = (turns).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -5652,7 +5896,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
     for turn in rows {
         let mut name = __str_of(&{
             let __v = (__get(&turn, "author_name")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -5685,7 +5929,7 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
         }
         let mut content = __str_of(&{
             let __v = (__get(&turn, "content")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -5709,7 +5953,7 @@ pub fn build_context_text(
     let mut sections: Vec<String> = vec![];
     let mut memory = __str_of(&{
         let __v = (memory_text).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -5725,7 +5969,7 @@ pub fn build_context_text(
             &{
                 let __v = ({
                     let __v = (turns).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(vec![])).unwrap()
@@ -5753,7 +5997,7 @@ pub fn build_context_text(
         {
             let __v = ({
                 let __v = (turns).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -5785,7 +6029,7 @@ pub fn build_integration_prompt(memory_text: &Value, turns: &Value) -> String {
     let mut memory = {
         let __v = (__str_of(&{
             let __v = (memory_text).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -5794,7 +6038,7 @@ pub fn build_integration_prompt(memory_text: &Value, turns: &Value) -> String {
         .trim()
         .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "（まだ記憶はありません）".to_string()
@@ -5816,14 +6060,14 @@ pub fn integration_due(
     if unintegrated_count >= threshold {
         return true;
     }
-    idle_seconds.is_some() && idle_seconds >= idle_limit
+    idle_seconds.is_some() && idle_seconds.unwrap() >= idle_limit
 }
 
 pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
     let mut ids = {
         let __v = ({
             let __v = (recent_ids_desc).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -5966,7 +6210,7 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                     serde_json::to_value(
                         &(__str_of(&{
                             let __v = (__get(&turn, "author_name")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::Value::String(("不明").to_string())
@@ -5999,7 +6243,7 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                         &(__xlate_slice_str(
                             &__str_of(&{
                                 let __v = (__get(&turn, "content")).clone();
-                                if __truthy(&__v) {
+                                if __truthy(&(__v)) {
                                     (__v).clone()
                                 } else {
                                     serde_json::Value::String(("").to_string())
@@ -6099,7 +6343,7 @@ pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id
             .delete()
             .eq("channel_id", channel_id)
             .eq("integrated", true)
-            .lt("id", keep_from)
+            .lt("id", keep_from.unwrap())
             .execute();
     }
 }
@@ -6134,7 +6378,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
     let mut body: Vec<String> = vec![];
     for line in __xlate_splitlines(&format!("{}", {
         let __v = (guide).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -6149,7 +6393,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
                     .trim()
                     .to_string())
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "概要".to_string()
@@ -6199,7 +6443,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
     {
         let mut name = __str_of(&{
             let __v = (__get(&guide, "name")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String((game_id).to_string())
@@ -6207,7 +6451,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
         });
         let mut summary = __str_of(&{
             let __v = (__get(&guide, "summary")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6250,7 +6494,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
         }
         for (heading, body) in _split_sections(__str_of(&{
             let __v = (__get(&guide, "guide")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6289,9 +6533,9 @@ pub fn build_rag_corpus() -> Vec<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_9: Option<Vec<Value>> = None;
-        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_8 =
+        let mut __try_ret_21: Option<Vec<Value>> = None;
+        let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_20 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 use crate::core::general::action_registry::default_action_specs;
                 for spec in default_action_specs() {
@@ -6336,10 +6580,10 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 }
                 None
             }));
-        match __try_res_8 {
+        match __try_res_20 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_9 = __r;
+                    __try_ret_21 = __r;
                 } else {
                 }
             }
@@ -6347,7 +6591,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_23 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -6356,26 +6600,26 @@ pub fn build_rag_corpus() -> Vec<Value> {
                                 None
                             },
                         ));
-                        match __h_res_11 {
+                        match __h_res_23 {
                             Ok(__hr) => {
-                                __try_ret_9 = __hr;
+                                __try_ret_21 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_10 = Some(__hp);
+                                __try_pend_22 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_10 = Some(__payload);
+                        __try_pend_22 = Some(__payload);
                     }
                 } else {
-                    __try_pend_10 = Some(__payload);
+                    __try_pend_22 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_10 {
+        if let Some(__p) = __try_pend_22 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_9 {
+        if let Some(__v) = __try_ret_21 {
             return __v;
         }
     }
@@ -6417,7 +6661,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
 }
 
 pub fn _is_content_term(term: String) -> bool {
-    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_12 = *char; ("一" <= __cmp_12.as_str()) && (__cmp_12.as_str() <= "龥") } || { let __cmp_13 = *char; ("ァ" <= __cmp_13.as_str()) && (__cmp_13.as_str() <= "ヶ") } || (*char.isascii() && (!*char.is_empty() && *char.chars().all(|__c| __c.is_alphanumeric()))))
+    term.chars().map(|__c| __c.to_string()).any(|char| { let __cmp_24 = *char; ("一" <= __cmp_24.as_str()) && (__cmp_24.as_str() <= "龥") } || { let __cmp_25 = *char; ("ァ" <= __cmp_25.as_str()) && (__cmp_25.as_str() <= "ヶ") } || (*char.isascii() && (!*char.is_empty() && *char.chars().all(|__c| __c.is_alphanumeric()))))
 }
 
 pub fn _query_terms(query: String) -> HashSet<String> {
@@ -6458,7 +6702,7 @@ pub fn _query_terms(query: String) -> HashSet<String> {
 pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) -> (i64, bool) {
     let mut title = __str_of(&{
         let __v = (__get(&chunk, "title")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -6469,7 +6713,7 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
         title,
         __str_of(&{
             let __v = (__get(&chunk, "text")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6479,7 +6723,7 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
     .to_lowercase();
     let mut boosted = {
         let __v = (__get(&chunk, "keys")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             Some((__v).clone())
         } else {
             {
@@ -6507,7 +6751,7 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
 pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> String {
     let mut text = __str_of(&{
         let __v = (query).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -6522,9 +6766,9 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     let mut terms = _query_terms(text);
     let mut scored: Vec<(i64, i64, Value)> = vec![];
     for (index, chunk) in if corpus.is_some() {
-        corpus
+        corpus.clone().unwrap()
     } else {
-        Some(build_rag_corpus())
+        build_rag_corpus()
     }
     .into_iter()
     .enumerate()
@@ -6544,7 +6788,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     for (_score, _index, chunk) in scored {
         let mut piece = __str_of(&{
             let __v = (__get(&chunk, "text")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6622,7 +6866,7 @@ pub fn search_query_for(text: &Value) -> Option<String> {
             &" ",
             &__str_of(&{
                 let __v = (text).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -6690,7 +6934,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
         &{
             let __v = ({
                 let __v = (results).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -6724,7 +6968,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
         }
         let mut title = __str_of(&{
             let __v = (__get(&result, "title")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6734,7 +6978,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
         .to_string();
         let mut url = __str_of(&{
             let __v = (__get(&result, "url")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6744,7 +6988,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
         .to_string();
         let mut snippet = __str_of(&{
             let __v = (__get(&result, "snippet")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6813,7 +7057,7 @@ pub fn sanitize_speaker_name(name: &Value, fallback: String) -> String {
         &" ",
         &__str_of(&{
             let __v = (name).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -6837,7 +7081,7 @@ pub fn sanitize_speaker_name(name: &Value, fallback: String) -> String {
     }
     if {
         let __v = (re.r#match("system", cleaned, re.IGNORECASE)).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             cleaned.starts_with(&"システム")
@@ -6862,7 +7106,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
     let mut units: Vec<String> = vec![];
     for line in __xlate_splitlines(&__str_of(&{
         let __v = (text).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -7035,7 +7279,7 @@ pub fn shutdown(cog: &Value) {
     }
     .collect::<Vec<_>>()
     {
-        reset_runtime(channel_id);
+        reset_runtime((channel_id).as_i64().unwrap());
     }
 }
 
@@ -7057,10 +7301,12 @@ pub async fn on_message(cog: &Value, message: &Value) {
     }
     let mut current = settings(guild.id);
     let mut kind = classify_message(
-        (current)
+        ((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone())
+        .as_bool()
+        .unwrap(),
         &((current)
             .get("channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -7278,7 +7524,7 @@ pub fn icon_url() -> Option<String> {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             Some(__v)
         } else {
             {
@@ -7417,14 +7663,14 @@ pub async fn _send_reply(
     );
     let mut url = {
         let __v = (persona_icon_url).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(__v.unwrap())
         } else {
             icon_url()
         }
     };
     if url.is_some() {
-        kwargs["avatar_url"] = serde_json::to_value(&(url)).unwrap();
+        kwargs["avatar_url"] = serde_json::to_value(&(url.clone().unwrap())).unwrap();
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         kwargs["thread"] = serde_json::to_value(&(channel)).unwrap();
@@ -7488,14 +7734,14 @@ impl LunaCustomModal {
         };
         let mut custom = {
             let __v = (__get(&settings(view.__base.guild_id), "custom")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
         };
         __this.__base = {
-            let __ui_14 = Some(
+            let __ui_26 = Some(
                 if __truthy(&(custom)) {
                     "カスタム人格を編集"
                 } else {
@@ -7503,7 +7749,7 @@ impl LunaCustomModal {
                 }
                 .to_string(),
             );
-            __XlateModal::new(__ui_14, None, None)
+            __XlateModal::new(__ui_26, None, None)
         };
         __this.view_ref = view.clone();
         __this.name_input =
@@ -7589,12 +7835,12 @@ impl LunaCustomButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_26 = Some("カスタム人格".to_string());
-            let __ui_27 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
-            let __ui_28 = 2i64;
-            let __ui_29 = Some(2);
+            let __ui_38 = Some("カスタム人格".to_string());
+            let __ui_39 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
+            let __ui_40 = 2i64;
+            let __ui_41 = Some(2);
             __XlateButton::new(
-                __ui_28, __ui_26, false, None, None, __ui_27, __ui_29, None, None,
+                __ui_40, __ui_38, false, None, None, __ui_39, __ui_41, None, None,
             )
         };
         __this
@@ -7680,13 +7926,13 @@ impl LunaCustomDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_30 = Some("カスタム削除".to_string());
-            let __ui_31 = Some(__XlatePartialEmoji::from_str("🗑️".to_string()));
-            let __ui_32 = 4i64;
-            let __ui_33 = Some(2);
-            let __ui_34 = disabled;
+            let __ui_42 = Some("カスタム削除".to_string());
+            let __ui_43 = Some(__XlatePartialEmoji::from_str("🗑️".to_string()));
+            let __ui_44 = 4i64;
+            let __ui_45 = Some(2);
+            let __ui_46 = disabled;
             __XlateButton::new(
-                __ui_32, __ui_30, __ui_34, None, None, __ui_31, __ui_33, None, None,
+                __ui_44, __ui_42, __ui_46, None, None, __ui_43, __ui_45, None, None,
             )
         };
         __this
@@ -7772,12 +8018,12 @@ impl LunaResetButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_35 = Some("会話リセット".to_string());
-            let __ui_36 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
-            let __ui_37 = 2i64;
-            let __ui_38 = Some(1);
+            let __ui_47 = Some("会話リセット".to_string());
+            let __ui_48 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
+            let __ui_49 = 2i64;
+            let __ui_50 = Some(1);
             __XlateButton::new(
-                __ui_37, __ui_35, false, None, None, __ui_36, __ui_38, None, None,
+                __ui_49, __ui_47, false, None, None, __ui_48, __ui_50, None, None,
             )
         };
         __this
@@ -7913,21 +8159,21 @@ impl LunaProbabilitySelect {
         })
         .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_39 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
-            let __ui_40 = options.clone();
-            let __ui_41 = Some(3);
+            let __ui_51 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
+            let __ui_52 = options.clone();
+            let __ui_53 = Some(3);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_39,
+                __ui_51,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_40,
+                __ui_52,
                 Vec::new(),
                 Vec::new(),
-                __ui_41,
+                __ui_53,
                 None,
             )
         };
@@ -8088,12 +8334,14 @@ impl LunaSettingsView {
         );
         __this.clone().add_item(
             LunaProbabilitySelect::new(
-                (__this.settings)
+                ((__this.settings)
                     .get("reply_probability")
                     .unwrap_or_else(|| {
                         __xlate_raise("KeyError", format!("'{}'", "reply_probability"))
                     })
-                    .clone(),
+                    .clone())
+                .as_i64()
+                .unwrap(),
             )
             .into_item(),
         );

@@ -4026,48 +4026,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const GAME_ID: &str = "shogi";
 
-pub async fn record_win(s: ShogiSession, winner: &Value) -> String {
-    if s.mode.as_str() == "cpu" || winner.is_none() {
-        return "".to_string();
-    }
-    (crate::core::game::hub::party_ranking::shared().record_win(
-        s.guild_id,
-        winner.id,
-        GAME_ID.to_string(),
-    ))
-    .await;
-    let mut loser = s
-        .players
-        .as_object()
-        .unwrap()
-        .values()
-        .cloned()
-        .collect::<Vec<serde_json::Value>>()
-        .iter()
-        .cloned()
-        .filter(|m| {
-            m.is_some()
-                && m.get("id")
-                    .cloned()
-                    .unwrap_or(serde_json::to_value(&(())).unwrap())
-                    != winner.id
-        })
-        .map(|m| m)
-        .iter()
-        .cloned()
-        .next()
-        .unwrap_or(());
-    if loser.is_none() {
-        return "".to_string();
-    }
-    let mut result = crate::core::game::hub::elo::record_match_safely(
-        s.guild_id,
-        GAME_ID.to_string(),
-        winner.id,
-        loser.id,
-    );
-    crate::core::game::hub::elo::format_match_line(winner, loser, result)
-}
+// UNIMPLEMENTED: function `record_win` has unannotated parameter(s): s, winner (core/game/shogi/cog.py:27:0)
 
 pub const COLOR: i64 = 9127187;
 
@@ -4277,15 +4236,16 @@ impl ShogiRenderer {
     }
     pub fn _piece_img(&mut self, piece: Piece) -> __XlateImage {
         let mut is_gote = piece.color == Color::GOTE;
+        let mut text: String = String::new();
         if piece.r#type == PieceType::KING {
-            let mut text = if is_gote { "玉" } else { "王" };
+            text = (if is_gote { "玉" } else { "王" }).to_string();
         } else if piece.promoted && __data__PIECE_TEXT_PROMOTED().contains_key(&piece.r#type) {
-            let mut text = __data__PIECE_TEXT_PROMOTED()
+            text = __data__PIECE_TEXT_PROMOTED()
                 .get(&piece.r#type)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", piece.r#type)))
                 .clone();
         } else {
-            let mut text = __data__PIECE_TEXT()
+            text = __data__PIECE_TEXT()
                 .get(&piece.r#type)
                 .cloned()
                 .unwrap_or("".to_string());
@@ -4531,14 +4491,14 @@ impl Shogi {
     }
     // UNIMPLEMENTED: function `_needs_promote_choice` has unannotated parameter(s): s, from_pos, to_pos (core/game/shogi/cog.py:532:4)
     // UNIMPLEMENTED: function `_begin_promote_choice` has unannotated parameter(s): s, channel, from_pos, to_pos (core/game/shogi/cog.py:540:4)
-    // UNIMPLEMENTED: function `handle_promote_choice` has unannotated parameter(s): interaction, s, promote (core/game/shogi/cog.py:550:4)
+    // UNIMPLEMENTED: function `handle_promote_choice` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:550:4)
     // UNIMPLEMENTED: function `_redraw_page` has unannotated parameter(s): interaction, s, items, page (core/game/shogi/cog.py:572:4)
     // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, s, labels, label (core/game/shogi/cog.py:587:4)
-    // UNIMPLEMENTED: function `handle_coordinate_input` has unannotated parameter(s): interaction, s, text (core/game/shogi/cog.py:641:4)
+    // UNIMPLEMENTED: function `handle_coordinate_input` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:641:4)
     // UNIMPLEMENTED: function `handle_hand` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:670:4)
     // UNIMPLEMENTED: function `handle_cancel` has unannotated parameter(s): interaction, s (core/game/shogi/cog.py:681:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shogi/cog.py:693:4)
-    // UNIMPLEMENTED: function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected (core/game/shogi/cog.py:734:4)
+    // UNIMPLEMENTED: function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected, page (core/game/shogi/cog.py:734:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/shogi/cog.py:762:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/shogi/cog.py:778:4)
     pub fn _save_snapshot(&self, s: ShogiSession) {
@@ -4604,8 +4564,8 @@ impl Shogi {
         );
         crate::core::game::hub::game_restore::save_session(
             "shogi".to_string(),
-            s.channel_id,
-            s.guild_id,
+            ((s.channel_id).unwrap()).as_i64().unwrap(),
+            (s.guild_id).map(|__x| (__x).as_i64().unwrap()),
             &(state),
         );
     }

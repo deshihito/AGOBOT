@@ -2650,10 +2650,10 @@ pub fn settings(guild_id: i64) -> Value {
                 ("escalation_timeout_minutes").to_string(),
                 serde_json::to_value(
                     &(if timeout_minutes.is_some() && {
-                        let __cmp_0 = timeout_minutes;
+                        let __cmp_0 = timeout_minutes.unwrap();
                         (1 <= __cmp_0) && (__cmp_0 <= 40320)
                     } {
-                        serde_json::to_value(&((timeout_minutes).unwrap())).unwrap()
+                        serde_json::to_value(&(timeout_minutes.unwrap())).unwrap()
                     } else {
                         serde_json::to_value(&(60)).unwrap()
                     }),
@@ -2672,7 +2672,7 @@ pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {
     }
     let mut threshold = ({
         let __v = (__get(&current, "escalation_threshold")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(3)).unwrap()
@@ -2683,7 +2683,7 @@ pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {
     }
     Some(__str_of(&{
         let __v = (__get(&current, "escalation_action")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("timeout").to_string())
@@ -2697,7 +2697,7 @@ pub fn escalation_label(current: &Value) -> String {
     }
     let mut minutes = ({
         let __v = (__get(&current, "escalation_timeout_minutes")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(60)).unwrap()
@@ -2771,10 +2771,10 @@ pub fn build_log_embed(
     );
     embed.add_field("実行者".to_string(), format!("<@{}>", moderator_id), true);
     embed.add_field("通算".to_string(), format!("{}件", total), true);
-    if (escalation).is_some() {
+    if (escalation).as_ref().is_some_and(|__x| !__x.is_empty()) {
         embed.add_field(
             "自動エスカレーション".to_string(),
-            escalation.clone().unwrap_or_default(),
+            escalation.clone().unwrap(),
             true,
         );
     }
@@ -2935,7 +2935,7 @@ impl WarningMemberSelect {
     pub fn get_width(&self) -> i64 {
         self.__base.get_width()
     }
-    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/warnings.py:211:4)
+    // UNIMPLEMENTED: return type of `callback` cannot be determined uniquely from its return statements (core/support/server_assist/features/warnings.py:211:4)
 }
 
 #[derive(Clone)]

@@ -423,7 +423,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 10.0;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GAME_RESTORE_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -516,7 +516,7 @@ pub fn save_session(
                             ("guild_id").to_string(),
                             serde_json::to_value(
                                 &(if guild_id.is_some() {
-                                    serde_json::to_value(&(guild_id as i64)).unwrap()
+                                    serde_json::to_value(&(guild_id.unwrap() as i64)).unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -649,28 +649,17 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
 }
 
 pub fn session_entries(game_id: String) -> HashMap<i64, Value> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (section) escape into enclosing scope (core/game/hub/game_restore.py:257:4)
-    let mut entries: HashMap<i64, Value> = HashMap::new();
-    for (key, value) in section.iter() {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-            continue;
-        }
-        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/hub/game_restore.py:267:8)
-        entries.insert(channel_id, value);
-    }
-    entries
-}
-
-pub fn flush_store() -> bool {
+    let mut section: Value = serde_json::Value::Null;
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_10: Option<bool> = None;
+        let mut __try_ret_10: Option<HashMap<i64, Value>> = None;
         let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_9 =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
-                return Some(get_store().flush());
+        let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<HashMap<i64, Value>> {
+                section = get_store().section(game_id);
                 None
-            }));
+            },
+        ));
         match __try_res_9 {
             Ok(__r) => {
                 if __r.is_some() {
@@ -683,12 +672,12 @@ pub fn flush_store() -> bool {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                            || -> Option<bool> {
-                                __data_logger().warning(&format!(
-                                    "{}",
-                                    "game_restore: スナップショットの保存に失敗しました"
+                            || -> Option<HashMap<i64, Value>> {
+                                __data_logger().debug(&format!(
+                                    "game_restore: {} のスナップショット読み込みに失敗しました",
+                                    game_id
                                 ));
-                                return Some(false);
+                                return Some(HashMap::new());
                                 None
                             },
                         ));
@@ -715,12 +704,77 @@ pub fn flush_store() -> bool {
             return __v;
         }
     }
+    let mut entries: HashMap<i64, Value> = HashMap::new();
+    for (key, value) in section.as_object().unwrap().iter() {
+        if !(value.is_object()) {
+            continue;
+        }
+        // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/hub/game_restore.py:267:8)
+        entries.insert(channel_id, (value).clone());
+    }
+    entries
+}
+
+pub fn flush_store() -> bool {
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_14: Option<bool> = None;
+        let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_13 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                return Some(get_store().flush());
+                None
+            }));
+        match __try_res_13 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_14 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_16 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                __data_logger().warning(&format!(
+                                    "{}",
+                                    "game_restore: スナップショットの保存に失敗しました"
+                                ));
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_16 {
+                            Ok(__hr) => {
+                                __try_ret_14 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_15 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_15 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_15 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_15 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_14 {
+            return __v;
+        }
+    }
     unreachable!();
 }
 
 // UNIMPLEMENTED: function `member_ref` has unannotated parameter(s): member (core/game/hub/game_restore.py:283:0)
 
-// UNIMPLEMENTED: function `resolve_member` has unannotated parameter(s): guild, user_id (core/game/hub/game_restore.py:291:0)
+// UNIMPLEMENTED: function `resolve_member` has unannotated parameter(s): user_id (core/game/hub/game_restore.py:291:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

@@ -4755,7 +4755,7 @@ impl QuickCommandFlowTest {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut spec = registry().by_id("vc:karaoke_start".to_string());
-        let mut missing = crate::core::general::quick::cog::missing_required_params(spec);
+        let mut missing = crate::core::general::quick::cog::missing_required_params(Some(spec));
         let mut modal = crate::core::general::quick::cog::QuickParamModal::new(cog, spec, missing);
         // UNIMPLEMENTED: assignment to discord UI ._value attribute is unsupported (tests/test_quick_palette.py:180:8)
         let mut interaction = fake_interaction(42);

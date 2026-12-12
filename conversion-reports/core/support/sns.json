@@ -2,9 +2,9 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1109,
- "full": 950,
- "partial": 36,
+ "total": 1174,
+ "full": 1015,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/sns.py:6:0",
@@ -253,13 +253,13 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/sns.py:264:68",
+   "src": "core/support/sns.py:264:25",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:264:25",
+   "src": "core/support/sns.py:264:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
@@ -355,25 +355,25 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/support/sns.py:311:33",
+   "src": "core/support/sns.py:310:36",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/sns.py:311:33",
+   "src": "core/support/sns.py:310:36",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:310:36",
+   "src": "core/support/sns.py:311:33",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/sns.py:310:36",
+   "src": "core/support/sns.py:311:33",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
@@ -439,13 +439,13 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/sns.py:328:68",
+   "src": "core/support/sns.py:328:31",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
   },
   {
-   "src": "core/support/sns.py:328:31",
+   "src": "core/support/sns.py:328:68",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `findtext` has no rule"
@@ -575,12 +575,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `lookup` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/support/sns.py:668:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `poll` has unannotated parameter `sub`"
   },
   {
    "src": "core/support/sns.py:686:0",
@@ -825,13 +819,13 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/support/sns.py:260:53",
+   "src": "core/support/sns.py:260:16",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
-   "src": "core/support/sns.py:260:16",
+   "src": "core/support/sns.py:260:53",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
@@ -895,6 +889,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:668:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `poll` inferred from same-module call sites/defaults: sub: Value"
   },
   {
    "src": "core/support/sns.py:1297:8",

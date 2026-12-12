@@ -1428,7 +1428,7 @@ pub fn __data__OUTCOME_INK() -> &'static Value {
     })
 }
 
-pub fn card_rank_label(value: i64) -> String {
+pub fn card_rank_label(mut value: i64) -> String {
     value = (value as i64);
     if value == 1 {
         return "A".to_string();
@@ -1472,7 +1472,7 @@ pub fn player_badge_text(player_hand: Vec<i64>) -> String {
     )
 }
 
-pub fn format_delta(delta: i64) -> String {
+pub fn format_delta(mut delta: i64) -> String {
     delta = (delta as i64);
     if delta == 0 {
         return ("±0 AGO").to_string();
@@ -1660,9 +1660,10 @@ pub fn render_blackjack_png(
         28,
     );
     let mut dealer_y = 128;
+    let mut xs: Vec<i64> = Vec::new();
     if dealer_hidden {
         let mut visible = __xlate_slice_vec(&dealer, None, Some(1 as i64), None);
-        let mut xs = if !(visible).is_empty() {
+        xs = if !(visible).is_empty() {
             _hand_xs(((visible).len() as i64) + 1)
         } else {
             _hand_xs(1)
@@ -1684,7 +1685,7 @@ pub fn render_blackjack_png(
         );
         draw = __XlateImageDraw { img: (img).clone() };
     } else {
-        let mut xs = _hand_xs(((dealer).len() as i64));
+        xs = _hand_xs(((dealer).len() as i64));
         for (i, value) in dealer
             .iter()
             .cloned()
@@ -1701,14 +1702,14 @@ pub fn render_blackjack_png(
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", outcome)));
         if delta.is_some() {
-            text = format!("{}  {}", text, format_delta((delta).unwrap()));
+            text = format!("{}  {}", text, format_delta(delta.unwrap()));
         }
         let mut font = _font(40);
         bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     let mut player_y = 356;
-    let mut xs = _hand_xs(((player).len() as i64));
+    xs = _hand_xs(((player).len() as i64));
     for (i, value) in player
         .iter()
         .cloned()
@@ -1721,7 +1722,7 @@ pub fn render_blackjack_png(
         user_id,
         {
             let __v = (player_name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "あなた".to_string()
@@ -1735,7 +1736,7 @@ pub fn render_blackjack_png(
     let mut name_font = _font(26);
     let mut name = format!("{}", {
         let __v = (player_name).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "あなた".to_string()
@@ -1746,7 +1747,7 @@ pub fn render_blackjack_png(
         while __truthy(
             &({
                 let __v = (name).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(bbox[2 as usize] - bbox[0 as usize] > 380)).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()

@@ -898,7 +898,7 @@ pub const SOURCE_FALLBACK: &str = "fallback";
 pub fn d1_endpoint() -> String {
     {
         let __v = (std::env::var(&"D1_ENDPOINT").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             DEFAULT_D1_ENDPOINT.to_string()

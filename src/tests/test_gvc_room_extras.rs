@@ -2540,7 +2540,10 @@ pub fn _walk_items(item: String) {
             ()
         })
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]

@@ -100,13 +100,13 @@
    "src": "core/support/common.py:336:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_auth_settings` has unannotated parameter(s): store"
+   "reason": "function get_auth_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/common.py:367:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_role_panel_settings` has unannotated parameter(s): store"
+   "reason": "function get_role_panel_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/common.py:394:0",
@@ -142,7 +142,7 @@
    "src": "core/support/common.py:438:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_sticky_settings` has unannotated parameter(s): store"
+   "reason": "function get_sticky_settings: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/support/common.py:463:0",
@@ -166,7 +166,7 @@
    "src": "core/support/common.py:490:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `vc_log_embed` has unannotated parameter(s): member, channel"
+   "reason": "function `vc_log_embed` has unannotated parameter(s): member"
   },
   {
    "src": "core/support/common.py:507:0",
@@ -178,7 +178,7 @@
    "src": "core/support/common.py:529:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_voice_trigger_settings` has unannotated parameter(s): store"
+   "reason": "function get_voice_trigger_settings: return type annotation has no Rust equivalent in v1"
   }
  ],
  "partial_notes": [

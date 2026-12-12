@@ -640,8 +640,9 @@ impl std::fmt::Display for __XlateInteraction {
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/entry.py:15:0)
 
 pub use crate::core::game::rta::clock::_query_ntp_offset;
+pub use crate::core::game::rta::clock::_unix_to_ntp_bytes;
 pub use crate::core::game::rta::clock::_NTP_EPOCH_OFFSET;
-// UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once (core/game/rta/entry.py:16:0)
+// UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once (core/game/rta/entry.py:16:0)
 
 pub use crate::core::game::rta::common::CLOCK_MIN_SAMPLES;
 pub use crate::core::game::rta::common::CLOCK_STALE_AFTER;

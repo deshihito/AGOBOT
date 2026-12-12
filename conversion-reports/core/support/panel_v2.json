@@ -2,9 +2,9 @@
  "source": "core/support/panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 455,
- "full": 402,
- "partial": 14,
+ "total": 479,
+ "full": 424,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",
@@ -25,7 +25,7 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "core/support/panel_v2.py:47:15",
+   "src": "core/support/panel_v2.py:46:7",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
@@ -37,7 +37,7 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/panel_v2.py:46:7",
+   "src": "core/support/panel_v2.py:47:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
@@ -121,12 +121,6 @@
    "reason": "assignment to discord UI ._delete_message_on_timeout attribute is unsupported"
   },
   {
-   "src": "core/support/panel_v2.py:158:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `track_message` has unannotated parameter(s): message"
-  },
-  {
    "src": "core/support/panel_v2.py:174:15",
    "node": "Call",
    "rule": null,
@@ -169,22 +163,22 @@
    "reason": "discord.ui.Container argument types are not provable"
   },
   {
-   "src": "core/support/panel_v2.py:232:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+   "src": "core/support/panel_v2.py:238:21",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method interaction_check has no rule"
   },
   {
    "src": "core/support/panel_v2.py:240:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_error` has unannotated parameter(s): interaction, item"
+   "reason": "function `on_error` has unannotated parameter(s): item"
   },
   {
    "src": "core/support/panel_v2.py:261:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `refresh` has unannotated parameter(s): interaction"
+   "reason": "return type of `refresh` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/panel_v2.py:297:4",
@@ -238,7 +232,7 @@
    "src": "core/support/panel_v2.py:423:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `edit_panel_with_files` has unannotated parameter(s): interaction, view, button"
+   "reason": "function `edit_panel_with_files` has unannotated parameter(s): interaction, view"
   }
  ],
  "partial_notes": [
@@ -319,6 +313,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:158:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `track_message` inferred from same-module call sites/defaults: message: __XlateNamespace"
+  },
+  {
+   "src": "core/support/panel_v2.py:232:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `interaction_check` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
   },
   {
    "src": "core/support/panel_v2.py:293:4",

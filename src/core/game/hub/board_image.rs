@@ -20,6 +20,39 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -933,96 +966,6 @@ impl __XlateBytesIO {
         target as i64
     }
 }
-fn __xlate_repr_str(__s: &str) -> String {
-    let __quote = if __s.contains('\'') && !__s.contains('"') {
-        '"'
-    } else {
-        '\''
-    };
-    let mut __out = String::new();
-    __out.push(__quote);
-    for __c in __s.chars() {
-        match __c {
-            '\\' => __out.push_str("\\\\"),
-            '\n' => __out.push_str("\\n"),
-            '\r' => __out.push_str("\\r"),
-            '\t' => __out.push_str("\\t"),
-            __c if __c == __quote => {
-                __out.push('\\');
-                __out.push(__c);
-            }
-            __c if (__c as u32) < 0x20 || (__c as u32) == 0x7f => {
-                __out.push_str(&format!("\\x{:02x}", __c as u32));
-            }
-            __c => __out.push(__c),
-        }
-    }
-    __out.push(__quote);
-    __out
-}
-fn __xlate_repr_vec_str(__xs: &[String]) -> String {
-    let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
-    format!("[{}]", __parts.join(", "))
-}
-fn __xlate_py_repr_debug(__s: &str) -> String {
-    // Rust Debug of a container -> Python repr shape: single
-    // quotes, True/False/None. Partial for strings containing
-    // escaped quotes.
-    let mut __out = String::new();
-    let mut __chars = __s.chars().peekable();
-    let mut __in_str = false;
-    while let Some(__c) = __chars.next() {
-        if __in_str {
-            if __c == '\\' {
-                if let Some(__n) = __chars.next() {
-                    if __n == '"' {
-                        __out.push('"');
-                    } else {
-                        __out.push('\\');
-                        __out.push(__n);
-                    }
-                }
-            } else if __c == '"' {
-                __out.push('\'');
-                __in_str = false;
-            } else if __c == '\'' {
-                __out.push_str("\\'");
-            } else {
-                __out.push(__c);
-            }
-        } else if __c == '"' {
-            __out.push('\'');
-            __in_str = true;
-        } else if __c.is_alphabetic() {
-            let mut __word = String::new();
-            __word.push(__c);
-            while let Some(&__n) = __chars.peek() {
-                if __n.is_alphanumeric() || __n == '_' {
-                    __word.push(__chars.next().unwrap());
-                } else {
-                    break;
-                }
-            }
-            match __word.as_str() {
-                "true" => __out.push_str("True"),
-                "false" => __out.push_str("False"),
-                "None" => __out.push_str("None"),
-                "Some" => {}
-                _ => __out.push_str(&__word),
-            }
-        } else {
-            __out.push(__c);
-        }
-    }
-    __out
-}
-fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
-    let __parts: Vec<&str> = __xs
-        .iter()
-        .map(|__b| if *__b { "True" } else { "False" })
-        .collect();
-    format!("[{}]", __parts.join(", "))
-}
 
 // import io (mapped)
 
@@ -1081,7 +1024,11 @@ pub fn render_tiles(
             }
         })
         .unwrap_or_else(|| 0);
-    let mut title_h = if (title).is_some() { 34 } else { 0 };
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        34
+    } else {
+        0
+    };
     let mut width = PAD * 2 + cols * tile + std::cmp::max(0, cols - 1) * GAP;
     let mut height = PAD * 2
         + title_h
@@ -1098,7 +1045,7 @@ pub fn render_tiles(
     );
     let mut draw = __XlateImageDraw { img: (img).clone() };
     let mut y = PAD;
-    if (title).is_some() {
+    if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         y += title_h;
     }
@@ -1146,15 +1093,15 @@ pub fn render_gauge(
     let (mut y0, mut y1) = (44, 96);
     for pos in 0..scale + 1 {
         let mut x = PAD + pos * cell;
+        let mut color: (i64, i64, i64) = (0i64, 0i64, 0i64);
         if center.is_none() {
-            let mut color = (70, 76, 90);
+            color = (70, 76, 90);
         } else {
-            let mut d = (pos - center).abs();
-            let mut color =
-                HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))])
-                    .get(&d)
-                    .cloned()
-                    .unwrap_or((70, 76, 90));
+            let mut d = (pos - center.unwrap()).abs();
+            color = HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))])
+                .get(&d)
+                .cloned()
+                .unwrap_or((70, 76, 90));
         }
         todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         let mut label = format!("{}", pos);
@@ -1162,12 +1109,12 @@ pub fn render_gauge(
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     if guess.is_some() {
-        let mut x = PAD + guess * cell + __floordiv(cell, 2);
+        let mut x = PAD + guess.unwrap() * cell + __floordiv(cell, 2);
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
         todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     }
     if center.is_some() {
-        let mut x = PAD + center * cell + __floordiv(cell, 2);
+        let mut x = PAD + center.unwrap() * cell + __floordiv(cell, 2);
         todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
     }
     if !(left).is_empty() {
@@ -1295,24 +1242,7 @@ pub const CARD_H: i64 = 146;
 
 // UNIMPLEMENTED: function `card_hand_file` has unannotated parameter(s): specs (core/game/hub/board_image.py:508:0)
 
-pub fn card_spec(rank: String, suit: String) -> (String, String) {
-    rank = format!("{}", rank);
-    suit = format!("{}", suit).to_uppercase();
-    if !CARD_RANKS.contains(&rank) || !CARD_SUITS.contains(&suit) {
-        __xlate_raise(
-            "ValueError",
-            format!(
-                "{}",
-                format!(
-                    "不正なカード: rank={} suit={}",
-                    __xlate_repr_str(&rank),
-                    __xlate_repr_str(&suit)
-                )
-            ),
-        );
-    }
-    (rank, suit)
-}
+// UNIMPLEMENTED: function `card_spec` has unannotated parameter(s): rank, suit (core/game/hub/board_image.py:519:0)
 
 // UNIMPLEMENTED: function `_draw_suit` has unannotated parameter(s): suit (core/game/hub/board_image.py:528:0)
 
@@ -1365,12 +1295,12 @@ pub fn render_card_pile(count: i64, label: Option<String>, card_w: i64) -> Vec<u
         _font(40),
         FG,
     );
-    if (label).is_some() {
+    if (label).as_ref().is_some_and(|__x| !__x.is_empty()) {
         _centered(
             draw,
             tx + 80,
             PAD + __floordiv(h, 2) + 26,
-            label,
+            label.clone().unwrap(),
             _font(19),
             (170, 178, 195),
         );
@@ -1532,9 +1462,9 @@ pub const CODENAMES_FACE: (i64, i64, i64) = (238, 233, 218);
 
 // UNIMPLEMENTED: function `render_codenames_board` has unannotated parameter(s): words, cells (core/game/hub/board_image.py:1488:0)
 
-// UNIMPLEMENTED: function `codenames_public_cells` has unannotated parameter(s): key, revealed (core/game/hub/board_image.py:1528:0)
+// UNIMPLEMENTED: function `codenames_public_cells` has unannotated parameter(s): key (core/game/hub/board_image.py:1528:0)
 
-// UNIMPLEMENTED: function `codenames_key_cells` has unannotated parameter(s): key, revealed (core/game/hub/board_image.py:1533:0)
+// UNIMPLEMENTED: function `codenames_key_cells` has unannotated parameter(s): key (core/game/hub/board_image.py:1533:0)
 
 pub const BINGO_DRAWN: (i64, i64, i64) = (232, 126, 32);
 
@@ -1580,7 +1510,116 @@ pub const LOVELETTER_COLORS: &[(i64, (i64, i64, i64))] = &[
 
 // UNIMPLEMENTED: function `render_loveletter_cards` has unannotated parameter(s): cards (core/game/hub/board_image.py:1706:0)
 
-// UNIMPLEMENTED: function `render_hoshi_board` has unannotated parameter(s): rows (core/game/hub/board_image.py:1742:0)
+pub fn render_hoshi_board(rows: Vec<Value>, title: Option<String>) -> Vec<u8> {
+    let mut disc = 46;
+    let mut label_w = 250;
+    let mut row_h = 62;
+    let mut title_h = if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        36
+    } else {
+        0
+    };
+    let mut max_discs = rows
+        .iter()
+        .cloned()
+        .map(|r| {
+            (__get_or(&r, "stack", serde_json::to_value(&(0)).unwrap()) as i64)
+                + __len(&__get_or(
+                    &r,
+                    "flipped",
+                    serde_json::to_value(&(vec![])).unwrap(),
+                ))
+        })
+        .iter()
+        .cloned()
+        .reduce(|__a: i64, __b: i64| {
+            if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                __b
+            } else {
+                __a
+            }
+        })
+        .unwrap_or_else(|| 0);
+    let mut width = PAD * 2 + label_w + std::cmp::max(1, max_discs) * (disc + GAP);
+    let mut height = PAD * 2 + title_h + std::cmp::max(1, ((rows).len() as i64)) * row_h;
+    let mut img = __XlateImage::new(
+        "RGB",
+        (std::cmp::min(width, 1024)),
+        (std::cmp::max(height, 80)),
+        {
+            let __pilcol_3 = BG;
+            __XlatePilColor::Tuple(vec![__pilcol_3.0, __pilcol_3.1, __pilcol_3.2])
+        },
+    );
+    let mut draw = __XlateImageDraw { img: (img).clone() };
+    let mut y = PAD;
+    if (title).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        y += title_h;
+    }
+    let mut label_font = _font(19);
+    for row in rows {
+        let mut label = format!("{}", __get_str(&row, "label", ""));
+        let mut font = _fit_font(draw, label, label_w - 10, 19, 10);
+        let mut color = if __truthy(&(__get(&row, "active"))) {
+            (250, 204, 21)
+        } else {
+            FG
+        };
+        todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        let mut x = PAD + label_w;
+        let mut cy = y + __floordiv(row_h, 2);
+        for kind in {
+            let __v = (__get_or(&row, "flipped", serde_json::to_value(&(vec![])).unwrap()));
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            if kind.as_str() == Some("star") {
+                todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+                _draw_star(
+                    draw,
+                    x + __floordiv(disc, 2),
+                    cy,
+                    (disc as f64) * 0.3,
+                    (120, 84, 8),
+                );
+            } else {
+                todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+                todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+            }
+            x += disc + GAP;
+        }
+        for _ in 0..(__get_or(&row, "stack", serde_json::to_value(&(0)).unwrap()) as i64) {
+            todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+            _centered(
+                draw,
+                x + __floordiv(disc, 2),
+                cy,
+                "?",
+                _font(22),
+                (220, 214, 250),
+            );
+            x += disc + GAP;
+        }
+        y += row_h;
+    }
+    let mut buf = __XlateBytesIO::new(Vec::new());
+    {
+        let __pil_png = (img).png_bytes();
+        (buf).write(&__pil_png);
+    };
+    buf.getvalue()
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

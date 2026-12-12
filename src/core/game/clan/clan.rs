@@ -1216,7 +1216,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-pub fn level_for(points: i64) -> i64 {
+pub fn level_for(mut points: i64) -> i64 {
     points = (points as i64);
     let mut level = (__xlate_index(&__data_LEVEL_TABLE(), 0 as i64)).0;
     for (lv, required, _cap) in __data_LEVEL_TABLE() {
@@ -1363,7 +1363,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                     serde_json::to_value(
                                         &(__str_of(&{
                                             let __v = (__get(&member, "joined_at")).clone();
-                                            if __truthy(&__v) {
+                                            if __truthy(&(__v)) {
                                                 (__v).clone()
                                             } else {
                                                 serde_json::Value::String(("").to_string())
@@ -1414,7 +1414,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 serde_json::to_value(
                                     &(__str_of(&{
                                         let __v = (__get(&entry, "name")).clone();
-                                        if __truthy(&__v) {
+                                        if __truthy(&(__v)) {
                                             (__v).clone()
                                         } else {
                                             serde_json::Value::String(("").to_string())
@@ -1442,7 +1442,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 serde_json::to_value(
                                     &(__str_of(&{
                                         let __v = (__get(&entry, "created_at")).clone();
-                                        if __truthy(&__v) {
+                                        if __truthy(&(__v)) {
                                             (__v).clone()
                                         } else {
                                             serde_json::Value::String(("").to_string())
@@ -1487,7 +1487,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 serde_json::to_value(
                                     &(__str_of(&{
                                         let __v = (__get(&entry, "invite_code")).clone();
-                                        if __truthy(&__v) {
+                                        if __truthy(&(__v)) {
                                             (__v).clone()
                                         } else {
                                             serde_json::Value::String(("").to_string())
@@ -1578,7 +1578,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 serde_json::to_value(
                                     &(__str_of(&{
                                         let __v = (__get(&entry, "kind")).clone();
-                                        if __truthy(&__v) {
+                                        if __truthy(&(__v)) {
                                             (__v).clone()
                                         } else {
                                             serde_json::Value::String(("").to_string())
@@ -1632,7 +1632,7 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"CLAN_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             __data__DEFAULT_PATH()

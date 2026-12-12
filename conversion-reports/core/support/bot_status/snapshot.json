@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 412,
- "full": 373,
+ "full": 374,
  "partial": 23,
  "unsupported": [
   {
@@ -14,12 +14,6 @@
   },
   {
    "src": "core/support/bot_status/snapshot.py:60:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:61:22",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"

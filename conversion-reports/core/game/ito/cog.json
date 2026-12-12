@@ -2,9 +2,9 @@
  "source": "core/game/ito/cog.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 33,
- "partial": 4,
+ "total": 182,
+ "full": 158,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/ito/cog.py:13:0",
@@ -37,16 +37,76 @@
    "reason": "function `_play` has unannotated parameter(s): channel"
   },
   {
-   "src": "core/game/ito/cog.py:117:4",
+   "src": "core/game/ito/cog.py:127:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_round_panel` has unannotated parameter(s): channel"
+   "reason": "function `on_show` has unannotated parameter(s): inter"
   },
   {
-   "src": "core/game/ito/cog.py:148:4",
+   "src": "core/game/ito/cog.py:134:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_refresh_panel` has unannotated parameter(s): channel"
+   "reason": "function `on_play` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/ito/cog.py:141:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/ito/cog.py:143:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/ito/cog.py:145:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/ito/cog.py:145:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/ito/cog.py:162:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_show` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/ito/cog.py:169:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_play` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/ito/cog.py:176:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/ito/cog.py:178:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/ito/cog.py:180:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/ito/cog.py:180:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
   }
  ],
  "partial_notes": [
@@ -73,6 +133,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/ito/cog.py:117:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_round_panel` inferred from same-module call sites/defaults: channel: FakeChannel"
+  },
+  {
+   "src": "core/game/ito/cog.py:148:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_refresh_panel` inferred from same-module call sites/defaults: channel: FakeChannel"
+  },
+  {
+   "src": "core/game/ito/cog.py:154:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

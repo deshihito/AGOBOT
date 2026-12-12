@@ -109,6 +109,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -2989,7 +2995,7 @@ impl WireCut {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/wirecut/cog.py:158:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/wirecut/cog.py:158:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/wirecut/cog.py:196:4)
     pub fn _panel(&self, game: WireCutGame) -> GamePanelView {
         let mut panel = GamePanelView::new(
@@ -3037,14 +3043,64 @@ impl WireCut {
     // UNIMPLEMENTED: function `_send_panel` has unannotated parameter(s): channel (core/game/wirecut/cog.py:268:4)
     // UNIMPLEMENTED: function `_refresh_panel` has unannotated parameter(s): channel (core/game/wirecut/cog.py:272:4)
     pub fn _parse_pos(&self, game: WireCutGame, target: i64, text: String) -> Option<i64> {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (pos) escape into enclosing scope (core/game/wirecut/cog.py:284:8)
+        let mut pos: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_7: Option<Option<i64>> = None;
+            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<i64>> {
+                    pos = __xlate_parse_int(&format!("{}", text).trim().to_string()) - 1;
+                    None
+                },
+            ));
+            match __try_res_6 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_7 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<i64>> {
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_9 {
+                                Ok(__hr) => {
+                                    __try_ret_7 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_8 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_8 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_8 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_8 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_7 {
+                return __v;
+            }
+        }
         if !({
-            let __cmp_6 = pos;
-            (0 <= __cmp_6) && (__cmp_6 < ((game.rack(target)).len() as i64))
+            let __cmp_10 = pos;
+            (0 <= __cmp_10) && (__cmp_10 < ((game.rack(target)).len() as i64))
         }) {
             return { None };
         }
-        pos
+        Some(pos)
     }
     // UNIMPLEMENTED: function `apply_declare` has unannotated parameter(s): interaction (core/game/wirecut/cog.py:292:4)
     // UNIMPLEMENTED: function `apply_info` has unannotated parameter(s): interaction (core/game/wirecut/cog.py:320:4)

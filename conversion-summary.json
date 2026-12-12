@@ -2,40 +2,46 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "d75166a004f299aeb64da0dc9c52675aa8fd90b1",
+ "engine_commit": "8426955d978f5a69bb21d490ba8c31975a87d01d",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 259062,
- "full": 229075,
- "partial": 13910,
- "converted_nodes": 242985,
- "unsupported": 16077,
- "node_coverage_percent": 93.79,
+ "total_nodes": 263419,
+ "full": 233412,
+ "partial": 14187,
+ "converted_nodes": 247599,
+ "unsupported": 15820,
+ "node_coverage_percent": 93.99,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "unicode-normalization = \"0.1\"",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 929,
- "rustfmt_fail": 0,
- "rustfmt_failures": [],
+ "rustfmt_ok": 924,
+ "rustfmt_fail": 5,
+ "rustfmt_failures": [
+  "src/core/general/ai/cog.rs",
+  "src/core/general/ai/mod.rs",
+  "src/core/general/mod.rs",
+  "src/core/mod.rs",
+  "src/lib.rs"
+ ],
  "unsupported_by_node": [
   [
    "Call",
-   5991
+   5927
   ],
   [
    "Function",
-   3016
+   2953
   ],
   [
    "Import",
-   2486
+   2477
   ],
   [
    "MethodCall",
-   2381
+   2319
   ],
   [
    "Class",
@@ -43,7 +49,7 @@
   ],
   [
    "Try",
-   332
+   285
   ],
   [
    "With",
@@ -51,15 +57,15 @@
   ],
   [
    "Assign",
-   241
+   239
   ],
   [
    "Slice",
-   109
+   103
   ],
   [
    "JoinedStr",
-   74
+   67
   ],
   [
    "Decorator",
@@ -71,15 +77,15 @@
   ],
   [
    "Starred",
-   41
+   39
+  ],
+  [
+   "AsyncWith",
+   39
   ],
   [
    "DictLit",
    35
-  ],
-  [
-   "AsyncWith",
-   31
   ],
   [
    "Attribute",
@@ -87,7 +93,7 @@
   ],
   [
    "Delete",
-   18
+   19
   ],
   [
    "Yield",
@@ -98,12 +104,12 @@
    18
   ],
   [
-   "BinOp",
-   14
-  ],
-  [
    "GeneratorExp",
    10
+  ],
+  [
+   "BinOp",
+   9
   ],
   [
    "SetComp",
@@ -123,11 +129,15 @@
   ],
   [
    "Subscript",
-   6
+   5
   ],
   [
    "DictComp",
    5
+  ],
+  [
+   "Name",
+   4
   ],
   [
    "Compare",
@@ -138,12 +148,12 @@
    3
   ],
   [
-   "AugAssign",
-   3
-  ],
-  [
    "For",
    2
+  ],
+  [
+   "AugAssign",
+   1
   ],
   [
    "Nonlocal",
@@ -157,11 +167,11 @@
  "unsupported_by_reason": [
   [
    "argument type cannot be proven for assertion comparison",
-   2698
+   2661
   ],
   [
    "keyword arguments are not supported",
-   401
+   441
   ],
   [
    "import `discord` has no Rust mapping",
@@ -172,20 +182,20 @@
    342
   ],
   [
-   "method `get` has no rule",
-   338
-  ],
-  [
    "import `discord.ext` has no Rust mapping",
    269
   ],
   [
-   "isinstance target/class is not statically known",
-   249
+   "method `get` has no rule",
+   250
   ],
   [
    "`with` context manager is unsupported",
    240
+  ],
+  [
+   "isinstance target/class is not statically known",
+   208
   ],
   [
    "unittest.mock is unsupported (mock patching requires indirection the converter does not model)",
@@ -193,27 +203,27 @@
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   143
-  ],
-  [
-   "assignment target is unsupported",
-   113
-  ],
-  [
-   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   109
+   138
   ],
   [
    "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
-   106
+   108
   ],
   [
    "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)",
-   104
+   107
+  ],
+  [
+   "assignment target is unsupported",
+   106
+  ],
+  [
+   "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
+   103
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
-   100
+   98
   ],
   [
    "inheritance from discord.ui.View is not supported in v1",
@@ -236,20 +246,16 @@
    72
   ],
   [
+   "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)",
+   70
+  ],
+  [
    "inheritance from discord.ui.Modal is not supported in v1",
    69
   ],
   [
-   "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)",
-   66
-  ],
-  [
    "method `assert_not_awaited` has no rule",
    64
-  ],
-  [
-   "method `strip` has no rule",
-   63
   ],
   [
    "inheritance from discord.ui.Select is not supported in v1",
@@ -260,32 +266,32 @@
    60
   ],
   [
-   "f-string format spec `,` on a value whose type is not statically known is unsupported",
-   54
+   "method `strip` has no rule",
+   55
   ],
   [
    "import `discord.opus` has no Rust mapping",
    53
   ],
   [
-   "method `items` has no rule",
-   52
-  ],
-  [
    "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported",
    50
+  ],
+  [
+   "f-string format spec `,` on a value whose type is not statically known is unsupported",
+   48
   ],
   [
    "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)",
    47
   ],
   [
-   "function `start_recruit` has unannotated parameter(s): interaction",
+   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
    46
   ],
   [
-   "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)",
-   46
+   "method `items` has no rule",
+   45
   ],
   [
    "inheritance from discord.ui.Button is not supported in v1",
@@ -300,11 +306,15 @@
    43
   ],
   [
+   "function `start_recruit` has unannotated parameter(s): interaction",
+   42
+  ],
+  [
    "method `__new__` has no rule",
    42
   ],
   [
-   "starred unpacking expression is unsupported",
+   "assignment to discord UI .callback attribute is unsupported",
    41
   ],
   [
@@ -319,31 +329,24 @@
  "worst_files": [
   {
    "file": "core/general/miq/miq_styles.py",
-   "total": 2713,
-   "full": 2467,
-   "partial": 39,
-   "unsupported": 207
+   "total": 2769,
+   "full": 2515,
+   "partial": 45,
+   "unsupported": 209
+  },
+  {
+   "file": "tests/test_miq_formats.py",
+   "total": 2930,
+   "full": 2676,
+   "partial": 94,
+   "unsupported": 160
   },
   {
    "file": "core/general/miq/miq_cards.py",
    "total": 2484,
-   "full": 2293,
+   "full": 2307,
    "partial": 20,
-   "unsupported": 171
-  },
-  {
-   "file": "tests/test_miq_formats.py",
-   "total": 2916,
-   "full": 2662,
-   "partial": 92,
-   "unsupported": 162
-  },
-  {
-   "file": "core/support/server_assist/features/luna_ai.py",
-   "total": 3375,
-   "full": 3115,
-   "partial": 115,
-   "unsupported": 145
+   "unsupported": 157
   },
   {
    "file": "tests/test_voice_session.py",
@@ -351,6 +354,13 @@
    "full": 943,
    "partial": 32,
    "unsupported": 138
+  },
+  {
+   "file": "core/support/server_assist/features/luna_ai.py",
+   "total": 3402,
+   "full": 3151,
+   "partial": 115,
+   "unsupported": 136
   },
   {
    "file": "tests/test_seizon.py",
@@ -375,17 +385,10 @@
   },
   {
    "file": "core/support/sns.py",
-   "total": 1109,
-   "full": 950,
-   "partial": 36,
-   "unsupported": 123
-  },
-  {
-   "file": "tests/test_safety_misc.py",
-   "total": 1233,
-   "full": 997,
-   "partial": 117,
-   "unsupported": 119
+   "total": 1174,
+   "full": 1015,
+   "partial": 37,
+   "unsupported": 122
   },
   {
    "file": "tests/test_support.py",
@@ -395,11 +398,11 @@
    "unsupported": 117
   },
   {
-   "file": "core/support/quest.py",
-   "total": 874,
-   "full": 753,
-   "partial": 24,
-   "unsupported": 97
+   "file": "tests/test_safety_misc.py",
+   "total": 1244,
+   "full": 1013,
+   "partial": 117,
+   "unsupported": 114
   },
   {
    "file": "tests/test_bump_rta_slowest.py",
@@ -437,11 +440,25 @@
    "unsupported": 74
   },
   {
-   "file": "core/support/server_analytics/render.py",
-   "total": 1130,
-   "full": 1016,
-   "partial": 41,
+   "file": "core/game/hub/board_image.py",
+   "total": 1069,
+   "full": 976,
+   "partial": 20,
    "unsupported": 73
+  },
+  {
+   "file": "core/support/server_analytics/render.py",
+   "total": 1132,
+   "full": 1019,
+   "partial": 41,
+   "unsupported": 72
+  },
+  {
+   "file": "core/general/miq/miq.py",
+   "total": 1198,
+   "full": 1061,
+   "partial": 66,
+   "unsupported": 71
   },
   {
    "file": "core/support/storage.py",
@@ -451,13 +468,6 @@
    "unsupported": 71
   },
   {
-   "file": "core/general/miq/miq.py",
-   "total": 1259,
-   "full": 1120,
-   "partial": 69,
-   "unsupported": 70
-  },
-  {
    "file": "tests/test_board_ai.py",
    "total": 966,
    "full": 863,
@@ -465,31 +475,31 @@
    "unsupported": 70
   },
   {
-   "file": "core/game/hub/board_image.py",
-   "total": 894,
-   "full": 809,
-   "partial": 18,
-   "unsupported": 67
-  },
-  {
-   "file": "keep_alive.py",
-   "total": 671,
-   "full": 550,
-   "partial": 54,
-   "unsupported": 67
-  },
-  {
    "file": "core/game/shogi/cog.py",
-   "total": 724,
-   "full": 627,
-   "partial": 31,
-   "unsupported": 66
+   "total": 664,
+   "full": 570,
+   "partial": 27,
+   "unsupported": 67
   },
   {
    "file": "core/general/web_search.py",
-   "total": 457,
-   "full": 376,
-   "partial": 15,
+   "total": 473,
+   "full": 391,
+   "partial": 16,
+   "unsupported": 66
+  },
+  {
+   "file": "core/support/quest.py",
+   "total": 925,
+   "full": 832,
+   "partial": 27,
+   "unsupported": 66
+  },
+  {
+   "file": "keep_alive.py",
+   "total": 676,
+   "full": 556,
+   "partial": 54,
    "unsupported": 66
   },
   {
@@ -514,18 +524,18 @@
    "unsupported": 64
   },
   {
-   "file": "core/general/exp/levelup.py",
-   "total": 883,
-   "full": 803,
-   "partial": 17,
-   "unsupported": 63
-  },
-  {
    "file": "tests/test_ai_deepai_code.py",
    "total": 786,
    "full": 681,
    "partial": 42,
    "unsupported": 63
+  },
+  {
+   "file": "tests/test_disboard_rta_new_services.py",
+   "total": 273,
+   "full": 204,
+   "partial": 7,
+   "unsupported": 62
   }
  ]
 }

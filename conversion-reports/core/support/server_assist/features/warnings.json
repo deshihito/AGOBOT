@@ -64,7 +64,7 @@
    "src": "core/support/server_assist/features/warnings.py:211:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "reason": "return type of `callback` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:250:4",

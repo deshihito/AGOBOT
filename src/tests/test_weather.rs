@@ -3337,7 +3337,7 @@ impl SettingsTest {
                 555,
                 crate::core::support::guild_settings::WEATHER_SECTION,
                 false,
-                serde_json::Value::Object(
+                (serde_json::Value::Object(
                     vec![
                         (
                             ("post_enabled").to_string(),
@@ -3354,7 +3354,9 @@ impl SettingsTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                ))
+                .as_bool()
+                .unwrap(),
             ))
             .await;
             let mut before = __XlateDatetime::new(2026, 11, 10, 7, 29, 0, 0, Some(__data_JST()));
@@ -3375,14 +3377,16 @@ impl SettingsTest {
                 555,
                 crate::core::support::guild_settings::WEATHER_SECTION,
                 false,
-                serde_json::Value::Object(
+                (serde_json::Value::Object(
                     vec![(
                         ("posted_date").to_string(),
                         serde_json::to_value(&("2026-11-10")).unwrap(),
                     )]
                     .into_iter()
                     .collect(),
-                ),
+                ))
+                .as_bool()
+                .unwrap(),
             ))
             .await;
             self.assertIsNone(crate::core::support::guild_settings::weather_post_due(
@@ -3392,14 +3396,16 @@ impl SettingsTest {
                 555,
                 crate::core::support::guild_settings::WEATHER_SECTION,
                 false,
-                serde_json::Value::Object(
+                (serde_json::Value::Object(
                     vec![(
                         ("post_enabled").to_string(),
                         serde_json::to_value(&(false)).unwrap(),
                     )]
                     .into_iter()
                     .collect(),
-                ),
+                ))
+                .as_bool()
+                .unwrap(),
             ))
             .await;
             self.assertIsNone(crate::core::support::guild_settings::weather_post_due(

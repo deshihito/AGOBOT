@@ -112,6 +112,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -538,7 +630,7 @@ pub async fn _pick_model() -> Option<String> {
 
 pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
     let mut model = (_pick_model()).await;
-    if !((model).is_some()) {
+    if !((model).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/trpg/gm.py:45:4)
@@ -546,26 +638,84 @@ pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
 }
 
 pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
-    if !((text).is_some()) {
+    if !((text).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
-    let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text);
+    let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text.clone().unwrap());
     let mut start = __xlate_str_find(&stripped, &"{");
     let mut end = __xlate_str_rfind(&stripped, &"}");
     if start < 0 || end <= start {
         return { None };
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/game/trpg/gm.py:63:4)
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        data
+    let mut data: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<Value>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                data = serde_json::from_str::<serde_json::Value>(&__xlate_slice_str(
+                    &stripped,
+                    Some(start as i64),
+                    Some(end + 1 as i64),
+                    None,
+                ))
+                .unwrap();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    if (data.is_object()) {
+        Some(data)
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     }
 }
 
 // UNIMPLEMENTED: function `_scenario_context` has unannotated parameter(s): pack (core/game/trpg/gm.py:74:0)
 
-// UNIMPLEMENTED: function `generate_scenario` has unannotated parameter(s): pack (core/game/trpg/gm.py:91:0)
+// UNIMPLEMENTED: function generate_scenario: return type annotation has no Rust equivalent in v1 (core/game/trpg/gm.py:91:0)
 
 // UNIMPLEMENTED: function `build_resolve_messages` has unannotated parameter(s): session (core/game/trpg/gm.py:113:0)
 

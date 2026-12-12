@@ -5790,7 +5790,7 @@ pub fn _circulation(
             std::path::PathBuf::from(tmp).join("steal.json"),
             {
                 let __v = (steal_rng).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| true) {
                     __v.unwrap()
                 } else {
                     __XlateRandom::new_seeded(42)
@@ -7158,7 +7158,7 @@ impl PrisonBlockTest {
             __XlatePyVal::Str(
                 ({
                     let __v = (embed.description).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         __v.unwrap()
                     } else {
                         "".to_string()

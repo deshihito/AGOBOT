@@ -1420,7 +1420,7 @@ pub fn is_unlimited_user(user_id: i64) -> bool {
 pub fn jst_day(now: Option<__XlateDatetime>) -> String {
     {
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
@@ -1553,10 +1553,15 @@ impl OmikujiStore {
     pub fn _key(guild_id: i64, user_id: i64) -> String {
         format!("{}:{}", guild_id, user_id)
     }
-    pub fn get_or_draw(&self, guild_id: i64, user_id: i64, day: Option<String>) -> (Fortune, bool) {
+    pub fn get_or_draw(
+        &self,
+        guild_id: i64,
+        user_id: i64,
+        mut day: Option<String>,
+    ) -> (Fortune, bool) {
         day = Some({
             let __v = (day).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 jst_day({ None })
@@ -1575,7 +1580,8 @@ impl OmikujiStore {
             __XlateRLockGuard { lock: __l }
         };
         let mut entry = __get(&self._entries, &key);
-        if entry.is_some() && __get(&entry, "date") == day {
+        if entry.is_some() && __get(&entry, "date").as_str() == Some(day.clone().unwrap().as_str())
+        {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_6: Option<(Fortune, bool)> = None;
@@ -1643,11 +1649,14 @@ impl OmikujiStore {
                 }
             }
         }
-        let mut fortune = draw_fortune(seeded_rng(guild_id, user_id, (day).unwrap()));
+        let mut fortune = draw_fortune(seeded_rng(guild_id, user_id, day.clone().unwrap()));
         self._entries[key] = serde_json::to_value(
             &(serde_json::Value::Object(
                 vec![
-                    (("date").to_string(), serde_json::to_value(&(day)).unwrap()),
+                    (
+                        ("date").to_string(),
+                        serde_json::to_value(&(day.clone().unwrap())).unwrap(),
+                    ),
                     (("fortune").to_string(), (fortune.to_dict()).clone()),
                 ]
                 .into_iter()

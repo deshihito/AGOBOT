@@ -2,8 +2,8 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 671,
- "full": 550,
+ "total": 676,
+ "full": 556,
  "partial": 54,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "keep_alive.py:146:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (signed_at) escape into enclosing scope"
   },
   {
    "src": "keep_alive.py:153:31",

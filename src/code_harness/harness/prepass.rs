@@ -635,21 +635,26 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     if files.is_none() {
         files = Some(_walk_files(root));
     }
-    files = files
-        .into_iter()
-        .filter(|f| {
-            !(is_denied(&(std::path::PathBuf::from(f)))) && !(f.startswith(".ago-harness/"))
-        })
-        .map(|f| f)
-        .collect::<Vec<_>>();
+    files = Some(
+        files
+            .clone()
+            .unwrap()
+            .iter()
+            .filter(|f| {
+                !(is_denied(&(std::path::PathBuf::from(**f))))
+                    && !(**f.starts_with(&".ago-harness/"))
+            })
+            .map(|f| *f)
+            .collect::<Vec<_>>(),
+    );
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
     let mut binary = 0;
-    for rel in files {
+    for rel in files.clone().unwrap() {
         let mut n = _count_lines(__truediv((root as f64), (rel as f64)));
         if n.is_none() {
             binary += 1;
         } else {
-            lines_by_file.insert(rel, (n).unwrap());
+            lines_by_file.insert(rel, n.unwrap());
         }
     }
     let mut total_lines = lines_by_file
@@ -662,17 +667,22 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut out = vec![format!(
         "{}files: {} ({} text, {} binary/other), total lines: {}",
         prefix,
-        ((files).len() as i64),
+        ((files.clone().unwrap()).len() as i64),
         ((lines_by_file).len() as i64),
         binary,
         total_lines
     )];
     let mut dirs: HashMap<String, Vec<i64>> = HashMap::new();
-    for rel in files {
-        let mut top = if rel.contains(&"/") {
-            rel.split("/")[0 as usize]
+    for rel in files.clone().unwrap() {
+        let mut top = if rel.contains("/") {
+            __xlate_index(
+                &rel.split(&"/")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>(),
+                0 as i64,
+            )
         } else {
-            "(root)"
+            "(root)".to_string()
         };
         let mut d = dirs.entry(top).or_insert(vec![0, 0]).clone();
         __xlate_index(&d, 0 as i64) += 1;
@@ -736,8 +746,10 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut detected = _detect_commands(
         root,
         files
-            .into_iter()
-            .copied()
+            .clone()
+            .unwrap()
+            .iter()
+            .cloned()
             .collect::<std::collections::HashSet<_>>(),
     );
     if !(detected).is_empty() {
@@ -762,7 +774,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                     .unwrap();
                     let mut scripts = {
                         let __v = (__get(&pkg, "scripts")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::Value::Object(vec![].into_iter().collect())

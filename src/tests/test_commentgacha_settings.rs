@@ -4535,11 +4535,28 @@ impl NormalizeTest {
             .unwrap(),
         )]);
         let mut result = crate::core::general::commentgacha::settings::get_settings(store, 1);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("cooldown_seconds")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "cooldown_seconds"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

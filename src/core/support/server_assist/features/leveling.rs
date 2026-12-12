@@ -116,6 +116,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -2629,7 +2635,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
     let mut role_id = _reward_for_level(
         {
             let __v = (__get(&current, "role_rewards")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -2637,10 +2643,10 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         },
         level,
     );
-    if !((role_id).is_some()) {
+    if !((role_id).as_ref().is_some_and(|__x| (*__x != 0))) {
         return;
     }
-    let mut role = guild.get_role(role_id);
+    let mut role = guild.get_role(role_id.unwrap());
     if role.is_none() || getattr(role, "managed", false) {
         return;
     }
@@ -2707,7 +2713,10 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -2746,7 +2755,7 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
     let mut rewards: HashMap<String, i64> = HashMap::new();
     for token in __XlatePattern::new(&"[\\n,]+").split(&{
         let __v = (value).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -2788,10 +2797,65 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
                     .collect::<Vec<String>>()
             }
         };
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope (core/support/server_assist/features/leveling.py:107:8)
+        let mut level: i64 = 0i64;
+        let mut role_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_6: Option<HashMap<String, i64>> = None;
+            let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_5 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<HashMap<String, i64>> {
+                    level = __xlate_parse_int(&level_text.trim().to_string());
+                    role_id = __xlate_parse_int(&role_text.trim().to_string());
+                    None
+                },
+            ));
+            match __try_res_5 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_6 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<HashMap<String, i64>> {
+                                    __xlate_raise(
+                                        "ValueError",
+                                        format!("{}", "レベルとロールIDは数値で入力してください。"),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_8 {
+                                Ok(__hr) => {
+                                    __try_ret_6 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_7 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_7 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_7 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_7 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_6 {
+                return __v;
+            }
+        }
         if !({
-            let __cmp_5 = level;
-            (2 <= __cmp_5) && (__cmp_5 <= 1000)
+            let __cmp_9 = level;
+            (2 <= __cmp_9) && (__cmp_9 <= 1000)
         }) || role_id <= 0
         {
             __xlate_raise(
@@ -2846,10 +2910,12 @@ impl LevelingRewardsButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_6 = Some("レベル報酬を設定".to_string());
-            let __ui_7 = 1i64;
-            let __ui_8 = Some(2);
-            __XlateButton::new(__ui_7, __ui_6, false, None, None, None, __ui_8, None, None)
+            let __ui_10 = Some("レベル報酬を設定".to_string());
+            let __ui_11 = 1i64;
+            let __ui_12 = Some(2);
+            __XlateButton::new(
+                __ui_11, __ui_10, false, None, None, None, __ui_12, None, None,
+            )
         };
         __this
     }

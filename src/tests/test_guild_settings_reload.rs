@@ -2074,7 +2074,7 @@ impl FakeKV {
             serde_json::to_value(
                 &({
                     let __v = (remote).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -2389,7 +2389,7 @@ impl ReloadTest {
             456,
             "assist_invites".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (
                         ("enabled").to_string(),
@@ -2402,7 +2402,9 @@ impl ReloadTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_eq(

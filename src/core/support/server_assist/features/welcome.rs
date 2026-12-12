@@ -3974,7 +3974,7 @@ pub fn _pick_card_font_path() -> Option<String> {
         if chosen.is_some() {
             __data_logger().warning(&format!(
                 "ウェルカムカード: 日本語を描けるフォントが見つかりませんでした ({} を使用)",
-                chosen
+                chosen.clone().unwrap()
             ));
         }
     }
@@ -3988,7 +3988,7 @@ pub fn _card_safe_name(name: String) -> String {
     let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -4012,7 +4012,7 @@ pub fn _card_safe_name(name: String) -> String {
     }
     {
         let __v = (out.join("").trim().to_string()).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "メンバー".to_string()
@@ -4030,7 +4030,7 @@ pub fn render_welcome_card(
     // PIL import (subset mapped)
     let mut palette = {
         let __v = (__get(&__data_CARD_THEMES(), &theme)).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             (__data_CARD_THEMES())
@@ -4078,7 +4078,7 @@ pub fn render_welcome_card(
     let (mut acx, mut acy) = (ax + __floordiv(D, 2), ay + __floordiv(D, 2));
     todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
     let mut avatar = ();
-    if (avatar_bytes).is_some() {
+    if (avatar_bytes).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             __xlate_install_exc_hook();
             let mut __try_ret_10: Option<Vec<u8>> = None;
@@ -4249,7 +4249,7 @@ pub fn settings(guild_id: i64) -> Value {
                     &(__xlate_slice_str(
                         &__str_of(&{
                             let __v = (__get(&raw, "welcome_message")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::Value::String((DEFAULT_WELCOME).to_string())
@@ -4268,7 +4268,7 @@ pub fn settings(guild_id: i64) -> Value {
                     &(__xlate_slice_str(
                         &__str_of(&{
                             let __v = (__get(&raw, "goodbye_message")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::Value::String((DEFAULT_GOODBYE).to_string())
@@ -4316,7 +4316,10 @@ pub fn _member_name(member: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             member
@@ -4352,8 +4355,8 @@ pub fn build_embed(member: &Value, guild: &Value, template: String, kind: String
     );
     let mut author = format!("{} さん", _member_name(member));
     let mut icon = _avatar_url(member);
-    if (icon).is_some() {
-        embed.set_author(author, None, icon.clone());
+    if (icon).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.set_author(author, None, Some(icon.clone().unwrap()));
     } else {
         embed.set_author(author, None, None);
     }
@@ -4676,35 +4679,37 @@ impl WelcomeImageThemeButton {
 // UNIMPLEMENTED: function _welcome_image_file: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/welcome.py:428:0)
 
 pub async fn _send(guild: &Value, member: &Value, kind: String, settings_value: &Value) -> bool {
+    let mut channel_id: Value = serde_json::Value::Null;
     if kind.as_str() == "welcome" {
-        let mut channel_id = __get(&settings_value, "welcome_channel_id");
+        channel_id = (__get(&settings_value, "welcome_channel_id")).clone();
         let mut template = {
             let __v = (__get(&settings_value, "welcome_message")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String((DEFAULT_WELCOME).to_string())
             }
         };
     } else {
-        let mut channel_id = {
+        channel_id = ({
             let __v = (__get(&settings_value, "goodbye_channel_id")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 __v
             } else {
                 __get(&settings_value, "welcome_channel_id")
             }
-        };
+        })
+        .clone();
         let mut template = {
             let __v = (__get(&settings_value, "goodbye_message")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String((DEFAULT_GOODBYE).to_string())
             }
         };
     }
-    if !(channel_id) {
+    if !(__truthy(&(channel_id))) {
         return false;
     }
     let mut channel = guild.get_channel(channel_id);

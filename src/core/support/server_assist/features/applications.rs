@@ -2699,7 +2699,7 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
         __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "name")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("未記入").to_string())
@@ -2716,7 +2716,7 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
         __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "reason")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("未記入").to_string())
@@ -2733,7 +2733,7 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
         __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "experience")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("未記入").to_string())
@@ -2749,7 +2749,7 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
         "状態".to_string(),
         _status_label(__str_of(&{
             let __v = (__get(&entry, "status")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("pending").to_string())

@@ -4341,8 +4341,9 @@ pub use crate::core::game::hub::board_image::render_tiles;
 
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 
+pub use crate::core::game::hub::game_v2::count_buttons;
 pub use crate::core::game::hub::game_v2::GamePanelView;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_game_v2.py:9:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits (tests/test_game_v2.py:9:0)
 
 pub struct GamePanelV2Test {
     pub __base: __XlateTestCase,

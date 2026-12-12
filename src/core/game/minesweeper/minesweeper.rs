@@ -795,7 +795,10 @@ impl MinesweeperBoard {
             difficulty,
             rng: {
                 let __v = (rng).clone();
-                if true {
+                if {
+                    let _ = &(__v);
+                    true
+                } {
                     __v
                 } else {
                     __XlateRandom::new_unseeded()
@@ -810,9 +813,55 @@ impl MinesweeperBoard {
         }
     }
     // UNIMPLEMENTED: function `neighbors` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:43:4)
-    // UNIMPLEMENTED: function `count_around` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:53:4)
+    pub fn count_around(&self, cell: (i64, i64)) -> i64 {
+        self.neighbors(cell)
+            .into_iter()
+            .filter(|n| self.mines.contains(&n))
+            .count() as i64
+    }
     // UNIMPLEMENTED: function `_place_mines` has unannotated parameter(s): safe_cell (core/game/minesweeper/minesweeper.py:57:4)
-    // UNIMPLEMENTED: function `open` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:64:4)
+    pub fn open(&self, cell: (i64, i64)) -> HashSet<Value> {
+        if self.cleared || self.exploded.is_some() {
+            return std::collections::HashSet::new();
+        }
+        if self.flags.contains(&cell) || self.opened.contains(&cell) {
+            return std::collections::HashSet::new();
+        }
+        if !(self.started) {
+            self._place_mines(cell);
+        }
+        if self.mines.contains(&cell) {
+            self.exploded = cell.clone();
+            return std::collections::HashSet::new();
+        }
+        let mut newly = std::collections::HashSet::new();
+        let mut stack = vec![cell];
+        while !(stack).is_empty() {
+            let mut cur = stack.pop().unwrap();
+            if self.opened.contains(&cur) || self.flags.contains(&cur) || self.mines.contains(&cur)
+            {
+                continue;
+            }
+            {
+                self.opened.insert(serde_json::to_value(&(cur)).unwrap());
+            };
+            {
+                newly.insert(serde_json::to_value(&(cur)).unwrap());
+            };
+            if self.count_around(cur) == 0 {
+                stack.extend(
+                    self.neighbors(cur)
+                        .into_iter()
+                        .filter(|n| !self.opened.contains(&n))
+                        .map(|n| n),
+                );
+            }
+        }
+        if ((self.opened).len() as i64) == self.rows * self.cols - self.mine_total {
+            self.cleared = true;
+        }
+        newly
+    }
     // UNIMPLEMENTED: function `toggle_flag` has unannotated parameter(s): cell (core/game/minesweeper/minesweeper.py:89:4)
     pub fn mines_left(&self) -> i64 {
         self.mine_total - ((self.flags).len() as i64)

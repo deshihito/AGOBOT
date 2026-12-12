@@ -2818,7 +2818,7 @@ impl EnsureOfficialRoomsTest {
     }
     pub fn test_rotation_assigns_theme_only_to_auto_rooms(&mut self) {
         crate::core::vc::globalvc::rooms::ensure_official_rooms();
-        crate::core::vc::globalvc::rooms::rotate_room_themes(());
+        crate::core::vc::globalvc::rooms::rotate_room_themes({ None });
         for (code, (theme_name, _td, free_name, _fd)) in
             crate::core::vc::globalvc::rooms::__data_OFFICIAL_ROOMS().iter()
         {

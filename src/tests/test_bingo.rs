@@ -3198,7 +3198,10 @@ impl DrawCycleTest {
         for child in kwargs["view"].walk_children() {
             for item in {
                 let __v = (getattr(child, "items", ())).clone();
-                if false {
+                if {
+                    let _ = (__v);
+                    false
+                } {
                     __v
                 } else {
                     vec![]

@@ -2,9 +2,9 @@
  "source": "core/vc/music/restore.py",
  "from": "python",
  "to": "rust",
- "total": 379,
- "full": 309,
- "partial": 22,
+ "total": 388,
+ "full": 318,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/vc/music/restore.py:1:0",
@@ -265,12 +265,6 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/vc/music/restore.py:159:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (snapshots) escape into enclosing scope"
-  },
-  {
    "src": "core/vc/music/restore.py:165:12",
    "node": "Try",
    "rule": "py-try-loop-jump",
@@ -415,6 +409,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/vc/music/restore.py:162:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/music/restore.py:164:8",

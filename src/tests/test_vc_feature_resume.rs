@@ -2716,12 +2716,12 @@ impl FakeGuild {
 }
 
 pub fn make_bot(
-    guilds: Option<HashMap<i64, FakeGuild>>,
-    channels: Option<HashMap<i64, FakeTextChannel>>,
+    mut guilds: Option<HashMap<i64, FakeGuild>>,
+    mut channels: Option<HashMap<i64, FakeTextChannel>>,
 ) -> __XlateNamespace {
     guilds = {
         let __v = (guilds).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -2729,7 +2729,7 @@ pub fn make_bot(
     };
     channels = {
         let __v = (channels).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -2875,7 +2875,7 @@ pub fn entry(
                 ("settings").to_string(),
                 ({
                     let __v = (settings).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                         __v.unwrap()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())

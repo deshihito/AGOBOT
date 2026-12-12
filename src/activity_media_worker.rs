@@ -1683,8 +1683,12 @@ pub fn _authorized() -> bool {
     let mut timestamp = request.headers.get("X-AGO-Media-Timestamp", "");
     let mut nonce = request.headers.get("X-AGO-Media-Nonce", "");
     let mut signature = request.headers.get("X-AGO-Media-Signature", "");
-    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp)).is_some())
-        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce)).is_some())
+    if !((__XlatePattern::new(&"\\d{10,20}").fullmatch(&timestamp))
+        .as_ref()
+        .is_some_and(|__x| true))
+        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce))
+            .as_ref()
+            .is_some_and(|__x| true))
     {
         return false;
     }
@@ -1862,9 +1866,9 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     "error".to_string(),
                 ];
                 if !(header_value).is_empty() {
-                    command += vec!["-headers".to_string(), header_value];
+                    command.extend(vec!["-headers".to_string(), header_value]);
                 }
-                command += vec![
+                command.extend(vec![
                     "-re".to_string(),
                     "-i".to_string(),
                     stream_url,
@@ -1902,7 +1906,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                         .to_string_lossy()
                         .into_owned(),
                     manifest.to_string_lossy().into_owned(),
-                ];
+                ]);
                 let mut process = subprocess.Popen(command);
                 let __lock_9 = {
                     let __l = (__data__state_lock()).clone();
@@ -1931,7 +1935,7 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     __xlate_time_sleep(0.2);
                     let mut reason = {
                         let __v = (stderr_tail.join(" / ")).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             __v
                         } else {
                             format!("exit code {}", process.returncode)

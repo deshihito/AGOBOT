@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 562,
- "full": 495,
- "partial": 45,
+ "total": 722,
+ "full": 620,
+ "partial": 66,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -35,12 +35,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:115:23",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/events.py:117:4",
@@ -88,7 +82,7 @@
    "src": "core/support/server_assist/features/events.py:275:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/features/events.py:328:0",
@@ -97,28 +91,118 @@
    "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/events.py:337:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_handle_rsvp` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/events.py:340:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/events.py:374:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_rsvp` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/events.py:340:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/events.py:378:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_close` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/events.py:345:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/events.py:414:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_refresh` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/events.py:345:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:349:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:350:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:381:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:381:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:382:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:385:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:407:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:407:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:411:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:417:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:417:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:420:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:420:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:422:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:423:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/events.py:441:4",
@@ -313,6 +397,30 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:337:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_handle_rsvp` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:374:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_rsvp` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:378:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_close` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:414:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_refresh` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
   }
  ],
  "llm_filled": 0,

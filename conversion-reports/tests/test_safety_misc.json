@@ -2,8 +2,8 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1233,
- "full": 997,
+ "total": 1244,
+ "full": 1013,
  "partial": 117,
  "unsupported": [
   {
@@ -125,36 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save_channels` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:145:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
-  },
-  {
-   "src": "tests/test_safety_misc.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:153:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
-  },
-  {
-   "src": "tests/test_safety_misc.py:155:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:156:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:181:8",

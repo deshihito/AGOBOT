@@ -2,9 +2,9 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 511,
- "full": 459,
- "partial": 22,
+ "total": 451,
+ "full": 401,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:24:0",
@@ -37,16 +37,16 @@
    "reason": "function `check_answer` has unannotated parameter(s): prev, used"
   },
   {
-   "src": "core/game/shiritori/cog.py:153:12",
-   "node": "AugAssign",
-   "rule": "py-stdlib-unittest",
-   "reason": "augmented assignment to dynamically typed field `turn_index` is unsupported"
+   "src": "core/game/shiritori/cog.py:147:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `eliminate` has unannotated parameter `uid`"
   },
   {
-   "src": "core/game/shiritori/cog.py:156:12",
-   "node": "AugAssign",
-   "rule": "py-stdlib-unittest",
-   "reason": "augmented assignment to dynamically typed field `turn_index` is unsupported"
+   "src": "core/game/shiritori/cog.py:158:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `accept` has unannotated parameter `uid`"
   },
   {
    "src": "core/game/shiritori/cog.py:171:0",
@@ -265,18 +265,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_player` inferred as `Option<Value>`"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:147:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `eliminate` inferred from same-module call sites/defaults: uid: Option<Value>"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:158:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `accept` inferred from same-module call sites/defaults: uid: Option<Value>, word: Option<Value>"
   },
   {
    "src": "core/game/shiritori/cog.py:208:4",

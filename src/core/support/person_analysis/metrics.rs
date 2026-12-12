@@ -471,12 +471,24 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
     for (src, outs) in edges.iter() {
         undirected
             .entry(src)
-            .or_insert(std::collections::HashSet::new())
+            .or_insert({
+                let __src: HashSet<Value> = (std::collections::HashSet::new());
+                __src
+                    .into_iter()
+                    .map(|__x| (__x).as_i64().unwrap())
+                    .collect::<HashSet<i64>>()
+            })
             .clone();
         for dst in (outs).keys().cloned().collect::<Vec<_>>().into_iter() {
             undirected
                 .entry(dst)
-                .or_insert(std::collections::HashSet::new())
+                .or_insert({
+                    let __src: HashSet<Value> = (std::collections::HashSet::new());
+                    __src
+                        .into_iter()
+                        .map(|__x| (__x).as_i64().unwrap())
+                        .collect::<HashSet<i64>>()
+                })
                 .clone();
             {
                 undirected
@@ -494,7 +506,13 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
             };
         }
     }
-    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    let mut seen: HashSet<i64> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<HashSet<i64>>()
+    };
     let mut groups: Vec<HashSet<i64>> = vec![];
     for start in {
         let mut __v = undirected.clone();
@@ -507,7 +525,13 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
         if seen.contains(&start) {
             continue;
         }
-        let mut group: HashSet<i64> = std::collections::HashSet::new();
+        let mut group: HashSet<i64> = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| (__x).as_i64().unwrap())
+                .collect::<HashSet<i64>>()
+        };
         let mut stack = vec![start];
         {
             seen.insert(start);
@@ -611,7 +635,7 @@ pub fn top_partners(
 pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
     let mut indexed = {
         let __v = (hist).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             {
                 let __src: Vec<i64> = (__v.unwrap());
                 __src
@@ -735,9 +759,19 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
         in_total(edges, user_id),
         ranks.get(&user_id).cloned().unwrap_or(0.0),
         if centrality.is_some() {
-            centrality.get(user_id, 0.0)
+            Some(
+                centrality
+                    .clone()
+                    .unwrap()
+                    .get(&user_id)
+                    .cloned()
+                    .unwrap_or(0.0),
+            )
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         },
         label,
         size,

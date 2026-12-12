@@ -4789,7 +4789,7 @@ impl FakeBot {
         __this._cogs = Some(
             ({
                 let __v = (cogs).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())

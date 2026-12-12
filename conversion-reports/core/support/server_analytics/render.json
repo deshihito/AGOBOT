@@ -2,8 +2,8 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 1130,
- "full": 1016,
+ "total": 1132,
+ "full": 1019,
  "partial": 41,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/support/server_analytics/render.py:84:12",
-   "node": "Call",
-   "rule": "py-pil",
-   "reason": "PIL Image.crop is unsupported (box shape not proven)"
   },
   {
    "src": "core/support/server_analytics/render.py:85:4",

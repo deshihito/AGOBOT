@@ -986,7 +986,7 @@ pub fn _story54_font_path() -> Option<String> {
 pub fn normalize_story54_text(text: String) -> String {
     {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()

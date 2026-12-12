@@ -3,26 +3,26 @@
  "from": "python",
  "to": "rust",
  "total": 2484,
- "full": 2293,
+ "full": 2307,
  "partial": 20,
  "unsupported": [
   {
    "src": "core/general/miq/miq_cards.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap_units"
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap_units"
   },
   {
    "src": "core/general/miq/miq_cards.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5"
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_heart, _miq_star4, _miq_star5"
   },
   {
    "src": "core/general/miq/miq_cards.py:39:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_pick_card_rarity` has unannotated parameter(s): rng"
+   "reason": "return type of `_miq_pick_card_rarity` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq_cards.py:53:4",
@@ -47,12 +47,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL Image.new is unsupported (size shape not proven)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:62:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:66:8",
@@ -121,12 +115,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:94:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:96:8",
    "node": "Call",
    "rule": null,
@@ -157,18 +145,6 @@
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:107:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:108:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:113:16",
    "node": "Call",
    "rule": null,
@@ -185,12 +161,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:119:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:120:19",
@@ -305,12 +275,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `convert` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:176:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:177:4",
@@ -487,12 +451,6 @@
    "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:273:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_rounded_avatar` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:274:4",
    "node": "Call",
    "rule": "py-pil",
@@ -607,12 +565,6 @@
    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:330:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:331:4",
    "node": "MethodCall",
    "rule": null,
@@ -646,7 +598,7 @@
    "src": "core/general/miq/miq_cards.py:366:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_miq_pick_ticket_palette` has unannotated parameter(s): rng"
+   "reason": "return type of `_miq_pick_ticket_palette` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/miq/miq_cards.py:383:10",
@@ -715,12 +667,6 @@
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:407:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:408:4",
    "node": "Call",
    "rule": "py-pil",
@@ -745,18 +691,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:422:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:422:82",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_hash_int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:429:8",
    "node": "Call",
    "rule": "py-pil",
@@ -769,12 +703,6 @@
    "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/general/miq/miq_cards.py:435:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_cards.py:436:4",
    "node": "Call",
    "rule": "py-pil",
@@ -785,12 +713,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:441:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_rng` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:448:11",
@@ -995,12 +917,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
-  },
-  {
-   "src": "core/general/miq/miq_cards.py:593:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_circle_avatar` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_cards.py:594:4",

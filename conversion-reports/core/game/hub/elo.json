@@ -2,9 +2,9 @@
  "source": "core/game/hub/elo.py",
  "from": "python",
  "to": "rust",
- "total": 187,
- "full": 155,
- "partial": 20,
+ "total": 209,
+ "full": 176,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/hub/elo.py:48:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_key` has unannotated parameter(s): guild_id, user_id"
-  },
-  {
-   "src": "core/game/hub/elo.py:104:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get` has unannotated parameter(s): guild_id, user_id"
   },
   {
    "src": "core/game/hub/elo.py:109:4",
@@ -133,6 +127,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/game/hub/elo.py:104:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get` inferred from same-module call sites/defaults: guild_id: i64, user_id: i64"
   },
   {
    "src": "core/game/hub/elo.py:153:0",

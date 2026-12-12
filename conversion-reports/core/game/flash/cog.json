@@ -2,9 +2,9 @@
  "source": "core/game/flash/cog.py",
  "from": "python",
  "to": "rust",
- "total": 41,
- "full": 33,
- "partial": 2,
+ "total": 63,
+ "full": 55,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/game/flash/cog.py:3:0",
@@ -35,12 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `play` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/game/flash/cog.py:104:2",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_record_line` has unannotated parameter(s): user_id"
   }
  ],
  "partial_notes": [
@@ -55,6 +49,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/flash/cog.py:104:2",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_record_line` inferred from same-module call sites/defaults: user_id: i64"
   }
  ],
  "llm_filled": 0,

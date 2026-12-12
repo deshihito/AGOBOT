@@ -2681,7 +2681,7 @@ impl ChooseActionTest {
             __XlatePyVal::Str(
                 ({
                     let __v = (std::env::var(&"D1_ENDPOINT").ok()).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         __v.unwrap()
                     } else {
                         crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT
@@ -2829,14 +2829,16 @@ impl TakeIdleTurnTest {
             5,
             crate::core::support::guild_settings::AUTOPLAY_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(
                     ("enabled").to_string(),
                     serde_json::to_value(&(false)).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_false(

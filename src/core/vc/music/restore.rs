@@ -1708,21 +1708,15 @@ impl RestoreMixin {
         }
     }
     pub async fn restore_after_restart(&self) {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (snapshots) escape into enclosing scope (core/vc/music/restore.py:159:8)
-        for (guild_key, snapshot) in snapshots.iter() {
-            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:165:12)
-            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/restore.py:169:12)
-            if !(restored) {
-                self._clear_music_snapshot(guild_id);
-            }
-        }
+        let mut snapshots: Value = serde_json::Value::Null;
         {
             __xlate_install_exc_hook();
             let mut __try_ret_13: Option<()> = None;
             let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_12 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    crate::core::vc::voice_restore::get_store().flush();
+                    snapshots =
+                        crate::core::vc::voice_restore::get_store().section("music".to_string());
                     None
                 }));
             match __try_res_12 {
@@ -1738,8 +1732,11 @@ impl RestoreMixin {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_15 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<()> {
-                                    __data_logger()
-                                        .debug(&format!("{}", "音楽復旧後の保存に失敗しました"));
+                                    __data_logger().exception(&format!(
+                                        "{}",
+                                        "音楽スナップショットの読み込みに失敗しました"
+                                    ));
+                                    return Some(());
                                     None
                                 }),
                             );
@@ -1763,6 +1760,63 @@ impl RestoreMixin {
                 std::panic::resume_unwind(__p);
             }
             if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
+        for (guild_key, snapshot) in snapshots.as_object().unwrap().iter() {
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/vc/music/restore.py:165:12)
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/music/restore.py:169:12)
+            if !(restored) {
+                self._clear_music_snapshot(guild_id);
+            }
+        }
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_17: Option<()> = None;
+            let mut __try_pend_18: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_16 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    crate::core::vc::voice_restore::get_store().flush();
+                    None
+                }));
+            match __try_res_16 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_17 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_19 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    __data_logger()
+                                        .debug(&format!("{}", "音楽復旧後の保存に失敗しました"));
+                                    None
+                                }),
+                            );
+                            match __h_res_19 {
+                                Ok(__hr) => {
+                                    __try_ret_17 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_18 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_18 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_18 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_18 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_17 {
                 return;
             }
         }

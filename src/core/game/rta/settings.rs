@@ -1,3 +1,19 @@
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -172,9 +188,22 @@ impl SettingsMixin {
     }
     pub const SETTINGS_CACHE_TTL_SECONDS: f64 = 60.0;
     // UNIMPLEMENTED: function `_call` has unannotated parameter(s): fn (core/game/rta/settings.py:38:4)
-    // UNIMPLEMENTED: function `_cache_get` has unannotated parameter(s): cache, gid (core/game/rta/settings.py:44:4)
-    // UNIMPLEMENTED: function `_cache_put` has unannotated parameter(s): cache, gid, value (core/game/rta/settings.py:56:4)
-    // UNIMPLEMENTED: function `_enabled_cached` has unannotated parameter(s): guild_id (core/game/rta/settings.py:59:4)
+    // UNIMPLEMENTED: return type of `_cache_get` cannot be determined uniquely from its return statements (core/game/rta/settings.py:44:4)
+    pub fn _cache_put(&self, mut cache: &Value, gid: String, value: bool) {
+        cache[gid] = serde_json::to_value(&((value, __xlate_monotonic()))).unwrap();
+    }
+    pub fn _enabled_cached(&self, guild_id: i64) -> bool {
+        let mut entry = self._enabled_cache.get(format!("{}", guild_id));
+        if entry.is_none() {
+            return true;
+        }
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            && ((entry).len() as i64) == 2
+        {
+            return entry[0 as usize];
+        }
+        entry
+    }
     // UNIMPLEMENTED: function `_is_enabled` has unannotated parameter(s): guild_id (core/game/rta/settings.py:69:4)
     // UNIMPLEMENTED: function `_role_id` has unannotated parameter(s): guild_id (core/game/rta/settings.py:87:4)
     // UNIMPLEMENTED: function `_set_role_id` has unannotated parameter(s): guild_id, role_id (core/game/rta/settings.py:107:4)
@@ -192,7 +221,7 @@ impl SettingsMixin {
     // UNIMPLEMENTED: function `_rta_ranking_rows` has unannotated parameter(s): guild_id (core/game/rta/settings.py:123:4)
     // UNIMPLEMENTED: function `_rta_me_embed` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:151:4)
     // UNIMPLEMENTED: function `build_rta_board` has unannotated parameter(s): guild_id, user_id, user_name (core/game/rta/settings.py:197:4)
-    // UNIMPLEMENTED: function `leaderboard` has unannotated parameter(s): interaction (core/game/rta/settings.py:244:4)
+    // UNIMPLEMENTED: return type of `leaderboard` cannot be determined uniquely from its return statements (core/game/rta/settings.py:244:4)
     // UNIMPLEMENTED: function `bumprta_command` has unannotated parameter(s): interaction (core/game/rta/settings.py:274:4)
 }
 

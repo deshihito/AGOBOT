@@ -1388,7 +1388,7 @@ pub fn new_error_id() -> String {
 
 // UNIMPLEMENTED: function `_permissions_text` has unannotated parameter(s): names (core/support/errorhandler/cog.py:30:0)
 
-pub fn _unwrap(error: Exception) -> Exception {
+pub fn _unwrap(mut error: Exception) -> Exception {
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         error = error.original;
     }
@@ -1403,35 +1403,17 @@ pub fn is_unknown_interaction(error: Exception) -> bool {
     todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && err.code == 10062
 }
 
-pub fn prefix_usage(command: (), prefix: String) -> Option<String> {
-    if command.is_none() {
-        return { None };
-    }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (usage) escape into enclosing scope (core/support/errorhandler/cog.py:57:4)
-    if usage {
-        return usage;
-    }
-    let mut signature = command.signature;
-    Some(format!(
-        "{}{}",
-        format!("{}{}", prefix, command.qualified_name),
-        if signature {
-            format!(" {}", signature)
-        } else {
-            "".to_string()
-        }
-    ))
-}
+// UNIMPLEMENTED: function `prefix_usage` has unannotated parameter(s): command (core/support/errorhandler/cog.py:53:0)
 
 pub fn _with_usage(text: String, usage: Option<String>) -> String {
-    if (usage).is_some() {
-        format!("{}\n使い方: `{}`", text, usage)
+    if (usage).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        format!("{}\n使い方: `{}`", text, usage.clone().unwrap())
     } else {
         text
     }
 }
 
-pub fn classify(error: Exception, usage: Option<String>) -> (Option<String>, bool) {
+pub fn classify(mut error: Exception, usage: Option<String>) -> (Option<String>, bool) {
     error = _unwrap(error);
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return ({ None }, false);

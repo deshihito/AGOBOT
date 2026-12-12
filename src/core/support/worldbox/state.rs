@@ -5,6 +5,19 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -14,6 +27,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -497,11 +515,64 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
         return Some((raw).clone());
     }
     if (raw.is_string()) {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/worldbox/state.py:32:8)
-        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            parsed
+        let mut parsed: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<Option<Value>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<Option<Value>> {
+                    parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<Option<Value>> {
+                                    return Some({ None });
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        return if (parsed.is_object()) {
+            Some(parsed)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
     }
     {
@@ -519,47 +590,79 @@ pub fn build_state_lines(
     nation_role: Option<String>,
 ) -> Vec<String> {
     let mut lines = vec![format!("## WORLD BOX 状態: {}", user_id)];
-    lines.push(if balance.is_some() { format!("残高: {} コイン", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")) } else { ("残高: 取得できませんでした").to_string() });
+    lines.push(if balance.is_some() {
+        format!(
+            "残高: {} コイン",
+            __xlate_pyformat_i64(balance.unwrap(), ",")
+        )
+    } else {
+        ("残高: 取得できませんでした").to_string()
+    });
     if profile.is_none() {
         lines.push(("プロフィール: なし（未プレイ）").to_string());
         return lines;
     }
-    let mut hp = profile.get("hp", 100);
-    let mut hunger = profile.get("hunger", 100);
+    let mut hp = __get_or(
+        &profile.clone().unwrap(),
+        "hp",
+        serde_json::to_value(&(100)).unwrap(),
+    );
+    let mut hunger = __get_or(
+        &profile.clone().unwrap(),
+        "hunger",
+        serde_json::to_value(&(100)).unwrap(),
+    );
     let mut role = ROLE_NAMES
         .iter()
-        .find(|(__k, _)| *__k == format!("{}", profile.get("role", "free")).as_str())
+        .find(|(__k, _)| {
+            *__k == format!("{}", __get_str(&profile.clone().unwrap(), "role", "free")).as_str()
+        })
         .map(|(_, __v)| *__v)
         .unwrap_or("自由人");
-    let mut mastery = profile.get("mastery")
-        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+    let mut mastery = {
+        let __v = (__get(&profile.clone().unwrap(), "mastery")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
     let mut rank = 1;
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        let mut entry = mastery.get(format!("{}", profile.get("role", "free")));
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            let mut xp = entry.get("xp", 0);
+    if (mastery.is_object()) {
+        let mut entry = __get(
+            &mastery,
+            &format!("{}", __get_str(&profile.clone().unwrap(), "role", "free")),
+        );
+        if (entry.is_object()) {
+            let mut xp = __get_or(&entry, "xp", serde_json::to_value(&(0)).unwrap());
             rank = 1 + {
                 let __t = ((30, 80, 160, 300));
                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
             }
-            .filter(|t| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && xp >= **t
-            })
+            .filter(|t| ((xp.is_i64() || xp.is_u64()) || xp.is_f64()) && xp >= **t)
             .count() as i64;
         }
     }
     lines.push(format!(
         "HP {} / 空腹 {} / 役職 {}（熟練ランク {}）",
-        hp, hunger, role, rank
+        __str_of(&hp),
+        __str_of(&hunger),
+        role,
+        rank
     ));
-    let mut items = profile.get("items")
-        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+    let mut items = {
+        let __v = (__get(&profile.clone().unwrap(), "items")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
     let mut total = 0;
     let mut top: Vec<(String, i64)> = vec![];
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        for (item_id, count) in items.iter() {
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && count > 0
-            {
+    if (items.is_object()) {
+        for (item_id, count) in items.as_object().unwrap().iter() {
+            if ((count.is_i64() || count.is_u64()) || count.is_f64()) && count > 0 {
                 total += (count as i64);
                 top.push((format!("{}", item_id), (count as i64)));
             }
@@ -587,29 +690,33 @@ pub fn build_state_lines(
     if presence.is_some() {
         lines.push(format!(
             "現在地: {} ({}, {})",
-            presence.get("space", "?"),
-            presence.get("x", "?"),
-            presence.get("y", "?")
+            __get_str(&presence.clone().unwrap(), "space", "?"),
+            __get_str(&presence.clone().unwrap(), "x", "?"),
+            __get_str(&presence.clone().unwrap(), "y", "?")
         ));
     } else if save.is_some() {
         lines.push(format!(
             "最終位置: {} ({}, {})",
-            save.get("space", "?"),
-            save.get("x", "?"),
-            save.get("y", "?")
+            __get_str(&save.clone().unwrap(), "space", "?"),
+            __get_str(&save.clone().unwrap(), "x", "?"),
+            __get_str(&save.clone().unwrap(), "y", "?")
         ));
     } else {
         lines.push(("現在地: 不明").to_string());
     }
-    if (nation_name).is_some() {
-        lines.push(format!("所属ユニオン: {}（{}）", nation_name, {
-            let __v = (nation_role).clone();
-            if __v.is_some() {
-                __v.unwrap()
-            } else {
-                "国民".to_string()
+    if (nation_name).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        lines.push(format!(
+            "所属ユニオン: {}（{}）",
+            nation_name.clone().unwrap(),
+            {
+                let __v = (nation_role).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    "国民".to_string()
+                }
             }
-        }));
+        ));
     } else {
         lines.push(("所属ユニオン: なし").to_string());
     }

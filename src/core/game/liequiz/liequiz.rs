@@ -903,7 +903,7 @@ pub fn normalize(text: String) -> String {
         &"NFKC",
         &format!("{}", {
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -951,7 +951,7 @@ impl LieQuizSession {
         __this.questions = questions.iter().cloned().collect::<Vec<_>>();
         __this.rng = {
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
@@ -983,13 +983,13 @@ impl LieQuizSession {
         }
         Some((self.current_q()).0)
     }
-    pub fn submit_lie(&mut self, user_id: i64, text: String) -> String {
+    pub fn submit_lie(&mut self, user_id: i64, mut text: String) -> String {
         if self.finished() || !self.players.contains(&(user_id)) {
             return "invalid".to_string();
         }
         text = format!("{}", {
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1028,27 +1028,28 @@ impl LieQuizSession {
             .into_iter()
             .collect(),
         )];
-        self.choices += self
-            .lies
-            .iter()
-            .map(|(__k, __v)| (__k.clone(), __v.clone()))
-            .collect::<Vec<_>>()
-            .iter()
-            .filter_map(|__comp_item| {
-                let (uid, t) = __comp_item.clone();
-                Some(serde_json::Value::Object(
-                    vec![
-                        (("text").to_string(), serde_json::to_value(&(t)).unwrap()),
-                        (
-                            ("author").to_string(),
-                            serde_json::to_value(&(uid)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-            })
-            .collect::<Vec<_>>();
+        self.choices.extend(
+            self.lies
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<_>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (uid, t) = __comp_item.clone();
+                    Some(serde_json::Value::Object(
+                        vec![
+                            (("text").to_string(), serde_json::to_value(&(t)).unwrap()),
+                            (
+                                ("author").to_string(),
+                                serde_json::to_value(&(uid)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                })
+                .collect::<Vec<_>>(),
+        );
         self.rng.shuffle(&mut self.choices);
         self.choices.clone()
     }

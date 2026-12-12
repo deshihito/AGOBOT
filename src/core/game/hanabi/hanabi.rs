@@ -783,13 +783,13 @@ impl HanabiGame {
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         rng = Some({
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
             }
         });
-        __this.deck = build_deck((rng).unwrap());
+        __this.deck = build_deck(rng.clone().unwrap());
         let mut size = hand_size(((players).len() as i64));
         __this.hands = __this
             .players

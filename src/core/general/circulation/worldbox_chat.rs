@@ -558,7 +558,7 @@ pub fn _now_ms() -> i64 {
         * 1000.0 as i64)
 }
 
-pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
+pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
     if (raw.is_string()) {
         {
             __xlate_install_exc_hook();
@@ -622,7 +622,11 @@ pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
     if !(entry_id.is_string()) || !(__truthy(&(entry_id))) {
         return { None };
     }
-    if !(channel_id.is_string()) || !((__data__CHANNEL_ID_RE().match_(&channel_id)).is_some()) {
+    if !(channel_id.is_string())
+        || !((__data__CHANNEL_ID_RE().match_(&channel_id))
+            .as_ref()
+            .is_some_and(|__x| true))
+    {
         return { None };
     }
     if !(name.is_string()) || !(text.is_string()) || !(__truthy(&(text))) {
@@ -667,7 +671,7 @@ pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
                 ("status").to_string(),
                 ({
                     let __v = (status).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("pending").to_string())
@@ -708,10 +712,10 @@ pub fn claim_is_fresh(claim: &Value, now_seconds: f64) -> bool {
 
 pub fn is_stale_sending_claim(raw: &Value, now_seconds: f64) -> bool {
     let mut entry = parse_outbox_entry(raw);
-    if entry.is_none() || entry.get("status") != "sending" {
+    if entry.is_none() || __get(&entry.clone().unwrap(), "status").as_str() != Some("sending") {
         return false;
     }
-    !(claim_is_fresh(entry.get("claim"), now_seconds))
+    !(claim_is_fresh(__get(&entry.clone().unwrap(), "claim"), now_seconds))
 }
 
 pub fn select_pending(
@@ -732,8 +736,8 @@ pub fn select_pending(
             });
             continue;
         }
-        if entry.get("status") == "sending" {
-            if claim_is_fresh(entry.get("claim"), now_seconds) {
+        if __get(&entry.clone().unwrap(), "status").as_str() == Some("sending") {
+            if claim_is_fresh(__get(&entry.clone().unwrap(), "claim"), now_seconds) {
                 continue;
             }
             chosen.push({
@@ -745,7 +749,16 @@ pub fn select_pending(
             });
             continue;
         }
-        if now_seconds - __truediv((entry["at"] as f64), 1000.0) > __data_ENTRY_MAX_AGE_SECONDS() {
+        if now_seconds
+            - __truediv(
+                ((entry.clone().unwrap())
+                    .get("at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at")))
+                    .clone() as f64),
+                1000.0,
+            )
+            > __data_ENTRY_MAX_AGE_SECONDS()
+        {
             chosen.push({
                 let __t = ((key.to_string(), ()));
                 (__t.0, {
@@ -755,10 +768,13 @@ pub fn select_pending(
             });
             continue;
         }
-        chosen.push((key.to_string(), entry));
+        chosen.push({
+            let __t = ((key.to_string(), entry.clone().unwrap()));
+            (__t.0, Some(__t.1))
+        });
     }
     chosen.sort_by_cached_key(|kv| {
-        if ((*kv).1).is_some() {
+        if ((*kv).1).as_ref().is_some_and(|__x| __truthy(__x)) {
             (*kv).1["at"]
         } else {
             serde_json::to_value(&(0.0)).unwrap()

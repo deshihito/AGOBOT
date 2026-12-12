@@ -1434,7 +1434,7 @@ pub const FLUSH_EVERY_EVENTS: i64 = 20;
 
 pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
-pub fn next_draw_time(after: __XlateDatetime) -> __XlateDatetime {
+pub fn next_draw_time(mut after: __XlateDatetime) -> __XlateDatetime {
     after = after.astimezone(crate::core::general::items::items::__data_JST());
     let mut candidate = after.replace();
     if candidate <= after {
@@ -1532,7 +1532,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
         for winner in {
             let __v = ({
                 let __v = (__get(&entry, "winners")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -1572,7 +1572,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&winner, "tickets")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1606,7 +1606,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "round_id")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1620,7 +1620,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &(__str_of(&{
                             let __v = (__get(&entry, "drawn_at")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::Value::String(("").to_string())
@@ -1634,7 +1634,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "pool")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1648,7 +1648,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "payout")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1662,7 +1662,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "burned")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1676,7 +1676,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "carryover")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1690,7 +1690,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                     serde_json::to_value(
                         &({
                             let __v = (__get(&entry, "boost")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(0)).unwrap()
@@ -1724,7 +1724,7 @@ pub fn _clean_state(raw: &Value) -> Value {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"LOTTERY_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH

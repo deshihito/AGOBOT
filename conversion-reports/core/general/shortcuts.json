@@ -112,7 +112,7 @@
    "src": "core/general/shortcuts.py:345:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `callback` has unannotated parameter(s): interaction"
+   "reason": "return type of `callback` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/shortcuts.py:368:8",

@@ -2,23 +2,10 @@
  "source": "core/vc/globalvc/lang.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 96,
- "partial": 4,
- "unsupported": [
-  {
-   "src": "core/vc/globalvc/lang.py:51:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
-   "src": "core/vc/globalvc/lang.py:56:18",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  }
- ],
+ "total": 116,
+ "full": 111,
+ "partial": 5,
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/vc/globalvc/lang.py:15:0",
@@ -40,6 +27,12 @@
   },
   {
    "src": "core/vc/globalvc/lang.py:45:8",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/vc/globalvc/lang.py:54:8",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"

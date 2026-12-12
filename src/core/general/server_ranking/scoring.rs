@@ -373,7 +373,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
     let mut messages = std::cmp::max(0, _as_int(__get(&day, "messages")));
     let mut users = {
         let __v = (__get(&day, "users")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -381,7 +381,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
     };
     let mut vc = {
         let __v = (__get(&day, "vc_seconds")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -509,7 +509,7 @@ pub fn build_rows(
     let mut rows: Vec<Value> = vec![];
     for (raw_id, snapshot) in {
         let __v = (snapshots).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -564,7 +564,7 @@ pub fn build_rows(
     rows
 }
 
-pub fn paginate(rows: Vec<Value>, page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
+pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
     let mut total_pages = std::cmp::max(
         1,
         __floordiv(((rows).len() as i64) + per_page - 1, per_page),

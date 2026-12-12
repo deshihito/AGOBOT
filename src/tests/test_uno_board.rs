@@ -3179,7 +3179,7 @@ impl DrawCardTest {
                 cards.push(format!("{}の{}", color, value));
             }
         }
-        cards += vec!["Wild".to_string(), "Wild+4".to_string()];
+        cards.extend(vec!["Wild".to_string(), "Wild+4".to_string()]);
         for (i, card) in cards
             .iter()
             .cloned()

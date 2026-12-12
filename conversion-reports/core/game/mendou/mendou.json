@@ -2,10 +2,16 @@
  "source": "core/game/mendou/mendou.py",
  "from": "python",
  "to": "rust",
- "total": 401,
+ "total": 402,
  "full": 383,
  "partial": 13,
  "unsupported": [
+  {
+   "src": "core/game/mendou/mendou.py:32:47",
+   "node": "Name",
+   "rule": "py-module-value",
+   "reason": "stdlib module used as a value is unsupported outside method dispatch"
+  },
   {
    "src": "core/game/mendou/mendou.py:33:15",
    "node": "ListComp",

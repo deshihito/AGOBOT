@@ -659,6 +659,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
 fn __xlate_discord_auto_id() -> String {
@@ -2602,7 +2665,7 @@ pub fn build_panel_embed() -> __XlateEmbed {
 pub fn build_embed(entry: &Value) -> __XlateEmbed {
     let mut up = __len(&{
         let __v = (__get(&entry, "up")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(vec![])).unwrap()
@@ -2610,7 +2673,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
     });
     let mut down = __len(&{
         let __v = (__get(&entry, "down")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(vec![])).unwrap()
@@ -2620,7 +2683,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         Some(__xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "title")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("提案").to_string())
@@ -2633,7 +2696,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         Some(__xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "body")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -2653,7 +2716,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         "状態".to_string(),
         __str_of(&{
             let __v = (__get(&entry, "status")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("受付中").to_string())
@@ -2667,7 +2730,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
                 "提案者: {}",
                 __str_of(&{
                     let __v = (__get(&entry, "author_name")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("メンバー").to_string())
@@ -2989,12 +3052,126 @@ impl SuggestionCreateModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/suggestions.py:148:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/suggestions.py:148:4)
 }
 
 // UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/suggestions.py:180:0)
 
-// UNIMPLEMENTED: function `handle_vote` has unannotated parameter(s): interaction (core/support/server_assist/features/suggestions.py:191:0)
+pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, action: String) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("提案メッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut entry = __get(&(_entries_cache()).await, &format!("{}", message.id));
+    if entry.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("この提案は見つかりません。"))
+        .await;
+    }
+    let mut user_id = interaction.get_attr("user").id;
+    let mut up = {
+        let __v = ({
+            let __v = (__get(&entry, "up")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|value| value != user_id)
+    .map(|value| value)
+    .collect::<Vec<_>>();
+    let mut down = {
+        let __v = ({
+            let __v = (__get(&entry, "down")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|value| value != user_id)
+    .map(|value| value)
+    .collect::<Vec<_>>();
+    let mut was_up = {
+        let __v = (__get(&entry, "up")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![])).unwrap()
+        }
+    }
+    .get(&user_id)
+    .is_some();
+    let mut was_down = {
+        let __v = (__get(&entry, "down")).clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::to_value(&(vec![])).unwrap()
+        }
+    }
+    .get(&user_id)
+    .is_some();
+    if action.as_str() == "up" && !(was_up) && ((up).len() as i64) >= 500 {
+        return (interaction
+            .get_attr("response")
+            .send_message("賛成票が上限（500件）に達しています。"))
+        .await;
+    }
+    if action.as_str() == "down" && !(was_down) && ((down).len() as i64) >= 500 {
+        return (interaction
+            .get_attr("response")
+            .send_message("反対票が上限（500件）に達しています。"))
+        .await;
+    }
+    if action.as_str() == "up" && !(was_up) {
+        up.push(user_id);
+    } else if action.as_str() == "down" && !(was_down) {
+        down.push(user_id);
+    }
+    entry["up"] =
+        serde_json::to_value(&(__xlate_slice_vec(&up, None, Some(500 as i64), None))).unwrap();
+    entry["down"] =
+        serde_json::to_value(&(__xlate_slice_vec(&down, None, Some(500 as i64), None))).unwrap();
+    (_put_entry(message.id, entry)).await;
+    (interaction.get_attr("response").edit_message()).await
+}
 
 #[derive(Clone)]
 pub struct SuggestionPanelButton {

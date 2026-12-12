@@ -1681,13 +1681,14 @@ pub const _HLS_MANIFEST_WAIT_SECONDS: i64 = 25;
 pub fn _media_worker_configured() -> bool {
     ({
         let __v = (std::env::var(&"ACTIVITY_MEDIA_WORKER_URL").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             std::env::var(&"ACTIVITY_MEDIA_WORKER_SECRET").ok()
         } else {
             __v
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| !__x.is_empty())
 }
 
 // UNIMPLEMENTED: return type of `_proxy_activity_hls_to_worker` cannot be determined uniquely from its return statements (keep_alive.py:63:0)
@@ -1712,19 +1713,70 @@ pub fn _authorized(expected_path: String) -> bool {
     let mut signature = request.headers.get("X-AGO-Coder-Signature", "");
     if !(!(secret).is_empty())
         || !(timestamp)
-        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce)).is_some())
+        || !((__XlatePattern::new(&"[0-9a-f]{48}").fullmatch(&nonce))
+            .as_ref()
+            .is_some_and(|__x| true))
         || !(signature)
     {
         return false;
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (signed_at) escape into enclosing scope (keep_alive.py:146:4)
+    let mut signed_at: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                signed_at = (timestamp as i64);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(false);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     if (std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .unwrap()
         .as_secs_f64()
-        - signed_at)
+        - (signed_at as f64))
         .abs()
-        > _SIGNATURE_TTL_SECONDS
+        > (_SIGNATURE_TTL_SECONDS as f64)
     {
         return false;
     }
@@ -1749,7 +1801,7 @@ pub fn _authorized(expected_path: String) -> bool {
         return false;
     }
     let mut now = __xlate_monotonic();
-    let __lock_0 = {
+    let __lock_4 = {
         let __l = (_nonce_lock).clone();
         __l.acquire();
         __XlateLockGuard { lock: __l }
@@ -1785,7 +1837,7 @@ pub fn _authorized(expected_path: String) -> bool {
         let __v = now + (_SIGNATURE_TTL_SECONDS as f64);
         __global__used_nonces().lock().unwrap().insert(__k, __v);
     }
-    drop(__lock_0);
+    drop(__lock_4);
     true
 }
 
@@ -1805,7 +1857,7 @@ pub fn _within_rate_limit(user_id: String) -> bool {
 pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id: String) -> bool {
     let mut now = __xlate_monotonic();
     let mut key = (user_id, guild_id, channel_id);
-    let __lock_1 = {
+    let __lock_5 = {
         let __l = (_activity_rate_lock).clone();
         __l.acquire();
         __XlateLockGuard { lock: __l }
@@ -1818,7 +1870,7 @@ pub fn _within_activity_rate_limit(user_id: String, guild_id: String, channel_id
         return false;
     }
     requests.append(now);
-    drop(__lock_1);
+    drop(__lock_5);
     true
 }
 
@@ -1934,9 +1986,9 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
     // UNIMPLEMENTED: annotated assignment `stderr_tail` has an unsupported type annotation (keep_alive.py:253:4)
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_3: Option<()> = None;
-        let mut __try_pend_4: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_2 =
+        let mut __try_ret_7: Option<()> = None;
+        let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_6 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 let mut options = serde_json::Value::Object(
                     vec![
@@ -1990,9 +2042,9 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     "error".to_string(),
                 ];
                 if !(header_value).is_empty() {
-                    command += vec!["-headers".to_string(), header_value];
+                    command.extend(vec!["-headers".to_string(), header_value]);
                 }
-                command += vec![
+                command.extend(vec![
                     "-re".to_string(),
                     "-i".to_string(),
                     stream_url,
@@ -2030,15 +2082,15 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                         .to_string_lossy()
                         .into_owned(),
                     manifest.to_string_lossy().into_owned(),
-                ];
+                ]);
                 let mut process = subprocess.Popen(command);
-                let __lock_5 = {
+                let __lock_9 = {
                     let __l = (_video_lock).clone();
                     __l.acquire();
                     __XlateLockGuard { lock: __l }
                 };
                 _hls_processes[video_id] = serde_json::to_value(&(process)).unwrap();
-                drop(__lock_5);
+                drop(__lock_9);
                 // UNIMPLEMENTED: function `read_ffmpeg_errors` has unannotated parameter(s): proc (keep_alive.py:298:8)
                 Thread().start();
                 let mut deadline = __xlate_monotonic() + (_HLS_MANIFEST_WAIT_SECONDS as f64);
@@ -2059,7 +2111,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     __xlate_time_sleep(0.2);
                     let mut reason = {
                         let __v = (stderr_tail.join(" / ")).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             __v
                         } else {
                             format!("exit code {}", process.returncode)
@@ -2073,7 +2125,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                         ),
                     );
                 }
-                let __lock_6 = {
+                let __lock_10 = {
                     let __l = (_video_lock).clone();
                     __l.acquire();
                     __XlateLockGuard { lock: __l }
@@ -2083,13 +2135,13 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     let __v = "ready".to_string();
                     __global__video_status().lock().unwrap().insert(__k, __v);
                 }
-                drop(__lock_6);
+                drop(__lock_10);
                 None
             }));
-        match __try_res_2 {
+        match __try_res_6 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_3 = __r;
+                    __try_ret_7 = __r;
                 } else {
                 }
             }
@@ -2097,7 +2149,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 let e: String = __exc.msg.clone();
                                 let mut detail = __xlate_slice_str(
@@ -2110,7 +2162,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                 if process.is_some() && process.poll().is_none() {
                                     process.terminate();
                                 }
-                                let __lock_8 = {
+                                let __lock_12 = {
                                     let __l = (_video_lock).clone();
                                     __l.acquire();
                                     __XlateLockGuard { lock: __l }
@@ -2125,30 +2177,30 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     let __v = (__xlate_monotonic(), detail);
                                     __global__video_errors().lock().unwrap().insert(__k, __v);
                                 }
-                                drop(__lock_8);
+                                drop(__lock_12);
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_3 = __hr;
+                                __try_ret_7 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_4 = Some(__hp);
+                                __try_pend_8 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_4 = Some(__payload);
+                        __try_pend_8 = Some(__payload);
                     }
                 } else {
-                    __try_pend_4 = Some(__payload);
+                    __try_pend_8 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_4 {
+        if let Some(__p) = __try_pend_8 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_3 {
+        if let Some(__v) = __try_ret_7 {
             return;
         }
     }
@@ -2182,7 +2234,7 @@ pub fn _hls_cleanup_worker() {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_secs_f64();
-        let __lock_9 = {
+        let __lock_13 = {
             let __l = (_video_lock).clone();
             __l.acquire();
             __XlateLockGuard { lock: __l }
@@ -2230,7 +2282,7 @@ pub fn _hls_cleanup_worker() {
                 __g.remove(&__ga0).unwrap_or(__ga1)
             };
         }
-        drop(__lock_9);
+        drop(__lock_13);
         if _HLS_CACHE_DIR.exists() {
             for d in std::fs::read_dir(&_HLS_CACHE_DIR)
                 .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
@@ -2240,9 +2292,9 @@ pub fn _hls_cleanup_worker() {
                 if d.is_dir() {
                     {
                         __xlate_install_exc_hook();
-                        let mut __try_ret_11: Option<()> = None;
-                        let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
-                        let __try_res_10 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let mut __try_ret_15: Option<()> = None;
+                        let mut __try_pend_16: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_14 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> {
                                 if now - d.stat().st_mtime > __data__HLS_CACHE_TTL_SECONDS() {
                                     {
@@ -2252,10 +2304,10 @@ pub fn _hls_cleanup_worker() {
                                 None
                             },
                         ));
-                        match __try_res_10 {
+                        match __try_res_14 {
                             Ok(__r) => {
                                 if __r.is_some() {
-                                    __try_ret_11 = __r;
+                                    __try_ret_15 = __r;
                                 } else {
                                 }
                             }
@@ -2263,29 +2315,29 @@ pub fn _hls_cleanup_worker() {
                                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                                     let __exc = __exc.clone();
                                     if __xlate_exc_matches(&__exc, "Exception") {
-                                        let __h_res_13 = std::panic::catch_unwind(
+                                        let __h_res_17 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
                                         );
-                                        match __h_res_13 {
+                                        match __h_res_17 {
                                             Ok(__hr) => {
-                                                __try_ret_11 = __hr;
+                                                __try_ret_15 = __hr;
                                             }
                                             Err(__hp) => {
-                                                __try_pend_12 = Some(__hp);
+                                                __try_pend_16 = Some(__hp);
                                             }
                                         }
                                     } else {
-                                        __try_pend_12 = Some(__payload);
+                                        __try_pend_16 = Some(__payload);
                                     }
                                 } else {
-                                    __try_pend_12 = Some(__payload);
+                                    __try_pend_16 = Some(__payload);
                                 }
                             }
                         }
-                        if let Some(__p) = __try_pend_12 {
+                        if let Some(__p) = __try_pend_16 {
                             std::panic::resume_unwind(__p);
                         }
-                        if let Some(__v) = __try_ret_11 {
+                        if let Some(__v) = __try_ret_15 {
                             return;
                         }
                     }

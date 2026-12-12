@@ -2419,7 +2419,7 @@ impl AIDefaultSelect {
         __this.page = page;
         let mut current = {
             let __v = (crate::core::general::ai::ai_preferences::get_model(user_id)).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 crate::core::general::ai::ai_deepai_code::default_prefixed_model()
@@ -2442,7 +2442,7 @@ impl AIDefaultSelect {
             );
             let mut label = __str_of(&{
                 let __v = (__get(&model, "name")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(model_id)).unwrap()
@@ -2753,7 +2753,7 @@ impl AIDefaultView {
     pub fn embed(&self) -> __XlateEmbed {
         let mut current = {
             let __v = (crate::core::general::ai::ai_preferences::get_model(self.user_id)).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 crate::core::general::ai::ai_deepai_code::default_prefixed_model()
@@ -3009,7 +3009,7 @@ impl ReasoningView {
             let __v =
                 (crate::core::general::ai::ai_preferences::get_reasoning_effort(self.user_id))
                     .clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "モデルの既定値".to_string()

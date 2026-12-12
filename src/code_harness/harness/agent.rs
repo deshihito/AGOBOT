@@ -687,7 +687,7 @@ pub fn _slug(text: String, limit: i64) -> String {
         let __chars = "-";
         {
             let __v = (__xlate_slice_str(&s, None, Some(limit as i64), None)).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "task".to_string()
@@ -719,7 +719,7 @@ pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
             "{}{}",
             {
                 let __v = (proc.stdout).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()
@@ -727,7 +727,7 @@ pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
             },
             {
                 let __v = (proc.stderr).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()
@@ -768,7 +768,7 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
             let (mut s, mut d) = git_diff(&(sub));
             if !({
                 let __v = (s).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     d

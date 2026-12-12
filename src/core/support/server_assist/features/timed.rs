@@ -3765,7 +3765,7 @@ pub fn parse_time(value: String) -> Option<(i64, i64)> {
     let mut r#match = __data_TIME_RE().fullmatch(
         &{
             let __v = (value).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -3774,7 +3774,7 @@ pub fn parse_time(value: String) -> Option<(i64, i64)> {
         .trim()
         .to_string(),
     );
-    if !((r#match).is_some()) {
+    if !((r#match).as_ref().is_some_and(|__x| true)) {
         return { None };
     }
     Some((
@@ -3789,7 +3789,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     }
     let mut time_value = __str_of(&{
         let __v = (__get(&raw, "time")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3802,7 +3802,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     }
     let mut message = __str_of(&{
         let __v = (__get(&raw, "message")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3813,14 +3813,14 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     if !(!(message).is_empty()) {
         return { None };
     }
-    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("time").to_string(), serde_json::to_value(&(__xlate_str_pad(&time_value, 5, "0", "zfill"))).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(1500 as i64), None))).unwrap()), (("last_sent").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&raw, "last_sent")).clone(); if __truthy(&__v) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("time").to_string(), serde_json::to_value(&(__xlate_str_pad(&time_value, 5, "0", "zfill"))).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(1500 as i64), None))).unwrap()), (("last_sent").to_string(), serde_json::to_value(&(__str_of(&{ let __v = (__get(&raw, "last_sent")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }))).unwrap())].into_iter().collect()))
 }
 
 pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
     let mut r#match = __data_RELATIVE_RE().fullmatch(
         &{
             let __v = (value).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -3829,13 +3829,13 @@ pub fn parse_relative_time(value: String) -> Option<__XlateTimedelta> {
         .trim()
         .to_string(),
     );
-    if !((r#match).is_some()) {
+    if !((r#match).as_ref().is_some_and(|__x| true)) {
         return { None };
     }
     let mut amount = __xlate_parse_int(&r#match.as_ref().unwrap().group(1));
     let mut unit = {
         let __v = (r#match.as_ref().unwrap().group(2)).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "分".to_string()
@@ -3882,7 +3882,7 @@ pub fn _normalize_reminder(raw: &Value) -> Option<Value> {
     }
     let mut message = __str_of(&{
         let __v = (__get(&raw, "message")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3895,7 +3895,7 @@ pub fn _normalize_reminder(raw: &Value) -> Option<Value> {
     if !(!(message).is_empty()) || due.is_none() || !(user_id.is_i64() || user_id.is_u64()) {
         return { None };
     }
-    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("user_id").to_string(), (user_id).clone()), (("channel_id").to_string(), serde_json::to_value(&(if ((__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())) { (__get(&raw, "channel_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(500 as i64), None))).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due.astimezone(__XlateTimezone::utc()).isoformat())).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("user_id").to_string(), (user_id).clone()), (("channel_id").to_string(), serde_json::to_value(&(if ((__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())) { (__get(&raw, "channel_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(500 as i64), None))).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due.clone().unwrap().astimezone(__XlateTimezone::utc()).isoformat())).unwrap())].into_iter().collect()))
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -3904,7 +3904,7 @@ pub fn settings(guild_id: i64) -> Value {
     for item in {
         let __v = ({
             let __v = (__get(&raw, "schedules")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -3925,7 +3925,7 @@ pub fn settings(guild_id: i64) -> Value {
     } {
         let mut normalized = _normalize(&(item));
         if normalized.is_some() {
-            schedules.push(normalized.clone());
+            schedules.push(normalized.clone().unwrap().clone());
         }
     }
     let mut seen = std::collections::HashSet::new();
@@ -3944,7 +3944,7 @@ pub fn settings(guild_id: i64) -> Value {
     for item in {
         let __v = ({
             let __v = (__get(&raw, "reminders")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -3964,11 +3964,23 @@ pub fn settings(guild_id: i64) -> Value {
         __items.into_iter()
     } {
         let mut normalized = _normalize_reminder(&(item));
-        if normalized.is_some() && !seen_reminders.contains(&normalized["id"]) {
+        if normalized.is_some()
+            && !seen_reminders.contains(
+                &(normalized.clone().unwrap())
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone(),
+            )
+        {
             {
-                seen_reminders.insert(normalized["id"]);
+                seen_reminders.insert(
+                    (normalized.clone().unwrap())
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone(),
+                );
             };
-            reminders.push(normalized.clone());
+            reminders.push(normalized.clone().unwrap().clone());
         }
     }
     reminders.sort_by_cached_key(|item| *item["due_at"]);
@@ -4073,7 +4085,7 @@ pub fn due_schedules(current: &Value, now: __XlateDatetime) -> Vec<Value> {
     } {
         let mut parsed = parse_time(__str_of(&{
             let __v = (__get(&schedule, "time")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -4082,7 +4094,7 @@ pub fn due_schedules(current: &Value, now: __XlateDatetime) -> Vec<Value> {
         if parsed.is_none() || __get(&schedule, "last_sent").as_str() == Some(today.as_str()) {
             continue;
         }
-        let mut scheduled_minutes = parsed[0 as usize] * 60 + parsed[1 as usize];
+        let mut scheduled_minutes = (parsed.clone().unwrap()).0 * 60 + (parsed.clone().unwrap()).1;
         if {
             let __cmp_1 = now_minutes - scheduled_minutes;
             (0 <= __cmp_1) && (__cmp_1 <= CATCHUP_MINUTES)
@@ -4093,7 +4105,7 @@ pub fn due_schedules(current: &Value, now: __XlateDatetime) -> Vec<Value> {
     due
 }
 
-pub async fn send_due(guild: &Value, current: &Value, now: Option<__XlateDatetime>) {
+pub async fn send_due(guild: &Value, current: &Value, mut now: Option<__XlateDatetime>) {
     if !(__truthy(
         &((current)
             .get("enabled")
@@ -4109,7 +4121,7 @@ pub async fn send_due(guild: &Value, current: &Value, now: Option<__XlateDatetim
     }
     now = Some({
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             if TIMEZONE.is_some() {
@@ -4119,7 +4131,7 @@ pub async fn send_due(guild: &Value, current: &Value, now: Option<__XlateDatetim
             }
         }
     });
-    let mut due = due_schedules(current, (now).unwrap());
+    let mut due = due_schedules(current, now.clone().unwrap());
     if !(!(due).is_empty()) {
         return;
     }
@@ -4177,9 +4189,11 @@ pub async fn send_due(guild: &Value, current: &Value, now: Option<__XlateDatetim
     let mut changed = false;
     for item in latest {
         if sent_ids.contains(&(__str_of(&__get(&item, "id"))))
-            && __get(&item, "last_sent") != now.date().isoformat()
+            && __get(&item, "last_sent").as_str()
+                != Some(now.clone().unwrap().date().isoformat().as_str())
         {
-            item["last_sent"] = serde_json::to_value(&(now.date().isoformat())).unwrap();
+            item["last_sent"] =
+                serde_json::to_value(&(now.clone().unwrap().date().isoformat())).unwrap();
             changed = true;
         }
     }
@@ -4210,37 +4224,38 @@ pub fn due_reminders(current: &Value, now: __XlateDatetime) -> Vec<Value> {
         __items.into_iter()
     } {
         let mut parsed = _parse_due_at(__get(&reminder, "due_at"));
-        if parsed.is_some() && parsed <= now {
+        if parsed.is_some() && parsed.clone().unwrap() <= now {
             due.push(reminder.clone());
         }
     }
     due
 }
 
-pub async fn send_due_reminders(guild: &Value, current: &Value, now: Option<__XlateDatetime>) {
+pub async fn send_due_reminders(guild: &Value, current: &Value, mut now: Option<__XlateDatetime>) {
     now = Some({
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__XlateTimezone::utc()))
         }
     });
-    let mut due = due_reminders(current, (now).unwrap());
+    let mut due = due_reminders(current, now.clone().unwrap());
     if !(!(due).is_empty()) {
         return;
     }
-    let mut stale_before = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported");
+    let mut stale_before = ((now.clone().unwrap())
+        - (__XlateTimedelta::from_parts(REMINDER_STALE_DAYS, 0, 0, 0, 0, 0, 0)));
     let mut done_ids: Vec<String> = vec![];
     for reminder in due {
         let mut due_at = _parse_due_at(__get(&reminder, "due_at"));
-        if due_at.is_some() && due_at < stale_before {
+        if due_at.is_some() && due_at.clone().unwrap() < stale_before {
             done_ids.push(__str_of(&__get(&reminder, "id")));
             continue;
         }
         let mut channel_id = {
             let __v = (__get(&reminder, "channel_id")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 __v
             } else {
                 __get(&current, "channel_id")
@@ -4259,7 +4274,7 @@ pub async fn send_due_reminders(guild: &Value, current: &Value, now: Option<__Xl
             Some(__xlate_slice_str(
                 &__str_of(&{
                     let __v = (__get(&reminder, "message")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -4318,7 +4333,7 @@ pub async fn _runner(cog: &Value) {
         };
         for guild in {
             let __v = (getattr(cog.bot, "guilds", vec![])).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 vec![]
@@ -4779,7 +4794,7 @@ impl ReminderDeleteSelect {
         for reminder in reminders {
             let mut due = _parse_due_at(__get(&reminder, "due_at"));
             let mut display = if due.is_some() && TIMEZONE.is_some() {
-                due.astimezone(TIMEZONE)
+                Some(due.clone().unwrap().astimezone(TIMEZONE))
             } else {
                 due
             };

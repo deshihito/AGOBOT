@@ -2,9 +2,9 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 181,
- "full": 143,
- "partial": 11,
+ "total": 255,
+ "full": 208,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/doubt/cog.py:5:0",
@@ -121,10 +121,58 @@
    "reason": "function `send_main_screen` has unannotated parameter(s): channel, game"
   },
   {
-   "src": "core/game/doubt/cog.py:296:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `declare_winner` has unannotated parameter(s): channel, game, winner_id"
+   "src": "core/game/doubt/cog.py:299:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:302:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:303:63",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:303:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/game/doubt/cog.py:304:71",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `fallback_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:305:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/doubt/cog.py:305:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/doubt/cog.py:307:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/game/doubt/cog.py:309:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/doubt/cog.py:313:4",
@@ -235,6 +283,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/doubt/cog.py:296:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `declare_winner` inferred from same-module call sites/defaults: channel: FakeChannel, game: __XlateObject, winner_id: i64"
   }
  ],
  "llm_filled": 0,

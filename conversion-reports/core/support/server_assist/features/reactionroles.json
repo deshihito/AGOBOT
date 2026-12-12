@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 406,
- "full": 367,
- "partial": 18,
+ "total": 408,
+ "full": 370,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/reactionroles.py:9:0",
@@ -25,12 +25,6 @@
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
   },
   {
-   "src": "core/support/server_assist/features/reactionroles.py:62:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (role_id) escape into enclosing scope"
-  },
-  {
    "src": "core/support/server_assist/features/reactionroles.py:82:14",
    "node": "MethodCall",
    "rule": null,
@@ -41,12 +35,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/support/server_assist/features/reactionroles.py:95:69",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:100:8",
@@ -68,12 +56,6 @@
   },
   {
    "src": "core/support/server_assist/features/reactionroles.py:132:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/reactionroles.py:144:25",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

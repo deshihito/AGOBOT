@@ -1491,7 +1491,7 @@ impl SourcesMixin {
     pub fn _spotify_playlist_id(value: String) -> Option<String> {
         let mut r#match = crate::core::vc::music::common::__data_SPOTIFY_PLAYLIST_RE()
             .search(&value.trim().to_string());
-        if (r#match).is_some() {
+        if (r#match).as_ref().is_some_and(|__x| true) {
             Some(r#match.as_ref().unwrap().group(1))
         } else {
             {

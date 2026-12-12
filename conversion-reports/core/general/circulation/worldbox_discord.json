@@ -2,8 +2,8 @@
  "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 502,
- "full": 462,
+ "total": 503,
+ "full": 465,
  "partial": 36,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isdigit` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:142:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:143:22",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:216:0",

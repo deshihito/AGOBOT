@@ -1060,8 +1060,7 @@ impl CipherGame {
             )
         })
         .collect::<std::collections::HashMap<_, _>>();
-        __this.rng =
-            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
+        __this.rng = Some(serde_json::to_value(&(if rng.is_some() { rng } else { todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch") })).unwrap());
         __this.round_index = -1;
         __this.codes = Some(serde_json::Value::Object(vec![].into_iter().collect()));
         __this.hints = HashMap::new();
@@ -1163,7 +1162,7 @@ impl CipherGame {
             .map(|h| {
                 format!("{}", {
                     let __v = (*h).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         "".to_string()

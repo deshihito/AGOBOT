@@ -779,10 +779,10 @@ pub fn __data__ACTIVITY_TYPES() -> &'static Value {
     })
 }
 
-pub fn truncate_text(text: String, limit: i64) -> String {
+pub fn truncate_text(mut text: String, limit: i64) -> String {
     text = format!("{}", {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()

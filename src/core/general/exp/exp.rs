@@ -4,6 +4,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -193,7 +197,7 @@ pub use crate::core::paths::repo_root as _shared_repo_root;
 
 pub use crate::core::general::common::*;
 
-pub fn exp_for_next(level: i64, base: i64, ratio: f64) -> i64 {
+pub fn exp_for_next(mut level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
         level = 1;
     }
@@ -225,7 +229,12 @@ pub fn general_level(chat_exp: i64, vc_exp: i64) -> i64 {
     std::cmp::max(1, __floordiv(cl + vl, 2))
 }
 
-// UNIMPLEMENTED: function `_user_general_level` has unannotated parameter(s): user (core/general/exp/exp.py:34:0)
+pub fn _user_general_level(user: &Value) -> i64 {
+    general_level(
+        _as_int(__get(&user, "chat_exp"), 0),
+        _as_int(__get(&user, "vc_exp"), 0),
+    )
+}
 
 // UNIMPLEMENTED: function `_as_float` has unannotated parameter(s): value (core/general/exp/exp.py:42:0)
 
@@ -264,7 +273,7 @@ pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<()> {
 
 // UNIMPLEMENTED: function _exp_lock: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:83:0)
 
-// UNIMPLEMENTED: return type of `_store_fetch` cannot be determined uniquely from its return statements (core/general/exp/exp.py:91:0)
+// UNIMPLEMENTED: function `_store_fetch` has unannotated parameter(s): store (core/general/exp/exp.py:91:0)
 
 // UNIMPLEMENTED: function _read_exp_file: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:129:0)
 
@@ -310,11 +319,44 @@ pub async fn _exp_save() -> bool {
 
 // UNIMPLEMENTED: function `_merge_exp` has unannotated parameter(s): dst, src (core/general/exp/exp.py:201:0)
 
-// UNIMPLEMENTED: function `_exp_ensure` has unannotated parameter(s): data (core/general/exp/exp.py:222:0)
+// UNIMPLEMENTED: function _exp_ensure: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:222:0)
 
-// UNIMPLEMENTED: function `_grant_chat_exp` has unannotated parameter(s): user (core/general/exp/exp.py:237:0)
+pub fn _grant_chat_exp(mut user: &Value, now: f64) -> bool {
+    let mut last = _as_float(__get(&user, "last_chat_grant"), 0.0);
+    let mut has_history = {
+        let __cmp_0 = last;
+        (0.0 < __cmp_0) && (__cmp_0 <= now + (HISTORY_FUTURE_TOLERANCE as f64))
+    };
+    if has_history && now - last < (crate::core::general::common::__data_CHAT_EXP_INTERVAL() as f64)
+    {
+        return false;
+    }
+    user["chat_exp"] =
+        serde_json::to_value(&(_as_int(__get(&user, "chat_exp"), 0) + CHAT_EXP_PER_GRANT)).unwrap();
+    user["last_chat_grant"] = serde_json::to_value(&(now)).unwrap();
+    true
+}
 
-// UNIMPLEMENTED: function `_grant_vc_exp` has unannotated parameter(s): user (core/general/exp/exp.py:247:0)
+pub fn _grant_vc_exp(mut user: &Value, now: f64) -> bool {
+    let mut last = _as_float(__get(&user, "vc_last_tick"), 0.0);
+    if last <= 0.0 || last > now + (HISTORY_FUTURE_TOLERANCE as f64) {
+        user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
+        return false;
+    }
+    let mut delta =
+        ((0.0).max(now - last)).min(crate::core::general::common::__data_VC_MAX_GAP_SECONDS());
+    let mut accum = _as_float(__get(&user, "vc_accum_sec"), 0.0) + delta;
+    user["vc_last_tick"] = serde_json::to_value(&(now)).unwrap();
+    let mut granted = false;
+    while accum >= crate::core::general::common::__data_VC_EXP_INTERVAL() {
+        accum -= crate::core::general::common::__data_VC_EXP_INTERVAL();
+        user["vc_exp"] =
+            serde_json::to_value(&(_as_int(__get(&user, "vc_exp"), 0) + VC_EXP_PER_GRANT)).unwrap();
+        granted = true;
+    }
+    user["vc_accum_sec"] = serde_json::to_value(&(accum)).unwrap();
+    granted
+}
 
 // UNIMPLEMENTED: function `_iter_voice_user_ids` has unannotated parameter(s): guild (core/general/exp/exp.py:264:0)
 
@@ -326,7 +368,7 @@ pub fn main() {
         let mut _REPO_ROOT = _repo_root();
         let mut EXP_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"EXP_DATA_PATH").ok()).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 _REPO_ROOT.join("data").join("exp.json")

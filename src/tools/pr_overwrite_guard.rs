@@ -3920,7 +3920,7 @@ pub fn git(args: Vec<String>) -> String {
 pub fn is_exempt(path: String) -> bool {
     __data_EXEMPT_PATTERNS()
         .iter()
-        .any(|p| (*p.search(&path)).is_some())
+        .any(|p| (*p.search(&path)).as_ref().is_some_and(|__x| true))
 }
 
 pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
@@ -3929,7 +3929,7 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
     for line in __xlate_splitlines(&diff_text) {
         if line.starts_with(&"@@") {
             let mut m = __XlatePattern::new(&"-(\\d+)(?:,(\\d+))?").search(&line);
-            base_lineno = if (m).is_some() {
+            base_lineno = if (m).as_ref().is_some_and(|__x| true) {
                 Some(__xlate_parse_int(&m.as_ref().unwrap().group(1)))
             } else {
                 {
@@ -3972,7 +3972,10 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
     let mut sha = "";
     let mut lineno = 0;
     for line in __xlate_splitlines(&out) {
-        if (__XlatePattern::new(&"^[0-9a-f]{40} \\d+ \\d+").match_(&line)).is_some() {
+        if (__XlatePattern::new(&"^[0-9a-f]{40} \\d+ \\d+").match_(&line))
+            .as_ref()
+            .is_some_and(|__x| true)
+        {
             let mut parts = line
                 .split_whitespace()
                 .map(|__s| __s.to_string())

@@ -1378,7 +1378,7 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                             )
                             .get("wins")
                             || (0 != 0) as i64)
-                            + (if (won).is_some() { 1 } else { 0 })),
+                            + (if won.unwrap() { 1 } else { 0 })),
                     )
                     .unwrap();
                     values["losses"] = serde_json::to_value(
@@ -1388,7 +1388,7 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                             )
                             .get("losses")
                             || (0 != 0) as i64)
-                            + (if (won).is_some() { 0 } else { 1 })),
+                            + (if won.unwrap() { 0 } else { 1 })),
                     )
                     .unwrap();
                     values["games_played"] = serde_json::to_value(

@@ -2,8 +2,8 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 384,
- "full": 302,
+ "total": 385,
+ "full": 305,
  "partial": 21,
  "unsupported": [
   {
@@ -283,13 +283,13 @@
    "reason": "method `full` has no rule"
   },
   {
-   "src": "core/vc/music/autoplay.py:234:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/vc/music/autoplay.py:233:20",
+   "node": "Name",
+   "rule": "py-module-value",
+   "reason": "stdlib module used as a value is unsupported outside method dispatch"
   },
   {
-   "src": "core/vc/music/autoplay.py:242:28",
+   "src": "core/vc/music/autoplay.py:234:29",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
@@ -299,12 +299,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:245:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:245:27",
@@ -335,12 +329,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:258:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/vc/music/autoplay.py:259:16",

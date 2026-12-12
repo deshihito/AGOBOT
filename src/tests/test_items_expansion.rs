@@ -3740,7 +3740,12 @@ impl _FakeBot {
 
 // UNIMPLEMENTED: function _economy_store: return type annotation has no Rust equivalent in v1 (tests/test_items_expansion.py:133:0)
 
-pub fn _activate(store: ItemStore, user: String, item_id: String, when: Option<__XlateDatetime>) {
+pub fn _activate(
+    mut store: ItemStore,
+    user: String,
+    item_id: String,
+    when: Option<__XlateDatetime>,
+) {
     store.add(user, item_id, 1, (), { None });
     store.use_item(user, item_id, when);
 }
@@ -4082,7 +4087,7 @@ impl NewItemDefinitionTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
                     .clone())
                 .clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     {
@@ -4093,7 +4098,7 @@ impl NewItemDefinitionTest {
                             })
                             .clone())
                         .clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             __v
                         } else {
                             {
@@ -4306,7 +4311,7 @@ impl NewItemDefinitionTest {
             __xlate_py_from_json(
                 &({
                     let __v = (enhanced).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         (__xlate_index(&enhanced, 0 as i64))
                             .get((3) as usize)
                             .unwrap_or_else(|| {
@@ -4356,7 +4361,7 @@ impl NewItemDefinitionTest {
             __xlate_py_from_json(
                 &({
                     let __v = (platinum).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         (__xlate_index(&platinum, 0 as i64))
                             .get((3) as usize)
                             .unwrap_or_else(|| {

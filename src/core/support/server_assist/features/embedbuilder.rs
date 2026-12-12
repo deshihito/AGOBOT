@@ -2840,7 +2840,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
     let mut title = __xlate_slice_str(
         &__str_of(&{
             let __v = (__get(&raw, "title")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -2853,7 +2853,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
     let mut description = __xlate_slice_str(
         &__str_of(&{
             let __v = (__get(&raw, "description")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -2866,7 +2866,59 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
     if !(!(title).is_empty()) && !(!(description).is_empty()) {
         return { None };
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (color) escape into enclosing scope (core/support/server_assist/features/embedbuilder.py:48:4)
+    let mut color: Option<i64> = None;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<Value>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<Value>> {
+                color = parse_color(__get(&raw, "color"));
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<Value>> {
+                                color = {
+                                    let _ = (());
+                                    None
+                                };
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     let mut fields: Vec<Value> = Vec::new();
     for item in {
         let __v = (if (__get(&raw, "fields").is_array()) {
@@ -2893,7 +2945,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         let mut name = __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&item, "name")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -2906,7 +2958,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         let mut value = __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&item, "value")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -2918,7 +2970,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
         );
         if !({
             let __v = (name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 value
             } else {
                 __v
@@ -2949,7 +3001,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
     let mut image_url = __xlate_slice_str(
         &__str_of(&{
             let __v = (__get(&raw, "image_url")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -2962,7 +3014,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
     let mut thumbnail_url = __xlate_slice_str(
         &__str_of(&{
             let __v = (__get(&raw, "thumbnail_url")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -2992,7 +3044,7 @@ pub fn _clean_spec(raw: &Value) -> Option<Value> {
                     &(__xlate_slice_str(
                         &__str_of(&{
                             let __v = (__get(&raw, "footer")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::Value::String(("").to_string())
@@ -3074,7 +3126,7 @@ pub fn settings(guild_id: i64) -> Value {
                 }),
             ) {
                 templates[__xlate_slice_str(&format!("{}", name), None, Some(30 as i64), None)] =
-                    serde_json::to_value(&(cleaned)).unwrap();
+                    serde_json::to_value(&(cleaned.clone().unwrap())).unwrap();
             }
         }
     }
@@ -3132,7 +3184,7 @@ pub fn parse_extra_lines(text: String) -> Value {
     );
     for line in __xlate_splitlines(&{
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -3170,7 +3222,7 @@ pub fn parse_extra_lines(text: String) -> Value {
                     if __v {
                         {
                             let __v = (__xlate_index(&parts, 0 as i64)).clone();
-                            if !__v.is_empty() {
+                            if !(__v).is_empty() {
                                 serde_json::to_value(&(__xlate_index(&parts, 1 as i64))).unwrap()
                             } else {
                                 serde_json::to_value(&(__v)).unwrap()
@@ -3253,7 +3305,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
     } {
         let mut url = __str_of(&{
             let __v = (__get(&spec, &key_name)).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -3262,7 +3314,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
         if __truthy(
             &({
                 let __v = (url).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(!(_is_http_url(url)))).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
@@ -3283,7 +3335,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
             let __v = (__xlate_slice_str(
                 &__str_of(&{
                     let __v = (__get(&spec, "title")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -3294,7 +3346,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
                 None,
             ))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 Some(__v)
             } else {
                 {
@@ -3308,7 +3360,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
             let __v = (__xlate_slice_str(
                 &__str_of(&{
                     let __v = (__get(&spec, "description")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("").to_string())
@@ -3319,7 +3371,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
                 None,
             ))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 Some(__v)
             } else {
                 {
@@ -3341,7 +3393,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
     );
     let mut footer = __str_of(&{
         let __v = (__get(&spec, "footer")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3374,7 +3426,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
     for field in {
         let __v = ({
             let __v = (__get(&spec, "fields")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -3427,7 +3479,7 @@ pub fn build_embed_from_spec(spec: &Value) -> __XlateEmbed {
 pub fn parse_color(value: &Value) -> Option<i64> {
     let mut text = __str_of(&{
         let __v = (value).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3479,8 +3531,8 @@ impl EmbedCreateModal {
     }
     pub fn new(guild_id: i64) -> Self {
         let __base: __XlateModal = {
-            let __ui_0 = Some("埋め込みを作成".to_string());
-            __XlateModal::new(__ui_0, None, None)
+            let __ui_4 = Some("埋め込みを作成".to_string());
+            __XlateModal::new(__ui_4, None, None)
         };
         let mut __this = Self {
             __base,
@@ -3502,53 +3554,53 @@ impl EmbedCreateModal {
             ),
         };
         __this.__base = {
-            let __ui_1 = Some("埋め込みを作成".to_string());
-            __XlateModal::new(__ui_1, None, None)
+            let __ui_5 = Some("埋め込みを作成".to_string());
+            __XlateModal::new(__ui_5, None, None)
         };
         __this.guild_id = guild_id;
         __this.title_input = {
-            let __ui_2 = Some("タイトル".to_string());
-            let __ui_3 = Some(256);
-            let __ui_4 = true;
+            let __ui_6 = Some("タイトル".to_string());
+            let __ui_7 = Some(256);
+            let __ui_8 = true;
             __XlateTextInput::new(
-                __ui_2, 1i64, None, None, None, __ui_4, None, __ui_3, None, None,
+                __ui_6, 1i64, None, None, None, __ui_8, None, __ui_7, None, None,
             )
         };
         __this.body_input = {
-            let __ui_5 = Some("本文".to_string());
-            let __ui_6 = 2i64;
-            let __ui_7 = Some(4000);
-            let __ui_8 = true;
+            let __ui_9 = Some("本文".to_string());
+            let __ui_10 = 2i64;
+            let __ui_11 = Some(4000);
+            let __ui_12 = true;
             __XlateTextInput::new(
-                __ui_5, __ui_6, None, None, None, __ui_8, None, __ui_7, None, None,
+                __ui_9, __ui_10, None, None, None, __ui_12, None, __ui_11, None, None,
             )
         };
         __this.color_input = {
-            let __ui_9 = Some("色（#RRGGBB）".to_string());
-            let __ui_10 = Some(7);
-            let __ui_11 = false;
-            let __ui_12 = Some("#5865F2".to_string());
+            let __ui_13 = Some("色（#RRGGBB）".to_string());
+            let __ui_14 = Some(7);
+            let __ui_15 = false;
+            let __ui_16 = Some("#5865F2".to_string());
             __XlateTextInput::new(
-                __ui_9, 1i64, None, __ui_12, None, __ui_11, None, __ui_10, None, None,
+                __ui_13, 1i64, None, __ui_16, None, __ui_15, None, __ui_14, None, None,
             )
         };
         __this.footer_input = {
-            let __ui_13 = Some("フッター".to_string());
-            let __ui_14 = Some(2048);
-            let __ui_15 = false;
+            let __ui_17 = Some("フッター".to_string());
+            let __ui_18 = Some(2048);
+            let __ui_19 = false;
             __XlateTextInput::new(
-                __ui_13, 1i64, None, None, None, __ui_15, None, __ui_14, None, None,
+                __ui_17, 1i64, None, None, None, __ui_19, None, __ui_18, None, None,
             )
         };
         __this.extra_input = {
-            let __ui_16 = Some("追加要素（任意・1行1個）".to_string());
-            let __ui_17 = 2i64;
-            let __ui_18 = Some(1500);
-            let __ui_19 = false;
-            let __ui_20 =
+            let __ui_20 = Some("追加要素（任意・1行1個）".to_string());
+            let __ui_21 = 2i64;
+            let __ui_22 = Some(1500);
+            let __ui_23 = false;
+            let __ui_24 =
                 Some("画像: https://…\nサムネ: https://…\nF: 見出し | 内容 | inline".to_string());
             __XlateTextInput::new(
-                __ui_16, __ui_17, None, __ui_20, None, __ui_19, None, __ui_18, None, None,
+                __ui_20, __ui_21, None, __ui_24, None, __ui_23, None, __ui_22, None, None,
             )
         };
         __this.clone().add_item(__this.title_input.into_item());
@@ -3629,11 +3681,11 @@ impl EmbedCreateButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_21 = Some("埋め込みを作成".to_string());
-            let __ui_22 = 1i64;
-            let __ui_23 = Some(2);
+            let __ui_25 = Some("埋め込みを作成".to_string());
+            let __ui_26 = 1i64;
+            let __ui_27 = Some(2);
             __XlateButton::new(
-                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
+                __ui_26, __ui_25, false, None, None, None, __ui_27, None, None,
             )
         };
         __this
@@ -3721,11 +3773,11 @@ impl EmbedTemplateSaveButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_24 = Some("テンプレとして保存".to_string());
-            let __ui_25 = 2i64;
-            let __ui_26 = Some(2);
+            let __ui_28 = Some("テンプレとして保存".to_string());
+            let __ui_29 = 2i64;
+            let __ui_30 = Some(2);
             __XlateButton::new(
-                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
+                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
             )
         };
         __this
@@ -3813,11 +3865,11 @@ impl EmbedTemplateDeleteButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_27 = Some("テンプレを削除".to_string());
-            let __ui_28 = 2i64;
-            let __ui_29 = Some(2);
+            let __ui_31 = Some("テンプレを削除".to_string());
+            let __ui_32 = 2i64;
+            let __ui_33 = Some(2);
             __XlateButton::new(
-                __ui_28, __ui_27, false, None, None, None, __ui_29, None, None,
+                __ui_32, __ui_31, false, None, None, None, __ui_33, None, None,
             )
         };
         __this

@@ -668,7 +668,11 @@ pub fn ad_field(creative: Option<Creative>) -> Option<(String, String)> {
     }
     Some((
         FIELD_NAME.to_string(),
-        format!("[{}]({})", creative.text, creative.url),
+        format!(
+            "[{}]({})",
+            creative.clone().unwrap().text,
+            creative.clone().unwrap().url
+        ),
     ))
 }
 

@@ -2,9 +2,9 @@
  "source": "core/game/trpg/gm.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 76,
- "partial": 7,
+ "total": 106,
+ "full": 88,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/trpg/gm.py:17:0",
@@ -37,18 +37,6 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/game/trpg/gm.py:63:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/trpg/gm.py:67:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/game/trpg/gm.py:74:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -58,7 +46,7 @@
    "src": "core/game/trpg/gm.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `generate_scenario` has unannotated parameter(s): pack"
+   "reason": "function generate_scenario: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/trpg/gm.py:113:0",

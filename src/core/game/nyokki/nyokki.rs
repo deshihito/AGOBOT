@@ -970,7 +970,7 @@ impl NyokkiSession {
             .unwrap(),
         );
         __this.rng = if rng.is_some() {
-            rng
+            Some(rng.clone().unwrap())
         } else {
             Some(__XlateRandom::new_unseeded())
         };

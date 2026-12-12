@@ -7260,9 +7260,56 @@ impl MiqFontPathRegressionTest {
                 .lock()
                 .unwrap() = __v;
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (found) escape into enclosing scope (tests/test_miq_formats.py:879:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut found: Option<String> = None;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_22: Option<()> = None;
+            let mut __try_pend_23: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_21 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    found = crate::core::general::miq::miq::_miq_emoji_font_path();
+                    None
+                }));
+            match __try_res_21 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_22 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    __try_pend_23 = Some(__payload);
+                }
+            }
+            {
+                let __v = orig;
+                *crate::core::general::miq::miq::__global__MIQ_EMOJI_PATH_CACHE()
+                    .lock()
+                    .unwrap() = __v;
+            }
+            if let Some(__p) = __try_pend_23 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_22 {
+                return;
+            }
+        }
+        __xlate_assert_eq(
+            match &(found) {
+                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(
+                (std::path::PathBuf::from(ROOT)
+                    .join("assets")
+                    .join("fonts")
+                    .join("NotoColorEmoji.ttf")
+                    .to_string_lossy()
+                    .into_owned())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_ago_dir_resolves_under_repo_assets(&mut self) {
@@ -7286,7 +7333,10 @@ impl MiqFontPathRegressionTest {
         }
     }
     pub fn test_miq_file_default_is_repo_data_dir(&mut self) {
-        if (std::env::var(&"MIQ_DATA_PATH").ok()).is_some() {
+        if (std::env::var(&"MIQ_DATA_PATH").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             __xlate_skip(format!("{}", "MIQ_DATA_PATH 指定時は既定パスの対象外"));
         }
         __xlate_assert_eq(
@@ -7301,8 +7351,8 @@ impl MiqFontPathRegressionTest {
         );
     }
     pub fn test_read_file_falls_back_to_stray(&mut self) {
-        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_21.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
         std::fs::write(
@@ -7335,7 +7385,7 @@ impl MiqFontPathRegressionTest {
         )
         .unwrap();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_miq_formats.py:901:12)
-        __td_21.exit();
+        __td_26.exit();
     }
 }
 
@@ -7446,13 +7496,13 @@ impl MiqBundledOnlyRenderTest {
             __XlatePyVal::List(
                 (fonts)
                     .iter()
-                    .map(|__pyv_25| {
-                        let __pyt_26 = (__pyv_25);
+                    .map(|__pyv_30| {
+                        let __pyt_31 = (__pyv_30);
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str((&__pyt_26.0).to_string()),
-                            __XlatePyVal::Str((&__pyt_26.1).to_string()),
-                            match (&__pyt_26.2) {
-                                Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
+                            __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_31.1).to_string()),
+                            match (&__pyt_31.2) {
+                                Some(__pyv_32) => __XlatePyVal::Str((__pyv_32).to_string()),
                                 None => __XlatePyVal::Null,
                             },
                         ])
@@ -7463,7 +7513,7 @@ impl MiqBundledOnlyRenderTest {
             None,
         );
         for (_key, _label, path) in fonts {
-            if (path).is_some() {
+            if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             }
         }
@@ -7819,7 +7869,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -7869,7 +7919,7 @@ impl MiqRegenerateDispatchTest {
             __XlatePyVal::List(
                 (self.cog.calls)
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8311,14 +8361,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_35| {
+                    .map(|__pyv_40| {
                         __XlatePyVal::Dict(
-                            (__pyv_35)
+                            (__pyv_40)
                                 .iter()
-                                .map(|(__pyk_36, __pyv_37)| {
+                                .map(|(__pyk_41, __pyv_42)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_36).to_string()),
-                                        __xlate_py_from_json((__pyv_37)),
+                                        __XlatePyVal::Str((__pyk_41).to_string()),
+                                        __xlate_py_from_json((__pyv_42)),
                                     )
                                 })
                                 .collect(),
@@ -8387,7 +8437,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
+                    .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8398,14 +8448,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_43| {
+                    .map(|__pyv_48| {
                         __XlatePyVal::Dict(
-                            (__pyv_43)
+                            (__pyv_48)
                                 .iter()
-                                .map(|(__pyk_44, __pyv_45)| {
+                                .map(|(__pyk_49, __pyv_50)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_44).to_string()),
-                                        __xlate_py_from_json((__pyv_45)),
+                                        __XlatePyVal::Str((__pyk_49).to_string()),
+                                        __xlate_py_from_json((__pyv_50)),
                                     )
                                 })
                                 .collect(),
@@ -8450,7 +8500,7 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (cog.regen_calls)
                     .iter()
-                    .map(|__pyv_47| __xlate_py_from_json((__pyv_47)))
+                    .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -8461,14 +8511,14 @@ impl MiqOutputViewTest {
             __XlatePyVal::List(
                 (msg.edits)
                     .iter()
-                    .map(|__pyv_51| {
+                    .map(|__pyv_56| {
                         __XlatePyVal::Dict(
-                            (__pyv_51)
+                            (__pyv_56)
                                 .iter()
-                                .map(|(__pyk_52, __pyv_53)| {
+                                .map(|(__pyk_57, __pyv_58)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_52).to_string()),
-                                        __xlate_py_from_json((__pyv_53)),
+                                        __XlatePyVal::Str((__pyk_57).to_string()),
+                                        __xlate_py_from_json((__pyv_58)),
                                     )
                                 })
                                 .collect(),

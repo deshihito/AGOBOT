@@ -4254,7 +4254,7 @@ impl ChessAiTest {
     }
     pub fn test_each_difficulty_returns_a_legal_move(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope (tests/test_chess_ai.py:21:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope (tests/test_chess_ai.py:21:12)
         }
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
@@ -5150,7 +5150,15 @@ impl ChessPageTurnTest {
             .collect::<Vec<_>>();
         let mut board_before = g.board.into_iter().map(|row| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")).collect::<Vec<_>>();
         let mut interaction = self.make_interaction();
-        (cog.handle_select(interaction, g, labels, "destination", PAGE_NEXT_VALUE, 0)).await;
+        (cog.handle_select(
+            interaction,
+            g,
+            labels,
+            "destination".to_string(),
+            PAGE_NEXT_VALUE,
+            0,
+        ))
+        .await;
         __xlate_assert_false(
             __XlatePyVal::Bool((g.acted)),
             self.__base.long_message,
@@ -5209,7 +5217,7 @@ impl ChessPageTurnTest {
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
         let (mut label, mut dest) = page_labels[0 as usize];
         let mut interaction = self.make_interaction();
-        (cog.handle_select(interaction, g, labels, "destination", label, 1)).await;
+        (cog.handle_select(interaction, g, labels, "destination".to_string(), label, 1)).await;
         __xlate_assert_true(
             __XlatePyVal::Bool((g.acted)),
             self.__base.long_message,

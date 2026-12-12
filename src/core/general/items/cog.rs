@@ -3269,7 +3269,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
         } {
             let mut definition = {
                 let __v = (__get(&items_core.ITEM_DEFS, item_id)).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())

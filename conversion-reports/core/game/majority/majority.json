@@ -2,27 +2,15 @@
  "source": "core/game/majority/majority.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 80,
- "partial": 4,
+ "total": 143,
+ "full": 133,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/game/majority/majority.py:53:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `add_player` has unannotated parameter `user_id`"
-  },
   {
    "src": "core/game/majority/majority.py:65:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `next_round` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/majority/majority.py:73:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `submit` has unannotated parameter `user_id`"
   },
   {
    "src": "core/game/majority/majority.py:87:4",
@@ -63,10 +51,22 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "core/game/majority/majority.py:53:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `add_player` inferred from same-module call sites/defaults: user_id: i64"
+  },
+  {
    "src": "core/game/majority/majority.py:60:4",
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_topic` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/majority/majority.py:73:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `submit` inferred from same-module call sites/defaults: user_id: i64"
   }
  ],
  "llm_filled": 0,

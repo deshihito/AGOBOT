@@ -2,9 +2,9 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 415,
- "full": 353,
- "partial": 13,
+ "total": 473,
+ "full": 411,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:16:0",
@@ -31,16 +31,10 @@
    "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): build_panel"
   },
   {
-   "src": "core/support/server_setup/cog.py:35:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `channel_list_text` has unannotated parameter(s): channel_ids"
-  },
-  {
    "src": "core/support/server_setup/cog.py:61:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post` has unannotated parameter(s): channel"
+   "reason": "function `can_post` has unannotated parameter(s): channel, me"
   },
   {
    "src": "core/support/server_setup/cog.py:71:0",
@@ -52,7 +46,7 @@
    "src": "core/support/server_setup/cog.py:83:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `can_post_v2` has unannotated parameter(s): channel"
+   "reason": "function `can_post_v2` has unannotated parameter(s): channel, me"
   },
   {
    "src": "core/support/server_setup/cog.py:93:0",
@@ -223,36 +217,6 @@
    "reason": "function `check_onboarding_permissions` has unannotated parameter(s): guild, channel"
   },
   {
-   "src": "core/support/server_setup/cog.py:427:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:427:78",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:432:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:432:83",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:437:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
    "src": "core/support/server_setup/cog.py:441:11",
    "node": "Call",
    "rule": "py-isinstance",
@@ -321,6 +285,18 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/support/server_setup/cog.py:35:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `channel_list_text` inferred from same-module call sites/defaults: channel_ids: Vec<i64>"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:47:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/server_setup/cog.py:111:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -369,6 +345,18 @@
    "reason": "get_cog returns registration metadata, not the typed cog instance"
   },
   {
+   "src": "core/support/server_setup/cog.py:427:42",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:427:78",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
    "src": "core/support/server_setup/cog.py:429:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -379,6 +367,12 @@
    "node": "MethodCall",
    "rule": "py-discord-cog",
    "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:432:42",
+   "node": "Call",
+   "rule": "py-getattr",
+   "reason": "hasattr on Value modelled as object key presence"
   }
  ],
  "llm_filled": 0,

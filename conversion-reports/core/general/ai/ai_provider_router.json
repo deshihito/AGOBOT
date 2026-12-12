@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 706,
- "full": 628,
+ "total": 716,
+ "full": 639,
  "partial": 35,
  "unsupported": [
   {
@@ -203,12 +203,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:284:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:299:4",

@@ -1312,7 +1312,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                             serde_json::to_value(
                                 &(__str_of(&{
                                     let __v = (__get(&entry, "reason")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::Value::String(("").to_string())
@@ -1362,7 +1362,7 @@ pub fn _clean_state(raw: &Value) -> Value {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"PRISON_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -1398,7 +1398,7 @@ pub fn shared_store() -> PrisonStore {
     (__global__shared_store().lock().unwrap().clone()).unwrap()
 }
 
-pub fn format_remaining(seconds: f64) -> String {
+pub fn format_remaining(mut seconds: f64) -> String {
     seconds = (0.0).max((seconds as f64));
     if seconds < 60.0 {
         return "1分未満".to_string();
@@ -1421,7 +1421,7 @@ pub fn format_remaining(seconds: f64) -> String {
 pub fn block_message(
     user_id: String,
     now: Option<__XlateDatetime>,
-    store: Option<PrisonStore>,
+    mut store: Option<PrisonStore>,
 ) -> Option<String> {
     store = if store.is_some() {
         store

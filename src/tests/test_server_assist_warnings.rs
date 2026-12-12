@@ -2671,7 +2671,7 @@ impl FakeUser {
                 &({
                     let __v = ({
                         let __v = (roles).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             __v
                         } else {
                             serde_json::to_value(&(vec![])).unwrap()

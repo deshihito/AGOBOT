@@ -1959,7 +1959,8 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name, display_name, fallback_name, resolve_display_names (tests/test_user_names.py:7:0)
+pub use crate::core::general::user_names::display_name;
+// UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name, fallback_name, resolve_display_names (tests/test_user_names.py:7:0)
 
 #[derive(Debug)]
 pub struct FakeBot {
@@ -1977,7 +1978,7 @@ impl FakeBot {
         __this._cached = Some(
             ({
                 let __v = (cached).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -1987,7 +1988,7 @@ impl FakeBot {
         __this._fetched = Some(
             ({
                 let __v = (fetched).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -2274,13 +2275,13 @@ impl UserNamesTest {
             .unwrap(),
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(((display_name(bot, 5, ())).await).to_string()),
+            __XlatePyVal::Str(((display_name(bot, 5, { None })).await).to_string()),
             __XlatePyVal::Str(("単独").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str(((display_name(bot, 6, ())).await).to_string()),
+            __XlatePyVal::Str(((display_name(bot, 6, { None })).await).to_string()),
             __XlatePyVal::Str(("ユーザー(…0006)").to_string()),
             self.__base.long_message,
             None,

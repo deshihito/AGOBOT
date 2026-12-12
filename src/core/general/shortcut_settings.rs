@@ -290,7 +290,7 @@ pub fn __data__TRIGGER_RE() -> &'static __XlatePattern {
 pub fn effective_params(item: &Value) -> Value {
     let mut action = {
         let __v = (__get(&item, "action")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -340,13 +340,16 @@ pub fn _validate_params(action: &Value, params: &Value) -> Value {
     if spec.is_none() {
         return (params).clone();
     }
-    crate::core::general::action_registry::validate_params((spec).unwrap(), Some((params).clone()))
+    crate::core::general::action_registry::validate_params(
+        spec.clone().unwrap(),
+        Some((params).clone()),
+    )
 }
 
-pub fn validate_trigger(trigger: String) -> String {
+pub fn validate_trigger(mut trigger: String) -> String {
     trigger = format!("{}", {
         let __v = (trigger).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -358,7 +361,10 @@ pub fn validate_trigger(trigger: String) -> String {
     .map(|__s| __s.to_string())
     .collect::<Vec<String>>()
     .join(" ");
-    if !((__data__TRIGGER_RE().fullmatch(&trigger)).is_some()) {
+    if !((__data__TRIGGER_RE().fullmatch(&trigger))
+        .as_ref()
+        .is_some_and(|__x| true))
+    {
         __xlate_raise(
             "ValueError",
             format!(

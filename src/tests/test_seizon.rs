@@ -4238,23 +4238,25 @@ impl HourlyProfileTests {
                 ))
             })
             .collect::<Vec<_>>();
-        records += (0..2)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                self._rec(__XlateDatetime::new(
-                    2026,
-                    11,
-                    6,
-                    10,
-                    0,
-                    0,
-                    0,
-                    Some(__data_JST()),
-                ))
-            })
-            .collect::<Vec<_>>();
-        records += vec![self._rec(__XlateDatetime::new(
+        records.extend(
+            (0..2)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    self._rec(__XlateDatetime::new(
+                        2026,
+                        11,
+                        6,
+                        10,
+                        0,
+                        0,
+                        0,
+                        Some(__data_JST()),
+                    ))
+                })
+                .collect::<Vec<_>>(),
+        );
+        records.extend(vec![self._rec(__XlateDatetime::new(
             2026,
             11,
             5,
@@ -4263,8 +4265,8 @@ impl HourlyProfileTests {
             0,
             0,
             Some(__data_JST()),
-        ))];
-        records += vec![self._rec(__XlateDatetime::new(
+        ))]);
+        records.extend(vec![self._rec(__XlateDatetime::new(
             2026,
             11,
             4,
@@ -4273,7 +4275,7 @@ impl HourlyProfileTests {
             0,
             0,
             Some(__data_JST()),
-        ))];
+        ))]);
         let mut profile = a.average_hourly_profile(records, self.now);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4340,22 +4342,24 @@ impl HourlyProfileTests {
                 ))
             })
             .collect::<Vec<_>>();
-        records += (0..3)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                self._rec(__XlateDatetime::new(
-                    2026,
-                    12,
-                    1,
-                    12,
-                    0,
-                    0,
-                    0,
-                    Some(__data_JST()),
-                ))
-            })
-            .collect::<Vec<_>>();
+        records.extend(
+            (0..3)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    self._rec(__XlateDatetime::new(
+                        2026,
+                        12,
+                        1,
+                        12,
+                        0,
+                        0,
+                        0,
+                        Some(__data_JST()),
+                    ))
+                })
+                .collect::<Vec<_>>(),
+        );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -4378,22 +4382,24 @@ impl HourlyProfileTests {
                 ))
             })
             .collect::<Vec<_>>();
-        records += (0..10)
-            .collect::<Vec<i64>>()
-            .iter()
-            .map(|_| {
-                self._rec(__XlateDatetime::new(
-                    2026,
-                    11,
-                    5,
-                    12,
-                    0,
-                    0,
-                    0,
-                    Some(__data_JST()),
-                ))
-            })
-            .collect::<Vec<_>>();
+        records.extend(
+            (0..10)
+                .collect::<Vec<i64>>()
+                .iter()
+                .map(|_| {
+                    self._rec(__XlateDatetime::new(
+                        2026,
+                        11,
+                        5,
+                        12,
+                        0,
+                        0,
+                        0,
+                        Some(__data_JST()),
+                    ))
+                })
+                .collect::<Vec<_>>(),
+        );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

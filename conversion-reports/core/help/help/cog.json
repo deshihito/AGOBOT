@@ -2,8 +2,8 @@
  "source": "core/help/help/cog.py",
  "from": "python",
  "to": "rust",
- "total": 388,
- "full": 343,
+ "total": 394,
+ "full": 351,
  "partial": 9,
  "unsupported": [
   {
@@ -37,22 +37,10 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_from_interaction, wrap_panel_view"
   },
   {
-   "src": "core/help/help/cog.py:39:43",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
    "src": "core/help/help/cog.py:47:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_category` has unannotated parameter(s): catalog"
-  },
-  {
-   "src": "core/help/help/cog.py:92:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (specs) escape into enclosing scope"
   },
   {
    "src": "core/help/help/cog.py:118:0",

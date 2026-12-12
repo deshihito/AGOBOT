@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 838,
- "full": 769,
+ "full": 773,
  "partial": 41,
  "unsupported": [
-  {
-   "src": "tests/test_vc_auto_start.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings"
-  },
   {
    "src": "tests/test_vc_auto_start.py:41:4",
    "node": "Function",
@@ -23,24 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `delete` has unannotated parameter(s): key"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:55:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:65:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_vc_auto_start.py:73:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_vc_auto_start_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_auto_start.py:115:8",

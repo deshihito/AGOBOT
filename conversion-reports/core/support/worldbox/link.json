@@ -2,64 +2,10 @@
  "source": "core/support/worldbox/link.py",
  "from": "python",
  "to": "rust",
- "total": 270,
- "full": 250,
- "partial": 9,
+ "total": 278,
+ "full": 266,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/support/worldbox/link.py:37:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/worldbox/link.py:41:25",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/worldbox/link.py:57:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:61:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:67:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:78:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:116:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/link.py:117:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/worldbox/link.py:119:36",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
   {
    "src": "core/support/worldbox/link.py:119:61",
    "node": "MethodCall",

@@ -2141,14 +2141,14 @@ pub fn _status(
         .collect(),
     );
     if ts.is_some() {
-        row["created_timestamp"] = serde_json::to_value(&(ts)).unwrap();
+        row["created_timestamp"] = serde_json::to_value(&(ts.unwrap())).unwrap();
     }
     if quote.is_some() {
-        row["quote"] = serde_json::to_value(&(quote)).unwrap();
+        row["quote"] = serde_json::to_value(&(quote.clone().unwrap())).unwrap();
     }
     if metrics.is_some() {
         {
-            let __src = serde_json::to_value(&(metrics)).unwrap();
+            let __src = metrics.clone().unwrap();
             if let Some(__o) = __src.as_object() {
                 for (__k, __v) in __o {
                     (row)
@@ -2160,7 +2160,7 @@ pub fn _status(
         };
     }
     if media.is_some() {
-        row["media"] = serde_json::to_value(&(media)).unwrap();
+        row["media"] = serde_json::to_value(&(media.clone().unwrap())).unwrap();
     }
     row
 }
@@ -3633,20 +3633,22 @@ impl FxFetcherTest {
             )
             .unwrap(),
         ));
-        let (mut items, mut uid) = (fetcher.poll(serde_json::Value::Object(
-            vec![
-                (
-                    ("platform").to_string(),
-                    serde_json::to_value(&("x")).unwrap(),
-                ),
-                (
-                    ("key").to_string(),
-                    serde_json::to_value(&("jack")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )))
+        let (mut items, mut uid) = (fetcher.poll(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("platform").to_string(),
+                        serde_json::to_value(&("x")).unwrap(),
+                    ),
+                    (
+                        ("key").to_string(),
+                        serde_json::to_value(&("jack")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        ))
         .await;
         {
             let __v = match &(uid) {

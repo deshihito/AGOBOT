@@ -40,7 +40,7 @@
    "src": "tests/test_chess_ai.py:21:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope"
   },
   {
    "src": "tests/test_chess_ai.py:30:8",

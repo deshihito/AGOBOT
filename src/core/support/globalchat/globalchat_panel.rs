@@ -140,7 +140,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `core.support.globalchat` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text (core/support/globalchat/globalchat_panel.py:23:0)
+pub use crate::core::support::server_setup::cog::channel_list_text;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -174,8 +174,8 @@ impl GlobalChatSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `show_globalchat_settings` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:210:4)
-    // UNIMPLEMENTED: function `show_globalchat_moderation` has unannotated parameter(s): interaction (core/support/globalchat/globalchat_panel.py:219:4)
+    // UNIMPLEMENTED: return type of `show_globalchat_settings` cannot be determined uniquely from its return statements (core/support/globalchat/globalchat_panel.py:210:4)
+    // UNIMPLEMENTED: return type of `show_globalchat_moderation` cannot be determined uniquely from its return statements (core/support/globalchat/globalchat_panel.py:219:4)
 }
 
 fn main() {}

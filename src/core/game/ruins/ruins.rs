@@ -757,7 +757,7 @@ impl RuinsGame {
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.rng = {
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()

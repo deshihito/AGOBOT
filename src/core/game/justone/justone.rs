@@ -484,7 +484,7 @@ pub fn normalize(text: String) -> String {
         &"NFKC",
         &format!("{}", {
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -551,13 +551,13 @@ impl JustOneSession {
         }
         Some(self.word())
     }
-    pub fn submit_hint(&mut self, user_id: i64, hint: String) -> bool {
+    pub fn submit_hint(&mut self, user_id: i64, mut hint: String) -> bool {
         if self.finished() || user_id == self.guesser() || !self.players.contains(&(user_id)) {
             return false;
         }
         hint = format!("{}", {
             let __v = (hint).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -587,7 +587,7 @@ impl JustOneSession {
     pub fn answer(&mut self, text: String) -> bool {
         self.guess = Some(format!("{}", {
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()

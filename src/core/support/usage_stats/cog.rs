@@ -1441,9 +1441,12 @@ pub fn _action_label(action_id: String) -> Option<String> {
     let mut spec =
         crate::core::general::action_registry::default_registry().get(action_id, { None });
     if spec.is_some() {
-        spec.label
+        Some(spec.clone().unwrap().label)
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     }
 }
 
@@ -1476,7 +1479,7 @@ pub fn _started_date(started_at: String) -> String {
                             || -> Option<String> {
                                 return Some({
                                     let __v = (started_at).clone();
-                                    if !__v.is_empty() {
+                                    if !(__v).is_empty() {
                                         __v
                                     } else {
                                         "不明".to_string()
@@ -1645,7 +1648,7 @@ impl UsageStatsCog {
         let mut data = crate::core::support::usage_stats::usage_stats::get_store().snapshot();
         let mut commands_count = {
             let __v = (__get(&data, "commands")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -1653,7 +1656,7 @@ impl UsageStatsCog {
         };
         let mut actions_count = {
             let __v = (__get(&data, "actions")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -1686,7 +1689,7 @@ impl UsageStatsCog {
             let __v = (__get(
                 &{
                     let __v = (__get(&data, "daily")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -1695,7 +1698,7 @@ impl UsageStatsCog {
                 &today,
             ))
             .clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -1703,7 +1706,7 @@ impl UsageStatsCog {
         };
         let mut today_commands = ({
             let __v = (__get(&today_bucket, "commands")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
@@ -1711,7 +1714,7 @@ impl UsageStatsCog {
         } as i64);
         let mut today_actions = ({
             let __v = (__get(&today_bucket, "actions")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
@@ -1732,11 +1735,7 @@ impl UsageStatsCog {
         embed.add_field("概要".to_string(), format!("**集計期間:** {} 〜 {}\n**リクエスト総数:** {} 件（コマンド呼び出し {} 件 + アクション実行 {} 件）\n**本日:** {} 件（コマンド {} 件 + アクション {} 件）", _started_date(__get_str(&data, "started_at", "")), today, total_commands + total_actions, total_commands, total_actions, today_commands + today_actions, today_commands, today_actions), false);
         let mut guild_field = (self._guild_growth_field()).await;
         if guild_field.is_some() {
-            embed.add_field(
-                "導入".to_string(),
-                guild_field.clone().unwrap_or_default(),
-                false,
-            );
+            embed.add_field("導入".to_string(), guild_field.clone().unwrap(), false);
         }
         embed.add_field(
             "コマンド使用率トップ10".to_string(),

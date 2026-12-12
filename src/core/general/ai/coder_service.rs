@@ -749,7 +749,7 @@ pub fn _profile_name() -> String {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "main".to_string()
@@ -847,7 +847,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
             }
             if name.as_str() == "walkthrough.md" {
                 let mut r#match = re.search("## Result\\s*\\n(.*?)(?:\\n## |\\Z)", text, re.DOTALL);
-                if (r#match).is_some() {
+                if (r#match).as_ref().is_some_and(|__x| true) {
                     let mut text = r#match.as_ref().unwrap().group(1).trim().to_string();
                 }
             }
@@ -883,7 +883,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
         let mut detail = stderr_bytes.decode("utf-8").strip()
             || !(final_text).is_empty()
             || !(format!("exit code {}", process.returncode)).is_empty();
-        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !__v.is_empty() { __v } else { "-".to_string() } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !(__v).is_empty() { __v } else { "-".to_string() } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
         __xlate_raise(
             "RuntimeError",
             format!("{}", "AGO CODE harness did not complete"),
@@ -898,7 +898,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
     final_text
 }
 
-pub async fn reply(prompt: String, user_id: i64) -> CoderReply {
+pub async fn reply(mut prompt: String, user_id: i64) -> CoderReply {
     prompt = prompt.trim().to_string();
     if !(!(prompt).is_empty()) || ((prompt).chars().count() as i64) > 4000 {
         __xlate_raise("ValueError", format!("{}", "prompt is invalid"));

@@ -793,7 +793,7 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
         .map(|i| __xlate_slice_vec(&tiles, Some(*i as i64), Some(*i + 10 as i64), None))
         .collect::<Vec<_>>())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![vec![("・".to_string(), (60, 60, 60))]]

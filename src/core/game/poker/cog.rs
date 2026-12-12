@@ -1477,7 +1477,7 @@ pub fn __data__DEFAULT_CHIPS_PATH() -> &'static PathBuf {
 pub fn chips_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"POKER_CHIPS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             __data__DEFAULT_CHIPS_PATH()
@@ -1682,8 +1682,30 @@ impl ChipCustodyStore {
             }
         }
     }
-    pub fn set<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
-        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `channel_id`")
+    pub fn set(&mut self, channel_id: i64, user_id: i64, amount: i64) {
+        let mut channel = (self.data)
+            .as_object_mut()
+            .unwrap()
+            .entry(format!("{}", channel_id))
+            .or_insert(serde_json::Value::Object(vec![].into_iter().collect()))
+            .clone();
+        if amount > 0 {
+            channel[format!("{}", user_id)] = serde_json::to_value(&(amount as i64)).unwrap();
+        } else {
+            (channel)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&format!("{}", user_id))
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+        }
+        if !(__truthy(&(channel))) {
+            (self.data)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&format!("{}", channel_id))
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+        }
+        self._save();
     }
     // UNIMPLEMENTED: return type of `entries` cannot be determined uniquely from its return statements (core/game/poker/cog.py:330:4)
 }

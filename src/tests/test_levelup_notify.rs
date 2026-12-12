@@ -4167,9 +4167,9 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support.levelup` resolved via crate::
 
+pub use crate::core::general::exp::levelup::get_levelup_settings;
 pub use crate::core::general::exp::levelup::LevelUpMixin;
 pub use crate::core::general::exp::levelup::LEVELUP_SECTION;
-// UNIMPLEMENTED: project import `core.general.exp.levelup` has unresolved symbol(s): get_levelup_settings (tests/test_levelup_notify.py:22:0)
 
 // UNIMPLEMENTED: project import `core.support.levelup` has unresolved symbol(s): LevelUpChannelSelect, LevelUpNotifyPanel, LevelUpResetChannelButton, LevelUpToggleButton (tests/test_levelup_notify.py:23:0)
 
@@ -4190,7 +4190,7 @@ impl FakeStore {
             serde_json::to_value(
                 &({
                     let __v = (sections).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -4235,10 +4235,10 @@ pub fn fake_channel(cid: i64, view: bool, send: bool, attach: bool) -> __XlateNa
     __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(cid)).unwrap()), ("mention".to_string(), serde_json::to_value(&(format!("<#{}>", cid))).unwrap()), ("permissions_for".to_string(), serde_json::to_value(&(|me, _p| _p)).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())])
 }
 
-pub fn fake_guild(channels: Option<HashMap<i64, __XlateNamespace>>) -> __XlateNamespace {
+pub fn fake_guild(mut channels: Option<HashMap<i64, __XlateNamespace>>) -> __XlateNamespace {
     channels = {
         let __v = (channels).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())

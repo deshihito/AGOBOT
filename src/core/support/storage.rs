@@ -1018,7 +1018,7 @@ pub fn _lock_for(path: String) -> std::sync::Arc<__XlateLock> {
     }
 }
 
-pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
+pub fn _value_matches(mut value: &Value, r#match: &Value) -> bool {
     if (value.is_string()) {
         {
             __xlate_install_exc_hook();
@@ -1152,7 +1152,7 @@ impl KVStore {
     }
     pub fn new(
         namespace: String,
-        client: &Value,
+        mut client: &Value,
         path: Option<String>,
         timeout: f64,
         retry_delay: f64,
@@ -1217,12 +1217,12 @@ impl KVStore {
             client,
             path: {
                 let __v = (path).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     {
                         let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                             __v.unwrap()
                         } else {
                             DEFAULT_PATH.to_string()
@@ -1324,7 +1324,10 @@ impl KVStore {
             let mut response = (self._run(build)).await;
             let mut rows = {
                 let __v = (getattr(response, "data", ())).clone();
-                if false {
+                if {
+                    let _ = (__v);
+                    false
+                } {
                     __v
                 } else {
                     vec![]
@@ -1391,7 +1394,7 @@ impl KVStore {
         while __truthy(
             &({
                 let __v = (self._pending).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     serde_json::to_value(&(self.remote_enabled())).unwrap()
                 } else {
                     __v
@@ -1617,7 +1620,7 @@ impl KVStore {
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
-    pub async fn load_one(&self, key: String) -> Value {
+    pub async fn load_one(&self, mut key: String) -> Value {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
@@ -1630,7 +1633,10 @@ impl KVStore {
             self._remote_recovered("読み込み".to_string());
             let mut rows = {
                 let __v = (getattr(response, "data", ())).clone();
-                if false {
+                if {
+                    let _ = (__v);
+                    false
+                } {
                     __v
                 } else {
                     vec![]
@@ -1656,7 +1662,7 @@ impl KVStore {
         let mut local = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         local.get(key)
     }
-    pub async fn set(&self, key: String, value: &Value, wait: bool) {
+    pub async fn set(&self, mut key: String, value: &Value, wait: bool) {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {
@@ -1690,7 +1696,7 @@ impl KVStore {
             self._spawn(self._write_in_background(key));
         }
     }
-    pub async fn delete(&self, key: String, wait: bool) {
+    pub async fn delete(&self, mut key: String, wait: bool) {
         key = format!("{}", key);
         if self._remote_only {
             if !(self.remote_enabled()) {

@@ -8,6 +8,8 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4176,8 +4178,9 @@ fn __xlate_assert_count_eq(
 
 // project import `config` resolved via crate::
 
+pub use crate::core::economy_image::render_market_chart_png;
 pub use crate::core::economy_image::PanelRow;
-// UNIMPLEMENTED: project import `core.economy_image` has unresolved symbol(s): render_market_chart_png, render_panel_png (tests/test_economy_image.py:23:0)
+// UNIMPLEMENTED: project import `core.economy_image` has unresolved symbol(s): render_panel_png (tests/test_economy_image.py:23:0)
 
 // project import `core.general.circulation` resolved via crate::
 
@@ -4326,8 +4329,8 @@ impl RendererBasicsTest {
                 vec![],
                 vec![],
                 crate::core::general::market::market::TOKEN_NAME,
-                (),
-                "economy-market-chart",
+                { None },
+                "economy-market-chart".to_string(),
             )) {
                 Some(__pyv_5) => __XlatePyVal::Bytes((__pyv_5).clone()),
                 None => __XlatePyVal::Null,
@@ -4385,9 +4388,18 @@ impl RendererBasicsTest {
             .collect::<Vec<_>>();
         let mut png = render_market_chart_png(
             buckets,
-            crate::core::general::market::market::moving_average(closes, 20),
+            crate::core::general::market::market::moving_average(
+                {
+                    let __src: Vec<Value> = (closes);
+                    __src
+                        .into_iter()
+                        .map(|__x| (__x).as_f64().unwrap())
+                        .collect::<Vec<f64>>()
+                },
+                20,
+            ),
             crate::core::general::market::market::TOKEN_NAME,
-            serde_json::Value::Object(
+            Some(serde_json::Value::Object(
                 vec![
                     (
                         ("rate").to_string(),
@@ -4412,8 +4424,8 @@ impl RendererBasicsTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
-            "economy-market-chart",
+            )),
+            "economy-market-chart".to_string(),
         );
         {
             let __v = match &(png) {

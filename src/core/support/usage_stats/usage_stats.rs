@@ -1220,7 +1220,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 300.0;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"USAGE_STATS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -1298,7 +1298,7 @@ pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&bucket, "commands")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1312,7 +1312,7 @@ pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&bucket, "actions")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1347,7 +1347,7 @@ pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&bucket, "commands")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1361,7 +1361,7 @@ pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&bucket, "actions")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1395,7 +1395,8 @@ impl UsageStatsStore {
         if self._path != _DEFAULT_PATH {
             return (crate::core::support::data_paths::read_json(&(self._path))).unwrap();
         }
-        (crate::core::support::data_paths::load_migrated(&(self._path), _STRAY_PATH, true)).unwrap()
+        (crate::core::support::data_paths::load_migrated(&(self._path), &(_STRAY_PATH), true))
+            .unwrap()
     }
     pub fn _load(&self) -> Value {
         let mut raw = self._read_raw();
@@ -1523,13 +1524,13 @@ impl UsageStatsStore {
             }
         }
     }
-    pub fn _record(&self, kind: String, key: String, now: Option<__XlateDatetime>) {
+    pub fn _record(&self, kind: String, key: String, mut now: Option<__XlateDatetime>) {
         if !(!(key).is_empty()) {
             return;
         }
         now = Some({
             let __v = (now).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(__data_JST()))
@@ -1555,7 +1556,7 @@ impl UsageStatsStore {
             &(__get_or(&bucket, &key, serde_json::to_value(&(0)).unwrap()) + 1),
         )
         .unwrap();
-        let mut day = _today_key((now).unwrap());
+        let mut day = _today_key(now.clone().unwrap());
         let mut daily = (self._data)
             .get("daily")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "daily")))
@@ -1580,7 +1581,9 @@ impl UsageStatsStore {
             .get(kind.as_str())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str())))
             .clone() += 1;
-        let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").isoformat();
+        let mut cutoff = ((now.clone().unwrap().astimezone(__data_JST()).date())
+            - (__XlateTimedelta::from_parts(DAILY_KEEP_DAYS - 1, 0, 0, 0, 0, 0, 0)))
+        .isoformat();
         for old in {
             let __v = (daily);
             let mut __items: Vec<Value> = Vec::new();
@@ -1602,7 +1605,11 @@ impl UsageStatsStore {
         {
             // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/usage_stats/usage_stats.py:178:16)
         }
-        let mut hour = now.astimezone(__data_JST()).strftime("%Y-%m-%dT%H");
+        let mut hour = now
+            .clone()
+            .unwrap()
+            .astimezone(__data_JST())
+            .strftime(&"%Y-%m-%dT%H");
         let mut hourly = (self._data)
             .get("hourly")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly")))
@@ -1627,7 +1634,9 @@ impl UsageStatsStore {
             .get(kind.as_str())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str())))
             .clone() += 1;
-        let mut hour_cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").strftime("%Y-%m-%dT%H");
+        let mut hour_cutoff = ((now.clone().unwrap().astimezone(__data_JST()))
+            - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, HOURLY_KEEP_HOURS - 1, 0)))
+        .strftime(&"%Y-%m-%dT%H");
         for old in {
             let __v = (hourly);
             let mut __items: Vec<Value> = Vec::new();
@@ -1654,10 +1663,10 @@ impl UsageStatsStore {
         self._maybe_flush();
     }
     pub fn record_command(&self, name: String, now: Option<__XlateDatetime>) {
-        self._record("commands".to_string(), name, now);
+        self._record("commands".to_string(), name, Some(now.clone().unwrap()));
     }
     pub fn record_action(&self, action_id: String, now: Option<__XlateDatetime>) {
-        self._record("actions".to_string(), action_id, now);
+        self._record("actions".to_string(), action_id, Some(now.clone().unwrap()));
     }
     pub fn reset(&self, now: Option<__XlateDatetime>) {
         let __lock_6 = {
@@ -1666,9 +1675,12 @@ impl UsageStatsStore {
             __XlateLockGuard { lock: __l }
         };
         self._data = _empty_data({
-            let __v = (now).clone();
-            if __v.is_some() {
-                __v.unwrap()
+            let __v = (now.clone().unwrap()).clone();
+            if {
+                let _ = &(__v);
+                true
+            } {
+                __v
             } else {
                 __XlateDatetime::now(Some(__data_JST()))
             }

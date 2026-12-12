@@ -3090,7 +3090,7 @@ impl LocalizationCog {
             None
         }
     }
-    pub async fn set_locale(&self, guild_id: i64, locale: String) -> String {
+    pub async fn set_locale(&self, guild_id: i64, mut locale: String) -> String {
         locale = crate::core::support::localization::localization::normalize_locale(
             &(serde_json::to_value(&(locale)).unwrap()),
         );
@@ -3116,8 +3116,8 @@ impl LocalizationCog {
                 HashMap::new()
             )
         );
-        if (note).is_some() {
-            description = format!("{}\n\n{}", note, description);
+        if (note).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            description = format!("{}\n\n{}", note.clone().unwrap(), description);
         }
         __XlateEmbed::new(
             Some(crate::core::support::localization::localization::text(

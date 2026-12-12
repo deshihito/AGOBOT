@@ -124,7 +124,7 @@
    "src": "core/vc/music/playback.py:228:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_send_message` has unannotated parameter(s): ctx_or_interaction, text"
+   "reason": "function `_send_message` has unannotated parameter(s): ctx_or_interaction"
   },
   {
    "src": "core/vc/music/playback.py:264:4",

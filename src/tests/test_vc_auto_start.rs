@@ -2052,9 +2052,9 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.vc` resolved via crate::
 
+pub use crate::core::vc::auto_start::get_vc_auto_start_settings;
 pub use crate::core::vc::auto_start::plan_auto_start;
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
-// UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings (tests/test_vc_auto_start.py:24:0)
 
 #[derive(Clone, Debug)]
 pub struct FakeKV {
@@ -2211,7 +2211,7 @@ impl SettingsTest {
             42,
             VC_AUTO_START_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
                     (
@@ -2221,7 +2221,9 @@ impl SettingsTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         let mut settings = get_vc_auto_start_settings(store, 42);
@@ -2263,7 +2265,7 @@ impl SettingsTest {
             42,
             VC_AUTO_START_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (("tts").to_string(), serde_json::to_value(&("yes")).unwrap()),
                     (
@@ -2273,7 +2275,9 @@ impl SettingsTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         let mut settings = get_vc_auto_start_settings(store, 42);

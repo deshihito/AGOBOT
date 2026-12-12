@@ -2,8 +2,8 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 662,
- "full": 564,
+ "total": 669,
+ "full": 573,
  "partial": 46,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.commentgacha.cog` has unresolved symbol(s): CommentGachaCog"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_commentgacha_settings.py:88:8",

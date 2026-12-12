@@ -19,6 +19,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -726,7 +731,7 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
                     minimum,
                     ({
                         let __v = (std::env::var(&name).unwrap_or_else(|_| "".to_string())).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             serde_json::to_value(&(__v)).unwrap()
                         } else {
                             serde_json::to_value(&(default)).unwrap()
@@ -859,7 +864,7 @@ pub const SNS_GITHUB_KINDS: &[(&str, &str)] =
 pub fn parse_github_repo(raw: String) -> String {
     let mut text = {
         let __v = (raw).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -872,7 +877,7 @@ pub fn parse_github_repo(raw: String) -> String {
         text,
         re.I,
     );
-    if (r#match).is_some() {
+    if (r#match).as_ref().is_some_and(|__x| true) {
         let (mut owner, mut repo) = (
             r#match.as_ref().unwrap().group(1),
             r#match.as_ref().unwrap().group(2),
@@ -894,8 +899,12 @@ pub fn parse_github_repo(raw: String) -> String {
         let (mut owner, mut repo) = parts;
     }
     let mut repo = repo.removesuffix(".git");
-    if !((__data__GH_OWNER_RE().fullmatch(&owner)).is_some())
-        || !((__data__GH_REPO_RE().fullmatch(&repo)).is_some())
+    if !((__data__GH_OWNER_RE().fullmatch(&owner))
+        .as_ref()
+        .is_some_and(|__x| true))
+        || !((__data__GH_REPO_RE().fullmatch(&repo))
+            .as_ref()
+            .is_some_and(|__x| true))
         || std::collections::HashSet::from([".".to_string(), "..".to_string()]).contains(&repo)
     {
         __xlate_raise(
@@ -918,12 +927,12 @@ pub fn parse_github_repo(raw: String) -> String {
 pub fn _sns_github_token() -> String {
     {
         let __v = (std::env::var(&"GITHUB_TOKEN").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             {
                 let __v = (std::env::var(&"GH_TOKEN").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "".to_string()
@@ -1097,7 +1106,7 @@ impl SnsItem {
 pub fn _sns_text(value: Option<String>) -> String {
     let mut text = __XlatePattern::new(&"<br\\s*/?>").sub(&"\n", &{
         let __v = (value).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -1108,7 +1117,7 @@ pub fn _sns_text(value: Option<String>) -> String {
 }
 
 pub fn sns_epoch(value: Option<String>) -> Option<i64> {
-    if !((value).is_some()) {
+    if !((value).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/sns.py:194:4)
@@ -1182,13 +1191,13 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         let mut guid = node.findtext("guid") || link.strip();
         let mut r#match = {
             let __v = (__XlatePattern::new(&"/status/(\\d+)").search(&link)).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 Some(__v.unwrap())
             } else {
                 __XlatePattern::new(&"/status/(\\d+)").search(&guid)
             }
         };
-        let mut item_id = if (r#match).is_some() {
+        let mut item_id = if (r#match).as_ref().is_some_and(|__x| true) {
             r#match.as_ref().unwrap().group(1)
         } else {
             guid
@@ -1198,7 +1207,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         }
         let mut text = {
             let __v = (_sns_text(node.findtext("description"))).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 _sns_text(node.findtext("title"))
@@ -1224,7 +1233,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
 pub fn normalize_rss_url(raw: String) -> String {
     let mut text = {
         let __v = (raw).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1267,7 +1276,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), { None }, false, { None }, { None }, { None }, ()));
+            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !(__v).is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), { None }, false, { None }, { None }, { None }, ()));
         }
         return (title, items);
     }
@@ -1281,7 +1290,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         }
         let mut item_title = {
             let __v = (_sns_text(node.findtext("title"))).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 _sns_text(node.findtext("description"))
@@ -1292,10 +1301,10 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
     (channel_title, items)
 }
 
-pub fn parse_x_username(raw: String) -> String {
+pub fn parse_x_username(mut raw: String) -> String {
     raw = {
         let __v = (raw).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1304,7 +1313,7 @@ pub fn parse_x_username(raw: String) -> String {
     .trim()
     .to_string();
     let mut r#match = re.r#match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
-    let mut name = if (r#match).is_some() {
+    let mut name = if (r#match).as_ref().is_some_and(|__x| true) {
         r#match.as_ref().unwrap().group(1)
     } else {
         {
@@ -1313,7 +1322,10 @@ pub fn parse_x_username(raw: String) -> String {
                 .to_string()
         }
     };
-    if !((__data__X_USER_RE().fullmatch(&name)).is_some()) {
+    if !((__data__X_USER_RE().fullmatch(&name))
+        .as_ref()
+        .is_some_and(|__x| true))
+    {
         __xlate_raise(
             "SnsError|Exception|Exception",
             format!(
@@ -1346,7 +1358,7 @@ pub fn _sns_fx_base() -> String {
         let __chars = "/";
         {
             let __v = (std::env::var(&"FXTWITTER_API_BASE").ok()).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "https://api.fxtwitter.com".to_string()
@@ -1370,12 +1382,12 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
     if !(!(parts).is_empty())
         || !(({
             let __v = (item.views).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                 Some(__v.unwrap())
             } else {
                 {
                     let __v = (item.likes).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                         Some(__v.unwrap())
                     } else {
                         item.reposts
@@ -1383,7 +1395,8 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
                 }
             }
         })
-        .is_some())
+        .as_ref()
+        .is_some_and(|__x| (*__x != 0)))
     {
         return { None };
     }
@@ -1410,10 +1423,10 @@ impl SnsFetcher {
     ) -> (i64, Vec<u8>) {
         todo!("UNIMPLEMENTED: method `_get` has unannotated parameter `params`")
     }
-    pub async fn resolve_youtube(&mut self, raw: String) -> String {
+    pub async fn resolve_youtube(&mut self, mut raw: String) -> String {
         raw = {
             let __v = (raw).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1430,14 +1443,18 @@ impl SnsFetcher {
                 ),
             );
         }
-        if (__data__YT_ID_RE().fullmatch(&raw)).is_some() {
+        if (__data__YT_ID_RE().fullmatch(&raw))
+            .as_ref()
+            .is_some_and(|__x| true)
+        {
             return raw;
         }
         let mut r#match =
             __XlatePattern::new(&"youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})").search(&raw);
-        if (r#match).is_some() {
+        if (r#match).as_ref().is_some_and(|__x| true) {
             return r#match.as_ref().unwrap().group(1);
         }
+        let mut page_url: String = String::new();
         if (raw.to_lowercase().starts_with(&"http://")
             || raw.to_lowercase().starts_with(&"https://"))
         {
@@ -1457,7 +1474,7 @@ impl SnsFetcher {
                     ),
                 );
             }
-            let mut page_url = __xlate_index(
+            page_url = __xlate_index(
                 &__xlate_index(
                     &raw.split(&"?")
                         .map(|__s| __s.to_string())
@@ -1475,13 +1492,16 @@ impl SnsFetcher {
                 raw.trim_start_matches(|__c: char| __chars.contains(__c))
                     .to_string()
             };
-            if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle)).is_some()) {
+            if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle))
+                .as_ref()
+                .is_some_and(|__x| true))
+            {
                 __xlate_raise(
                     "SnsError|Exception|Exception",
                     format!("{}", "@ハンドルの形式が正しくありません。"),
                 );
             }
-            let mut page_url = format!("https://www.youtube.com/@{}", quote(handle));
+            page_url = format!("https://www.youtube.com/@{}", quote(handle));
         }
         let (mut status, mut body) = (self._get(
             page_url,
@@ -1523,7 +1543,7 @@ impl SnsFetcher {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut found = __XlatePattern::new(&pattern).search(&text);
-            if (found).is_some() {
+            if (found).as_ref().is_some_and(|__x| true) {
                 return found.as_ref().unwrap().group(1);
             }
         }
@@ -1597,8 +1617,8 @@ impl SnsFetcher {
                 None
             }
         };
-        if (canonical).is_some() {
-            format!("{}", canonical)
+        if (canonical).as_ref().is_some_and(|__x| __truthy(__x)) {
+            __str_of(&canonical.clone().unwrap())
         } else {
             full_name
         }
@@ -1622,8 +1642,65 @@ impl SnsFetcher {
     pub async fn lookup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `lookup` return type annotation has no Rust equivalent")
     }
-    pub async fn poll<__T0>(&mut self, __arg0: __T0) -> (Vec<SnsItem>, Option<String>) {
-        todo!("UNIMPLEMENTED: method `poll` has unannotated parameter `sub`")
+    pub async fn poll(&mut self, sub: &Value) -> (Vec<SnsItem>, Option<String>) {
+        if (sub)
+            .get("platform")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
+            .clone()
+            .as_str()
+            == Some("youtube")
+        {
+            let (_, mut items) = (self.youtube_feed(__str_of(
+                &((sub)
+                    .get("key")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+                    .clone()),
+            )))
+            .await;
+            return (items, { None });
+        }
+        if (sub)
+            .get("platform")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
+            .clone()
+            .as_str()
+            == Some("github")
+        {
+            return (
+                (self.github_items(
+                    __str_of(
+                        &((sub)
+                            .get("key")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+                            .clone()),
+                    ),
+                    __get(&sub, "options"),
+                ))
+                .await,
+                { None },
+            );
+        }
+        if (sub)
+            .get("platform")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
+            .clone()
+            .as_str()
+            == Some("rss")
+        {
+            let (_, mut items) = (self.rss_items(__str_of(
+                &((sub)
+                    .get("key")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+                    .clone()),
+            )))
+            .await;
+            return (items, { None });
+        }
+        let mut username = (sub)
+            .get("key")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+            .clone();
+        ((self.x_fx_posts(__str_of(&(username)))).await, { None })
     }
 }
 

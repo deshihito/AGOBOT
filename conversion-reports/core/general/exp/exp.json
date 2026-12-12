@@ -2,16 +2,10 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 128,
- "partial": 12,
+ "total": 283,
+ "full": 252,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/exp/exp.py:34:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_user_general_level` has unannotated parameter(s): user"
-  },
   {
    "src": "core/general/exp/exp.py:42:0",
    "node": "Function",
@@ -34,7 +28,7 @@
    "src": "core/general/exp/exp.py:91:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `_store_fetch` cannot be determined uniquely from its return statements"
+   "reason": "function `_store_fetch` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/exp/exp.py:129:0",
@@ -94,19 +88,7 @@
    "src": "core/general/exp/exp.py:222:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_exp_ensure` has unannotated parameter(s): data"
-  },
-  {
-   "src": "core/general/exp/exp.py:237:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_grant_chat_exp` has unannotated parameter(s): user"
-  },
-  {
-   "src": "core/general/exp/exp.py:247:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_grant_vc_exp` has unannotated parameter(s): user"
+   "reason": "function _exp_ensure: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/exp/exp.py:264:0",
@@ -127,6 +109,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/exp/exp.py:34:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_user_general_level` inferred from same-module call sites/defaults: user: Value"
   },
   {
    "src": "core/general/exp/exp.py:77:0",
@@ -151,6 +139,18 @@
    "node": "With",
    "rule": "py-with-open",
    "reason": "with open(..., 'w') lowered to std::fs file handle"
+  },
+  {
+   "src": "core/general/exp/exp.py:237:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_grant_chat_exp` inferred from same-module call sites/defaults: user: Value"
+  },
+  {
+   "src": "core/general/exp/exp.py:247:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_grant_vc_exp` inferred from same-module call sites/defaults: user: Value"
   }
  ],
  "llm_filled": 0,

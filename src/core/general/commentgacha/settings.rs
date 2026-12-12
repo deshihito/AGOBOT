@@ -184,8 +184,8 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
             if (item.is_boolean()) || !(item.is_i64() || item.is_u64()) {
                 continue;
             }
-            if !result.contains(&(item)) {
-                result.push(item.clone());
+            if !result.contains(&((item).as_i64().unwrap())) {
+                result.push((item.clone()).as_i64().unwrap());
             }
             if ((result).len() as i64) >= MAX_BLOCKED_CHANNELS {
                 break;
@@ -195,7 +195,7 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     result
 }
 
-pub fn normalize_settings(raw: &Value) -> Value {
+pub fn normalize_settings(mut raw: &Value) -> Value {
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
@@ -231,9 +231,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
     )
 }
 
-pub fn get_settings(store: GuildSettings, guild_id: i64) -> Value {
-    normalize_settings(&(store.get(guild_id, SECTION.to_string())))
-}
+// UNIMPLEMENTED: function `get_settings` has unannotated parameter(s): store (core/general/commentgacha/settings.py:79:0)
 
 pub async fn fetch_settings(guild_id: i64) -> Value {
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/commentgacha/settings.py:86:4)

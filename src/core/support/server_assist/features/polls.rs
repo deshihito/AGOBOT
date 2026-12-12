@@ -235,6 +235,22 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -720,6 +736,69 @@ fn __xlate_chr(__n: i64) -> String {
     } {
         Some(__c) => __c.to_string(),
         None => __xlate_raise("ValueError", "chr() arg not in range(0x110000)".to_string()),
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -2787,7 +2866,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
     let mut options = {
         let __v = ({
             let __v = (__get(&entry, "options")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -2830,7 +2909,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         Some(__xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "question")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -2888,7 +2967,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
                 total,
                 __str_of(&{
                     let __v = (__get(&entry, "author_name")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("メンバー").to_string())
@@ -3030,8 +3109,51 @@ impl PollVoteSelect {
         __this.cog = cog.clone();
         let mut options: Vec<__XlateSelectOption> = vec![];
         if entry.is_some() {
-            for (index, label) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 0, __x)) {
-                options.push(__XlateSelectOption::new(__xlate_slice_str(&format!("{}. {}", index + 1, format!("{}", label)), None, Some(100 as i64), None), format!("{}", index), None, None, false));
+            for (index, label) in __xlate_slice_vec(
+                &{
+                    let __v = ({
+                        let __v = (__get(&entry.clone().unwrap(), "options")).clone();
+                        if __truthy(&(__v)) {
+                            (__v).clone()
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .collect::<Vec<_>>(),
+                None,
+                Some(MAX_OPTIONS as i64),
+                None,
+            )
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+            {
+                options.push(__XlateSelectOption::new(
+                    __xlate_slice_str(
+                        &format!("{}. {}", index + 1, __str_of(&label)),
+                        None,
+                        Some(100 as i64),
+                        None,
+                    ),
+                    format!("{}", index),
+                    None,
+                    None,
+                    false,
+                ));
             }
         }
         if !(!(options).is_empty()) {
@@ -3043,7 +3165,9 @@ impl PollVoteSelect {
                 false,
             )];
         }
-        let mut multiple = entry.is_some() && entry.get("multiple") && ((options).len() as i64) > 1;
+        let mut multiple = entry.is_some()
+            && __truthy(&(__get(&entry.clone().unwrap(), "multiple")))
+            && ((options).len() as i64) > 1;
         __this.__base = {
             let __ui_5 = Some(
                 if entry.is_some() {
@@ -3558,16 +3682,119 @@ impl PollCreateModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/polls.py:249:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/polls.py:249:4)
 }
 
 // UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/polls.py:303:0)
 
-// UNIMPLEMENTED: function `handle_vote` has unannotated parameter(s): interaction (core/support/server_assist/features/polls.py:312:0)
+pub async fn handle_vote(cog: &Value, interaction: __XlateNamespace, values: Vec<String>) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("投票メッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut user_id = interaction.get_attr("user").id;
+    let mut cooldown_key = (message.id, user_id);
+    let mut now = __xlate_monotonic();
+    if now
+        - __global__last_vote()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&cooldown_key)
+            .cloned()
+            .unwrap_or(0.0)
+        < VOTE_COOLDOWN
+    {
+        return (interaction
+            .get_attr("response")
+            .send_message("少し待ってから投票してください。"))
+        .await;
+    }
+    {
+        let __k = cooldown_key;
+        let __v = now;
+        __global__last_vote().lock().unwrap().insert(__k, __v);
+    }
+    (interaction.get_attr("response").defer()).await;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:326:4)
+}
 
-// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): interaction (core/support/server_assist/features/polls.py:376:0)
+pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("投票メッセージを取得できませんでした。"))
+        .await;
+    }
+    (interaction.get_attr("response").defer()).await;
+    let mut changed = false;
+    let mut edited = false;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:383:4)
+    if !(edited) {
+        return (interaction.get_attr("followup").send(
+            "締め切りは保存しましたが、表示を更新できませんでした。もう一度押してください。",
+        ))
+        .await;
+    }
+    if changed {
+        return (interaction
+            .get_attr("followup")
+            .send("投票を締め切りました。"))
+        .await;
+    }
+}
 
-// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): interaction (core/support/server_assist/features/polls.py:413:0)
+pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("投票メッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut now = __xlate_monotonic();
+    if now
+        - __global__last_refresh()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&message.id)
+            .cloned()
+            .unwrap_or(0.0)
+        < REFRESH_COOLDOWN
+    {
+        return (interaction
+            .get_attr("response")
+            .send_message("少し待ってから更新してください。"))
+        .await;
+    }
+    {
+        let __k = message.id;
+        let __v = now;
+        __global__last_refresh().lock().unwrap().insert(__k, __v);
+    }
+    (interaction.get_attr("response").defer()).await;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/polls.py:424:4)
+}
 
 #[derive(Clone)]
 pub struct PollMultipleButton {

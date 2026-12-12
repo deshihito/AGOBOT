@@ -2644,7 +2644,7 @@ impl FakeResponse {
             serde_json::to_value(
                 &(__len(&{
                     let __v = (data).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::to_value(&(vec![])).unwrap()
@@ -2848,7 +2848,7 @@ impl FakeQuery {
                 serde_json::Value::Null,
             );
         }
-        if (self._order).is_some() {
+        if (self._order).as_ref().is_some_and(|__x| __truthy(__x)) {
             let (mut column, mut desc) = self._order;
             matched = {
                 let mut __v = matched.clone();

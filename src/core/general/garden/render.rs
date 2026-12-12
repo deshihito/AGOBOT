@@ -8,6 +8,16 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1873,7 +1883,7 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
     let mut points = _bonsai_trunk_points(
         {
             let __v = (status.r#trait).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "直幹".to_string()
@@ -1918,10 +1928,10 @@ pub fn _draw_bonsai(draw: __XlateImageDraw, cx: f64, rng: __XlateRandom, plant: 
         Some(pads as i64),
         None,
     );
-    anchors += vec![(
+    anchors.extend(vec![(
         (__xlate_index(&points, -1 as i64)).0,
         (__xlate_index(&points, -1 as i64)).1,
-    )];
+    )]);
     let mut seen: Vec<(f64, f64)> = vec![];
     for (ax, ay) in anchors {
         if seen
@@ -1940,11 +1950,14 @@ pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
     if plant.is_none() {
         return "空き".to_string();
     }
-    let mut status = crate::core::general::garden::garden::plant_status(
-        &(serde_json::to_value(&(plant)).unwrap()),
-        now,
-    );
-    if plant["species"].as_str() == Some("bonsai")
+    let mut status =
+        crate::core::general::garden::garden::plant_status(&(plant.clone().unwrap()), now);
+    if (plant.clone().unwrap())
+        .get("species")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+        .clone()
+        .as_str()
+        == Some("bonsai")
         && status.stage == crate::core::general::garden::garden::STAGE_MATURE
     {
         return format!("盆栽（{}）・{}", status.r#trait, status.form_band);
@@ -2002,35 +2015,62 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
             ((cx) as f64),
             ({
                 let __v = (plant).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                     Some(
-                        serde_json::to_value(&(plant["species"].as_str() == Some("bonsai")))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &((plant.clone().unwrap())
+                                .get("species")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "species"))
+                                })
+                                .clone()
+                                .as_str()
+                                == Some("bonsai")),
+                        )
+                        .unwrap(),
                     )
                 } else {
                     __v
                 }
             })
-            .is_some(),
+            .as_ref()
+            .is_some_and(|__x| __truthy(__x)),
         );
         if plant.is_some() {
-            let mut rng = __XlateRandom::new_seeded((plant["planted_at"] as i64) * 31 + index);
-            let mut status = crate::core::general::garden::garden::plant_status(
-                &(serde_json::to_value(&(plant)).unwrap()),
-                now,
+            let mut rng = __XlateRandom::new_seeded(
+                ((plant.clone().unwrap())
+                    .get("planted_at")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "planted_at")))
+                    .clone() as i64)
+                    * 31
+                    + index,
             );
+            let mut status =
+                crate::core::general::garden::garden::plant_status(&(plant.clone().unwrap()), now);
             if status.stage == crate::core::general::garden::garden::STAGE_SEED {
                 _draw_seed(draw, ((cx) as f64));
             } else if status.stage == crate::core::general::garden::garden::STAGE_SPROUT {
                 _draw_sprout(draw, ((cx) as f64), rng);
-            } else if plant["species"].as_str() == Some("grass") {
+            } else if (plant.clone().unwrap())
+                .get("species")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+                .clone()
+                .as_str()
+                == Some("grass")
+            {
                 _draw_grass(
                     draw,
                     ((cx) as f64),
                     rng,
                     status.stage == crate::core::general::garden::garden::STAGE_MATURE,
                 );
-            } else if plant["species"].as_str() == Some("tree") {
+            } else if (plant.clone().unwrap())
+                .get("species")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "species")))
+                .clone()
+                .as_str()
+                == Some("tree")
+            {
                 _draw_tree(
                     draw,
                     ((cx) as f64),
@@ -2039,13 +2079,7 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
                     status.fruit_ready,
                 );
             } else {
-                _draw_bonsai(
-                    draw,
-                    ((cx) as f64),
-                    rng,
-                    &(serde_json::to_value(&(plant)).unwrap()),
-                    now,
-                );
+                _draw_bonsai(draw, ((cx) as f64), rng, &(plant.clone().unwrap()), now);
             }
         }
         _centered(

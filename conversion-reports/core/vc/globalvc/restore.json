@@ -2,9 +2,9 @@
  "source": "core/vc/globalvc/restore.py",
  "from": "python",
  "to": "rust",
- "total": 58,
- "full": 30,
- "partial": 13,
+ "total": 67,
+ "full": 39,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/globalvc/restore.py:2:0",
@@ -65,12 +65,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:50:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (joins) escape into enclosing scope"
   },
   {
    "src": "core/vc/globalvc/restore.py:56:12",
@@ -163,6 +157,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/globalvc/restore.py:53:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging exc_info traceback is not reproduced"
   },
   {
    "src": "core/vc/globalvc/restore.py:55:8",

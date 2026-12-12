@@ -656,9 +656,10 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_Track;
+pub use crate::core::vc::globalvc::audio::_request_playback;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;
 pub use crate::core::vc::globalvc::audio::mix_pcm_frames;
-// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing, _request_playback (core/vc/globalvc/entry.py:27:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.audio` has unresolved symbol(s): GlobalAudioSink, _SILENCE, GlobalAudioSource, _log_play_end, _ensure_playing (core/vc/globalvc/entry.py:27:0)
 
 pub use crate::core::vc::globalvc::chat::ChatMixin;
 
@@ -681,6 +682,7 @@ pub use crate::core::vc::globalvc::manage::ManageMixin;
 
 pub use crate::core::vc::globalvc::restore::RestoreMixin;
 
+pub use crate::core::vc::globalvc::rooms::_can_delete_room;
 pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_load_rooms;
 pub use crate::core::vc::globalvc::rooms::_persist_rooms;
@@ -689,9 +691,10 @@ pub use crate::core::vc::globalvc::rooms::_room_user_count;
 pub use crate::core::vc::globalvc::rooms::_safe_webhook_username;
 pub use crate::core::vc::globalvc::rooms::_watchdog_interval_seconds;
 pub use crate::core::vc::globalvc::rooms::ensure_official_rooms;
+pub use crate::core::vc::globalvc::rooms::rotate_room_themes;
 pub use crate::core::vc::globalvc::rooms::RoomConfig;
 pub use crate::core::vc::globalvc::rooms::_WEBHOOK_BANNED_WORDS;
-// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _can_delete_room, rotate_room_themes, _room_members (core/vc/globalvc/entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _room_to_dict, _room_from_dict, _persist_join, _remove_vc_from_rooms, _disconnect_and_cleanup, _room_members (core/vc/globalvc/entry.py:33:0)
 
 pub use crate::core::vc::globalvc::themes::pool_for;
 pub use crate::core::vc::globalvc::themes::theme_day;

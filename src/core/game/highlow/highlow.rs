@@ -10,6 +10,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -737,7 +747,10 @@ impl HighLowGame {
         };
         __this.rng = {
             let __v = (rng).clone();
-            if true {
+            if {
+                let _ = &(__v);
+                true
+            } {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -756,7 +769,7 @@ impl HighLowGame {
         ((self.deck).len() as i64)
     }
     pub fn guess(&mut self, direction: String) -> bool {
-        if self.finished || !((self.deck).is_some()) {
+        if self.finished || !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
             return false;
         }
         let mut nxt = self.deck.pop();
@@ -764,15 +777,16 @@ impl HighLowGame {
         if nxt[0 as usize] == self.current[0 as usize] {
             self.last_outcome = Some("tie".to_string());
             self.current = Some(serde_json::to_value(&(nxt)).unwrap());
-            if !((self.deck).is_some()) {
+            if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
                 self.finished = true;
             }
             return false;
         }
+        let mut correct: bool = false;
         if direction.as_str() == "high" {
-            let mut correct = nxt[0 as usize] > self.current[0 as usize];
+            correct = nxt[0 as usize] > self.current[0 as usize];
         } else {
-            let mut correct = nxt[0 as usize] < self.current[0 as usize];
+            correct = nxt[0 as usize] < self.current[0 as usize];
         }
         self.current = Some(serde_json::to_value(&(nxt)).unwrap());
         self.last_outcome = Some(
@@ -785,7 +799,7 @@ impl HighLowGame {
         );
         if correct {
             self.streak += 1;
-            if !((self.deck).is_some()) {
+            if !((self.deck).as_ref().is_some_and(|__x| __truthy(__x))) {
                 self.finished = true;
                 self.cleared = true;
             }

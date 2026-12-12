@@ -2059,6 +2059,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 // project import `core.support` resolved via crate::
 
 pub use crate::core::support::command_control::check;
+pub use crate::core::support::command_control::get_settings;
 pub use crate::core::support::command_control::is_manager;
 pub use crate::core::support::command_control::mode_blocks;
 pub use crate::core::support::command_control::normalize_settings;
@@ -2067,7 +2068,7 @@ pub use crate::core::support::command_control::COMMAND_CONTROL_SECTION;
 pub use crate::core::support::command_control::COMMENTGACHA_ACTION_ID;
 pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
-// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): get_settings, guard, guard_message (tests/test_command_control.py:23:0)
+// UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): guard, guard_message (tests/test_command_control.py:23:0)
 
 #[derive(Clone, Debug)]
 pub struct FakeKV {
@@ -2228,7 +2229,7 @@ impl SettingsTest {
             42,
             COMMAND_CONTROL_SECTION,
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (
                         ("mode").to_string(),
@@ -2270,7 +2271,9 @@ impl SettingsTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         let mut loaded = get_settings(store, 42);
@@ -3082,7 +3085,7 @@ impl FakeInteraction {
             serde_json::to_value(
                 &({
                     let __v = (user).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         fake_user(7, false, false)
@@ -3328,7 +3331,7 @@ pub fn fake_message(guild_id: Option<i64>, user: Option<__XlateNamespace>) -> __
                 } else {
                     Some(__XlateNamespace::new(vec![(
                         "id".to_string(),
-                        serde_json::to_value(&(guild_id)).unwrap(),
+                        serde_json::to_value(&(guild_id.unwrap())).unwrap(),
                     )]))
                 }),
             )
@@ -3339,7 +3342,7 @@ pub fn fake_message(guild_id: Option<i64>, user: Option<__XlateNamespace>) -> __
             serde_json::to_value(
                 &({
                     let __v = (user).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| true) {
                         __v.unwrap()
                     } else {
                         fake_user(7, false, false)

@@ -1127,7 +1127,7 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
             if __v {
                 {
                     let __v = (results).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         serde_json::to_value(
                             &(results.iter().all(|c| {
                                 (*c).get("rarity")
@@ -1180,7 +1180,7 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
     results
 }
 
-pub fn roll_pulls(rng: __XlateRandom, count: i64, pity: i64) -> (Vec<Value>, i64) {
+pub fn roll_pulls(rng: __XlateRandom, count: i64, mut pity: i64) -> (Vec<Value>, i64) {
     pity = std::cmp::max(0, (pity as i64));
     let mut results: Vec<Value> = vec![];
     for _ in 0..std::cmp::max(0, (count as i64)) {
@@ -1216,7 +1216,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, pity: i64) -> (Vec<Value>, i64
             if __v {
                 {
                     let __v = (results).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         serde_json::to_value(
                             &(results.iter().all(|c| {
                                 (*c).get("rarity")
@@ -1287,7 +1287,12 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
         if character.is_some() {
             total += RARITY_POINTS
                 .iter()
-                .find(|(__k, _)| *__k == character["rarity"])
+                .find(|(__k, _)| {
+                    *__k == (character.clone().unwrap())
+                        .get("rarity")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
+                        .clone()
+                })
                 .map(|(_, __v)| *__v)
                 .unwrap_or(0);
         }
@@ -1465,7 +1470,7 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GACHA_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             __data__DEFAULT_PATH()

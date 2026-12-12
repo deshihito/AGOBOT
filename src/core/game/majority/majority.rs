@@ -380,8 +380,19 @@ impl MajoritySession {
         __this.finished = false;
         __this
     }
-    pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
-        todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
+    pub fn add_player(&mut self, user_id: i64) -> bool {
+        if self.players.get(&user_id).is_some() {
+            return false;
+        }
+        self.players[user_id] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![(("score").to_string(), serde_json::to_value(&(0)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
+        )
+        .unwrap();
+        true
     }
     pub fn current_topic(&mut self) -> Option<Value> {
         if {
@@ -395,8 +406,19 @@ impl MajoritySession {
         }
     }
     // UNIMPLEMENTED: return type of `next_round` cannot be determined uniquely from its return statements (core/game/majority/majority.py:65:4)
-    pub fn submit<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
-        todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
+    pub fn submit(&mut self, user_id: i64, answer: String) -> bool {
+        if self.finished || self.current_topic().is_none() {
+            return false;
+        }
+        if !(!(normalize_answer(answer)).is_empty()) {
+            return false;
+        }
+        if self.answers.get(&user_id).is_some() {
+            return false;
+        }
+        self.add_player(user_id);
+        self.answers[user_id] = serde_json::to_value(&(format!("{}", answer))).unwrap();
+        true
     }
     pub fn all_answered(&mut self) -> bool {
         __truthy(&(self.players)) && {

@@ -2,8 +2,8 @@
  "source": "core/vc/auto_start.py",
  "from": "python",
  "to": "rust",
- "total": 301,
- "full": 261,
+ "total": 250,
+ "full": 211,
  "partial": 20,
  "unsupported": [
   {
@@ -61,16 +61,10 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/vc/auto_start.py:129:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/auto_start.py:129:48",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/vc/auto_start.py:103:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `plan_auto_start` has unannotated parameter(s): settings"
   },
   {
    "src": "core/vc/auto_start.py:154:0",
@@ -178,18 +172,6 @@
   },
   {
    "src": "core/vc/auto_start.py:94:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/vc/auto_start.py:103:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `plan_auto_start` inferred from same-module call sites/defaults: settings: Value"
-  },
-  {
-   "src": "core/vc/auto_start.py:110:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

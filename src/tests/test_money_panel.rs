@@ -5813,7 +5813,7 @@ pub fn _build(tmp: String, wallet: _FakeWallet) -> __XlateNamespace {
     ])
 }
 
-pub fn _seed(env: __XlateNamespace) {
+pub fn _seed(mut env: __XlateNamespace) {
     env.get_attr("market_store").apply_buy("1", 1000);
     env.get_attr("item_store").add("1", "scrap", 3);
     env.get_attr("item_store").add("1", "treasure_box", 2);

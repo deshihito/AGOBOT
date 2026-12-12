@@ -2,29 +2,10 @@
  "source": "core/game/insider/insider.py",
  "from": "python",
  "to": "rust",
- "total": 321,
- "full": 305,
+ "total": 323,
+ "full": 310,
  "partial": 13,
- "unsupported": [
-  {
-   "src": "core/game/insider/insider.py:45:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "core/game/insider/insider.py:46:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sample` has no rule"
-  },
-  {
-   "src": "core/game/insider/insider.py:46:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/game/insider/insider.py:14:0",

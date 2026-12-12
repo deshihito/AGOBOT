@@ -756,32 +756,49 @@ pub const LEVEL_LABELS: &[(&str, &str)] = &[
 pub const SUCCESS_LEVELS: (&str, &str, &str) = ("critical", "hard", "success");
 
 pub fn roll_d100(rng: Option<__XlateRandom>) -> i64 {
-    (rng).is_some() || random.randint(1, 100)
+    ({
+        let __v = (rng).clone();
+        if let Some(__xlate_recv) = __v {
+            __xlate_recv.randint(1, 100)
+        } else {
+            __xlate_rand_randint(1, 100)
+        }
+    })
 }
 
 pub fn roll_dice(count: i64, sides: i64, rng: Option<__XlateRandom>) -> i64 {
-    let mut r = (rng).is_some() || random;
+    // alias r = ... or <module>
     (0..count)
         .collect::<Vec<i64>>()
         .iter()
-        .map(|_| r.randint(1, sides))
+        .map(|_| {
+            ({
+                let __v = (rng).clone();
+                if let Some(__xlate_recv) = __v {
+                    __xlate_recv.randint(1, sides)
+                } else {
+                    __xlate_rand_randint(1, sides)
+                }
+            })
+        })
         .sum::<i64>()
 }
 
 pub fn success_level(roll: i64, effective: i64, require_hard: bool) -> String {
+    let mut level: String = String::new();
     if roll == 1 {
-        let mut level = "critical";
+        level = "critical".to_string();
     } else if roll >= 96 && roll > effective {
-        let mut level = "fumble";
+        level = "fumble".to_string();
     } else if roll <= __floordiv(effective, 5) {
-        let mut level = "hard";
+        level = "hard".to_string();
     } else if roll <= effective {
-        let mut level = "success";
+        level = "success".to_string();
     } else {
-        let mut level = "failure";
+        level = "failure".to_string();
     }
-    if require_hard && level == "success" {
-        let mut level = "failure";
+    if require_hard && level.as_str() == "success" {
+        level = "failure".to_string();
     }
     level
 }
@@ -791,7 +808,7 @@ pub fn is_success(level: String) -> bool {
 }
 
 pub fn roll_abilities(rng: Option<__XlateRandom>) -> HashMap<String, i64> {
-    let mut r = (rng).is_some() || random;
+    // alias r = ... or <module>
     {
         let __t = (ABILITIES);
         vec![
@@ -804,7 +821,7 @@ pub fn roll_abilities(rng: Option<__XlateRandom>) -> HashMap<String, i64> {
         ]
         .into_iter()
     }
-    .map(|name| (name.to_string(), roll_dice(3, 6, r) * 5))
+    .map(|name| (name.to_string(), roll_dice(3, 6, Some(r)) * 5))
     .collect::<std::collections::HashMap<_, _>>()
 }
 

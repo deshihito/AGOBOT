@@ -1425,13 +1425,20 @@ pub use crate::core::general::common::*;
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
 pub use crate::core::general::miq::miq::_miq_fallback_fonts;
+pub use crate::core::general::miq::miq::_miq_fit;
 pub use crate::core::general::miq::miq::_miq_split_units;
 pub use crate::core::general::miq::miq::_miq_unit_bases;
+pub use crate::core::general::miq::miq::_miq_unit_font;
 pub use crate::core::general::miq::miq::_miq_units_width;
-// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
+// UNIMPLEMENTED: project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _miq_draw_name_units, _miq_draw_units_line, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap_units (core/general/miq/miq_cards.py:6:0)
 
+pub use crate::core::general::miq::miq_styles::_miq_circle_avatar;
+pub use crate::core::general::miq::miq_styles::_miq_date_str;
+pub use crate::core::general::miq::miq_styles::_miq_hash_int;
+pub use crate::core::general::miq::miq_styles::_miq_rng;
+pub use crate::core::general::miq::miq_styles::_miq_rounded_avatar;
 pub use crate::core::general::miq::miq_styles::_miq_special_font_path;
-// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_circle_avatar, _miq_date_str, _miq_glow_lines, _miq_glow_lines_units, _miq_hash_int, _miq_heart, _miq_rng, _miq_rounded_avatar, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
+// UNIMPLEMENTED: project import `miq_styles` has unresolved symbol(s): _miq_glow_lines, _miq_glow_lines_units, _miq_heart, _miq_star4, _miq_star5 (core/general/miq/miq_cards.py:14:0)
 
 pub const _MIQ_CARD_RARITIES: (
     (i64, (i64, i64), f64, &str),
@@ -1492,7 +1499,7 @@ pub const _MIQ_CARD_FRAME_STOPS: &[(&str, &[(i64, i64, i64)])] = &[
     ),
 ];
 
-// UNIMPLEMENTED: function `_miq_pick_card_rarity` has unannotated parameter(s): rng (core/general/miq/miq_cards.py:39:0)
+// UNIMPLEMENTED: return type of `_miq_pick_card_rarity` cannot be determined uniquely from its return statements (core/general/miq/miq_cards.py:39:0)
 
 pub fn render_miq_card_png(
     avatar_bytes: Option<Vec<u8>>,
@@ -1506,12 +1513,12 @@ pub fn render_miq_card_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -1522,7 +1529,7 @@ pub fn render_miq_card_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -1539,7 +1546,7 @@ pub fn render_miq_card_png(
     let mut sd = __XlateImageDraw {
         img: (sparkle_layer).clone(),
     };
-    let mut srng = _miq_rng(shown_text, "card-bg");
+    let mut srng = _miq_rng(shown_text, "card-bg".to_string());
     for _ in 0..26 {
         let (mut sx, mut sy) = (srng.randrange(0, W, 1), srng.randrange(0, H, 1));
         _miq_star4(
@@ -1598,7 +1605,7 @@ pub fn render_miq_card_png(
     );
     let mut star_n = star_lo
         + __pymod(
-            _miq_hash_int(shown_text, "card-stars"),
+            _miq_hash_int(shown_text, "card-stars".to_string()),
             star_hi - star_lo + 1,
         );
     for i in 0..star_n {
@@ -1648,8 +1655,8 @@ pub fn render_miq_card_png(
         );
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
-    let mut atk = 100 + __pymod(_miq_hash_int(shown_text, "card-atk"), 9900);
-    let mut dfn = 100 + __pymod(_miq_hash_int(shown_text, "card-def"), 9900);
+    let mut atk = 100 + __pymod(_miq_hash_int(shown_text, "card-atk".to_string()), 9900);
+    let mut dfn = 100 + __pymod(_miq_hash_int(shown_text, "card-def".to_string()), 9900);
     if stat_mult != 1.0 {
         atk = std::cmp::min(9999, (100 + (atk - 100) * stat_mult as i64));
         dfn = std::cmp::min(9999, (100 + (dfn - 100) * stat_mult as i64));
@@ -1658,7 +1665,7 @@ pub fn render_miq_card_png(
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     if ("super".to_string(), "ultra".to_string()).contains(&frame_key) {
-        let mut fx = _miq_rng(shown_text, "card-rare-fx");
+        let mut fx = _miq_rng(shown_text, "card-rare-fx".to_string());
         let mut fx_layer =
             todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
         let mut fd = __XlateImageDraw {
@@ -1698,7 +1705,7 @@ pub fn render_miq_card_png(
     }
     let mut serif = {
         let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(__v.unwrap())
         } else {
             font_path
@@ -1742,12 +1749,12 @@ pub fn render_miq_neon_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -1758,7 +1765,7 @@ pub fn render_miq_neon_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -1843,12 +1850,12 @@ pub fn render_miq_dark_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -1859,7 +1866,7 @@ pub fn render_miq_dark_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -1940,12 +1947,12 @@ pub fn render_miq_pop_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -1956,7 +1963,7 @@ pub fn render_miq_pop_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -1975,7 +1982,7 @@ pub fn render_miq_pop_png(
     _miq_star4(d, 798, 56, 30, (255, 255, 255), (0, 0, 0), 3);
     let mut dela = {
         let __v = (_miq_special_font_path(vec!["DelaGothicOne".to_string()])).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(__v.unwrap())
         } else {
             font_path
@@ -2057,12 +2064,12 @@ pub fn render_miq_pastel_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -2073,7 +2080,7 @@ pub fn render_miq_pastel_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -2258,7 +2265,7 @@ pub const _MIQ_TICKET_PALETTES: (
     ),
 );
 
-// UNIMPLEMENTED: function `_miq_pick_ticket_palette` has unannotated parameter(s): rng (core/general/miq/miq_cards.py:366:0)
+// UNIMPLEMENTED: return type of `_miq_pick_ticket_palette` cannot be determined uniquely from its return statements (core/general/miq/miq_cards.py:366:0)
 
 pub fn render_miq_ticket_png(
     avatar_bytes: Option<Vec<u8>>,
@@ -2272,12 +2279,12 @@ pub fn render_miq_ticket_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -2288,14 +2295,14 @@ pub fn render_miq_ticket_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
         }
     };
     let (mut _weight, mut bg_color, mut band_color, mut paper_color, mut accent_color) =
-        _miq_pick_ticket_palette(());
+        _miq_pick_ticket_palette({ None });
     let mut ink = (22, 22, 20);
     let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (size shape not proven)");
     let (mut tx0, mut ty0, mut tx1, mut ty1) = (52, 150, 1148, 525);
@@ -2320,7 +2327,7 @@ pub fn render_miq_ticket_png(
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut no_str = format!(
         "No.{}",
-        100000 + __pymod(_miq_hash_int(shown_text, "ticket-no"), 900000)
+        100000 + __pymod(_miq_hash_int(shown_text, "ticket-no".to_string()), 900000)
     );
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let (mut lines, mut lh, mut _size) =
@@ -2337,8 +2344,10 @@ pub fn render_miq_ticket_png(
     let mut value_font = _miq_load_font(font_path, 22);
     let mut seat = format!(
         "{}-{}",
-        __xlate_chr(__xlate_ord(&"A") + __pymod(_miq_hash_int(shown_text, "ticket-seat"), 26)),
-        1 + __pymod(_miq_hash_int(shown_text, "ticket-seat2"), 20)
+        __xlate_chr(
+            __xlate_ord(&"A") + __pymod(_miq_hash_int(shown_text, "ticket-seat".to_string()), 26)
+        ),
+        1 + __pymod(_miq_hash_int(shown_text, "ticket-seat2".to_string()), 20)
     );
     let mut cols = vec![
         (
@@ -2348,10 +2357,10 @@ pub fn render_miq_ticket_png(
         ),
         (380, "DATE".to_string(), {
             let __v = (date_str).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
-                _miq_date_str(())
+                _miq_date_str({ None })
             }
         }),
         (640, "SEAT".to_string(), seat),
@@ -2380,7 +2389,7 @@ pub fn render_miq_ticket_png(
             0,
         );
     }
-    let mut brng = _miq_rng(shown_text, "ticket-barcode");
+    let mut brng = _miq_rng(shown_text, "ticket-barcode".to_string());
     let mut bx = 964;
     while bx < 1106 {
         let mut bw = brng.choice(&vec![2, 3, 4, 6]);
@@ -2411,12 +2420,12 @@ pub fn render_miq_note_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -2427,7 +2436,7 @@ pub fn render_miq_note_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text
@@ -2447,7 +2456,7 @@ pub fn render_miq_note_png(
     }
     let mut hand = {
         let __v = (_miq_special_font_path(vec!["YuseiMagic".to_string()])).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(__v.unwrap())
         } else {
             font_path
@@ -2554,12 +2563,12 @@ pub fn render_miq_glass_png(
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
         let __v = (_miq_display_text(Some(name))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
                 let __v = (_miq_display_text(Some(username))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "unknown".to_string()
@@ -2570,7 +2579,7 @@ pub fn render_miq_glass_png(
     let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             text

@@ -2,9 +2,9 @@
  "source": "core/general/optout.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 24,
- "partial": 3,
+ "total": 130,
+ "full": 114,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/general/optout.py:33:9",
@@ -19,22 +19,28 @@
    "reason": "function `_raw` has unannotated parameter(s): store"
   },
   {
-   "src": "core/general/optout.py:50:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `get_optouts` has unannotated parameter(s): store"
+   "src": "core/general/optout.py:72:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
-   "src": "core/general/optout.py:56:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_opted_out` has unannotated parameter(s): store"
+   "src": "core/general/optout.py:73:9",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/optout.py:63:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `set_optout` has unannotated parameter(s): store"
+   "src": "core/general/optout.py:74:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/general/optout.py:76:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
   },
   {
    "src": "core/general/optout.py:80:0",
@@ -61,6 +67,42 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/general/optout.py:50:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `get_optouts` inferred from same-module call sites/defaults: store: Option<FakeStore>"
+  },
+  {
+   "src": "core/general/optout.py:53:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/optout.py:56:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `is_opted_out` inferred from same-module call sites/defaults: store: Option<FakeStore>"
+  },
+  {
+   "src": "core/general/optout.py:63:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `set_optout` inferred from same-module call sites/defaults: store: Option<FakeStore>"
+  },
+  {
+   "src": "core/general/optout.py:69:13",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/general/optout.py:71:11",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

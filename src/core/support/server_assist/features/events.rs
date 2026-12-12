@@ -219,6 +219,22 @@ fn __xlate_parse_int(s: &str) -> i64 {
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
     }
 }
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -1246,6 +1262,69 @@ impl __XlatePattern {
     }
     fn split(&self, __text: &str) -> Vec<String> {
         self.re.split(__text).map(|__s| __s.to_string()).collect()
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -3269,11 +3348,11 @@ pub fn __data__JP_DATE_RE() -> &'static __XlatePattern {
 
 pub fn parse_start_time(
     when_text: &Value,
-    now: Option<__XlateDatetime>,
+    mut now: Option<__XlateDatetime>,
 ) -> Option<__XlateDatetime> {
     let mut text = __str_of(&{
         let __v = (when_text).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -3281,14 +3360,14 @@ pub fn parse_start_time(
     });
     now = Some({
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
     });
     let mut r#match = __data__FULL_DATE_RE().search(&text);
-    if (r#match).is_some() {
+    if (r#match).as_ref().is_some_and(|__x| true) {
         let (mut year, mut month, mut day, mut hour, mut minute) = r#match
             .as_ref()
             .unwrap()
@@ -3299,13 +3378,13 @@ pub fn parse_start_time(
     } else {
         r#match = {
             let __v = (__data__SHORT_DATE_RE().search(&text)).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 Some(__v.unwrap())
             } else {
                 __data__JP_DATE_RE().search(&text)
             }
         };
-        if !((r#match).is_some()) {
+        if !((r#match).as_ref().is_some_and(|__x| true)) {
             return { None };
         }
         let (mut month, mut day, mut hour, mut minute) = r#match
@@ -3315,14 +3394,16 @@ pub fn parse_start_time(
             .iter()
             .cloned()
             .map(|group| __xlate_parse_int(&group));
-        let mut year = now.year;
+        let mut year = now.clone().unwrap().date.year;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope (core/support/server_assist/features/events.py:111:8)
-        if candidate < todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported") {
+        if candidate
+            < ((now.clone().unwrap()) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))
+        {
             year += 1;
         }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (start) escape into enclosing scope (core/support/server_assist/features/events.py:117:4)
-    if start > now {
+    if start > now.clone().unwrap() {
         start
     } else {
         ()
@@ -3397,7 +3478,7 @@ pub fn build_panel_embed() -> __XlateEmbed {
 pub fn build_embed(entry: &Value) -> __XlateEmbed {
     let mut when_text = __str_of(&{
         let __v = (__get(&entry, "when_text")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("未設定").to_string())
@@ -3405,7 +3486,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
     });
     let mut location = __str_of(&{
         let __v = (__get(&entry, "location")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("未設定").to_string())
@@ -3415,7 +3496,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         Some(__xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&entry, "title")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("イベント").to_string())
@@ -3431,7 +3512,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
                 __xlate_slice_str(
                     &__str_of(&{
                         let __v = (__get(&entry, "description")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::Value::String(("").to_string())
@@ -3477,7 +3558,7 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
                 "作成: {}",
                 __str_of(&{
                     let __v = (__get(&entry, "author_name")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("メンバー").to_string())
@@ -3959,18 +4040,135 @@ impl EventCreateModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:275:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/events.py:275:4)
 }
 
 // UNIMPLEMENTED: function `handle_create` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:328:0)
 
-// UNIMPLEMENTED: function `_handle_rsvp` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:337:0)
+pub async fn _handle_rsvp(cog: &Value, interaction: __XlateNamespace, choice: String) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("イベントメッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut user_id = interaction.get_attr("user").id;
+    let mut cooldown_key = (message.id, user_id);
+    let mut now = __xlate_monotonic();
+    if now
+        - __global__last_rsvp()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&cooldown_key)
+            .cloned()
+            .unwrap_or(0.0)
+        < RSVP_COOLDOWN
+    {
+        return (interaction
+            .get_attr("response")
+            .send_message("少し待ってから回答してください。"))
+        .await;
+    }
+    {
+        let __k = cooldown_key;
+        let __v = now;
+        __global__last_rsvp().lock().unwrap().insert(__k, __v);
+    }
+    (interaction.get_attr("response").defer()).await;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/events.py:350:4)
+}
 
-// UNIMPLEMENTED: function `handle_rsvp` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:374:0)
+pub async fn handle_rsvp(cog: &Value, interaction: __XlateNamespace, choice: String) {
+    (_handle_rsvp(cog, interaction, choice)).await;
+}
 
-// UNIMPLEMENTED: function `handle_close` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:378:0)
+pub async fn handle_close(cog: &Value, interaction: __XlateNamespace) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("イベントメッセージを取得できませんでした。"))
+        .await;
+    }
+    (interaction.get_attr("response").defer()).await;
+    let mut changed = false;
+    let mut edited = false;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/events.py:385:4)
+    if changed {
+        (_sync_delete(
+            interaction
+                .attrs
+                .iter()
+                .find(|(k, _)| k == "guild")
+                .map(|(_, v)| v.clone())
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            entry,
+        ))
+        .await;
+    }
+    if !(edited) {
+        return (interaction
+            .get_attr("followup")
+            .send("終了は保存しましたが、表示を更新できませんでした。もう一度押してください。"))
+        .await;
+    }
+    if changed {
+        return (interaction
+            .get_attr("followup")
+            .send("イベントを終了しました。"))
+        .await;
+    }
+}
 
-// UNIMPLEMENTED: function `handle_refresh` has unannotated parameter(s): interaction (core/support/server_assist/features/events.py:414:0)
+pub async fn handle_refresh(cog: &Value, interaction: __XlateNamespace) {
+    let mut message = interaction
+        .attrs
+        .iter()
+        .find(|(k, _)| k == "message")
+        .map(|(_, v)| v.clone())
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
+    if message.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("イベントメッセージを取得できませんでした。"))
+        .await;
+    }
+    let mut now = __xlate_monotonic();
+    if now
+        - __global__last_refresh()
+            .lock()
+            .unwrap()
+            .clone()
+            .get(&message.id)
+            .cloned()
+            .unwrap_or(0.0)
+        < REFRESH_COOLDOWN
+    {
+        return (interaction
+            .get_attr("response")
+            .send_message("少し待ってから更新してください。"))
+        .await;
+    }
+    {
+        let __k = message.id;
+        let __v = now;
+        __global__last_refresh().lock().unwrap().insert(__k, __v);
+    }
+    (interaction.get_attr("response").defer()).await;
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/events.py:423:4)
+}
 
 #[derive(Clone)]
 pub struct EventPanelButton {

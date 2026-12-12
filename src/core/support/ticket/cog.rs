@@ -10,9 +10,6 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
-fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
-    v.get(k).cloned().unwrap_or(default)
-}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -4007,9 +4004,9 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
         if (item.is_i64() || item.is_u64())
             && !(item.is_boolean())
             && item > 0
-            && !result.contains(&(item))
+            && !result.contains(&((item).as_i64().unwrap()))
         {
-            result.push(item.clone());
+            result.push((item.clone()).as_i64().unwrap());
         }
         if ((result).len() as i64) >= limit {
             break;
@@ -4051,7 +4048,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
         let mut name = __xlate_slice_str(
             &__str_of(&{
                 let __v = (__get(&item, "name")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::Value::String(("").to_string())
@@ -4082,7 +4079,7 @@ pub fn parse_ticket_types(text: String) -> Vec<Value> {
     let mut parsed: Vec<Value> = Vec::new();
     for line in __xlate_splitlines(&{
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -4147,7 +4144,7 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
         let mut roles = ({
             let __v = ({
                 let __v = (__get(&item, "operator_role_ids")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -4239,7 +4236,10 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                 ()
             })
             .clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 {
@@ -4248,7 +4248,10 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                         ()
                     })
                     .clone();
-                    if false {
+                    if {
+                        let _ = (__v);
+                        false
+                    } {
                         __v
                     } else {
                         format!("{}", {
@@ -4265,7 +4268,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&("")).unwrap()))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 ""
@@ -4277,7 +4280,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
             .clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 vec![]
@@ -4291,7 +4294,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                     ""
                 })
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     ""
@@ -4325,121 +4328,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
     lines.join("\n")
 }
 
-pub fn get_ticket_settings(store: GuildSettings, guild_id: i64) -> Value {
-    let mut raw = store.get(guild_id, TICKET_SECTION.to_string());
-    if !(raw.is_object()) {
-        raw = serde_json::Value::Object(vec![].into_iter().collect());
-    }
-    let mut mode = if std::collections::HashSet::from([
-        TICKET_MODE_THREAD.to_string(),
-        TICKET_MODE_CHANNEL.to_string(),
-    ])
-    .contains(&__get(&raw, "mode"))
-    {
-        (__get(&raw, "mode")).clone()
-    } else {
-        serde_json::Value::String((TICKET_MODE_THREAD).to_string())
-    };
-    let mut panel_channel_id = __get(&raw, "panel_channel_id");
-    let mut category_id = __get(&raw, "category_id");
-    for key in {
-        let __t = (("panel_channel_id".to_string(), "category_id".to_string()));
-        vec![__t.0.clone(), __t.1.clone()].into_iter()
-    } {
-        let mut value = __get(&raw, &key);
-        if !(value.is_i64() || value.is_u64()) || (value.is_boolean()) || value <= 0 {
-            if key.as_str() == "panel_channel_id" {
-                panel_channel_id = ();
-            } else {
-                category_id = ();
-            }
-        }
-    }
-    let mut delete_after = __get_or(&raw, "delete_after", serde_json::to_value(&(0)).unwrap());
-    if !__data_TICKET_DELETE_OPTIONS().contains(&delete_after) {
-        delete_after = serde_json::to_value(&(0)).unwrap();
-    }
-    let mut transcript_channel_id = __get(&raw, "transcript_channel_id");
-    if !(transcript_channel_id.is_i64() || transcript_channel_id.is_u64())
-        || (transcript_channel_id.is_boolean())
-        || transcript_channel_id <= 0
-    {
-        transcript_channel_id = ();
-    }
-    serde_json::Value::Object(
-        vec![
-            (
-                ("enabled").to_string(),
-                serde_json::to_value(
-                    &(__truthy(
-                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
-                    )),
-                )
-                .unwrap(),
-            ),
-            (("panel_channel_id").to_string(), (panel_channel_id).clone()),
-            (
-                ("panel_message_id").to_string(),
-                serde_json::to_value(
-                    &(if (__get(&raw, "panel_message_id").is_i64()
-                        || __get(&raw, "panel_message_id").is_u64())
-                    {
-                        (__get(&raw, "panel_message_id")).clone()
-                    } else {
-                        {
-                            let _ = (());
-                            serde_json::Value::Null
-                        }
-                    }),
-                )
-                .unwrap(),
-            ),
-            (("mode").to_string(), (mode).clone()),
-            (("category_id").to_string(), (category_id).clone()),
-            (
-                ("viewer_role_ids").to_string(),
-                serde_json::to_value(&(_int_list(__get(&raw, "viewer_role_ids"), 25))).unwrap(),
-            ),
-            (
-                ("viewer_user_ids").to_string(),
-                serde_json::to_value(&(_int_list(__get(&raw, "viewer_user_ids"), 25))).unwrap(),
-            ),
-            (
-                ("operator_role_ids").to_string(),
-                serde_json::to_value(&(_int_list(__get(&raw, "operator_role_ids"), 25))).unwrap(),
-            ),
-            (
-                ("operator_user_ids").to_string(),
-                serde_json::to_value(&(_int_list(__get(&raw, "operator_user_ids"), 25))).unwrap(),
-            ),
-            (("delete_after").to_string(), (delete_after).clone()),
-            (
-                ("user_manage").to_string(),
-                serde_json::to_value(
-                    &(__truthy(
-                        &(__get_or(&raw, "user_manage", serde_json::to_value(&(false)).unwrap())),
-                    )),
-                )
-                .unwrap(),
-            ),
-            (
-                ("types").to_string(),
-                serde_json::to_value(&(_normalize_types(__get(&raw, "types")))).unwrap(),
-            ),
-            (
-                ("transcript_channel_id").to_string(),
-                (transcript_channel_id).clone(),
-            ),
-            (
-                ("assignments").to_string(),
-                serde_json::to_value(&(_normalize_assignments(__get(&raw, "assignments"))))
-                    .unwrap(),
-            ),
-        ]
-        .into_iter()
-        .collect(),
-    )
-}
+// UNIMPLEMENTED: function `get_ticket_settings` has unannotated parameter(s): store (core/support/ticket/cog.py:143:0)
 
 pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
     let mut mode = if (settings)
@@ -4521,7 +4410,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         .collect::<Vec<_>>()
         .join(", "))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "なし".to_string()
@@ -4550,7 +4439,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         .collect::<Vec<_>>()
         .join(", "))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "なし".to_string()
@@ -4578,8 +4467,11 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                                             "{}{}",
                                             format!(
                                                 "{}{}",
-                                                if (notice).is_some() {
-                                                    format!("{}\n\n", notice)
+                                                if (notice)
+                                                    .as_ref()
+                                                    .is_some_and(|__x| !__x.is_empty())
+                                                {
+                                                    format!("{}\n\n", notice.clone().unwrap())
                                                 } else {
                                                     "".to_string()
                                                 },
@@ -4675,7 +4567,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                     let __v = (({
                         let __v = ({
                             let __v = (__get(&settings, "types")).clone();
-                            if __truthy(&__v) {
+                            if __truthy(&(__v)) {
                                 (__v).clone()
                             } else {
                                 serde_json::to_value(&(vec![])).unwrap()
@@ -4703,7 +4595,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
                     .collect::<Vec<_>>()
                     .join(", "))
                     .clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         "なし".to_string()
@@ -4740,9 +4632,51 @@ impl TicketPanelView {
             let __ui_0 = None;
             __XlateView::new(__ui_0)
         };
-        if (types).is_some() {
-            for item in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
-                __this.clone().add_item({ let __ui_1 = Some(__xlate_slice_str(&format!("チケットを作成（{}）", item["name"]), None, Some(80 as i64), None)); let __ui_2 = 1i64; let __ui_3 = Some(format!("support_ticket:create_type:{}", item["id"])); __XlateButton::new(__ui_2, __ui_1, false, __ui_3, None, None, None, None, None) }.into_item());
+        if (types).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            for item in __xlate_slice_vec(
+                &types.clone().unwrap(),
+                None,
+                Some(MAX_TICKET_TYPES as i64),
+                None,
+            ) {
+                __this.clone().add_item(
+                    {
+                        let __ui_1 = Some(__xlate_slice_str(
+                            &format!(
+                                "チケットを作成（{}）",
+                                __str_of(
+                                    &(item)
+                                        .get("name")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "name")
+                                        ))
+                                        .clone()
+                                )
+                            ),
+                            None,
+                            Some(80 as i64),
+                            None,
+                        ));
+                        let __ui_2 = 1i64;
+                        let __ui_3 = Some(format!(
+                            "support_ticket:create_type:{}",
+                            __str_of(
+                                &(item)
+                                    .get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            )
+                        ));
+                        __XlateButton::new(
+                            __ui_2, __ui_1, false, __ui_3, None, None, None, None, None,
+                        )
+                    }
+                    .into_item(),
+                );
             }
         } else {
             __this.clone().add_item(
@@ -5854,7 +5788,7 @@ impl TicketTypesModal {
             let __ui_44 = Some(__xlate_slice_str(
                 &format_ticket_types({
                     let __v = (__get(&parent.settings, "types")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(vec![])).unwrap()

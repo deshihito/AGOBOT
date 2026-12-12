@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 384,
- "full": 353,
+ "full": 355,
  "partial": 24,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_clock` has no rule"
-  },
-  {
-   "src": "core/support/command_control.py:184:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/command_control.py:184:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `check_and_record` has no rule"
   },
   {
    "src": "core/support/command_control.py:198:0",

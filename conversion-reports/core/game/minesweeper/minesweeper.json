@@ -2,9 +2,9 @@
  "source": "core/game/minesweeper/minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 83,
- "full": 71,
- "partial": 6,
+ "total": 208,
+ "full": 191,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/minesweeper/minesweeper.py:33:8",
@@ -19,22 +19,10 @@
    "reason": "function `neighbors` has unannotated parameter(s): cell"
   },
   {
-   "src": "core/game/minesweeper/minesweeper.py:53:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `count_around` has unannotated parameter(s): cell"
-  },
-  {
    "src": "core/game/minesweeper/minesweeper.py:57:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_place_mines` has unannotated parameter(s): safe_cell"
-  },
-  {
-   "src": "core/game/minesweeper/minesweeper.py:64:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `open` has unannotated parameter(s): cell"
   },
   {
    "src": "core/game/minesweeper/minesweeper.py:89:4",
@@ -76,6 +64,48 @@
   },
   {
    "src": "core/game/minesweeper/minesweeper.py:37:26",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:53:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `count_around` inferred from same-module call sites/defaults: cell: (i64, i64)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:64:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `open` inferred from same-module call sites/defaults: cell: (i64, i64)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:64:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `open` inferred as `HashSet<Value>`"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:67:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:69:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:74:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/minesweeper/minesweeper.py:75:16",
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"

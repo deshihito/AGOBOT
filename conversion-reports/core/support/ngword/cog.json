@@ -2,9 +2,9 @@
  "source": "core/support/ngword/cog.py",
  "from": "python",
  "to": "rust",
- "total": 216,
- "full": 194,
- "partial": 6,
+ "total": 317,
+ "full": 285,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/ngword/cog.py:12:0",
@@ -37,12 +37,6 @@
    "reason": "method `hits` has unannotated parameter `uid`"
   },
   {
-   "src": "core/support/ngword/cog.py:85:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `deal` has unannotated parameter `rng`"
-  },
-  {
    "src": "core/support/ngword/cog.py:96:8",
    "node": "Assign",
    "rule": "py-discord-ui",
@@ -70,7 +64,7 @@
    "src": "core/support/ngword/cog.py:123:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/ngword/cog.py:156:4",
@@ -85,10 +79,28 @@
    "reason": "function `finish` has unannotated parameter(s): channel"
   },
   {
-   "src": "core/support/ngword/cog.py:198:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_message` has unannotated parameter(s): message"
+   "src": "core/support/ngword/cog.py:207:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `hits` has no rule"
+  },
+  {
+   "src": "core/support/ngword/cog.py:213:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `safe_delete` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/ngword/cog.py:214:30",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/ngword/cog.py:214:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/support/ngword/cog.py:221:4",
@@ -139,6 +151,18 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/ngword/cog.py:85:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `deal` inferred from same-module call sites/defaults: rng: __XlateRandom"
+  },
+  {
+   "src": "core/support/ngword/cog.py:198:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_message` inferred from same-module call sites/defaults: message: __XlateNamespace"
   }
  ],
  "llm_filled": 0,

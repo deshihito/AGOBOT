@@ -2708,7 +2708,7 @@ impl ShortcutManageSelect {
     pub fn get_width(&self) -> i64 {
         self.__base.get_width()
     }
-    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/general/shortcuts.py:345:4)
+    // UNIMPLEMENTED: return type of `callback` cannot be determined uniquely from its return statements (core/general/shortcuts.py:345:4)
 }
 
 #[derive(Clone)]
@@ -2847,13 +2847,13 @@ impl ShortcutManagerView {
                 )
             })
             .collect::<Vec<_>>();
-        let mut description = (if (notice).is_some() {
-            (notice + "\n\n").map(|__x| serde_json::to_value(&(__x)).unwrap())
+        let mut description = (if (notice).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            format!("{}{}", notice.clone().unwrap(), "\n\n")
         } else {
-            Some(serde_json::Value::String(("").to_string()))
+            "".to_string()
         }) + ({
             let __v = (lines.join("\n")).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "登録はありません。".to_string()

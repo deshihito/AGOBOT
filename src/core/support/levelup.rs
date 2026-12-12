@@ -25,8 +25,8 @@ impl LevelUpSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `show_levelup_notify_settings` has unannotated parameter(s): interaction (core/support/levelup.py:213:4)
-    // UNIMPLEMENTED: function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction (core/support/levelup.py:230:4)
+    // UNIMPLEMENTED: return type of `show_levelup_notify_settings` cannot be determined uniquely from its return statements (core/support/levelup.py:213:4)
+    // UNIMPLEMENTED: return type of `show_levelup_card_theme_settings` cannot be determined uniquely from its return statements (core/support/levelup.py:230:4)
 }
 
 fn main() {}

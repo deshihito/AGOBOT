@@ -261,7 +261,19 @@ pub fn data_path(filename: String) -> PathBuf {
     _REPO_ROOT.join("data").join(&filename)
 }
 
-// UNIMPLEMENTED: function `stray_path` has unannotated parameter(s): module_file (core/support/data_paths.py:51:0)
+pub fn stray_path(module_file: &PathBuf, filename: String) -> PathBuf {
+    std::path::PathBuf::from(module_file)
+        .canonicalize()
+        .unwrap_or_else(|_| std::path::PathBuf::from(module_file).clone())
+        .parent()
+        .unwrap_or(std::path::Path::new(""))
+        .to_path_buf()
+        .parent()
+        .unwrap_or(std::path::Path::new(""))
+        .to_path_buf()
+        .join("data")
+        .join(&filename)
+}
 
 pub fn read_json(path: &PathBuf) -> Option<Value> {
     {
@@ -375,7 +387,7 @@ pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Valu
         {
             note_stray_ignored(stray, Some((path).clone()));
         }
-        return canonical_raw;
+        return Some(canonical_raw.clone().unwrap());
     }
     if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path) {
         return read_json(stray);

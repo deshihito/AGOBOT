@@ -405,7 +405,7 @@ impl _RPC {
         __this.name = name;
         __this.params = ({
             let __v = (params).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -507,8 +507,12 @@ pub fn __global__client() -> &'static std::sync::Mutex<Option<APIClient>> {
 
 pub const _client_ready: bool = false;
 
-pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<APIClient> {
-    env = if env.is_none() { os.environ } else { env };
+pub fn create_client_from_env(mut env: Option<HashMap<String, String>>) -> Option<APIClient> {
+    env = if env.is_none() {
+        os.environ
+    } else {
+        env.clone().unwrap()
+    };
     let mut base_url = env.get("BOT_API_BASE_URL") || !("").is_empty().strip();
     let mut api_key = env.get("BOT_API_KEY") || !("").is_empty().strip();
     if !(base_url) || !(api_key) {

@@ -2,9 +2,9 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 724,
- "full": 627,
- "partial": 31,
+ "total": 664,
+ "full": 570,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
@@ -29,6 +29,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel, safe_delete, paginate_labels"
+  },
+  {
+   "src": "core/game/shogi/cog.py:27:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record_win` has unannotated parameter(s): s, winner"
   },
   {
    "src": "core/game/shogi/cog.py:59:0",
@@ -310,7 +316,7 @@
    "src": "core/game/shogi/cog.py:550:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_promote_choice` has unannotated parameter(s): interaction, s, promote"
+   "reason": "function `handle_promote_choice` has unannotated parameter(s): interaction, s"
   },
   {
    "src": "core/game/shogi/cog.py:572:4",
@@ -328,7 +334,7 @@
    "src": "core/game/shogi/cog.py:641:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `handle_coordinate_input` has unannotated parameter(s): interaction, s, text"
+   "reason": "function `handle_coordinate_input` has unannotated parameter(s): interaction, s"
   },
   {
    "src": "core/game/shogi/cog.py:670:4",
@@ -352,7 +358,7 @@
    "src": "core/game/shogi/cog.py:734:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected"
+   "reason": "function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected, page"
   },
   {
    "src": "core/game/shogi/cog.py:762:4",
@@ -451,18 +457,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/shogi/cog.py:27:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `record_win` inferred from same-module call sites/defaults: s: ShogiSession, winner: Value"
-  },
-  {
-   "src": "core/game/shogi/cog.py:36:12",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
   },
   {
    "src": "core/game/shogi/cog.py:48:0",

@@ -9,6 +9,27 @@
 //! - "all": すべての言語のルームを表示
 //! - 言語コード: その言語のルームだけを表示
 
+use serde_json::Value;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -316,26 +337,97 @@ pub fn server_locale(guild_id: i64) -> String {
 }
 
 pub fn lang_override(guild_id: i64) -> Option<String> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/vc/globalvc/lang.py:51:4)
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && raw {
-        raw
-    } else {
-        ()
+    let mut raw: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<String>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<String>> {
+                raw = (__get(
+                    &_store().get(guild_id, GVC_SETTINGS_SECTION.to_string()),
+                    LANG_OVERRIDE_KEY,
+                ))
+                .clone();
+                None
+            },
+        ));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<String>> {
+                                __data_logger().debug(&format!(
+                                    "{}",
+                                    "グローバルVC: 言語設定の取得に失敗しました"
+                                ));
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
     }
+    (if __truthy(
+        &({
+            let __v = (raw.is_string()).clone();
+            if __v {
+                raw
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
+        Some(__str_of(&(raw)))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    })
+    .map(|__x| __str_of(&(__x)))
 }
 
 pub fn effective_filter_lang(guild_id: Option<i64>) -> Option<String> {
     if guild_id.is_none() {
         return { None };
     }
-    let mut r#override = lang_override((guild_id).unwrap());
+    let mut r#override = lang_override(guild_id.unwrap());
     if r#override == "all" {
         return { None };
     }
-    if (r#override).is_some() {
-        return r#override;
+    if (r#override).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return Some(r#override.clone().unwrap());
     }
-    Some(server_locale((guild_id).unwrap()))
+    Some(server_locale(guild_id.unwrap()))
 }
 
 pub fn room_visible(room_language: String, filter_lang: Option<String>) -> bool {
@@ -345,7 +437,7 @@ pub fn room_visible(room_language: String, filter_lang: Option<String>) -> bool 
     if !(!(room_language).is_empty()) {
         return true;
     }
-    room_language == filter_lang
+    room_language == filter_lang.clone().unwrap()
 }
 
 fn main() {}

@@ -22,7 +22,7 @@
    "src": "core/game/hoshi/cog.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_hoshi_board"
+   "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached"
   },
   {
    "src": "core/game/hoshi/cog.py:58:0",

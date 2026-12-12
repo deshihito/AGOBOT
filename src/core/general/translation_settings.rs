@@ -148,11 +148,11 @@ pub async fn ensure_loaded() {
     (__data__store().load_all()).await;
 }
 
-pub fn normalize_source_locale(value: &Value) -> String {
+pub fn normalize_source_locale(mut value: &Value) -> String {
     value = __xlate_index(
         &__str_of(&{
             let __v = (value).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("auto").to_string())
@@ -174,7 +174,69 @@ pub fn normalize_source_locale(value: &Value) -> String {
     )
 }
 
-// UNIMPLEMENTED: function `translation_settings` has unannotated parameter(s): store (core/general/translation_settings.py:29:0)
+pub fn translation_settings(
+    user_id: i64,
+    guild_id: Option<i64>,
+    mut store: Option<__XlateNamespace>,
+) -> Value {
+    store = {
+        let __v = (store).clone();
+        if (__v).as_ref().is_some_and(|__x| true) {
+            __v.unwrap()
+        } else {
+            __data__store()
+        }
+    };
+    if hasattr(store, "get") {
+        let mut raw = store.get(
+            format!("{}", user_id),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
+    } else {
+        let mut raw = store.load_local().get(
+            format!("{}", user_id),
+            serde_json::Value::Object(vec![].into_iter().collect()),
+        );
+    }
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        let mut raw = serde_json::Value::Object(vec![].into_iter().collect());
+    }
+    let mut target = raw.get("target_locale") || raw.get("locale");
+    if target.is_none() && guild_id.is_some() {
+        target = crate::core::support::localization::localization::guild_locale(
+            guild_id.unwrap(),
+            get_guild_store(),
+        );
+    }
+    serde_json::Value::Object(
+        vec![
+            (
+                ("enabled").to_string(),
+                serde_json::to_value(
+                    &(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        raw.get("enabled")
+                    } else {
+                        false
+                    }),
+                )
+                .unwrap(),
+            ),
+            (
+                ("source_locale").to_string(),
+                serde_json::to_value(&(normalize_source_locale(raw.get("source_locale")))).unwrap(),
+            ),
+            (
+                ("target_locale").to_string(),
+                serde_json::to_value(
+                    &(crate::core::support::localization::localization::normalize_locale(target)),
+                )
+                .unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
+}
 
 pub async fn update_translation_settings(
     user_id: i64,
@@ -204,9 +266,9 @@ pub async fn update_translation_settings(
 
 pub async fn translate_message(
     text: String,
-    source_locale: String,
-    target_locale: String,
-    client: Option<LibreTranslateClient>,
+    mut source_locale: String,
+    mut target_locale: String,
+    mut client: Option<LibreTranslateClient>,
 ) -> String {
     if !({
         let _ = &text;
@@ -224,13 +286,17 @@ pub async fn translate_message(
     }
     client = Some({
         let __v = (client).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             LibreTranslateClient::new({ None }, { None }, 30.0)
         }
     });
-    (client.translate(text)).await
+    (client
+        .clone()
+        .unwrap()
+        .translate(text, source_locale, target_locale, "text".to_string()))
+    .await
 }
 
 pub fn main() {

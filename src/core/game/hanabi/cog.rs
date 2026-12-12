@@ -2910,7 +2910,7 @@ pub fn board_text(game: HanabiGame) -> String {
         .collect::<Vec<_>>()
         .join(" "))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "なし".to_string()
@@ -2967,7 +2967,7 @@ impl ActionSelectView {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "color")))
                     .clone())
                 .clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::String(("？").to_string())
@@ -2979,7 +2979,7 @@ impl ActionSelectView {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "number")))
                     .clone())
                 .clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::String(("？").to_string())

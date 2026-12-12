@@ -2094,17 +2094,21 @@ pub fn _slot_embed(
         session = ();
     }
     let mut color = GAMBLING_COLOR;
-    if (result).is_some() {
-        if result.contains(&"所持コイン全額没収") {
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        if result.clone().unwrap().contains("所持コイン全額没収") {
             color = 15158332;
-        } else if result.contains(&"超JACKPOT") {
+        } else if result.clone().unwrap().contains("超JACKPOT") {
             color = 15844367;
         }
     }
     let mut embed = __XlateEmbed::new(Some("スロット".to_string()), None, None, Some(color), None);
     embed.set_footer(Some(_SLOT_RISK_LINE.to_string()), None);
-    if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field(
+            "結果".to_string(),
+            _fit(result.clone().unwrap(), 1024),
+            false,
+        );
     }
     if session.is_some() {
         embed.add_field(
@@ -2119,7 +2123,14 @@ pub fn _slot_embed(
         );
     }
     if session_pnl.is_some() {
-        embed.add_field("セッション収支".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `+,` on a value whose type is not statically known is unsupported")), true);
+        embed.add_field(
+            "セッション収支".to_string(),
+            format!(
+                "**{} AGO**",
+                __xlate_pyformat_i64(session_pnl.unwrap(), "+,")
+            ),
+            true,
+        );
     }
     let mut state_lines: Vec<String> = Vec::new();
     if state["kakuhen"] > 0 {
@@ -2135,7 +2146,11 @@ pub fn _slot_embed(
     state_lines.push(format!("6カウンタ: {}", state["six_counter"]));
     embed.add_field("内部状態".to_string(), state_lines.join("\n"), false);
     if balance.is_some() {
-        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+        embed.add_field(
+            "残高".to_string(),
+            format!("**{} AGO**", __xlate_pyformat_i64(balance.unwrap(), ",")),
+            true,
+        );
     }
     embed
 }
@@ -2225,8 +2240,12 @@ pub fn _double_embed(
         Some(GAMBLING_COLOR),
         None,
     );
-    if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field(
+            "結果".to_string(),
+            _fit(result.clone().unwrap(), 1024),
+            false,
+        );
     }
     embed.add_field("状態".to_string(), _double_status_text(cog, user_id), false);
     let mut state = cog.store.user_state(format!("{}", user_id));
@@ -2239,7 +2258,11 @@ pub fn _double_embed(
         false,
     );
     if balance.is_some() {
-        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+        embed.add_field(
+            "残高".to_string(),
+            format!("**{} AGO**", __xlate_pyformat_i64(balance.unwrap(), ",")),
+            true,
+        );
     }
     embed
 }
@@ -2262,8 +2285,12 @@ pub fn _blackjack_embed(
         Some(GAMBLING_COLOR),
         None,
     );
-    if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field(
+            "結果".to_string(),
+            _fit(result.clone().unwrap(), 1024),
+            false,
+        );
     }
     let mut session = cog.store.session(format!("{}", user_id));
     if session.is_some() && session["kind"] == "blackjack" {
@@ -2293,7 +2320,11 @@ pub fn _blackjack_embed(
         ));
     }
     if balance.is_some() {
-        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+        embed.add_field(
+            "残高".to_string(),
+            format!("**{} AGO**", __xlate_pyformat_i64(balance.unwrap(), ",")),
+            true,
+        );
     }
     embed
 }
@@ -2313,11 +2344,19 @@ pub fn _dice_embed(
         Some(GAMBLING_COLOR),
         None,
     );
-    if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field(
+            "結果".to_string(),
+            _fit(result.clone().unwrap(), 1024),
+            false,
+        );
     }
     if balance.is_some() {
-        embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
+        embed.add_field(
+            "残高".to_string(),
+            format!("**{} AGO**", __xlate_pyformat_i64(balance.unwrap(), ",")),
+            true,
+        );
     }
     embed
 }
@@ -2379,11 +2418,21 @@ pub fn _duel_embed(
         lines.push("21に近い方が勝ちです。バーストすると負けです。".to_string());
     }
     embed.description = Some(lines.join("\n"));
-    if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
+    if (result).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        embed.add_field(
+            "結果".to_string(),
+            _fit(result.clone().unwrap(), 1024),
+            false,
+        );
     }
     if balance.is_some() {
-        embed.set_footer(Some(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))), None);
+        embed.set_footer(
+            Some(format!(
+                "コイン残高: {} AGO",
+                __xlate_pyformat_i64(balance.unwrap(), ",")
+            )),
+            None,
+        );
     }
     embed
 }

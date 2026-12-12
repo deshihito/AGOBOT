@@ -3491,9 +3491,9 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `normalize_auth_questions` has unannotated parameter(s): value (core/support/common.py:299:0)
 
-// UNIMPLEMENTED: function `get_auth_settings` has unannotated parameter(s): store (core/support/common.py:336:0)
+// UNIMPLEMENTED: function get_auth_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:336:0)
 
-// UNIMPLEMENTED: function `get_role_panel_settings` has unannotated parameter(s): store (core/support/common.py:367:0)
+// UNIMPLEMENTED: function get_role_panel_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:367:0)
 
 // UNIMPLEMENTED: function `assignable_role_error` has unannotated parameter(s): guild, role (core/support/common.py:394:0)
 
@@ -3505,7 +3505,7 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `can_manage_role_panel` has unannotated parameter(s): interaction (core/support/common.py:434:0)
 
-// UNIMPLEMENTED: function `get_sticky_settings` has unannotated parameter(s): store (core/support/common.py:438:0)
+// UNIMPLEMENTED: function get_sticky_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:438:0)
 
 // UNIMPLEMENTED: function `self_clip` has unannotated parameter(s): value (core/support/common.py:463:0)
 
@@ -3513,11 +3513,11 @@ pub const AUTH_DEFAULT_QUESTIONS: &[&[(&str, &str)]] = &[&[
 
 // UNIMPLEMENTED: function `get_vc_log_settings` has unannotated parameter(s): store (core/support/common.py:475:0)
 
-// UNIMPLEMENTED: function `vc_log_embed` has unannotated parameter(s): member, channel (core/support/common.py:490:0)
+// UNIMPLEMENTED: function `vc_log_embed` has unannotated parameter(s): member (core/support/common.py:490:0)
 
 // UNIMPLEMENTED: function `get_activity_log_settings` has unannotated parameter(s): store (core/support/common.py:507:0)
 
-// UNIMPLEMENTED: function `get_voice_trigger_settings` has unannotated parameter(s): store (core/support/common.py:529:0)
+// UNIMPLEMENTED: function get_voice_trigger_settings: return type annotation has no Rust equivalent in v1 (core/support/common.py:529:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

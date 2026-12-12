@@ -838,7 +838,7 @@ pub const PERSON_ANALYSIS_SECTION: &str = "person_analysis";
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"PERSON_ANALYSIS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -846,7 +846,7 @@ pub fn default_path() -> PathBuf {
     })
 }
 
-// UNIMPLEMENTED: function `person_analysis_enabled` has unannotated parameter(s): store, guild_id (core/support/person_analysis/store.py:46:0)
+// UNIMPLEMENTED: function `person_analysis_enabled` has unannotated parameter(s): guild_id (core/support/person_analysis/store.py:46:0)
 
 pub fn _empty_guild(now: __XlateDatetime) -> Value {
     serde_json::Value::Object(
@@ -933,7 +933,7 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
             }
         })
         .collect::<Vec<_>>();
-        cleaned += {
+        cleaned.extend({
             let __seq = (vec![0]);
             let __n = (24 - ((cleaned).len() as i64)).max(0) as usize;
             __seq
@@ -942,7 +942,7 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
                 .cycle()
                 .take(__seq.len() * __n)
                 .collect::<Vec<_>>()
-        };
+        });
         if cleaned.iter().cloned().any(|__x| __x) {
             hours.insert(format!("{}", user_id), cleaned);
         }

@@ -2699,7 +2699,7 @@ pub fn settings(guild_id: i64) -> Value {
 pub fn sanitize_username(name: Option<String>) -> Option<String> {
     let mut text = {
         let __v = (name).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -2720,7 +2720,7 @@ pub fn sanitize_username(name: Option<String>) -> Option<String> {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             Some(__v)
         } else {
             {
@@ -2734,7 +2734,7 @@ pub fn sanitize_username(name: Option<String>) -> Option<String> {
 pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -2760,7 +2760,7 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
         .get(&channel.id)
         .cloned();
     if cached.is_some() {
-        return (cached).unwrap();
+        return cached.clone().unwrap();
     }
     for webhook in (channel.webhooks()).await {
         let mut owner = getattr(webhook, "user", ());
@@ -2769,8 +2769,8 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
             if __v {
                 {
                     let __v = (bot_user_id.is_none()
-                        || (owner.is_some() && owner.id == bot_user_id))
-                        .clone();
+                        || (owner.is_some() && owner.id == bot_user_id.unwrap()))
+                    .clone();
                     if __v {
                         {
                             let _ = (getattr(webhook, "token", ()));
@@ -2784,7 +2784,8 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
                 Some(__v)
             }
         })
-        .is_some()
+        .as_ref()
+        .is_some_and(|__x| *__x)
         {
             {
                 let __k = channel.id;

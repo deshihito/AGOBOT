@@ -3,33 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 322,
- "full": 302,
+ "full": 306,
  "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/circulation/worldbox_chat.py:104:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:106:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:125:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:126:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
   {
    "src": "core/general/circulation/worldbox_chat.py:138:0",
    "node": "Class",

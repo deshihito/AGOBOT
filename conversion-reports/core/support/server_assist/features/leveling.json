@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/leveling.py",
  "from": "python",
  "to": "rust",
- "total": 262,
- "full": 236,
+ "total": 272,
+ "full": 247,
  "partial": 14,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/support/server_assist/features/leveling.py:107:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:124:4",

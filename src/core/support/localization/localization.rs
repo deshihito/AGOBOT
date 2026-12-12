@@ -194,11 +194,11 @@ pub fn __data__CATALOG_PATH() -> &'static PathBuf {
     })
 }
 
-pub fn normalize_locale(value: &Value) -> String {
+pub fn normalize_locale(mut value: &Value) -> String {
     value = __xlate_index(
         &__str_of(&{
             let __v = (value).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -224,7 +224,7 @@ pub fn normalize_locale(value: &Value) -> String {
 
 // UNIMPLEMENTED: function `guild_locale` has unannotated parameter(s): store (core/support/localization/localization.py:101:0)
 
-pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> String {
+pub fn text(key: String, mut locale: String, values: HashMap<String, Value>) -> String {
     locale = normalize_locale(&(serde_json::to_value(&(locale)).unwrap()));
     let mut result = __get(
         &__global__KEY_CATALOGS()
@@ -251,18 +251,18 @@ pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> Stri
 pub fn tr(
     key: String,
     guild_id: Option<i64>,
-    locale: Option<String>,
+    mut locale: Option<String>,
     values: HashMap<String, Value>,
 ) -> String {
     if locale.is_none() {
         locale = Some(if guild_id.is_some() {
-            guild_locale((guild_id).unwrap(), ())
+            guild_locale(guild_id.unwrap(), ())
         } else {
             DEFAULT_LOCALE.to_string()
         });
     }
     locale = Some(normalize_locale(
-        &(serde_json::to_value(&(locale)).unwrap()),
+        &(serde_json::to_value(&(locale.clone().unwrap())).unwrap()),
     ));
     let mut result = __truthy(
         &(__get(
@@ -270,7 +270,7 @@ pub fn tr(
                 .lock()
                 .unwrap()
                 .clone()
-                .get(&locale)
+                .get(&locale.clone().unwrap())
                 .cloned()
                 .map(|__v| serde_json::to_value(&(__v)).unwrap())
                 .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
@@ -317,7 +317,7 @@ pub fn tr(
         .find(|(__k, _)| *__k == key.as_str())
         .map(|(_, __v)| *__v)
         .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-        .get(locale)
+        .get(locale.clone().unwrap())
         || _TRANSLATIONS
             .iter()
             .find(|(__k, _)| *__k == key.as_str())
@@ -454,7 +454,13 @@ pub fn _translate_embed(embed: &Value, locale: String) {
 }
 
 pub fn _translate_view(view: &Value, locale: String) {
-    let mut visited: HashSet<i64> = std::collections::HashSet::new();
+    let mut visited: HashSet<i64> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<HashSet<i64>>()
+    };
     fn visit(item: &Value) {
         if item.is_none()
             || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
@@ -541,7 +547,10 @@ pub fn _translate_view(view: &Value, locale: String) {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap()))
             .clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 ()
@@ -588,8 +597,57 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
     if guild_id.is_none() {
         return (kwargs).clone();
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (locale) escape into enclosing scope (core/support/localization/localization.py:198:4)
-    if normalize_locale(locale).as_str() != "en" {
+    let mut locale: String = String::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Value> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                locale = guild_locale(guild_id.unwrap(), ());
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                return Some((kwargs).clone());
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    if normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() != "en" {
         return (kwargs).clone();
     }
     let mut result = serde_json::to_value(&(kwargs)).unwrap_or(serde_json::Value::Null);
@@ -648,30 +706,165 @@ pub fn main() {
             ]
             .into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            let mut _data: Value = serde_json::Value::Null;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_9: Option<()> = None;
+                let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_8 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        _data = serde_json::from_str::<serde_json::Value>(
+                            &std::fs::read_to_string(
+                                &__data__KEY_CATALOG_DIR().join(&format!("{}.json", _locale)),
+                            )
+                            .unwrap(),
+                        )
+                        .unwrap();
+                        None
+                    }));
+                match __try_res_8 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_9 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
+                                let __h_res_11 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        _data =
+                                            serde_json::Value::Object(vec![].into_iter().collect());
+                                        None
+                                    }),
+                                );
+                                match __h_res_11 {
+                                    Ok(__hr) => {
+                                        __try_ret_9 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_10 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_10 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_10 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_9 {
+                    return;
+                }
+            }
+            if (_data.is_object()) {
                 {
                     let __k = _locale.to_string();
                     let __v = _data
-                        .items()
-                        .into_iter()
+                        .as_object()
+                        .unwrap()
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<(String, serde_json::Value)>>()
+                        .iter()
                         .filter_map(|__comp_item| {
                             let (k, v) = __comp_item.clone();
-                            Some((format!("{}", k), format!("{}", v)))
+                            Some((format!("{}", k), __str_of(&v)))
                         })
                         .collect::<std::collections::HashMap<_, _>>();
                     __global__KEY_CATALOGS().lock().unwrap().insert(__k, __v);
                 }
             }
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope (core/support/localization/localization.py:79:0)
+        let mut _ENGLISH_CATALOG: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_13: Option<()> = None;
+            let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_12 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    let mut _ENGLISH_CATALOG: HashMap<String, String> =
+                        serde_json::from_str::<serde_json::Value>(
+                            &std::fs::read_to_string(&__data__CATALOG_PATH()).unwrap(),
+                        )
+                        .unwrap();
+                    None
+                }));
+            match __try_res_12 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_13 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "FileNotFoundError|OSError|ValueError") {
+                            let __h_res_15 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                    _ENGLISH_CATALOG =
+                                        serde_json::Value::Object(vec![].into_iter().collect());
+                                    None
+                                }),
+                            );
+                            match __h_res_15 {
+                                Ok(__hr) => {
+                                    __try_ret_13 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_14 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_14 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_14 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_14 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_13 {
+                return;
+            }
+        }
         let mut _ENGLISH_PAIRS = {
             let mut __v = _ENGLISH_CATALOG
-                .items()
-                .into_iter()
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .cloned()
                 .filter_map(|__comp_item| {
                     let (source, target) = __comp_item.clone();
-                    if source && target && source != target {
+                    if __truthy(
+                        &({
+                            let __v = (source).clone();
+                            if !(__v).is_empty() {
+                                {
+                                    let __v = (target).clone();
+                                    if __truthy(&(__v)) {
+                                        serde_json::to_value(&(source != target)).unwrap()
+                                    } else {
+                                        __v
+                                    }
+                                }
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }),
+                    ) {
                         Some((source, target))
                     } else {
                         None

@@ -4875,8 +4875,8 @@ impl RegistryTest {
             GENERAL_GENRES,
         );
         let mut by_id = specs
-            .into_iter()
-            .map(|spec| (spec.id, spec))
+            .iter()
+            .map(|spec| ((*spec).id, *spec))
             .collect::<std::collections::HashMap<_, _>>();
         for action_id in {
             let __t = ((
@@ -4887,10 +4887,38 @@ impl RegistryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str((action_id).to_string()),
+                __XlatePyVal::Dict(
+                    (by_id)
+                        .iter()
+                        .map(|(__pyk_36, __pyv_37)| {
+                            (
+                                __XlatePyVal::Str((__pyk_36).to_string()),
+                                __XlatePyVal::Repr(
+                                    format!("{:?}", (__pyv_37)),
+                                    "ActionSpec".to_string(),
+                                ),
+                            )
+                        })
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
             );
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (by_id
+                        .get(&action_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
+                        .clone()
+                        .genre)
+                        .to_string(),
+                ),
+                __XlatePyVal::Str(("trade_craft").to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
         for action_id in {
             let __t = ((
@@ -4900,10 +4928,34 @@ impl RegistryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (by_id
+                        .get(&action_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
+                        .clone()
+                        .risk)
+                        .to_string(),
+                ),
+                __XlatePyVal::Str(("blocked").to_string()),
+                self.__base.long_message,
+                None,
+            );
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Str(
+                (by_id
+                    .get("general:items")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general:items")))
+                    .clone()
+                    .risk)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("blocked").to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

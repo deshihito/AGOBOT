@@ -204,7 +204,7 @@ impl _Query {
                 .filter(|r| self._match(r))
                 .map(|r| dict(r))
                 .collect::<Vec<_>>();
-            if (self.window).is_some() {
+            if (self.window).as_ref().is_some_and(|__x| __truthy(__x)) {
                 found = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
             }
         }
@@ -264,7 +264,7 @@ impl FakeKVSupabase {
                 &({
                     let __v = ({
                         let __v = (rows).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             __v
                         } else {
                             serde_json::to_value(&(vec![])).unwrap()
@@ -316,9 +316,7 @@ impl FakeKVSupabase {
     pub fn table<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `table` has unannotated parameter `name`")
     }
-    pub fn value<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `value` has unannotated parameter `namespace`")
-    }
+    // UNIMPLEMENTED: return type of `value` cannot be determined uniquely from its return statements (tests/fake_kv_supabase.py:113:4)
 }
 
 pub fn missing_table_error() -> APIError {

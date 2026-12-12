@@ -29,6 +29,16 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -878,10 +888,10 @@ impl ActionSpec {
 // UNIMPLEMENTED: function `convert_param_input` has unannotated parameter(s): param (core/general/action_registry.py:244:0)
 
 pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
-    if !((params).is_some()) {
+    if !((params).as_ref().is_some_and(|__x| __truthy(__x))) {
         return serde_json::Value::Object(vec![].into_iter().collect());
     }
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !(params.clone().unwrap().is_object()) {
         __xlate_raise(
             "ValueError",
             format!("{}", "params は辞書で指定してください。"),
@@ -893,7 +903,7 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
         .map(|param| (param.name, param))
         .collect::<std::collections::HashMap<_, _>>();
     let mut cleaned: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    for (name, value) in params.iter() {
+    for (name, value) in params.clone().unwrap().as_object().unwrap().iter() {
         let mut param = by_name.get(name);
         if param.is_none() {
             __xlate_raise(
@@ -919,7 +929,7 @@ pub fn make_action(
     label: String,
     genre: String,
     genre_label: String,
-    kwargs: HashMap<String, Value>,
+    mut kwargs: HashMap<String, Value>,
 ) -> ActionSpec {
     let mut action_id = format!("{}:{}", root, value);
     if __data_AI_BLOCKED_IDS().contains(&action_id) {
@@ -1388,21 +1398,21 @@ pub fn default_action_specs() -> Vec<ActionSpec> {
     // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (core/general/action_registry.py:653:4)
     use crate::core::game::hub::game_guides::GAME_ORDER;
     let mut specs: Vec<ActionSpec> = vec![];
-    specs += build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES);
-    specs += build_vc_actions();
-    specs += build_game_actions(
+    specs.extend(build_general_actions(GENERAL_ACTIONS, GENERAL_GENRES));
+    specs.extend(build_vc_actions());
+    specs.extend(build_game_actions(
         GAME_ORDER,
         &(crate::core::game::hub::game_guides::__global_GAME_GUIDES()
             .lock()
             .unwrap()
             .clone()),
-    );
-    specs += build_support_actions(
+    ));
+    specs.extend(build_support_actions(
         crate::core::support::common::__data_SUPPORT_ACTIONS(),
         SUPPORT_ACTIONS_BY_GENRE,
         SUPPORT_GENRES,
-    );
-    specs += build_help_actions();
+    ));
+    specs.extend(build_help_actions());
     specs
 }
 
@@ -1426,7 +1436,7 @@ pub fn default_registry() -> ActionRegistry {
 }
 
 pub fn build_shortcut_roots(
-    specs: Option<Vec<ActionSpec>>,
+    mut specs: Option<Vec<ActionSpec>>,
 ) -> HashMap<String, (String, Vec<Value>)> {
     if specs.is_none() {
         specs = Some(default_registry().all());
@@ -1444,13 +1454,13 @@ pub fn build_shortcut_roots(
     }
     .map(|root| (root.to_string(), vec![]))
     .collect::<std::collections::HashMap<_, _>>();
-    for spec in specs.into_iter() {
+    for spec in specs.clone().unwrap() {
         if spec.surfaces.contains(&"shortcut") && by_root.contains_key(&spec.root) {
             by_root
                 .get(&spec.root)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", spec.root)))
                 .clone()
-                .push((spec.label, spec.value));
+                .push(serde_json::to_value(&((spec.label, spec.value))).unwrap());
         }
     }
     {

@@ -293,7 +293,9 @@ pub fn main() {
                         continue;
                     }
                     let mut value = node.value;
-                    if !((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value)).is_some())
+                    if !((__XlatePattern::new(&"[ぁ-んァ-ン一-龥]").search(&value))
+                        .as_ref()
+                        .is_some_and(|__x| true))
                         || !(value.strip())
                     {
                         continue;

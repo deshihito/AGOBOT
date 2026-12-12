@@ -2733,7 +2733,7 @@ pub fn parse_emojis(value: &Value) -> Vec<String> {
     let mut result: Vec<String> = vec![];
     for token in __data__SPLIT().split(&__str_of(&{
         let __v = (value).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -2743,7 +2743,7 @@ pub fn parse_emojis(value: &Value) -> Vec<String> {
         if __truthy(
             &({
                 let __v = (token).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(!result.contains(&(token)))).unwrap()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
@@ -3041,7 +3041,7 @@ impl AutoReactEmojiModal {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/autoreact.py:151:4)
+    // UNIMPLEMENTED: return type of `on_submit` cannot be determined uniquely from its return statements (core/support/server_assist/features/autoreact.py:151:4)
 }
 
 #[derive(Clone)]

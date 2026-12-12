@@ -5269,7 +5269,7 @@ impl _FakeWallet {
             serde_json::to_value(
                 &({
                     let __v = (balances).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -5306,7 +5306,7 @@ impl _FakeBot {
             serde_json::to_value(
                 &({
                     let __v = (cogs).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -5319,7 +5319,7 @@ impl _FakeBot {
             serde_json::to_value(
                 &({
                     let __v = (users).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -5455,7 +5455,7 @@ pub fn _user(user_id: i64, bot: bool, name: Option<String>) -> __XlateNamespace 
             serde_json::to_value(
                 &({
                     let __v = (name).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         __v.unwrap()
                     } else {
                         format!("user{}", user_id)
@@ -5723,7 +5723,7 @@ impl MoneyPanelPrisonDisplayTest {
             "{}{}",
             {
                 let __v = (embed.description).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "".to_string()
@@ -6474,7 +6474,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (modal, args, interaction, cog, kwargs) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (args, modal, cog, interaction, kwargs) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }

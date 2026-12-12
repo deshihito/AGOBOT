@@ -3353,7 +3353,10 @@ impl KoikoiImageIntegrationTest {
             .into_iter()
             .map(|c| CARDS[c]["month"])
             .collect::<std::collections::HashSet<_>>();
-        let mut base = crate::core::game::koikoi::cog::hand_image_data(hand, months);
+        let mut base = crate::core::game::koikoi::cog::hand_image_data(
+            &(serde_json::to_value(&(hand)).unwrap()),
+            months,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

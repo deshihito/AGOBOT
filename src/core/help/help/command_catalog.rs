@@ -245,7 +245,7 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
         for item in {
             let __v = ({
                 let __v = (items).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -274,11 +274,11 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
 
 // UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
 
-pub fn _clean_description(text: Option<String>) -> String {
+pub fn _clean_description(mut text: Option<String>) -> String {
     text = Some(
         {
             let __v = (text).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "".to_string()
@@ -287,14 +287,11 @@ pub fn _clean_description(text: Option<String>) -> String {
         .trim()
         .to_string(),
     );
-    __str_of(
-        &((if ("…".to_string(), "...".to_string()).contains(&text) {
-            "".to_string()
-        } else {
-            (text).unwrap()
-        })
-        .unwrap()),
-    )
+    if ("…".to_string(), "...".to_string()).contains(&text.clone().unwrap()) {
+        "".to_string()
+    } else {
+        text.clone().unwrap()
+    }
 }
 
 // UNIMPLEMENTED: function `_slash_option` has unannotated parameter(s): parameter (core/help/help/command_catalog.py:138:0)

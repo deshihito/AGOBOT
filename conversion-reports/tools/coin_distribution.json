@@ -2,9 +2,9 @@
  "source": "tools/coin_distribution.py",
  "from": "python",
  "to": "rust",
- "total": 416,
- "full": 352,
- "partial": 35,
+ "total": 424,
+ "full": 359,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tools/coin_distribution.py:97:20",
@@ -37,22 +37,16 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "tools/coin_distribution.py:109:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
-   "src": "tools/coin_distribution.py:113:38",
+   "src": "tools/coin_distribution.py:110:25",
    "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tools/coin_distribution.py:113:15",
+   "src": "tools/coin_distribution.py:110:25",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `get` has no rule"
+   "reason": "method `read_text` has no rule"
   },
   {
    "src": "tools/coin_distribution.py:114:11",
@@ -223,6 +217,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/coin_distribution.py:112:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tools/coin_distribution.py:115:15",

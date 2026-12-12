@@ -3140,7 +3140,7 @@ pub const KING_ACCENT: (i64, i64, i64) = (217, 164, 32);
 
 // UNIMPLEMENTED: function `ranking_board` has unannotated parameter(s): guild_id, bot (core/game/hub/cog.py:227:0)
 
-// UNIMPLEMENTED: function `ranking_embed` has unannotated parameter(s): guild_id, bot (core/game/hub/cog.py:271:0)
+// UNIMPLEMENTED: function `ranking_embed` has unannotated parameter(s): bot (core/game/hub/cog.py:271:0)
 
 #[derive(Clone)]
 pub struct GameGenreSelect {
@@ -3376,7 +3376,11 @@ impl GameSelect {
             let __ui_4 = Some(placeholder.to_string());
             let __ui_5 = options.clone();
             let __ui_6 = Some("panel:game:select".to_string());
-            let __ui_7 = Some(if (genre).is_some() { 1 } else { 0 });
+            let __ui_7 = Some(if (genre).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                1
+            } else {
+                0
+            });
             __XlateSelect::new(
                 3i64,
                 __ui_6,
@@ -3632,7 +3636,7 @@ impl GameHubView {
         __this.shortcut_item = shortcut_item.clone();
         __this.history_specs = {
             let __v = (history_specs).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 {

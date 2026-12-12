@@ -4913,7 +4913,7 @@ impl DistanceSelectTest {
             .iter()
             .map(|c| {
                 let __v = (getattr(*c, "placeholder", "")).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     ""

@@ -2,8 +2,8 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 505,
- "full": 463,
+ "total": 515,
+ "full": 476,
  "partial": 23,
  "unsupported": [
   {
@@ -59,24 +59,6 @@
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/support/guild_settings.py:171:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/guild_settings.py:175:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:176:20",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/guild_settings.py:207:0",

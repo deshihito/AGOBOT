@@ -2,16 +2,10 @@
  "source": "core/support/data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 106,
- "partial": 17,
+ "total": 143,
+ "full": 116,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/support/data_paths.py:51:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `stray_path` has unannotated parameter(s): module_file"
-  },
   {
    "src": "core/support/data_paths.py:100:4",
    "node": "AnnAssign",
@@ -79,6 +73,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/data_paths.py:51:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `stray_path` inferred from same-module call sites/defaults: module_file: PathBuf"
   },
   {
    "src": "core/support/data_paths.py:70:0",

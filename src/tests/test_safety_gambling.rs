@@ -3524,7 +3524,7 @@ impl CancelDuelCogTest {
         let __td_11 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_11.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, vec![]);
+        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, Some(vec![]));
         __xlate_block_on(cog.execute_duel_create(1, 500));
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
         __xlate_assert_in(
@@ -3639,7 +3639,7 @@ impl CancelDuelCogTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
-        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, vec![]);
+        let (mut cog, mut _store) = _cog(tmp, wallet, { None }, Some(vec![]));
         __xlate_block_on(cog.execute_duel_create(1, 500));
         __xlate_block_on(cog.cancel_duel_for(1, true));
         __xlate_assert_eq(

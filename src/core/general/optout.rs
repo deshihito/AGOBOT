@@ -13,6 +13,108 @@
 //! 保存は他の個人設定（翻訳・AIモデル）と同じ KVStore 方式:
 //! 読み取りは load_local からの同期参照、書き込みは set。
 
+use std::collections::HashMap;
+
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+
 // from __future__ import annotations (compile-time only)
 
 // typing import (Any) (erased)
@@ -66,11 +168,70 @@ pub async fn ensure_loaded() {
 
 // UNIMPLEMENTED: function `_raw` has unannotated parameter(s): store (core/general/optout.py:41:0)
 
-// UNIMPLEMENTED: function `get_optouts` has unannotated parameter(s): store (core/general/optout.py:50:0)
+pub fn get_optouts(user_id: i64, store: Option<FakeStore>) -> HashMap<String, bool> {
+    let mut raw = _raw(user_id, store);
+    {
+        let __t = (__data_FEATURES());
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .map(|feature| (feature, __get(&raw, &feature) == true))
+    .collect::<std::collections::HashMap<_, _>>()
+}
 
-// UNIMPLEMENTED: function `is_opted_out` has unannotated parameter(s): store (core/general/optout.py:56:0)
+pub fn is_opted_out(user_id: Option<i64>, feature: String, store: Option<FakeStore>) -> bool {
+    if user_id.is_none() || !__data_FEATURES().contains(&feature) {
+        return false;
+    }
+    get_optouts(user_id.unwrap(), store)
+        .get(&feature)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", feature)))
+        .clone()
+}
 
-// UNIMPLEMENTED: function `set_optout` has unannotated parameter(s): store (core/general/optout.py:63:0)
+pub async fn set_optout(
+    user_id: i64,
+    feature: String,
+    value: bool,
+    mut store: Option<FakeStore>,
+) -> HashMap<String, bool> {
+    if !__data_FEATURES().contains(&feature) {
+        __xlate_raise(
+            "ValueError",
+            format!("{}", format!("未知のオプトアウト対象です: {}", feature)),
+        );
+    }
+    store = {
+        let __v = (store).clone();
+        if (__v).as_ref().is_some_and(|__x| true) {
+            __v.unwrap()
+        } else {
+            __global__store().lock().unwrap().clone()
+        }
+    };
+    let mut current = _raw(user_id, store);
+    let mut values = {
+        let __t = (__data_FEATURES());
+        vec![__t.0.clone(), __t.1.clone()].into_iter()
+    }
+    .map(|name| (name, __get(&current, &name) == true))
+    .collect::<std::collections::HashMap<_, _>>();
+    values.insert(feature, value);
+    if values
+        .values()
+        .cloned()
+        .collect::<Vec<_>>()
+        .iter()
+        .cloned()
+        .any(|__x| __x)
+    {
+        (store.set(format!("{}", user_id), values)).await;
+    } else if hasattr(store, "delete") {
+        (store.delete(format!("{}", user_id))).await;
+    } else {
+        (store.set(format!("{}", user_id), values)).await;
+    }
+    values
+}
 
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/optout.py:80:0)
 

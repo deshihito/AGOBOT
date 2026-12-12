@@ -1664,7 +1664,7 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
             None
         },
         crate::core::general::optout::FEATURE_COMMENTGACHA,
-        (),
+        { None },
     ) {
         return false;
     }
@@ -1691,7 +1691,7 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -1706,7 +1706,10 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1715,7 +1718,7 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
     __truthy(
         &({
             let __v = (format!("{}", content).trim().to_string()).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(&(__v)).unwrap()
             } else {
                 serde_json::to_value(&(attachments)).unwrap()
@@ -1759,7 +1762,7 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         if latest.is_none() {
             return { None };
         }
-        latest_id = latest.id;
+        latest_id = latest.clone().unwrap().id;
     }
     let mut history = channel
         .get("history")
@@ -1795,8 +1798,8 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         }
     }
     let mut first = (_edge_message(channel, true)).await;
-    if first.is_some() && _eligible(&(serde_json::to_value(&(first)).unwrap()), exclude_id) {
-        return first;
+    if first.is_some() && _eligible(&(first.clone().unwrap()), exclude_id) {
+        return Some(first.clone().unwrap());
     }
     {
         None
@@ -1820,7 +1823,7 @@ pub fn __data__TRAILING_CHANNEL_RE() -> &'static __XlatePattern {
 
 pub const _ZERO_WIDTH: &str = "​";
 
-pub fn _neutralize_mentions(content: String, source: &Value) -> String {
+pub fn _neutralize_mentions(mut content: String, source: &Value) -> String {
     if !(!(content).is_empty()) {
         return content;
     }
@@ -1830,7 +1833,10 @@ pub fn _neutralize_mentions(content: String, source: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1845,7 +1851,10 @@ pub fn _neutralize_mentions(content: String, source: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1870,7 +1879,7 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -1893,7 +1902,10 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1918,7 +1930,10 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
             ()
         })
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -1936,7 +1951,10 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
                 ()
             })
             .clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 vec![]

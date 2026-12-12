@@ -621,6 +621,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 // ===== discord.py UI runtime (2.7.1 payload semantics) =====
 fn __xlate_discord_auto_id() -> String {
@@ -2468,24 +2531,30 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
         return "(表示内容がありません)".to_string();
     }
     let mut parts: Vec<String> = vec![];
-    if embed.title {
-        parts.push(format!("## {}", embed.title));
+    if (embed.clone().unwrap().title)
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
+        parts.push(format!("## {}", embed.clone().unwrap().title));
     }
-    if embed.description {
-        parts.push(embed.description);
+    if (embed.clone().unwrap().description)
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
+        parts.push((embed.clone().unwrap().description).unwrap());
     }
-    for field in embed.fields {
+    for field in embed.clone().unwrap().fields {
         parts.push(format!("**{}**\n{}", field.name, field.value));
     }
-    if embed.footer && embed.footer.text {
-        parts.push(format!("-# {}", embed.footer.text));
+    if embed.clone().unwrap().footer && embed.clone().unwrap().footer.text {
+        parts.push(format!("-# {}", embed.clone().unwrap().footer.text));
     }
     if {
         let __v = ({
-            let __v = (getattr(embed, "author", ()).is_some()).clone();
+            let __v = (getattr(embed.clone().unwrap(), "author", ()).is_some()).clone();
             if __v {
                 {
-                    let _ = (getattr(embed.author, "name", ()));
+                    let _ = (getattr(embed.clone().unwrap().author, "name", ()));
                     None
                 }
             } else {
@@ -2493,22 +2562,23 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
             }
         })
         .clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| *__x) {
             __v.unwrap()
         } else {
-            getattr(embed, "timestamp", ()).is_some()
+            getattr(embed.clone().unwrap(), "timestamp", ()).is_some()
         }
     } {
         __data_logger().debug(&format!(
             "panel_v2: embed の author/timestamp は V2 変換で保持されません (title={})",
-            embed.title
+            embed.clone().unwrap().title
         ));
     }
     let mut text = parts.join("\n\n");
     if ((text).chars().count() as i64) > TEXT_DISPLAY_LIMIT {
         __data_logger().warning(&format!(
             "panel_v2: embed_text が {} 字を超えたため省略しました (title={})",
-            TEXT_DISPLAY_LIMIT, embed.title
+            TEXT_DISPLAY_LIMIT,
+            embed.clone().unwrap().title
         ));
         text = format!(
             "{}{}",
@@ -2531,7 +2601,7 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     }
     {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "(表示内容がありません)".to_string()
@@ -2545,7 +2615,10 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
     }
     let mut urls: Vec<String> = vec![];
     for holder in {
-        let __t = ((getattr(embed, "image", ()), getattr(embed, "thumbnail", ())));
+        let __t = ((
+            getattr(embed.clone().unwrap(), "image", ()),
+            getattr(embed.clone().unwrap(), "thumbnail", ()),
+        ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         let mut url = {
@@ -2554,7 +2627,10 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
         };
         if ({
             let __v = (url).clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 Some(!urls.contains(&(url)))
             } else {
                 {
@@ -2563,7 +2639,8 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
                 }
             }
         })
-        .is_some()
+        .as_ref()
+        .is_some_and(|__x| *__x)
         {
             urls.push(url.clone());
         }
@@ -2728,7 +2805,11 @@ impl PanelLayoutView {
     pub fn get_id(&self) -> String {
         self.__base.get_id()
     }
-    // UNIMPLEMENTED: function `track_message` has unannotated parameter(s): message (core/support/panel_v2.py:158:4)
+    pub fn track_message(&self, message: __XlateNamespace) {
+        if message.is_some() {
+            self._tracked_message = message;
+        }
+    }
     pub async fn on_timeout(&self) {
         if !(getattr(self, "_delete_message_on_timeout", false)) {
             return;
@@ -2759,7 +2840,7 @@ impl PanelLayoutView {
             vec![__XlateTextDisplay::new(embed_text(source_embed), None)];
         let mut gallery = embed_media_gallery(source_embed);
         if gallery.is_some() {
-            items.push(gallery.clone());
+            items.push(gallery.clone().unwrap().clone());
         }
         items.extend(
             rows.iter()
@@ -2770,9 +2851,20 @@ impl PanelLayoutView {
             todo!("UNIMPLEMENTED: discord.ui.Container argument types are not provable");
         self.clone().add_item(container.clone().into_item());
     }
-    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/support/panel_v2.py:232:4)
-    // UNIMPLEMENTED: function `on_error` has unannotated parameter(s): interaction, item (core/support/panel_v2.py:240:4)
-    // UNIMPLEMENTED: function `refresh` has unannotated parameter(s): interaction (core/support/panel_v2.py:261:4)
+    pub async fn interaction_check(&self, interaction: __XlateNamespace) -> bool {
+        let mut message = interaction
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "message")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if message.is_some() {
+            self._tracked_message = message.clone();
+        }
+        (todo!("UNIMPLEMENTED: discord UI method interaction_check has no rule")).await
+    }
+    // UNIMPLEMENTED: function `on_error` has unannotated parameter(s): item (core/support/panel_v2.py:240:4)
+    // UNIMPLEMENTED: return type of `refresh` cannot be determined uniquely from its return statements (core/support/panel_v2.py:261:4)
     pub fn embed(&self) {
         ()
     }
@@ -2799,7 +2891,7 @@ impl EmbedLayoutView {
         let mut items: Vec<__XlateUiItem> = vec![__XlateTextDisplay::new(embed_text(embed), None)];
         let mut gallery = embed_media_gallery(embed);
         if gallery.is_some() {
-            items.push(gallery.clone());
+            items.push(gallery.clone().unwrap().clone());
         }
         __this.clone().add_item(todo!(
             "UNIMPLEMENTED: discord.ui.Container argument types are not provable"
@@ -2864,6 +2956,6 @@ pub fn as_panel_v2(panel: __XlateView) -> PanelLayoutView {
 
 // UNIMPLEMENTED: function `edit_panel_view` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:409:0)
 
-// UNIMPLEMENTED: function `edit_panel_with_files` has unannotated parameter(s): interaction, view, button (core/support/panel_v2.py:423:0)
+// UNIMPLEMENTED: function `edit_panel_with_files` has unannotated parameter(s): interaction, view (core/support/panel_v2.py:423:0)
 
 fn main() {}

@@ -788,7 +788,7 @@ pub async fn prime(cog: &Value) {
     (cog.bot.wait_until_ready()).await;
     for guild in {
         let __v = (getattr(cog.bot, "guilds", vec![])).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -840,7 +840,8 @@ pub async fn on_invite_delete(cog: &Value, invite: &Value) {
             Some(__v)
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| *__x)
     {
         {
             let __ga0 = _key(guild.id, code);
@@ -877,7 +878,12 @@ pub fn build_embed(member: &Value, invite: Option<Value>) -> __XlateEmbed {
         true,
     );
     if invite.is_some() {
-        let mut inviter = getattr(invite, "inviter", ());
+        let mut inviter = invite
+            .clone()
+            .unwrap()
+            .get("inviter")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
         embed.add_field(
             "招待した人".to_string(),
             if inviter.is_some() {
@@ -900,7 +906,15 @@ pub fn build_embed(member: &Value, invite: Option<Value>) -> __XlateEmbed {
         embed.add_field(
             "招待コード".to_string(),
             __xlate_slice_str(
-                &format!("{}", getattr(invite, "code", "")),
+                &format!(
+                    "{}",
+                    invite
+                        .clone()
+                        .unwrap()
+                        .get("code")
+                        .cloned()
+                        .unwrap_or(serde_json::to_value(&("")).unwrap())
+                ),
                 None,
                 Some(100 as i64),
                 None,
@@ -910,7 +924,13 @@ pub fn build_embed(member: &Value, invite: Option<Value>) -> __XlateEmbed {
         embed.add_field(
             "使用回数".to_string(),
             format!("{}", {
-                let __v = (getattr(invite, "uses", 0)).clone();
+                let __v = (invite
+                    .clone()
+                    .unwrap()
+                    .get("uses")
+                    .cloned()
+                    .unwrap_or(serde_json::to_value(&(0)).unwrap()))
+                .clone();
                 if (__v != 0) {
                     __v
                 } else {

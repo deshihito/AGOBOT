@@ -862,7 +862,7 @@ impl GaugeGame {
         );
         __this.rng = {
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
@@ -908,10 +908,12 @@ impl GaugeGame {
                 __xlate_raise("KeyError", format!("'{}'", self.turn_team().as_str()))
             })
             .clone();
-        (members)
+        ((members)
             .get((__pymod(__floordiv(self.round_index, 2), __len(&members))) as usize)
             .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
+            .clone())
+        .as_i64()
+        .unwrap()
     }
     pub fn team_of(&mut self, user_id: i64) -> Option<String> {
         for (name, members) in self.teams.as_object().unwrap().iter() {
@@ -943,7 +945,7 @@ impl GaugeGame {
             || user_id != self.psychic()
             || !(!(format!("{}", {
                 let __v = (text).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()

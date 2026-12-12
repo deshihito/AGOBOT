@@ -179,24 +179,19 @@ pub fn offices_of_block(block_code: String) -> Vec<(String, String)> {
 }
 
 pub fn office_name(code: Option<String>) -> Option<String> {
-    if !((code).is_some()) {
+    if !((code).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
     OFFICE_NAMES
-        .get(&code.as_deref().unwrap_or("None").to_string())
+        .get(&format!("{}", code.clone().unwrap()))
         .cloned()
 }
 
 pub fn resolve_area(query: Option<String>) -> Option<String> {
-    if !((query).is_some()) {
+    if !((query).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return { None };
     }
-    let mut text = query
-        .as_deref()
-        .unwrap_or("None")
-        .to_string()
-        .trim()
-        .to_string();
+    let mut text = format!("{}", query.clone().unwrap()).trim().to_string();
     if OFFICE_NAMES.contains_key(&text) {
         return Some(text);
     }

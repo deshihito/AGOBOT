@@ -1252,7 +1252,7 @@ pub fn _clean_state(raw: &Value) -> Value {
         for machine in {
             let __v = ({
                 let __v = (__get(&entry, "machines")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -1310,7 +1310,7 @@ pub fn _clean_state(raw: &Value) -> Value {
         for job in {
             let __v = ({
                 let __v = (__get(&entry, "commissions")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -1354,7 +1354,7 @@ pub fn _clean_state(raw: &Value) -> Value {
         }
         let mut streak_raw = {
             let __v = (__get(&entry, "streak")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -1385,12 +1385,12 @@ pub fn _clean_state(raw: &Value) -> Value {
         if __truthy(
             &({
                 let __v = (machines).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     serde_json::to_value(&(__v)).unwrap()
                 } else {
                     {
                         let __v = (commissions).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             serde_json::to_value(&(__v)).unwrap()
                         } else {
                             (streak)
@@ -1452,7 +1452,7 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"WORKSHOP_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             __data__DEFAULT_PATH()

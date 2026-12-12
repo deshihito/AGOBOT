@@ -1067,7 +1067,7 @@ pub fn _safe_name(name: String) -> String {
     let mut out: Vec<String> = Vec::new();
     for ch in format!("{}", {
         let __v = (name).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1091,7 +1091,7 @@ pub fn _safe_name(name: String) -> String {
     }
     {
         let __v = (out.join("").trim().to_string()).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "プレイヤー".to_string()
@@ -1297,7 +1297,7 @@ pub fn draw_card(
         serde_json::Value::String(
             (CARD_COLORS
                 .iter()
-                .find(|(__k, _)| *__k == color_name)
+                .find(|(__k, _)| *__k == color_name.clone().unwrap().as_str())
                 .map(|(_, __v)| *__v)
                 .unwrap_or(WILD_BASE))
             .to_string(),
@@ -1432,7 +1432,7 @@ pub fn render_board(
     let (mut top_color, _) = parse_card(top_card);
     let mut shown_color = {
         let __v = (active_color).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             Some(__v.unwrap())
         } else {
             top_color
@@ -1634,11 +1634,11 @@ pub fn _draw_players(
     }
 }
 
-pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
+pub fn render_hand(cards: Vec<String>, mut playable: Option<HashSet<String>>) -> Vec<u8> {
     playable = Some({
         let __src: HashSet<Value> = ({
             let __v = (playable).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 {
                     let __src: HashSet<String> = (__v.unwrap());
                     __src

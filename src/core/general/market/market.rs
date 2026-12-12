@@ -1519,7 +1519,7 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"MARKET_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -1743,7 +1743,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
                             serde_json::to_value(
                                 &(__str_of(&{
                                     let __v = (__get(&entry, "t")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::Value::String(("").to_string())
@@ -1769,7 +1769,7 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
                             serde_json::to_value(
                                 &({
                                     let __v = (__get(&entry, "volume")).clone();
-                                    if __truthy(&__v) {
+                                    if __truthy(&(__v)) {
                                         (__v).clone()
                                     } else {
                                         serde_json::to_value(&(0)).unwrap()
@@ -1826,16 +1826,21 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
 
 // UNIMPLEMENTED: class MarketStore: inheritance from DirtyFlushMixin is not supported in v1 (core/general/market/market.py:202:0)
 
-pub fn ohlc_buckets(history: Vec<Value>, hours: i64, now: Option<__XlateDatetime>) -> Vec<Value> {
+pub fn ohlc_buckets(
+    history: Vec<Value>,
+    hours: i64,
+    mut now: Option<__XlateDatetime>,
+) -> Vec<Value> {
     now = Some({
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
     });
-    let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported");
+    let mut cutoff =
+        ((now.clone().unwrap()) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, hours, 0)));
     let mut points = vec![];
     for entry in history {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/market/market.py:533:8)
@@ -1848,7 +1853,7 @@ pub fn ohlc_buckets(history: Vec<Value>, hours: i64, now: Option<__XlateDatetime
                     .clone() as f64),
                 ({
                     let __v = (__get(&entry, "volume")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -1861,7 +1866,7 @@ pub fn ohlc_buckets(history: Vec<Value>, hours: i64, now: Option<__XlateDatetime
     let mut prev_close: Option<f64> = { None };
     for (at, rate, volume) in points {
         let mut open_ = if prev_close.is_some() {
-            prev_close
+            prev_close.unwrap()
         } else {
             rate
         };

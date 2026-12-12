@@ -1229,9 +1229,9 @@ impl SokuNukeRta {
     // UNIMPLEMENTED: function `_announce_record` has unannotated parameter(s): member, guild_records (core/game/sokunuke_rta/cog.py:244:4)
     // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/game/sokunuke_rta/cog.py:282:4)
     // UNIMPLEMENTED: return type of `build_board` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:307:4)
-    // UNIMPLEMENTED: function `leaderboard` has unannotated parameter(s): interaction (core/game/sokunuke_rta/cog.py:361:4)
+    // UNIMPLEMENTED: return type of `leaderboard` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:361:4)
     // UNIMPLEMENTED: function `show_settings` has unannotated parameter(s): interaction (core/game/sokunuke_rta/cog.py:372:4)
-    // UNIMPLEMENTED: function `sokunuke_command` has unannotated parameter(s): interaction (core/game/sokunuke_rta/cog.py:380:4)
+    // UNIMPLEMENTED: return type of `sokunuke_command` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:380:4)
 }
 
 // UNIMPLEMENTED: class SokunukeNotifyChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/game/sokunuke_rta/cog.py:405:0)

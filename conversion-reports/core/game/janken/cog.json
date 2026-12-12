@@ -2,9 +2,9 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 366,
- "full": 310,
- "partial": 30,
+ "total": 477,
+ "full": 413,
+ "partial": 36,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:24:0",
@@ -28,7 +28,7 @@
    "src": "core/game/janken/cog.py:52:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function judge: return type annotation has no Rust equivalent in v1"
+   "reason": "function `judge` has unannotated parameter(s): choices"
   },
   {
    "src": "core/game/janken/cog.py:62:0",
@@ -124,7 +124,7 @@
    "src": "core/game/janken/cog.py:246:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/janken/cog.py:277:4",
@@ -139,10 +139,22 @@
    "reason": "function `play_round` has unannotated parameter(s): channel, rng"
   },
   {
-   "src": "core/game/janken/cog.py:337:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_collect_wagers` has unannotated parameter(s): g"
+   "src": "core/game/janken/cog.py:350:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/janken/cog.py:350:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
+  },
+  {
+   "src": "core/game/janken/cog.py:353:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_change_balance` has no rule"
   },
   {
    "src": "core/game/janken/cog.py:368:4",
@@ -271,6 +283,42 @@
    "node": "MethodCall",
    "rule": "py-discord-cog",
    "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/game/janken/cog.py:337:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_collect_wagers` inferred from same-module call sites/defaults: g: JankenGame"
+  },
+  {
+   "src": "core/game/janken/cog.py:337:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_collect_wagers` inferred as `bool`"
+  },
+  {
+   "src": "core/game/janken/cog.py:343:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:347:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:352:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:356:24",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
   },
   {
    "src": "core/game/janken/cog.py:399:15",

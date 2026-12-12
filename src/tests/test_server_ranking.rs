@@ -12,16 +12,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -2917,7 +2907,7 @@ pub fn _day(
                 serde_json::to_value(
                     &(dict({
                         let __v = (users).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                             __v.unwrap()
                         } else {
                             serde_json::Value::Object(vec![].into_iter().collect())
@@ -2931,7 +2921,7 @@ pub fn _day(
                 serde_json::to_value(
                     &(dict({
                         let __v = (vc_seconds).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                             __v.unwrap()
                         } else {
                             serde_json::Value::Object(vec![].into_iter().collect())
@@ -4451,7 +4441,7 @@ impl SnapshotServersTest {
             (),
             { None },
             boards,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            Some(HashMap::new()),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(

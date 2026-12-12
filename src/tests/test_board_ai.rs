@@ -2648,14 +2648,14 @@ impl ShogiMoveFlowTest {
         let mut session = self.promotion_session(cog);
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
-        (cog.handle_coordinate_input(interaction, session, "44")).await;
+        (cog.handle_coordinate_input(interaction, session, "44".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Str((session.state).to_string()),
             __XlatePyVal::Str(("select_dest").to_string()),
             self.__base.long_message,
             None,
         );
-        (cog.handle_coordinate_input(interaction, session, "43")).await;
+        (cog.handle_coordinate_input(interaction, session, "43".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Str((session.state).to_string()),
             __XlatePyVal::Str(("select_promote").to_string()),

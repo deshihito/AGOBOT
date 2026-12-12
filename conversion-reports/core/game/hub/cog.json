@@ -82,7 +82,7 @@
    "src": "core/game/hub/cog.py:271:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `ranking_embed` has unannotated parameter(s): guild_id, bot"
+   "reason": "function `ranking_embed` has unannotated parameter(s): bot"
   },
   {
    "src": "core/game/hub/cog.py:283:4",

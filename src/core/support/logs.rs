@@ -2349,7 +2349,7 @@ impl LogSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `show_activity_log_settings` has unannotated parameter(s): interaction (core/support/logs.py:218:4)
+    // UNIMPLEMENTED: return type of `show_activity_log_settings` cannot be determined uniquely from its return statements (core/support/logs.py:218:4)
     // UNIMPLEMENTED: function `_activity_target` has unannotated parameter(s): guild (core/support/logs.py:239:4)
     // UNIMPLEMENTED: function `_moderation_action_enabled` has unannotated parameter(s): guild (core/support/logs.py:270:4)
     // UNIMPLEMENTED: function `_send_activity` has unannotated parameter(s): guild (core/support/logs.py:277:4)
@@ -2367,7 +2367,7 @@ impl LogSupportMixin {
     // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/support/logs.py:408:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:437:4)
     // UNIMPLEMENTED: function `on_member_ban` has unannotated parameter(s): guild, user (core/support/logs.py:437:4)
-    // UNIMPLEMENTED: function `show_vc_log_settings` has unannotated parameter(s): interaction (core/support/logs.py:449:4)
+    // UNIMPLEMENTED: return type of `show_vc_log_settings` cannot be determined uniquely from its return statements (core/support/logs.py:449:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/support/logs.py:465:4)
     // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/support/logs.py:465:4)
 }

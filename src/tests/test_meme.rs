@@ -2962,8 +2962,8 @@ fn __xlate_assert_count_eq(
 
 pub fn _font_path() -> Option<String> {
     let mut path = crate::core::general::meme::_meme_font_path();
-    if (path).is_some() {
-        return path;
+    if (path).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return Some(path.clone().unwrap());
     }
     let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
     if !(fonts).is_empty() {

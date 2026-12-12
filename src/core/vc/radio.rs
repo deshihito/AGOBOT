@@ -783,7 +783,7 @@ impl Station {
 
 pub const DEFAULT_STATION: &str = "groovesalad";
 
-pub fn clean_radio_settings(raw: &Value) -> Value {
+pub fn clean_radio_settings(mut raw: &Value) -> Value {
     raw = if (raw.is_object()) {
         (raw).clone()
     } else {

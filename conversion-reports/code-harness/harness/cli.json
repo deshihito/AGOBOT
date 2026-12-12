@@ -2,8 +2,8 @@
  "source": "code-harness/harness/cli.py",
  "from": "python",
  "to": "rust",
- "total": 400,
- "full": 352,
+ "total": 398,
+ "full": 350,
  "partial": 34,
  "unsupported": [
   {

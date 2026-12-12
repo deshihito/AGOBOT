@@ -2,9 +2,9 @@
  "source": "core/general/fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 198,
- "full": 170,
- "partial": 16,
+ "total": 158,
+ "full": 130,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/general/fast_html.py:24:0",
@@ -25,16 +25,22 @@
    "reason": "function `_fast_html_attachment` has unannotated parameter(s): message"
   },
   {
-   "src": "core/general/fast_html.py:68:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "src": "core/general/fast_html.py:66:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fast_html_attachment_error` has unannotated parameter(s): att"
   },
   {
-   "src": "core/general/fast_html.py:71:11",
+   "src": "core/general/fast_html.py:90:11",
    "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/general/fast_html.py:90:36",
+   "node": "MethodCall",
    "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+   "reason": "method `startswith` has no rule"
   },
   {
    "src": "core/general/fast_html.py:94:11",
@@ -147,16 +153,10 @@
    "reason": "module-level data `FAST_HTML_MAX_BYTES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "core/general/fast_html.py:66:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fast_html_attachment_error` inferred from same-module call sites/defaults: att: Option<String>"
-  },
-  {
    "src": "core/general/fast_html.py:88:0",
    "node": "Function",
    "rule": "param-type-inference",
-   "reason": "parameter type(s) of `fast_html_cdn_url_ok` inferred from same-module call sites/defaults: url: String"
+   "reason": "parameter type(s) of `fast_html_cdn_url_ok` inferred from same-module call sites/defaults: url: Option<String>"
   }
  ],
  "llm_filled": 0,

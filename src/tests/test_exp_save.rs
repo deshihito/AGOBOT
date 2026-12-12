@@ -2684,7 +2684,7 @@ impl _FakeChannel {
         __this.voice_states = Some(
             ({
                 let __v = (voice_states).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -3698,7 +3698,10 @@ impl ExpFilePathTests {
     }
     pub fn test_exp_file_default_is_repo_data_dir(&mut self) {
         // project import `core.general.exp.exp` resolved via crate::
-        if (std::env::var(&"EXP_DATA_PATH").ok()).is_some() {
+        if (std::env::var(&"EXP_DATA_PATH").ok())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             __xlate_skip(format!("{}", "EXP_DATA_PATH 指定時は既定パスの対象外"));
         }
         let mut root = std::path::PathBuf::from(

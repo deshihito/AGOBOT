@@ -2,9 +2,9 @@
  "source": "core/general/web_search.py",
  "from": "python",
  "to": "rust",
- "total": 457,
- "full": 376,
- "partial": 15,
+ "total": 473,
+ "full": 391,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/general/web_search.py:6:0",
@@ -157,10 +157,10 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/general/web_search.py:103:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_fetch_html` has unannotated parameter(s): session"
+   "src": "core/general/web_search.py:108:8",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/general/web_search.py:154:49",
@@ -457,6 +457,12 @@
    "node": "Call",
    "rule": "py-stdlib-base64",
    "reason": "invalid base64 input is not rejected like CPython"
+  },
+  {
+   "src": "core/general/web_search.py:103:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_fetch_html` inferred from same-module call sites/defaults: session: FakeSession"
   },
   {
    "src": "core/general/web_search.py:159:4",

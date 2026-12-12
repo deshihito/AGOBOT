@@ -2746,7 +2746,7 @@ impl FakeResponse {
         __this.headers = Some(
             ({
                 let __v = (headers).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())

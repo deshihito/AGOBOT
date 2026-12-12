@@ -2429,7 +2429,7 @@ impl RankingButtonTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut embed_only =
-            (crate::core::game::hub::cog::ranking_embed(1, "ngword".to_string(), ())).await;
+            (crate::core::game::hub::cog::ranking_embed(Some(1), "ngword".to_string(), ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2467,7 +2467,7 @@ impl RankingButtonTest {
                 serde_json::Value::Null
             },
         );
-        (crate::tests::game_fakes::press(view, "ranking", inter)).await;
+        (crate::tests::game_fakes::press(view, "ranking".to_string(), inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

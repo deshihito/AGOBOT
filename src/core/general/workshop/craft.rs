@@ -2424,11 +2424,11 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
     .get((-1) as usize)
     .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
     .clone();
-    (__str_of(&(item_id)), count)
+    (__str_of(&(item_id)), (count).as_i64().unwrap())
 }
 
 pub fn consume_inputs(
-    store: ItemStore,
+    mut store: ItemStore,
     user_id: String,
     item_a: String,
     item_b: String,
@@ -2494,7 +2494,7 @@ pub fn consume_inputs(
 }
 
 pub fn execute_craft(
-    store: ItemStore,
+    mut store: ItemStore,
     user_id: String,
     item_a: String,
     item_b: String,
@@ -2514,10 +2514,10 @@ pub fn execute_craft(
     }
     consume_inputs(store, user_id, item_a, item_b, now);
     let (mut item_id, mut count) = roll_outcome(
-        &(serde_json::to_value(&(recipe)).unwrap()),
+        &(recipe.clone().unwrap()),
         {
             let __v = (rng).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
@@ -2527,7 +2527,10 @@ pub fn execute_craft(
     );
     store.add(user_id, item_id, count, (), now);
     let mut rare = {
-        let __v = (recipe["outcomes"]);
+        let __v = ((recipe.clone().unwrap())
+            .get("outcomes")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "outcomes")))
+            .clone());
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
             __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
@@ -2557,10 +2560,7 @@ pub fn execute_craft(
                 serde_json::to_value(&(count)).unwrap(),
             ),
             (("rare").to_string(), serde_json::to_value(&(rare)).unwrap()),
-            (
-                ("recipe").to_string(),
-                serde_json::to_value(&(recipe)).unwrap(),
-            ),
+            (("recipe").to_string(), (recipe.clone().unwrap()).clone()),
         ]
         .into_iter()
         .collect(),

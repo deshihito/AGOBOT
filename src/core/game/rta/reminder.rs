@@ -167,7 +167,16 @@ impl ReminderMixin {
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)
     // UNIMPLEMENTED: function `_register` has unannotated parameter(s): rem (core/game/rta/reminder.py:51:4)
-    // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): mid (core/game/rta/reminder.py:61:4)
+    pub fn _cancel(&self, mid: &Value, mark_done: bool) {
+        if mark_done {
+            self._done.add(mid);
+        }
+        let mut task = self._timers.pop(mid, ());
+        self._reminders.pop(mid, ());
+        if task.is_some() && !(task.done()) {
+            task.cancel();
+        }
+    }
     // UNIMPLEMENTED: function `_cancel_guild` has unannotated parameter(s): guild_id (core/game/rta/reminder.py:70:4)
     // UNIMPLEMENTED: function `_register_reminder` has unannotated parameter(s): message, user_id, kind, event_at, due_at (core/game/rta/reminder.py:76:4)
     // UNIMPLEMENTED: function `_persist_reminder` has unannotated parameter(s): rem, superseded (core/game/rta/reminder.py:98:4)

@@ -5929,7 +5929,7 @@ impl CommandCatalogTest {
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
                             .clone())
                         .clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (category)
                                 .get("description")
                                 .unwrap_or_else(|| {

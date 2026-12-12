@@ -2721,7 +2721,7 @@ impl FakeMessage {
             serde_json::to_value(
                 &({
                     let __v = (author).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         FakeUser::new(1, false)

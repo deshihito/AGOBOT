@@ -1868,10 +1868,10 @@ pub fn item_def(item_id: String) -> Option<Value> {
     Some((__get(&ITEM_DEFS, &item_id)).clone())
 }
 
-pub fn resolve_item_id(text: String) -> Option<String> {
+pub fn resolve_item_id(mut text: String) -> Option<String> {
     text = {
         let __v = (text).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1916,7 +1916,7 @@ impl std::fmt::Display for ItemError {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ITEMS_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -2050,7 +2050,7 @@ pub fn _fee_discount_handler(
 ) -> String {
     let mut hours = {
         let __v = (__get(&definition, "duration_hours")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -2077,7 +2077,7 @@ pub fn _timed_effect_handler(verb: String) -> EffectHandler {
     ) -> String {
         let mut hours = {
             let __v = (__get(&definition, "duration_hours")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()

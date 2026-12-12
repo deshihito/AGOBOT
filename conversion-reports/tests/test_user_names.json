@@ -10,7 +10,7 @@
    "src": "tests/test_user_names.py:7:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, display_name, fallback_name, resolve_display_names"
+   "reason": "project import `core.general.user_names` has unresolved symbol(s): cached_display_name, fallback_name, resolve_display_names"
   },
   {
    "src": "tests/test_user_names.py:18:4",

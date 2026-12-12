@@ -124,7 +124,7 @@
    "src": "tests/test_bump_rta_record_ranks.py:252:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "return type of `sent_embed` cannot be determined uniquely from its return statements"
+   "reason": "function `sent_embed` has unannotated parameter(s): cog"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:257:4",

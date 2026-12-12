@@ -1,5 +1,19 @@
 use std::collections::HashMap;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1502,13 +1516,13 @@ pub fn __data__YT_ID_RE() -> &'static __XlatePattern {
 pub fn youtube_video_id(url: Option<String>) -> Option<String> {
     let mut r#match = __data__YT_ID_RE().search(&{
         let __v = (url).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
         }
     });
-    if (r#match).is_some() {
+    if (r#match).as_ref().is_some_and(|__x| true) {
         Some(r#match.as_ref().unwrap().group(1))
     } else {
         {
@@ -1632,7 +1646,10 @@ impl AutoplayMixin {
                 ()
             })
             .clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 vec![]
@@ -1671,7 +1688,10 @@ impl AutoplayMixin {
                         ()
                     })
                     .clone();
-                    if false {
+                    if {
+                        let _ = (__v);
+                        false
+                    } {
                         __v
                     } else {
                         {
@@ -1680,7 +1700,7 @@ impl AutoplayMixin {
                                 ""
                             })
                             .clone();
-                            if !__v.is_empty() {
+                            if !(__v).is_empty() {
                                 __v
                             } else {
                                 "メンバー"
@@ -1691,39 +1711,33 @@ impl AutoplayMixin {
             })
             .collect::<std::collections::HashMap<_, _>>();
         for _attempt in 0..3 {
-            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(
-                histories,
-                related,
-                Some(global_pool),
-                exclude,
-                random,
-                state.get("autoplay_last_user_id"),
-            );
+            let mut picked = crate::core::vc::music::history::select_autoplay_candidate(histories, related, Some(global_pool), exclude, todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch"), state.get("autoplay_last_user_id"));
             if picked.is_none() {
                 return false;
             }
-            let (mut candidate, mut kind) = picked;
+            let (mut candidate, mut kind) = picked.clone().unwrap();
             let mut track = (self._candidate_to_queue_track(guild_id, candidate)).await;
             if track.is_none() {
-                exclude.add(candidate.get("key"));
+                exclude.add(__get(&candidate, "key"));
                 continue;
             }
-            if kind == "history" {
-                let mut label = format!(
+            let mut label: String = String::new();
+            if kind.as_str() == "history" {
+                label = format!(
                     "{}の履歴から",
-                    member_names.get(candidate.get("user_id"), "メンバー")
+                    member_names.get(__get(&candidate, "user_id"), "メンバー")
                 );
-            } else if kind == "related" {
-                let mut label = "関連曲";
+            } else if kind.as_str() == "related" {
+                label = "関連曲".to_string();
             } else {
-                let mut label = "よく聴かれている曲";
+                label = "よく聴かれている曲".to_string();
             }
             let mut ok = (self.enqueue_track(guild_id, track)).await;
             if !(ok) {
                 return false;
             }
             // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/autoplay.py:257:12)
-            if candidate.get("user_id") {
+            if __truthy(&(__get(&candidate, "user_id"))) {
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/autoplay.py:259:16)
             }
             return true;

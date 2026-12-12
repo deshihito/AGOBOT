@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 2916,
- "full": 2662,
- "partial": 92,
+ "total": 2930,
+ "full": 2676,
+ "partial": 94,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:31:0",
@@ -569,18 +569,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "from unittest import mock is unsupported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:879:8",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (found) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_miq_formats.py:883:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:886:8",

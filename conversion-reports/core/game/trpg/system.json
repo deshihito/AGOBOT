@@ -2,22 +2,10 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 231,
+ "total": 233,
  "full": 220,
- "partial": 4,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "core/game/trpg/system.py:61:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
-  {
-   "src": "core/game/trpg/system.py:66:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
   {
    "src": "core/game/trpg/system.py:104:0",
    "node": "Function",
@@ -67,6 +55,30 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/trpg/system.py:61:11",
+   "node": "MethodCall",
+   "rule": "py-boolop-module",
+   "reason": "optional instance or module-global instance dispatch"
+  },
+  {
+   "src": "core/game/trpg/system.py:65:4",
+   "node": "Assign",
+   "rule": "py-alias",
+   "reason": "optional-or-module instance alias inlined at call sites"
+  },
+  {
+   "src": "core/game/trpg/system.py:66:15",
+   "node": "MethodCall",
+   "rule": "py-boolop-module",
+   "reason": "optional instance or module-global instance dispatch"
+  },
+  {
+   "src": "core/game/trpg/system.py:92:4",
+   "node": "Assign",
+   "rule": "py-alias",
+   "reason": "optional-or-module instance alias inlined at call sites"
   },
   {
    "src": "core/game/trpg/system.py:93:11",

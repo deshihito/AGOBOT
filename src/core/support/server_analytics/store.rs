@@ -1008,7 +1008,7 @@ pub fn __data__UNICODE_EMOJI_RE() -> &'static __XlatePattern {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"SERVER_ANALYTICS_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -1025,15 +1025,15 @@ pub fn default_path() -> PathBuf {
 // UNIMPLEMENTED: function `server_ranking_opted_out` has unannotated parameter(s): store, guild_id (core/support/server_analytics/store.py:130:0)
 
 pub fn extract_emojis(content: Option<String>) -> Vec<String> {
-    if !((content).is_some()) {
+    if !((content).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return vec![];
     }
     let mut keys = __data__CUSTOM_EMOJI_RE()
-        .findall(&content)
+        .findall(&content.clone().unwrap())
         .iter()
         .map(|name| format!(":{}:", *name))
         .collect::<Vec<_>>();
-    keys.extend(__data__UNICODE_EMOJI_RE().findall(&content));
+    keys.extend(__data__UNICODE_EMOJI_RE().findall(&content.clone().unwrap()));
     keys
 }
 
@@ -1190,7 +1190,7 @@ pub fn _clean_day(raw: &Value) -> Value {
             }
         })
         .collect::<Vec<_>>();
-        cleaned += {
+        cleaned.extend({
             let __seq = (vec![0]);
             let __n = (24 - ((cleaned).len() as i64)).max(0) as usize;
             __seq
@@ -1199,7 +1199,7 @@ pub fn _clean_day(raw: &Value) -> Value {
                 .cycle()
                 .take(__seq.len() * __n)
                 .collect::<Vec<_>>()
-        };
+        });
         day["hours"] = serde_json::to_value(&(cleaned)).unwrap();
     }
     day

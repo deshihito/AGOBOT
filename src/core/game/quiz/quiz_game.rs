@@ -81,8 +81,27 @@ impl QuizSession {
         __this.finished = false;
         __this
     }
-    pub fn add_player<__T0>(&mut self, __arg0: __T0) -> bool {
-        todo!("UNIMPLEMENTED: method `add_player` has unannotated parameter `user_id`")
+    pub fn add_player(&mut self, user_id: i64) -> bool {
+        if self.players.get(&user_id).is_some() {
+            return false;
+        }
+        self.players[user_id] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (("score").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (("streak").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (("correct").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    (
+                        ("answered").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+        true
     }
     pub fn current(&mut self) -> Option<Value> {
         if {

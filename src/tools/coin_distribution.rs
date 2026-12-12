@@ -3931,7 +3931,7 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
 pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
     let mut total = ({
         let __v = (__get(&balance_dist, "total")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3939,7 +3939,7 @@ pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
     } as i64);
     let mut p90 = ({
         let __v = (__get(&balance_dist, "p90")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -3971,11 +3971,64 @@ pub fn fetch_balances() -> Vec<i64> {
 }
 
 pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (tools/coin_distribution.py:109:4)
-    let mut balances = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        raw.get("balances")
+    let mut raw: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<HashMap<String, f64>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<HashMap<String, f64>> {
+                raw = serde_json::from_str::<serde_json::Value>(&market_json.read_text()).unwrap();
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "OSError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<HashMap<String, f64>> {
+                                return Some(HashMap::new());
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut balances = if (raw.is_object()) {
+        Some((__get(&raw, "balances")).clone())
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     };
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         return HashMap::new();

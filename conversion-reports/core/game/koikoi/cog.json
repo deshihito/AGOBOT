@@ -34,7 +34,7 @@
    "src": "core/game/koikoi/cog.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate"
+   "reason": "project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate"
   },
   {
    "src": "core/game/koikoi/cog.py:44:0",
@@ -52,7 +52,7 @@
    "src": "core/game/koikoi/cog.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `hand_image_data` has unannotated parameter(s): field_months"
+   "reason": "function `hand_image_data` has unannotated parameter(s): hand, field_months"
   },
   {
    "src": "core/game/koikoi/cog.py:88:0",

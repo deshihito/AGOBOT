@@ -1330,7 +1330,7 @@ pub const RANK_GOLD: (i64, i64, i64) = (184, 134, 11);
 
 // UNIMPLEMENTED: function `build_rows` has unannotated parameter(s): data, guild_id (core/general/exp/exp_board.py:72:0)
 
-pub fn paginate(rows: Vec<Value>, page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
+pub fn paginate(rows: Vec<Value>, mut page: i64, per_page: i64) -> (Vec<Value>, i64, i64) {
     let mut total_pages = std::cmp::max(
         1,
         __floordiv(((rows).len() as i64) + per_page - 1, per_page),
@@ -1357,7 +1357,7 @@ pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
     let mut best = ();
     for clan in {
         let __v = (clans).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             {
@@ -1443,7 +1443,7 @@ pub fn _render_card(
         draw,
         {
             let __v = (name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "ユーザー".to_string()
@@ -1506,13 +1506,13 @@ pub fn _render_card(
         y += 48;
     }
     let mut rank_font = _font(30);
-    let mut server = if (server_rank).is_some() {
-        format!("サーバー内 {}位", server_rank)
+    let mut server = if (server_rank).as_ref().is_some_and(|__x| (*__x != 0)) {
+        format!("サーバー内 {}位", server_rank.unwrap())
     } else {
         ("サーバー内 圏外").to_string()
     };
-    let mut global_ = if (global_rank).is_some() {
-        format!("全体 {}位", global_rank)
+    let mut global_ = if (global_rank).as_ref().is_some_and(|__x| (*__x != 0)) {
+        format!("全体 {}位", global_rank.unwrap())
     } else {
         ("全体 圏外").to_string()
     };

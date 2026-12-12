@@ -646,11 +646,21 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     if !(parsed_event.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(parsed_event["kind"].as_str() == Some("event")) {
+    if !((parsed_event.clone().unwrap())
+        .get("kind")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+        .clone()
+        .as_str()
+        == Some("event"))
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__len(&parsed_event["text"])
-        == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
+    if !(__len(
+        &(parsed_event.clone().unwrap())
+            .get("text")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+            .clone(),
+    ) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_EVENT)
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -663,11 +673,21 @@ pub fn test_event_entry_length_and_event_sender_dispatch() {
     if !(parsed_chat.is_some()) {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(parsed_chat["kind"].as_str() == Some("chat")) {
+    if !((parsed_chat.clone().unwrap())
+        .get("kind")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+        .clone()
+        .as_str()
+        == Some("chat"))
+    {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(__len(&parsed_chat["text"])
-        == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
+    if !(__len(
+        &(parsed_chat.clone().unwrap())
+            .get("text")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "text")))
+            .clone(),
+    ) == crate::core::general::circulation::worldbox_chat::TEXT_MAX_CHAT)
     {
         __xlate_raise("AssertionError", String::new());
     }

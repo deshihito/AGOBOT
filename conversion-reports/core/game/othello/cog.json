@@ -2,9 +2,9 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 115,
- "partial": 11,
+ "total": 225,
+ "full": 183,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:9:0",
@@ -151,12 +151,6 @@
    "reason": "function `_play_loop` has unannotated parameter(s): channel, g"
   },
   {
-   "src": "core/game/othello/cog.py:390:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_save_snapshot` has unannotated parameter(s): g"
-  },
-  {
    "src": "core/game/othello/cog.py:409:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -241,6 +235,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_user` inferred as `Value`"
+  },
+  {
+   "src": "core/game/othello/cog.py:390:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_save_snapshot` inferred from same-module call sites/defaults: g: OthelloGame"
+  },
+  {
+   "src": "core/game/othello/cog.py:403:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "core/game/othello/cog.py:415:8",

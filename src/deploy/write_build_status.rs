@@ -4228,7 +4228,7 @@ pub fn _git(repo: String, args: Vec<String>) -> String {
             "RuntimeError",
             format!("{}", {
                 let __v = (result.stderr.trim().to_string()).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     ("git failed").to_string()
@@ -4360,7 +4360,13 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
         }
     }
     let mut prs: Vec<Value> = vec![];
-    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    let mut seen: HashSet<i64> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<HashSet<i64>>()
+    };
     for record in log
         .split(&"")
         .map(|__s| __s.to_string())
@@ -4383,7 +4389,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
             .map(|line| *line.trim().to_string())
             .collect::<Vec<_>>();
         let mut r#match = __data_PR_RE().search(&subject);
-        if !((r#match).is_some()) {
+        if !((r#match).as_ref().is_some_and(|__x| true)) {
             continue;
         }
         let mut number = __xlate_parse_int(&r#match.as_ref().unwrap().group(1));
@@ -4395,7 +4401,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
         };
         if {
             let __v = (__data_MERGE_SUBJECT_RE().match_(&subject)).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 body_lines
             } else {
                 __v
@@ -4409,7 +4415,7 @@ pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {
                     .trim()
                     .to_string())
                 .clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     subject
@@ -4528,7 +4534,7 @@ pub fn __py_main() -> i64 {
     if __truthy(
         &({
             let __v = (base).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(&(base == head)).unwrap()
             } else {
                 serde_json::to_value(&(__v)).unwrap()

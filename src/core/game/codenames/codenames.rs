@@ -996,7 +996,10 @@ impl CodenamesGame {
         };
         __this.rng = {
             let __v = (rng).clone();
-            if true {
+            if {
+                let _ = &(__v);
+                true
+            } {
                 __v
             } else {
                 __XlateRandom::new_unseeded()

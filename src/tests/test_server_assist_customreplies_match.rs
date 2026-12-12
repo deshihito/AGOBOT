@@ -2610,7 +2610,7 @@ pub fn reply(
                 serde_json::to_value(
                     &({
                         let __v = (rid).clone();
-                        if __v.is_some() {
+                        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                             __v.unwrap()
                         } else {
                             trigger

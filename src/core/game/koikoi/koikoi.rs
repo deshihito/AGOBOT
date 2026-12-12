@@ -31,6 +31,14 @@ fn __str_of(v: &serde_json::Value) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1215,7 +1223,10 @@ impl KoikoiMatch {
         __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
-            if true {
+            if {
+                let _ = &(__v);
+                true
+            } {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -1400,13 +1411,77 @@ impl KoikoiMatch {
     }
 }
 
-// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): player, take_id (core/game/koikoi/koikoi.py:307:0)
+// UNIMPLEMENTED: function `_capture_gain` has unannotated parameter(s): take_id (core/game/koikoi/koikoi.py:307:0)
 
-// UNIMPLEMENTED: function `cpu_choose_play` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:315:0)
+pub fn cpu_choose_play(state: KoikoiMatch, player: Option<Value>) -> i64 {
+    let mut hand = (state.hands)
+        .get((player) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone();
+    let (mut best_card, mut best_gain) = ((), -1.0);
+    for card in {
+        let __v = (hand);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        let mut matches = state._field_matches((card).as_i64().unwrap());
+        if matches {
+            let mut gain = matches
+                .into_iter()
+                .map(|m| _capture_gain(state, player, (card).as_i64().unwrap(), m))
+                .iter()
+                .cloned()
+                .reduce(|__a: f64, __b: f64| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                });
+            if gain > best_gain {
+                let (mut best_card, mut best_gain) = (card, gain);
+            }
+        }
+    }
+    if best_card.is_some() {
+        return best_card;
+    }
+    // UNIMPLEMENTED: function `discard_key` has unannotated parameter(s): card (core/game/koikoi/koikoi.py:328:4)
+    (min(hand)).as_i64().unwrap()
+}
 
-// UNIMPLEMENTED: function `cpu_choose_capture` has unannotated parameter(s): player, candidates (core/game/koikoi/koikoi.py:334:0)
+pub fn cpu_choose_capture(state: KoikoiMatch, player: Option<Value>, candidates: &Value) -> i64 {
+    (max(candidates)).as_i64().unwrap()
+}
 
-// UNIMPLEMENTED: function `cpu_decide` has unannotated parameter(s): player (core/game/koikoi/koikoi.py:338:0)
+pub fn cpu_decide(state: KoikoiMatch, player: Option<Value>, points: i64) -> bool {
+    if points >= 6 {
+        return false;
+    }
+    let mut remaining_turns = __len(
+        &(state.hands)
+            .get((player) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone(),
+    );
+    if remaining_turns <= 1 {
+        return false;
+    }
+    points <= 4
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

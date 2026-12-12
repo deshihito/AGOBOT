@@ -2,8 +2,8 @@
  "source": "tests/test_board_image.py",
  "from": "python",
  "to": "rust",
- "total": 722,
- "full": 647,
+ "total": 730,
+ "full": 658,
  "partial": 14,
  "unsupported": [
   {
@@ -226,7 +226,7 @@
    "src": "tests/test_board_image.py:211:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
    "src": "tests/test_board_image.py:214:35",
@@ -241,12 +241,6 @@
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_image.py:217:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_image.py:218:35",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -257,12 +251,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:220:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_image.py:224:8",
@@ -346,7 +334,7 @@
    "src": "tests/test_board_image.py:242:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits"
   },
   {
    "src": "tests/test_board_image.py:243:15",
@@ -365,12 +353,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:245:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -22,6 +22,16 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -823,7 +833,10 @@ impl LoveLetterGame {
         __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
-            if true {
+            if {
+                let _ = &(__v);
+                true
+            } {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -885,10 +898,15 @@ impl LoveLetterGame {
         self.alive =
             Some(serde_json::to_value(&(self.players.into_iter().collect::<Vec<_>>())).unwrap());
         self.protected = std::collections::HashSet::new();
-        if first || !((self.last_round_winners).is_some()) {
-            let mut starter = self.players[0 as usize];
+        let mut starter: Value = serde_json::Value::Null;
+        if first
+            || !((self.last_round_winners)
+                .as_ref()
+                .is_some_and(|__x| __truthy(__x)))
+        {
+            starter = self.players[0 as usize];
         } else {
-            let mut starter = self.last_round_winners[0 as usize];
+            starter = self.last_round_winners[0 as usize];
         }
         self.turn_index = Some(serde_json::to_value(&(self.players.index(starter))).unwrap());
         self.round_over = false;
@@ -909,7 +927,7 @@ impl LoveLetterGame {
         {
             self.protected.remove(&player);
         };
-        if (self.deck).is_some() {
+        if (self.deck).as_ref().is_some_and(|__x| __truthy(__x)) {
             self.drawn = Some(serde_json::to_value(&(self.deck.pop())).unwrap());
         } else {
             self.drawn = None;

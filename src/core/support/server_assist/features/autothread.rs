@@ -573,7 +573,7 @@ pub fn _thread_name(message: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -591,7 +591,7 @@ pub fn _thread_name(message: &Value) -> String {
     __xlate_slice_str(
         &{
             let __v = (first_line).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "新しいスレッド".to_string()

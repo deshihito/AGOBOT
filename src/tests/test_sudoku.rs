@@ -2678,7 +2678,7 @@ impl GenerateTest {
     }
     pub fn test_difficulties_remove_expected_counts(&mut self) {
         for (key, (_, removed)) in DIFFICULTIES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (r, c, puzzle, solution) escape into enclosing scope (tests/test_sudoku.py:16:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, solution, c, r) escape into enclosing scope (tests/test_sudoku.py:16:12)
         }
     }
     pub fn test_generated_puzzles_have_unique_solution(&mut self) {

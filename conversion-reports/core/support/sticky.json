@@ -28,7 +28,7 @@
    "src": "core/support/sticky.py:220:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_sticky_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_sticky_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/sticky.py:235:4",

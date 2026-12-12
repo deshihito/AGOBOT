@@ -15,6 +15,16 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -1048,11 +1058,11 @@ pub fn scale_color(scale: i64) -> (i64, i64, i64) {
 }
 
 pub fn tsunami_text(value: Option<String>) -> String {
-    if !((value).is_some()) {
+    if !((value).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return "".to_string();
     }
     __data_TSUNAMI_TEXTS()
-        .get(&value)
+        .get(&value.clone().unwrap())
         .cloned()
         .unwrap_or("".to_string())
 }
@@ -1230,11 +1240,14 @@ pub fn best_reports(events: Vec<QuakeEvent>) -> HashMap<String, QuakeEvent> {
             best.insert(event.key, event);
             continue;
         }
-        if event.level() > current.level {
+        if event.level() > current.clone().unwrap().level() {
             best.insert(event.key, event);
-        } else if event.level() == current.level {
-            if (event.issue_time).is_some()
-                || datetime.min.replace() >= current.issue_time
+        } else if event.level() == current.clone().unwrap().level() {
+            if (event.issue_time).as_ref().is_some_and(|__x| true)
+                || datetime.min.replace()
+                    >= (current.clone().unwrap().issue_time)
+                        .as_ref()
+                        .is_some_and(|__x| true)
                 || datetime.min.replace()
             {
                 best.insert(event.key, event);
@@ -1297,30 +1310,40 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
                 .collect::<HashSet<String>>()
         };
         for point in members {
+            let mut name: String = String::new();
             if point.is_area || scale == top_scale {
-                let mut name = {
+                name = {
                     let __v = (point.addr).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         point.pref
                     }
                 };
             } else {
-                let mut name = {
+                name = {
                     let __v = (point.pref).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         point.addr
                     }
                 };
             }
-            if name && !seen.contains(&name) {
+            if __truthy(
+                &({
+                    let __v = (name).clone();
+                    if !(__v).is_empty() {
+                        serde_json::to_value(&(!seen.contains(&name))).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 {
                     seen.insert(name);
                 };
-                names.push(name);
+                names.push(name.clone());
             }
         }
         groups.push((
@@ -1336,17 +1359,17 @@ pub fn format_magnitude(magnitude: Option<f64>) -> String {
     if magnitude.is_none() {
         return "―".to_string();
     }
-    format!("M{}", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))
+    format!("M{}", __xlate_pyformat_f64(magnitude.unwrap(), ".1f"))
 }
 
 pub fn format_depth(depth_km: Option<i64>) -> String {
     if depth_km.is_none() {
         return "―".to_string();
     }
-    if depth_km == 0 {
+    if depth_km.unwrap() == 0 {
         return "ごく浅い".to_string();
     }
-    format!("{}km", depth_km)
+    format!("{}km", depth_km.unwrap())
 }
 
 fn main() {}

@@ -417,7 +417,7 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const FRAME_BYTES: i64 = 3840;
 
-pub fn _mix_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
+pub fn _mix_frames(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
     frames = frames
         .iter()
         .filter(|frame| !(**frame).is_empty())

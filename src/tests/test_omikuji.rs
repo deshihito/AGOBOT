@@ -2808,7 +2808,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in crate::core::general::omikuji::fortunes::__data_RANKS() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -3660,7 +3660,7 @@ impl PanelTest {
             pub fn __xlate_placeholder() -> Self {
                 Self {}
             }
-            pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+            pub async fn send_message(&self, args: Vec<Value>, mut kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
                     kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
                 }
@@ -3734,7 +3734,7 @@ impl PanelTest {
             pub fn __xlate_placeholder() -> Self {
                 Self {}
             }
-            pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+            pub async fn send_message(&self, args: Vec<Value>, mut kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
                     kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
                 }

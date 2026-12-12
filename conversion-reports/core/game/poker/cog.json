@@ -2,9 +2,9 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 380,
- "full": 295,
- "partial": 43,
+ "total": 417,
+ "full": 329,
+ "partial": 47,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -125,12 +125,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores"
-  },
-  {
-   "src": "core/game/poker/cog.py:320:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `set` has unannotated parameter `channel_id`"
   },
   {
    "src": "core/game/poker/cog.py:330:4",
@@ -403,6 +397,30 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/poker/cog.py:320:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `set` inferred from same-module call sites/defaults: channel_id: i64, user_id: i64, amount: i64"
+  },
+  {
+   "src": "core/game/poker/cog.py:321:18",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/poker/cog.py:325:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/poker/cog.py:327:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/game/poker/cog.py:339:0",

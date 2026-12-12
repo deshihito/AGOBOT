@@ -2768,10 +2768,10 @@ pub async fn _save_channels(guild_id: i64, channels: HashMap<i64, Value>) {
     .await;
 }
 
-pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
+pub fn apply_word(mut state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
     let mut text = __str_of(&{
         let __v = (word).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("").to_string())
@@ -2871,10 +2871,12 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
         return (
             "accept".to_string(),
             "".to_string(),
-            (state)
+            ((state)
                 .get("chain")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "chain")))
-                .clone(),
+                .clone())
+            .as_i64()
+            .unwrap(),
         );
     }
     let mut achieved = (state)
@@ -2898,10 +2900,10 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
         .get("breaks")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "breaks")))
         .clone() += 1;
-    ("break".to_string(), reason, achieved)
+    ("break".to_string(), reason, (achieved).as_i64().unwrap())
 }
 
-pub fn _count_player(state: &Value, user_id: &Value) {
+pub fn _count_player(mut state: &Value, user_id: &Value) {
     let mut key = __str_of(&user_id);
     (state)
         .get("players")
@@ -2954,7 +2956,8 @@ pub async fn on_message(cog: &Value, message: &Value) {
             }
         }
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| *__x)
     {
         return;
     }
@@ -3008,10 +3011,11 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if kind.as_str() != "break" {
         return;
     }
+    let mut text: String = String::new();
     if achieved > 0 {
-        let mut text = format!("しりとりが途切れました（{}）。**{} 連**で終了です。最長記録は {} 連。かなの言葉を送ると新しいチェーンが始まります。", reason, achieved, __str_of(&(state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone()));
+        text = format!("しりとりが途切れました（{}）。**{} 連**で終了です。最長記録は {} 連。かなの言葉を送ると新しいチェーンが始まります。", reason, achieved, __str_of(&(state).get("best").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "best"))).clone()));
     } else {
-        let mut text = format!("{}。かなの言葉を送るとチェーンが始まります。", reason);
+        text = format!("{}。かなの言葉を送るとチェーンが始まります。", reason);
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/shiritori_resident.py:166:4)
 }
@@ -3496,7 +3500,7 @@ impl ShiritoriResidentSettingsView {
                 .clone(),
             {
                 let __v = (self.selected_channel_id).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| (*__x != 0)) {
                     __v.unwrap()
                 } else {
                     0
@@ -3506,7 +3510,7 @@ impl ShiritoriResidentSettingsView {
         if __truthy(
             &({
                 let __v = (selected).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (selected)
                         .get("players")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))

@@ -52,7 +52,7 @@
    "src": "core/support/worldbox/link_panel.py:246:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_worldbox_link_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_worldbox_link_settings` cannot be determined uniquely from its return statements"
   }
  ],
  "partial_notes": [

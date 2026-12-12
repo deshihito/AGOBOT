@@ -4485,7 +4485,7 @@ impl PanelV2StateTest {
         let mut wrapped = as_panel_v2(panel);
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (wrapped.refresh(
-            interaction,
+            Some(interaction),
             vec![serde_json::Value::String(("保存しました").to_string())],
             serde_json::Value::Object(vec![].into_iter().collect()),
         ))

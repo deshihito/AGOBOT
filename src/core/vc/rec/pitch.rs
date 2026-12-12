@@ -1,3 +1,13 @@
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -415,18 +425,22 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
         let mut res = freq_to_notes(freqs[p]);
         if ({
             let __v = (res).clone();
-            if __v.is_some() {
-                Some(serde_json::to_value(&(!seen_midi.contains(&res[2 as usize]))).unwrap())
+            if (__v).as_ref().is_some_and(|__x| true) {
+                Some(
+                    serde_json::to_value(&(!seen_midi.contains(&(res.clone().unwrap()).2)))
+                        .unwrap(),
+                )
             } else {
                 (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
             }
         })
-        .is_some()
+        .as_ref()
+        .is_some_and(|__x| __truthy(__x))
         {
             {
-                seen_midi.insert(res[2 as usize]);
+                seen_midi.insert(serde_json::to_value(&((res.clone().unwrap()).2)).unwrap());
             };
-            results.push(res.clone());
+            results.push(res.clone().unwrap().clone());
         }
     }
     results

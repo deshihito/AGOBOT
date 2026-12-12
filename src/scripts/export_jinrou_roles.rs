@@ -331,8 +331,16 @@ pub fn build_roles(path: &PathBuf) -> Vec<Value> {
             }
         };
         r["image"] = serde_json::to_value(
-            &(if (src).is_some() && src.exists() {
-                Some(format!("/img/jinrou/{}.png", src.stem.lower()))
+            &(if (src).as_ref().is_some_and(|__x| true) && src.clone().unwrap().exists() {
+                Some(format!(
+                    "/img/jinrou/{}.png",
+                    src.clone()
+                        .unwrap()
+                        .file_stem()
+                        .map(|__s| __s.to_string_lossy().into_owned())
+                        .unwrap_or_default()
+                        .to_lowercase()
+                ))
             } else {
                 {
                     let _ = (());
@@ -458,7 +466,7 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         ((roles).len() as i64),
         __str_of(&{
             let __v = (missing).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(&(__v)).unwrap()
             } else {
                 serde_json::Value::String(("なし").to_string())

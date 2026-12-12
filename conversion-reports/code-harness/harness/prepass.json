@@ -2,7 +2,7 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 417,
+ "total": 415,
  "full": 373,
  "partial": 24,
  "unsupported": [
@@ -89,18 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:74:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:91:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
   },
   {
    "src": "code-harness/harness/prepass.py:117:29",

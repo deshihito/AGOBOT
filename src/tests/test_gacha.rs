@@ -3859,8 +3859,46 @@ impl PullTest {
                 .lock()
                 .unwrap() = __v;
         }
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (message) escape into enclosing scope (tests/test_gacha.py:193:12)
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut message: String = String::new();
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_31: Option<()> = None;
+            let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_30 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    message = __xlate_block_on(cog.execute_pull(1, 1));
+                    None
+                }));
+            match __try_res_30 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_31 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    __try_pend_32 = Some(__payload);
+                }
+            }
+            {
+                let __v = original;
+                *crate::core::game::hub::prison::__global__shared_store()
+                    .lock()
+                    .unwrap() = __v;
+            }
+            if let Some(__p) = __try_pend_32 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_31 {
+                return;
+            }
+        }
+        __xlate_assert_in(
+            __XlatePyVal::Str(("逮捕中").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((10000) as i128),

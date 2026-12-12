@@ -3688,7 +3688,7 @@ impl Uno {
     }
     // UNIMPLEMENTED: function `autoplay_turn` has unannotated parameter(s): channel (core/game/uno/cog.py:529:4)
     // UNIMPLEMENTED: function `uno_declaration_timer` has unannotated parameter(s): channel (core/game/uno/cog.py:576:4)
-    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/uno/cog.py:608:4)
+    // UNIMPLEMENTED: return type of `start_recruit` cannot be determined uniquely from its return statements (core/game/uno/cog.py:608:4)
     // UNIMPLEMENTED: function `force_end` has unannotated parameter(s): interaction (core/game/uno/cog.py:646:4)
     // UNIMPLEMENTED: function `end_game` has unannotated parameter(s): channel (core/game/uno/cog.py:658:4)
     // UNIMPLEMENTED: function `start_uno_game` has unannotated parameter(s): channel (core/game/uno/cog.py:675:4)

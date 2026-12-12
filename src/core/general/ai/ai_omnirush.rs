@@ -209,6 +209,12 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 
 #[allow(dead_code)]
 type __XlateTempFileText = __XlateTempFile;
@@ -1072,8 +1078,8 @@ pub fn cli_path() -> Option<String> {
                     .map(|__c| __c.display().to_string())
             }
         };
-        if (found).is_some() {
-            return found;
+        if (found).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            return Some(found.clone().unwrap());
         }
         return { None };
     }
@@ -1096,19 +1102,19 @@ pub fn cli_path() -> Option<String> {
                 .map(|__c| __c.display().to_string())
         }
     };
-    if (found).is_some() {
-        return found;
+    if (found).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return Some(found.clone().unwrap());
     }
     let mut home = Path.home();
     let mut candidates: Vec<PathBuf> = vec![];
     let mut npm_prefix = {
         let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             {
                 let __v = (std::env::var(&"npm_config_prefix").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     format!("{}", __truediv((home as f64), (".npm-global" as f64)))
@@ -1150,7 +1156,7 @@ pub fn cli_path() -> Option<String> {
 }
 
 pub fn model_choices() -> Vec<HashMap<String, String>> {
-    if (cli_path()).is_some() {
+    if (cli_path()).as_ref().is_some_and(|__x| !__x.is_empty()) {
         {
             let __t = (MODEL_CHOICES);
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
@@ -1178,7 +1184,7 @@ pub fn model_name(model_id: Option<String>) -> String {
     MODEL_NAMES.get(
         {
             let __v = (model_id).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "".to_string()
@@ -1189,14 +1195,69 @@ pub fn model_name(model_id: Option<String>) -> String {
 }
 
 pub fn cli_timeout_seconds() -> i64 {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (configured) escape into enclosing scope (core/general/ai/ai_omnirush.py:112:4)
+    let mut configured: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<i64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                configured = __xlate_parse_int(
+                    &std::env::var(&"OMNIRUSH_TIMEOUT_SECONDS").unwrap_or_else(|_| "".to_string()),
+                );
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<i64> {
+                                return Some(DEFAULT_CLI_TIMEOUT_SECONDS);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     std::cmp::max(
         MIN_CLI_TIMEOUT_SECONDS,
         std::cmp::min(MAX_CLI_TIMEOUT_SECONDS, configured),
     )
 }
 
-pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<String>) -> String {
+pub async fn chat(
+    model_id: String,
+    mut prompt: String,
+    reasoning_effort: Option<String>,
+) -> String {
     if !__data_MODEL_IDS().get(&model_id).is_some() {
         __xlate_raise(
             "OmniRushError|RuntimeError|Exception",
@@ -1217,7 +1278,7 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
         );
     }
     let mut executable = cli_path();
-    if !((executable).is_some()) {
+    if !((executable).as_ref().is_some_and(|__x| !__x.is_empty())) {
         __xlate_raise("OmniRushUnavailable|OmniRushError|RuntimeError|Exception", format!("{}", "OmniRush CLIが見つかりません。Bot実行ユーザーのPATH、または OMNIRUSH_CLI_PATH=/home/luna/.npm-global/bin/omnirush を確認してください。"));
     }
     if _request_lock.locked() {
@@ -1234,9 +1295,9 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", model_id.as_str())))
         .clone();
     let mut args = vec![
-        executable,
-        Some("--permissions".to_string()),
-        Some("careful".to_string()),
+        executable.clone().unwrap(),
+        "--permissions".to_string(),
+        "careful".to_string(),
     ];
     if __truthy(&(cli_model)) {
         args.extend(vec![
@@ -1252,7 +1313,7 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
         format!("{}\n\nユーザーの質問:\n{}", _SYSTEM_INSTRUCTION, prompt),
     ]);
     let mut home = format!("{}", Path.home());
-    let mut path_entries = vec![std::path::PathBuf::from(executable)
+    let mut path_entries = vec![std::path::PathBuf::from(executable.clone().unwrap())
         .parent()
         .unwrap_or(std::path::Path::new(""))
         .to_path_buf()
@@ -1277,9 +1338,12 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
                 .map(|__c| __c.display().to_string())
         }
     };
-    if (node_executable).is_some() {
+    if (node_executable)
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
+    {
         path_entries.push(
-            std::path::PathBuf::from(node_executable)
+            std::path::PathBuf::from(node_executable.clone().unwrap())
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()

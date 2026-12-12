@@ -41,9 +41,9 @@ pub const ATTACK_TEXT: &[(&str, &str)] = &[
 
 // UNIMPLEMENTED: function `name_of` has unannotated parameter(s): game, uid (core/game/jinrou/jinrou_review.py:43:0)
 
-// UNIMPLEMENTED: function `note_divine` has unannotated parameter(s): game, seer_id, target_id, result (core/game/jinrou/jinrou_review.py:50:0)
+// UNIMPLEMENTED: function `note_divine` has unannotated parameter(s): game, seer_id, target_id (core/game/jinrou/jinrou_review.py:50:0)
 
-// UNIMPLEMENTED: function `record_night` has unannotated parameter(s): game, actions, cancelled, attacks, died (core/game/jinrou/jinrou_review.py:57:0)
+// UNIMPLEMENTED: function `record_night` has unannotated parameter(s): game, actions, attacks, died (core/game/jinrou/jinrou_review.py:57:0)
 
 // UNIMPLEMENTED: function `record_day` has unannotated parameter(s): game, executed (core/game/jinrou/jinrou_review.py:89:0)
 

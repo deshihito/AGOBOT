@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/suggestions.py",
  "from": "python",
  "to": "rust",
- "total": 285,
- "full": 259,
- "partial": 15,
+ "total": 453,
+ "full": 408,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/suggestions.py:7:0",
@@ -46,7 +46,7 @@
    "src": "core/support/server_assist/features/suggestions.py:148:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:180:0",
@@ -55,10 +55,64 @@
    "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/suggestions.py:191:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_vote` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/suggestions.py:194:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:194:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:197:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:197:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:204:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:204:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:208:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:208:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:218:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:218:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit_message` has no rule"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:228:4",
@@ -103,6 +157,24 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:191:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_vote` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:199:9",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/suggestions.py:200:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

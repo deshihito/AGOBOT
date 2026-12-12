@@ -1592,7 +1592,10 @@ pub fn __data__ROW_SPLIT_RE() -> &'static __XlatePattern {
 
 pub fn _prepare_rows(src: String) -> Vec<String> {
     let mut s = src.trim().to_string();
-    if (__data__WIDE_CHAR_RE().search(&s)).is_some() {
+    if (__data__WIDE_CHAR_RE().search(&s))
+        .as_ref()
+        .is_some_and(|__x| true)
+    {
         __xlate_raise(
             "LatexRenderError|Exception|Exception",
             format!("{}", "日本語など描画できない文字を含む"),
@@ -1999,16 +2002,19 @@ pub fn __data__SCRIPT_RE() -> &'static __XlatePattern {
     DATA.get_or_init(|| __XlatePattern::new(&"([\\^_])(\\{[^{}]*\\}|[^\\s{}])"))
 }
 
-pub fn _paren(text: String) -> String {
+pub fn _paren(mut text: String) -> String {
     text = text.trim().to_string();
-    if (__XlatePattern::new(&"[\\w.·]+").fullmatch(&text)).is_some() {
+    if (__XlatePattern::new(&"[\\w.·]+").fullmatch(&text))
+        .as_ref()
+        .is_some_and(|__x| true)
+    {
         text
     } else {
         format!("({})", text)
     }
 }
 
-pub fn _script(kind: String, body: String) -> String {
+pub fn _script(kind: String, mut body: String) -> String {
     body = body.trim().to_string();
     if body.starts_with(&"{") && body.ends_with(&"}") {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
@@ -2017,7 +2023,7 @@ pub fn _script(kind: String, body: String) -> String {
     if __truthy(
         &({
             let __v = (body).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(
                     &(body
                         .chars()
@@ -2126,7 +2132,10 @@ pub async fn _process(answer: String) -> LatexResult {
         if !(!(segment).is_empty()) {
             continue;
         }
-        if (__data__CODE_RE().fullmatch(&segment)).is_some() {
+        if (__data__CODE_RE().fullmatch(&segment))
+            .as_ref()
+            .is_some_and(|__x| true)
+        {
             parts.push(segment.clone());
             continue;
         }
@@ -2174,14 +2183,14 @@ pub async fn _process(answer: String) -> LatexResult {
     LatexResult::new(text, images)
 }
 
-pub async fn _resolve(formula: String, images: Vec<MathImage>) -> String {
+pub async fn _resolve(formula: String, mut images: Vec<MathImage>) -> String {
     if !(formula.src) {
         return "".to_string();
     }
     if !(formula.display) {
         let mut converted = to_unicode(formula.src);
         if converted.is_some() {
-            return (converted).unwrap();
+            return converted.clone().unwrap();
         }
     }
     if ((images).len() as i64) < MAX_IMAGES {

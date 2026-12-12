@@ -2,9 +2,9 @@
  "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 480,
- "full": 450,
- "partial": 13,
+ "total": 556,
+ "full": 522,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/koikoi/koikoi.py:55:0",
@@ -88,25 +88,25 @@
    "src": "core/game/koikoi/koikoi.py:307:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_capture_gain` has unannotated parameter(s): player, take_id"
+   "reason": "function `_capture_gain` has unannotated parameter(s): take_id"
   },
   {
-   "src": "core/game/koikoi/koikoi.py:315:0",
+   "src": "core/game/koikoi/koikoi.py:328:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `cpu_choose_play` has unannotated parameter(s): player"
+   "reason": "function `discard_key` has unannotated parameter(s): card"
   },
   {
-   "src": "core/game/koikoi/koikoi.py:334:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `cpu_choose_capture` has unannotated parameter(s): player, candidates"
+   "src": "core/game/koikoi/koikoi.py:331:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `min` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/koikoi/koikoi.py:338:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `cpu_decide` has unannotated parameter(s): player"
+   "src": "core/game/koikoi/koikoi.py:335:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `max` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -175,6 +175,30 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:315:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `cpu_choose_play` inferred from same-module call sites/defaults: player: Option<Value>"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:319:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:334:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `cpu_choose_capture` inferred from same-module call sites/defaults: player: Option<Value>, candidates: Value"
+  },
+  {
+   "src": "core/game/koikoi/koikoi.py:338:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `cpu_decide` inferred from same-module call sites/defaults: player: Option<Value>"
   },
   {
    "src": "core/game/koikoi/koikoi.py:42:8",

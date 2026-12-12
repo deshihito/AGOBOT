@@ -2,6 +2,21 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1978,7 +1993,7 @@ pub fn __data_SOUNDCLOUD_URL_RE() -> &'static __XlatePattern {
 pub fn soundcloud_url_kind(value: String) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -1986,7 +2001,10 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
     }
     .trim()
     .to_string();
-    if !((__data_SOUNDCLOUD_URL_RE().match_(&text)).is_some()) {
+    if !((__data_SOUNDCLOUD_URL_RE().match_(&text))
+        .as_ref()
+        .is_some_and(|__x| true))
+    {
         return { None };
     }
     let mut path = __xlate_index(
@@ -2027,7 +2045,7 @@ pub fn __data_NICOVIDEO_URL_RE() -> &'static __XlatePattern {
 pub fn niconico_url_kind(value: String) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -2035,7 +2053,10 @@ pub fn niconico_url_kind(value: String) -> Option<String> {
     }
     .trim()
     .to_string();
-    if (__data_NICOVIDEO_URL_RE().match_(&text)).is_some() {
+    if (__data_NICOVIDEO_URL_RE().match_(&text))
+        .as_ref()
+        .is_some_and(|__x| true)
+    {
         Some("track".to_string())
     } else {
         {
@@ -2230,15 +2251,18 @@ pub fn __data_FFMPEG_REALTIME_PRESETS() -> &'static Value {
 }
 
 pub fn build_ffmpeg_headers(headers: Option<Value>) -> String {
-    if !((headers).is_some()) {
+    if !((headers).as_ref().is_some_and(|__x| __truthy(__x))) {
         return "".to_string();
     }
     let mut lines: Vec<String> = Vec::new();
-    for (name, value) in headers.iter() {
-        if !((__XlatePattern::new(&"[A-Za-z0-9-]+").fullmatch(&format!("{}", name))).is_some()) {
+    for (name, value) in headers.clone().unwrap().as_object().unwrap().iter() {
+        if !((__XlatePattern::new(&"[A-Za-z0-9-]+").fullmatch(&format!("{}", name)))
+            .as_ref()
+            .is_some_and(|__x| true))
+        {
             continue;
         }
-        let mut safe_value = format!("{}", value).replace(&"\r", &"").replace(&"\n", &"");
+        let mut safe_value = __str_of(&value).replace(&"\r", &"").replace(&"\n", &"");
         lines.push(format!("{}: {}", name, safe_value));
     }
     format!(
@@ -2287,7 +2311,10 @@ pub use crate::core::support::embeds::we;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if (__data_YTDL_COOKIE_FILE()).is_some() {
+        if (__data_YTDL_COOKIE_FILE())
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             // UNIMPLEMENTED: assignment target is unsupported (core/vc/music/common.py:59:4)
         }
         let mut BASE62 = string.digits + string.ascii_lowercase + string.ascii_uppercase;

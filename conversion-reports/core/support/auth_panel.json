@@ -106,13 +106,13 @@
    "src": "core/support/auth_panel.py:714:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_auth_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_auth_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/auth_panel.py:738:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_auth_question_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_auth_question_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/auth_panel.py:763:4",

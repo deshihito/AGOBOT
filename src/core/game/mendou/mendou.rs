@@ -778,8 +778,7 @@ impl MendouGame {
             __xlate_raise("ValueError", format!("{}", "2人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng =
-            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
+        __this.rng = Some(serde_json::to_value(&(if rng.is_some() { rng } else { todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch") })).unwrap());
         let mut deck =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         __this.rng.shuffle(deck);

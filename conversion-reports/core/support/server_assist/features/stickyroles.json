@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 316,
- "full": 287,
+ "total": 315,
+ "full": 286,
  "partial": 23,
  "unsupported": [
   {

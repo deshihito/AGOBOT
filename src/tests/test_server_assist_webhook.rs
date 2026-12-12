@@ -2703,7 +2703,7 @@ impl FakeGuild {
             serde_json::to_value(
                 &({
                     let __v = (channel).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         FakeChannel::new(100, serde_json::to_value(&(())).unwrap())

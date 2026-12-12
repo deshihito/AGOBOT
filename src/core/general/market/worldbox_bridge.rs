@@ -1390,7 +1390,11 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
         return { None };
     }
     let mut op_id = __get(&raw, "id");
-    if !(op_id.is_string()) || !((__data_OP_ID_RE().match_(&op_id)).is_some()) {
+    if !(op_id.is_string())
+        || !((__data_OP_ID_RE().match_(&op_id))
+            .as_ref()
+            .is_some_and(|__x| true))
+    {
         return { None };
     }
     let mut kind = __get(&raw, "kind");
@@ -1398,7 +1402,11 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
         return { None };
     }
     let mut user_id = __get(&raw, "userId");
-    if !(user_id.is_string()) || !((__data_DISCORD_ID_RE().match_(&user_id)).is_some()) {
+    if !(user_id.is_string())
+        || !((__data_DISCORD_ID_RE().match_(&user_id))
+            .as_ref()
+            .is_some_and(|__x| true))
+    {
         return { None };
     }
     let mut op: Value = serde_json::Value::Object(
@@ -1442,17 +1450,17 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     Some(op)
 }
 
-pub fn build_snapshot(store: &Value, now: Option<__XlateDatetime>) -> Value {
+pub fn build_snapshot(store: &Value, mut now: Option<__XlateDatetime>) -> Value {
     now = Some({
         let __v = (now).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
     });
     let mut state = store.snapshot();
-    let (mut halted, mut reason) = store.halt_status(now);
+    let (mut halted, mut reason) = store.halt_status(now.clone().unwrap());
     let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", entry.get("t") || !("").is_empty()))).unwrap()), (("rate").to_string(), serde_json::to_value(&((entry.get("rate") || (0 != 0) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
     serde_json::Value::Object(
         vec![
@@ -1493,7 +1501,8 @@ pub fn build_snapshot(store: &Value, now: Option<__XlateDatetime>) -> Value {
             ),
             (
                 ("updatedAt").to_string(),
-                serde_json::to_value(&(now.astimezone(__data_JST()).isoformat())).unwrap(),
+                serde_json::to_value(&(now.clone().unwrap().astimezone(__data_JST()).isoformat()))
+                    .unwrap(),
             ),
         ]
         .into_iter()
@@ -1568,7 +1577,14 @@ impl WorldBoxMarketBridge {
     }
     pub async fn _process_one(&self, key: String, raw: &Value) -> bool {
         let mut op = parse_market_op(raw);
-        if op.is_none() || op["id"].as_str() != Some(key.as_str()) {
+        if op.is_none()
+            || (op.clone().unwrap())
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()
+                .as_str()
+                != Some(key.as_str())
+        {
             (self._kv.set(
                 key,
                 todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
@@ -1591,14 +1607,16 @@ impl WorldBoxMarketBridge {
         {
             return false;
         }
-        let mut user_id = (op["userId"] as i64);
+        let mut user_id = ((op.clone().unwrap())
+            .get("userId")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "userId")))
+            .clone() as i64);
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/market/worldbox_bridge.py:201:8)
+        let mut record: Value = serde_json::Value::Null;
         if result.get("ok") {
-            let mut record =
-                todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            record = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         } else {
-            let mut record =
-                todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
+            record = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         }
         (self._kv.set(key, record)).await;
         true

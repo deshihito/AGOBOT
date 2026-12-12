@@ -3537,7 +3537,7 @@ pub fn protect(text: String) -> (String, HashMap<String, String>) {
     (__data_TOKEN_RE().sub(&replace, &text), tokens)
 }
 
-pub fn restore(text: String, tokens: HashMap<String, String>) -> String {
+pub fn restore(mut text: String, tokens: HashMap<String, String>) -> String {
     for (placeholder, original) in tokens.iter() {
         text = text.replace(&placeholder, &original);
     }
@@ -3876,7 +3876,7 @@ pub async fn __py_main() -> i64 {
             __truthy(
                 &({
                     let __v = (**value.trim().to_string()).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         serde_json::to_value(&(**value.trim().to_string().as_str() != "ja"))
                             .unwrap()
                     } else {

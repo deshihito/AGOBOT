@@ -3532,7 +3532,7 @@ pub const ROW_SIZES: (i64, i64, i64, i64, i64) = (5, 5, 5, 5, 4);
 
 pub const BACK: &str = "?";
 
-// UNIMPLEMENTED: function `deal` has unannotated parameter(s): rng (core/game/shinkei/cog.py:40:0)
+// UNIMPLEMENTED: function deal: return type annotation has no Rust equivalent in v1 (core/game/shinkei/cog.py:40:0)
 
 pub fn row_of(index: i64) -> i64 {
     let mut total = 0;
@@ -3792,8 +3792,9 @@ impl Shinkei {
     }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shinkei/cog.py:182:4)
     pub fn board_text(&self, g: ShinkeiGame, note: String) -> String {
+        let mut head: String = String::new();
         if g.phase.as_str() == "playing" {
-            let mut head = format!(
+            head = format!(
                 "{} さんの番です（{}秒）。? のカードを2枚めくってください。",
                 (g.players)
                     .get((g.current()) as usize)
@@ -3806,7 +3807,7 @@ impl Shinkei {
                 TURN_SECONDS
             );
         } else {
-            let mut head = "ゲーム終了";
+            head = "ゲーム終了".to_string();
         }
         let mut body = format!("{}\n{}", head, note).trim().to_string();
         body.push_str(&format!(

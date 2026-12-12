@@ -15,6 +15,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -973,11 +977,67 @@ pub fn _parse_seendate(raw: String) -> Option<__XlateDatetime> {
 }
 
 pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/general/news/feeds.py:103:4)
-    let mut articles = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        data.get("articles")
+    let mut data: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Vec<NewsItem>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<NewsItem>> {
+                data = serde_json::from_str::<serde_json::Value>(&text).unwrap();
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<NewsItem>> {
+                                __data_logger().warning(&format!(
+                                    "news: GDELT の応答が JSON ではありません topic={}",
+                                    topic_key
+                                ));
+                                return Some(vec![]);
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    let mut articles = if (data.is_object()) {
+        Some((__get(&data, "articles")).clone())
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     };
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
         return vec![];
@@ -990,7 +1050,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
             .map(|__x| __str_of(&(__x)))
             .collect::<HashSet<String>>()
     };
-    for entry in articles {
+    for entry in articles.into_iter() {
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;
         }
@@ -1103,7 +1163,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             }
             let mut published = {
                 let __v = (_child_text(entry, format!("{}published", ATOM_NS))).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     _child_text(entry, format!("{}updated", ATOM_NS))
@@ -1111,7 +1171,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
             };
             if !({
                 let __v = (title).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     link.to_string()
                 } else {
                     __v
@@ -1143,7 +1203,7 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
         let mut published = _child_text(entry, "pubDate".to_string());
         if !({
             let __v = (title).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 link
             } else {
                 __v

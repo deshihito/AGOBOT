@@ -9,21 +9,6 @@
 //! CDN からそのまま中継する。HTML の中身は検査・変換せず、実行は
 //! 開いた人のブラウザ側で完結する（配信側の sandbox ヘッダで隔離）。
 
-fn __floordiv(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
-    }
-    let q = a / b;
-    let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -856,41 +841,12 @@ pub fn fast_html_public_url(token: String) -> String {
 
 // UNIMPLEMENTED: function `_fast_html_attachment` has unannotated parameter(s): message (core/general/fast_html.py:57:0)
 
-pub fn fast_html_attachment_error(att: Option<String>) -> Option<String> {
-    let mut filename = {
-        let __v = (getattr(att, "filename", "")).clone();
-        if !__v.is_empty() {
-            __v
-        } else {
-            ""
-        }
-    };
-    if !(filename.to_lowercase().ends_with(&FAST_HTML_EXTS)) {
-        return Some(("HTMLファイル（.html / .htm）を送ってください。").to_string());
-    }
-    let mut size = {
-        let __v = (getattr(att, "size", 0)).clone();
-        if (__v != 0) {
-            __v
-        } else {
-            0
-        }
-    };
-    if size > __data_FAST_HTML_MAX_BYTES() {
-        return Some(format!(
-            "ファイルが大きすぎます（上限 {}MB）。",
-            __floordiv(__data_FAST_HTML_MAX_BYTES(), 1024 * 1024)
-        ));
-    }
-    {
-        None
-    }
-}
+// UNIMPLEMENTED: function `fast_html_attachment_error` has unannotated parameter(s): att (core/general/fast_html.py:66:0)
 
 pub fn _fast_html_display_name(filename: String) -> String {
     let mut name = ({
         let __v = (filename).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -905,7 +861,7 @@ pub fn _fast_html_display_name(filename: String) -> String {
     __xlate_slice_str(
         &{
             let __v = (name).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "index.html".to_string()
@@ -917,12 +873,9 @@ pub fn _fast_html_display_name(filename: String) -> String {
     )
 }
 
-pub fn fast_html_cdn_url_ok(url: String) -> bool {
-    {
-        let _ = &url;
-        true
-    }
-    &&url.starts_with(&FAST_HTML_CDN_PREFIXES)
+pub fn fast_html_cdn_url_ok(url: Option<String>) -> bool {
+    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        && url.startswith(FAST_HTML_CDN_PREFIXES)
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {
@@ -934,7 +887,7 @@ pub fn _b64url_encode(raw: Vec<u8>) -> String {
 pub fn _fast_html_signing_key() -> Option<Vec<u8>> {
     let mut key = {
         let __v = (std::env::var(&"BOT_API_KEY").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -958,14 +911,12 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
         return { None };
     }
     let mut issued = (if now.is_none() {
-        Some(
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_secs_f64(),
-        )
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64()
     } else {
-        now
+        now.unwrap()
     } as i64);
     let mut expires_at = issued + __data_FAST_HTML_TTL_SECONDS();
     let mut payload = serde_json::to_string(&serde_json::Value::Object(
@@ -1022,7 +973,7 @@ pub fn main() {
             let __chars = "/";
             {
                 let __v = (std::env::var(&"FASTHTML_PUBLIC_BASE_URL").ok()).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                     __v.unwrap()
                 } else {
                     "https://fast.agobot.app".to_string()

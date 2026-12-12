@@ -76,7 +76,7 @@
    "src": "core/support/server_assist/cog.py:63:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_panel_edit` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_panel_edit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/cog.py:99:4",

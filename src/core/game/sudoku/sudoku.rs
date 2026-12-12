@@ -1282,33 +1282,7 @@ pub const DIFFICULTIES: &[(&str, (&str, i64))] = &[
 
 // UNIMPLEMENTED: function `_find_empty_mrv` has unannotated parameter(s): grid (core/game/sudoku/sudoku.py:31:0)
 
-pub fn count_solutions(grid: Vec<Vec<i64>>, limit: i64) -> i64 {
-    let mut work = grid
-        .iter()
-        .map(|row| __xlate_slice_vec(&*row, None, None, None))
-        .collect::<Vec<_>>();
-    fn search() -> i64 {
-        let mut found = _find_empty_mrv(work);
-        if found.is_none() || found[0 as usize].is_none() {
-            return 1;
-        }
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/sudoku/sudoku.py:53:8)
-        if !(cands) {
-            return 0;
-        }
-        let mut total = 0;
-        for n in cands {
-            work[r as usize][c as usize] = n;
-            total += search();
-            work[r as usize][c as usize] = 0;
-            if total >= limit {
-                break;
-            }
-        }
-        total
-    }
-    search()
-}
+// UNIMPLEMENTED: function `count_solutions` has unannotated parameter(s): grid (core/game/sudoku/sudoku.py:45:0)
 
 // UNIMPLEMENTED: function `solve` has unannotated parameter(s): grid (core/game/sudoku/sudoku.py:68:0)
 

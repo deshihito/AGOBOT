@@ -2,9 +2,9 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 894,
- "full": 809,
- "partial": 18,
+ "total": 1069,
+ "full": 976,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:38:0",
@@ -161,6 +161,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `card_hand_file` has unannotated parameter(s): specs"
+  },
+  {
+   "src": "core/game/hub/board_image.py:519:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `card_spec` has unannotated parameter(s): rank, suit"
   },
   {
    "src": "core/game/hub/board_image.py:528:0",
@@ -364,13 +370,13 @@
    "src": "core/game/hub/board_image.py:1528:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `codenames_public_cells` has unannotated parameter(s): key, revealed"
+   "reason": "function `codenames_public_cells` has unannotated parameter(s): key"
   },
   {
    "src": "core/game/hub/board_image.py:1533:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `codenames_key_cells` has unannotated parameter(s): key, revealed"
+   "reason": "function `codenames_key_cells` has unannotated parameter(s): key"
   },
   {
    "src": "core/game/hub/board_image.py:1546:0",
@@ -403,10 +409,40 @@
    "reason": "function `render_loveletter_cards` has unannotated parameter(s): cards"
   },
   {
-   "src": "core/game/hub/board_image.py:1742:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `render_hoshi_board` has unannotated parameter(s): rows"
+   "src": "core/game/hub/board_image.py:1761:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1768:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1773:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1777:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1779:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1783:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   }
  ],
  "partial_notes": [
@@ -483,18 +519,6 @@
    "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
-   "src": "core/game/hub/board_image.py:519:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `card_spec` inferred from same-module call sites/defaults: rank: String, suit: String"
-  },
-  {
-   "src": "core/game/hub/board_image.py:519:0",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `card_spec` inferred as `(String, String)`"
-  },
-  {
    "src": "core/game/hub/board_image.py:560:0",
    "node": "Function",
    "rule": "param-type-inference",
@@ -517,6 +541,30 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_HANA_MOTIFS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1742:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `render_hoshi_board` inferred from same-module call sites/defaults: rows: Vec<Value>"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1764:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1771:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1789:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

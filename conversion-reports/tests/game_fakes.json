@@ -166,19 +166,19 @@
    "src": "tests/game_fakes.py:263:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `find_item` has unannotated parameter(s): view, name"
+   "reason": "function `find_item` has unannotated parameter(s): view"
   },
   {
    "src": "tests/game_fakes.py:276:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `press` has unannotated parameter(s): view, name, interaction"
+   "reason": "function `press` has unannotated parameter(s): view"
   },
   {
    "src": "tests/game_fakes.py:280:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `choose` has unannotated parameter(s): select, value, interaction"
+   "reason": "function `choose` has unannotated parameter(s): select, value"
   }
  ],
  "partial_notes": [

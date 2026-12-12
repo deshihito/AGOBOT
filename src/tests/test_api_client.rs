@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2069,9 +2071,7 @@ impl APIClientTest {
     }
     pub fn test_missing_or_complete_environment(&mut self) {
         {
-            let __v = match &(create_client_from_env(serde_json::Value::Object(
-                vec![].into_iter().collect(),
-            ))) {
+            let __v = match &(create_client_from_env(Some(HashMap::new()))) {
                 Some(__pyv_1) => {
                     __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "APIClient".to_string())
                 }
@@ -2085,24 +2085,14 @@ impl APIClientTest {
                 );
             }
         };
-        let mut client = create_client_from_env(serde_json::Value::Object(
-            vec![
-                (
-                    ("BOT_API_BASE_URL").to_string(),
-                    serde_json::to_value(&("http://127.0.0.1:8787/")).unwrap(),
-                ),
-                (
-                    ("BOT_API_KEY").to_string(),
-                    serde_json::to_value(&("secret")).unwrap(),
-                ),
-                (
-                    ("BOT_API_TIMEOUT").to_string(),
-                    serde_json::to_value(&("4.5")).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut client = create_client_from_env(Some(HashMap::from([
+            (
+                "BOT_API_BASE_URL".to_string(),
+                "http://127.0.0.1:8787/".to_string(),
+            ),
+            ("BOT_API_KEY".to_string(), "secret".to_string()),
+            ("BOT_API_TIMEOUT".to_string(), "4.5".to_string()),
+        ])));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

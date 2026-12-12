@@ -2,7 +2,7 @@
  "source": "core/general/exp/levelup.py",
  "from": "python",
  "to": "rust",
- "total": 883,
+ "total": 880,
  "full": 803,
  "partial": 17,
  "unsupported": [
@@ -16,7 +16,7 @@
    "src": "core/general/exp/levelup.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function get_levelup_settings: return type annotation has no Rust equivalent in v1"
+   "reason": "function `get_levelup_settings` has unannotated parameter(s): store"
   },
   {
    "src": "core/general/exp/levelup.py:110:12",
@@ -251,24 +251,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/general/exp/levelup.py:441:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:441:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/exp/levelup.py:441:16",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/exp/levelup.py:451:16",

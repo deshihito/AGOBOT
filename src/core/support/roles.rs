@@ -2497,12 +2497,12 @@ impl RoleSupportMixin {
     pub fn __xlate_placeholder() -> Self {
         Self {}
     }
-    // UNIMPLEMENTED: function `show_role_panel_settings` has unannotated parameter(s): interaction (core/support/roles.py:602:4)
+    // UNIMPLEMENTED: return type of `show_role_panel_settings` cannot be determined uniquely from its return statements (core/support/roles.py:602:4)
     // UNIMPLEMENTED: function `handle_role_panel_assign` has unannotated parameter(s): interaction (core/support/roles.py:626:4)
     // UNIMPLEMENTED: function `_add_role` has unannotated parameter(s): interaction, role (core/support/roles.py:695:4)
     // UNIMPLEMENTED: function `_remove_role` has unannotated parameter(s): interaction, role (core/support/roles.py:714:4)
-    // UNIMPLEMENTED: function `bulk_role_update` has unannotated parameter(s): guild, role (core/support/roles.py:733:4)
-    // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): interaction, role (core/support/roles.py:793:4)
+    // UNIMPLEMENTED: return type of `bulk_role_update` cannot be determined uniquely from its return statements (core/support/roles.py:733:4)
+    // UNIMPLEMENTED: function `_role_bulk` has unannotated parameter(s): role (core/support/roles.py:793:4)
 }
 
 fn main() {}

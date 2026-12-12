@@ -2,6 +2,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1571,13 +1575,118 @@ impl Chess {
         "".to_string()
     }
     // UNIMPLEMENTED: function `_redraw_stage` has unannotated parameter(s): interaction, g, labels, stage, page (core/game/chess/cog.py:475:4)
-    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value (core/game/chess/cog.py:487:4)
+    // UNIMPLEMENTED: function `handle_select` has unannotated parameter(s): interaction, labels, value (core/game/chess/cog.py:487:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/chess/cog.py:517:4)
     // UNIMPLEMENTED: function `show_turn` has unannotated parameter(s): channel, g (core/game/chess/cog.py:558:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:574:4)
     // UNIMPLEMENTED: function `run_cpu_game` has unannotated parameter(s): channel, g (core/game/chess/cog.py:585:4)
     // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel, g (core/game/chess/cog.py:589:4)
-    // UNIMPLEMENTED: function `_save_snapshot` has unannotated parameter(s): g (core/game/chess/cog.py:636:4)
+    pub fn _save_snapshot(&self, g: ChessGame) {
+        if g.phase.as_str() != "playing" {
+            return;
+        }
+        let mut white = __get(&g.players, "white");
+        let mut black = __get(&g.players, "black");
+        let mut state = serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&(g.mode)).unwrap(),
+                ),
+                (
+                    ("difficulty").to_string(),
+                    serde_json::to_value(&(g.difficulty)).unwrap(),
+                ),
+                (
+                    ("host_id").to_string(),
+                    serde_json::to_value(&(g.host_id)).unwrap(),
+                ),
+                (
+                    ("players").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("white").to_string(),
+                                serde_json::to_value(
+                                    &(if white.is_some() {
+                                        crate::core::game::hub::game_restore::member_ref(white)
+                                    } else {
+                                        ()
+                                    }),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("black").to_string(),
+                                serde_json::to_value(
+                                    &(if black.is_some() {
+                                        crate::core::game::hub::game_restore::member_ref(black)
+                                    } else {
+                                        ()
+                                    }),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                ),
+                (
+                    ("board").to_string(),
+                    serde_json::to_value(
+                        &(g.board
+                            .into_iter()
+                            .map(|row| row.join(""))
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("turn").to_string(),
+                    serde_json::to_value(&(g.turn)).unwrap(),
+                ),
+                (
+                    ("castling").to_string(),
+                    serde_json::to_value(
+                        &({
+                            let mut __v = g.castling.clone();
+                            __v.sort();
+                            if false {
+                                __v.reverse();
+                            }
+                            __v
+                        }),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("ep_square").to_string(),
+                    serde_json::to_value(
+                        &(if g.ep_square.is_some() {
+                            g.ep_square.into_iter().collect::<Vec<_>>()
+                        } else {
+                            ()
+                        }),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("board_message_id").to_string(),
+                    serde_json::to_value(&(getattr(g.current_msg, "id", ()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        crate::core::game::hub::game_restore::save_session(
+            "chess".to_string(),
+            g.channel_id,
+            g.guild_id,
+            &(state),
+        );
+    }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/chess/cog.py:657:4)
     pub async fn restore_after_restart(&self) {
         let mut entries =

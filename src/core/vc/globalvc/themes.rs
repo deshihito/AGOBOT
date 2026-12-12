@@ -117,6 +117,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -1201,7 +1209,7 @@ pub fn pool_for(lang: Option<String>) -> Vec<String> {
     THEME_POOLS
         .get(&{
             let __v = (lang).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "ja".to_string()
@@ -1211,8 +1219,8 @@ pub fn pool_for(lang: Option<String>) -> Vec<String> {
         .unwrap_or(__data_THEME_POOL())
 }
 
-pub fn theme_day(now: Option<__XlateDatetime>) -> __XlateDate {
-    now = (now).is_some() || datetime.datetime.now(__data_JST());
+pub fn theme_day(mut now: Option<__XlateDatetime>) -> __XlateDate {
+    now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(__data_JST());
     if now.tzinfo.is_none() {
         now = now.replace();
     }
@@ -1231,21 +1239,21 @@ pub fn theme_for(
     room_name: String,
     day: __XlateDate,
     lang: Option<String>,
-    pool: Option<Vec<String>>,
+    mut pool: Option<Vec<String>>,
 ) -> String {
     pool = if pool.is_some() {
-        pool
+        pool.clone().unwrap()
     } else {
-        Some(pool_for(lang))
+        pool_for(lang)
     };
-    if !((pool).is_some()) {
+    if !((pool).as_ref().is_some_and(|__x| !__x.is_empty())) {
         return "".to_string();
     }
     let mut index = __pymod(
         day.toordinal() + _room_offset(room_name),
-        ((pool).len() as i64),
+        ((pool.clone().unwrap()).len() as i64),
     );
-    pool[index]
+    __xlate_index(&pool.clone().unwrap(), index as i64)
 }
 
 pub fn main() {

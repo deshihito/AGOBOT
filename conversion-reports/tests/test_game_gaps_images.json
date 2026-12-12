@@ -2,8 +2,8 @@
  "source": "tests/test_game_gaps_images.py",
  "from": "python",
  "to": "rust",
- "total": 216,
- "full": 190,
+ "total": 222,
+ "full": 198,
  "partial": 10,
  "unsupported": [
   {
@@ -86,18 +86,6 @@
   },
   {
    "src": "tests/test_game_gaps_images.py:70:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_gaps_images.py:81:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_gaps_images.py:84:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

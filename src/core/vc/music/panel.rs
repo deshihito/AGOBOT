@@ -2130,13 +2130,15 @@ impl PanelMixin {
         if !(msg) {
             return;
         }
+        let mut status_icon: String = String::new();
         if state["is_paused"] {
-            let mut status_icon = format!("{}{}", PAUSE, " 一時停止中");
+            status_icon = format!("{}{}", PAUSE, " 一時停止中");
         } else if state["current_track"] {
-            let mut status_icon = "▶️ 再生中";
+            status_icon = ("▶️ 再生中").to_string();
         } else {
-            let mut status_icon = format!("{}{}", RESET, " 停止中");
+            status_icon = format!("{}{}", RESET, " 停止中");
         }
+        let mut progress_info: String = String::new();
         if state["current_track"] {
             let (_, mut filename, mut duration, _, _) = state["current_track"];
             let (mut m, mut s) = __xlate_divmod_i64((duration as i64), 60);
@@ -2175,7 +2177,7 @@ impl PanelMixin {
                     ("█").repeat((filled).max(0) as usize),
                     ("░").repeat((16 - filled).max(0) as usize)
                 );
-                let mut progress_info = format!(
+                progress_info = format!(
                     "`{}:{}` {} `{}`",
                     elapsed_m,
                     __xlate_pyformat_i64(elapsed_s, "02d"),
@@ -2183,7 +2185,7 @@ impl PanelMixin {
                     duration_str
                 );
             } else {
-                let mut progress_info = format!(
+                progress_info = format!(
                     "`{}:{}` 再生位置を取得中",
                     elapsed_m,
                     __xlate_pyformat_i64(elapsed_s, "02d")
@@ -2198,7 +2200,7 @@ impl PanelMixin {
             }
         } else {
             let mut track_info = "*楽曲が再生されていません*";
-            let mut progress_info = "*進捗は再生開始後に表示されます*";
+            progress_info = "*進捗は再生開始後に表示されます*".to_string();
         }
         let mut queue_size = state["queue"].qsize();
         let mut queue_info = if queue_size > 0 {

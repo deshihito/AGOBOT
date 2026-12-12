@@ -2530,9 +2530,12 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
+pub use crate::core::game::koikoi::koikoi::cpu_choose_capture;
+pub use crate::core::game::koikoi::koikoi::cpu_choose_play;
+pub use crate::core::game::koikoi::koikoi::cpu_decide;
 pub use crate::core::game::koikoi::koikoi::KoikoiMatch;
 pub use crate::core::game::koikoi::koikoi::TOTAL_ROUNDS;
-// UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, cpu_choose_capture, cpu_choose_play, cpu_decide, evaluate (tests/test_koikoi.py:6:0)
+// UNIMPLEMENTED: project import `core.game.koikoi.koikoi` has unresolved symbol(s): CARDS, evaluate (tests/test_koikoi.py:6:0)
 
 // UNIMPLEMENTED: return type of `by_tag` cannot be determined uniquely from its return statements (tests/test_koikoi.py:10:0)
 
@@ -3050,12 +3053,14 @@ impl MatchFlowTest {
                         cpu_decide(
                             r#match,
                             r#match.current,
-                            (r#match.pending)
+                            ((r#match.pending)
                                 .get("points")
                                 .unwrap_or_else(|| {
                                     __xlate_raise("KeyError", format!("'{}'", "points"))
                                 })
-                                .clone(),
+                                .clone())
+                            .as_i64()
+                            .unwrap(),
                         ),
                     );
                 }
@@ -3123,7 +3128,7 @@ impl MatchFlowTest {
         let __ut_res_5 = __xlate_catch(|| {
             r#match.play_hand(
                 other,
-                ((r#match.hands)
+                (((r#match.hands)
                     .get((other) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
@@ -3133,7 +3138,9 @@ impl MatchFlowTest {
                 .unwrap_or_else(|| {
                     __xlate_raise("IndexError", "list index out of range".to_string())
                 })
-                .clone(),
+                .clone())
+                .as_i64()
+                .unwrap(),
             );
         });
         let _ = __xlate_check_raises(
@@ -3229,7 +3236,7 @@ impl MatchFlowTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         r#match.deck = vec![deck_card];
         r#match.captured = HashMap::from([(1, vec![]), (2, vec![])]);
-        let mut event = r#match.play_hand(pid, hand_card);
+        let mut event = r#match.play_hand(pid, (hand_card).as_i64().unwrap());
         __xlate_assert_in(
             __xlate_py_from_json(&(hand_card)),
             __xlate_py_from_json(&(r#match.captured[pid])),

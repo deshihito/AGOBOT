@@ -10,6 +10,19 @@
 //! 表示層専用モジュールであり、経済ロジック（残高・価格・確率等）は
 //! 一切持たない。数値の桁区切りはカンマで統一する。
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import hashlib (mapped)
@@ -180,20 +193,46 @@ pub fn _row_height(sub_lines: i64) -> i64 {
 
 // UNIMPLEMENTED: function `_normalize_sections` has unannotated parameter(s): sections (core/economy_image.py:121:0)
 
-// UNIMPLEMENTED: function `render_panel_png` has unannotated parameter(s): sections, accent, avatars (core/economy_image.py:133:0)
+// UNIMPLEMENTED: function `render_panel_png` has unannotated parameter(s): sections, avatars (core/economy_image.py:133:0)
 
 // UNIMPLEMENTED: function `_layout_rows` has unannotated parameter(s): rows, sub_font (core/economy_image.py:153:0)
 
-// UNIMPLEMENTED: function `_draw_panel` has unannotated parameter(s): sections, accent, avatars (core/economy_image.py:167:0)
+// UNIMPLEMENTED: function `_draw_panel` has unannotated parameter(s): sections, avatars (core/economy_image.py:167:0)
 
-// UNIMPLEMENTED: function `_draw_hero` has unannotated parameter(s): avatars, accent (core/economy_image.py:248:0)
+// UNIMPLEMENTED: function `_draw_hero` has unannotated parameter(s): avatars (core/economy_image.py:248:0)
 
-// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): x, w, accent (core/economy_image.py:274:0)
+// UNIMPLEMENTED: function `_draw_row` has unannotated parameter(s): x, w (core/economy_image.py:274:0)
 
-// UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:308:0)
+// UNIMPLEMENTED: function `_chart_version` has unannotated parameter(s): stats (core/economy_image.py:308:0)
 
-// UNIMPLEMENTED: function `render_market_chart_png` has unannotated parameter(s): buckets, ma (core/economy_image.py:320:0)
+pub fn render_market_chart_png(
+    buckets: Vec<Value>,
+    ma: Vec<Option<f64>>,
+    token_name: String,
+    mut stats: Option<Value>,
+    cache_namespace: String,
+) -> Option<Vec<u8>> {
+    if !(!(buckets).is_empty()) {
+        return { None };
+    }
+    stats = Some({
+        let __v = (stats).clone();
+        if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
+            __v.unwrap()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    });
+    let mut key = (
+        cache_namespace,
+        token_name,
+        _chart_version(buckets, ma, stats.clone().unwrap()),
+    );
+    Some(render_cached(key, || {
+        _draw_chart(buckets, ma, token_name, stats)
+    }))
+}
 
-// UNIMPLEMENTED: function `_draw_chart` has unannotated parameter(s): buckets, ma, stats (core/economy_image.py:341:0)
+// UNIMPLEMENTED: function `_draw_chart` has unannotated parameter(s): stats (core/economy_image.py:341:0)
 
 fn main() {}

@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3375,
- "full": 3115,
+ "total": 3402,
+ "full": 3151,
  "partial": 115,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:297:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:318:4",
    "node": "Global",
    "rule": "py-global",
@@ -83,12 +77,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:428:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (cap, window) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:453:4",
@@ -127,28 +115,10 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:556:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/support/server_assist/features/luna_ai.py:562:11",
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:574:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:582:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:583:8",
@@ -167,30 +137,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:593:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (value) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:661:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:761:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (text) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/server_assist/features/luna_ai.py:782:19",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:905:8",

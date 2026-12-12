@@ -4154,7 +4154,7 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
                 .map(|row| {
                     ({
                         let __v = (__get(&row, "balance")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -4169,7 +4169,7 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
                 .map(|row| {
                     ({
                         let __v = (__get(&row, "debt")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -4187,7 +4187,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     }
     if ({
         let __v = (__get(&pool_raw, "pool")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::to_value(&(0)).unwrap()
@@ -4213,7 +4213,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     .any(|key| {
         ({
             let __v = (__get(&pool_raw, *key)).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
@@ -4226,7 +4226,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     rows.iter().all(|row| {
         ({
             let __v = (__get(&*row, "balance")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(0)).unwrap()
@@ -4235,7 +4235,7 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
             == RESET_BALANCE
             && ({
                 let __v = (__get(&*row, "debt")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
@@ -4397,7 +4397,7 @@ pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
             Some(
                 ({
                     let __v = (__get(&pool_raw, "pool")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -4417,7 +4417,7 @@ pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
             Some(
                 ({
                     let __v = (__get(&pool_raw, "treasury")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -4547,7 +4547,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
             ),
             ({
                 let __v = (__get(&row, "balance")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
@@ -4555,7 +4555,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
             } as i64),
             ({
                 let __v = (__get(&row, "debt")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
@@ -4633,7 +4633,7 @@ pub fn __py_main(
     }
     let mut io = {
         let __v = (users_io).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             build_users_io()
@@ -4641,12 +4641,12 @@ pub fn __py_main(
     };
     let mut data = {
         let __v = (data_dir).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             {
                 let __v = (args.clone().get_opt_path("data_dir")).clone();
-                if __v.is_some() {
+                if (__v).as_ref().is_some_and(|__x| true) {
                     __v.unwrap()
                 } else {
                     __data_ROOT().join("data")
@@ -4678,7 +4678,9 @@ pub fn __py_main(
         );
         return 0;
     }
-    let mut backup_dir = (args.clone().get_opt_path("backup_dir")).is_some()
+    let mut backup_dir = (args.clone().get_opt_path("backup_dir"))
+        .as_ref()
+        .is_some_and(|__x| true)
         || __truediv(
             (__truediv((Path.home() as f64), ("BOT-backups" as f64)) as f64),
             (format!(

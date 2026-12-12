@@ -650,7 +650,7 @@ pub use crate::core::paths::font_path;
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.economy_image` has unresolved symbol(s): render_market_chart_png (core/general/market/cog.py:29:0)
+pub use crate::core::economy_image::render_market_chart_png;
 
 // project import `core.general.circulation` resolved via crate::
 
@@ -709,7 +709,16 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                 .clone()
         })
         .collect::<Vec<_>>();
-    let mut ma = crate::core::general::market::market::moving_average(closes, 20);
+    let mut ma = crate::core::general::market::market::moving_average(
+        {
+            let __src: Vec<Value> = (closes);
+            __src
+                .into_iter()
+                .map(|__x| (__x).as_f64().unwrap())
+                .collect::<Vec<f64>>()
+        },
+        20,
+    );
     {
         __xlate_install_exc_hook();
         let mut __try_ret_1: Option<Option<Vec<u8>>> = None;
@@ -721,7 +730,7 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                     ma,
                     crate::core::general::market::market::TOKEN_NAME,
                     stats,
-                    "economy-market-chart",
+                    "economy-market-chart".to_string(),
                 ));
                 None
             },

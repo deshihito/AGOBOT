@@ -3843,7 +3843,7 @@ impl ServerSetupChannelListTest {
         __errs
     }
     pub fn test_many_channels_are_truncated_with_remainder(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text (tests/test_safety_misc.py:145:8)
+        use crate::core::support::server_setup::cog::channel_list_text;
         let mut ids = (0..200)
             .collect::<Vec<i64>>()
             .iter()
@@ -3851,23 +3851,33 @@ impl ServerSetupChannelListTest {
             .collect::<Vec<_>>();
         let mut text = channel_list_text(ids, 1024);
         __xlate_assert_cmp(
-            __XlatePyVal::Int(((text).len() as i64) as i128),
+            __XlatePyVal::Int(((text).chars().count() as i64) as i128),
             __XlatePyVal::Int((1024) as i128),
             "less_equal",
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison"
+        __xlate_assert_regex(
+            text.clone(),
+            "…他\\d+件$".to_string(),
+            false,
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_few_channels_and_empty(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text (tests/test_safety_misc.py:153:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::support::server_setup::cog::channel_list_text;
+        __xlate_assert_eq(
+            __XlatePyVal::Str((channel_list_text(vec![123, 456], 1024)).to_string()),
+            __XlatePyVal::Str(("<#123> <#456>").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((channel_list_text(vec![], 1024)).to_string()),
+            __XlatePyVal::Str(("なし").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4834,8 +4844,11 @@ impl JankenPrisonTest {
             serde_json::Value::Null
         });
         let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
-        let mut game =
-            crate::core::game::janken::cog::JankenGame::new(channel.id, guild.id, host.id);
+        let mut game = crate::core::game::janken::cog::JankenGame::new(
+            ((channel.id).unwrap()).as_i64().unwrap(),
+            guild.id,
+            ((host.id).unwrap()).as_i64().unwrap(),
+        );
         game.wager = 100;
         game.players[host.id] = serde_json::to_value(&(host)).unwrap();
         let mut view = crate::core::game::janken::cog::JoinView::new(cog, game);

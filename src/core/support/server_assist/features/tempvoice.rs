@@ -21,6 +21,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -676,6 +681,69 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -2587,7 +2655,13 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
     if ((claims).len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
         {
             let __k = channel_id;
-            let __v = claims;
+            let __v = {
+                let __src: Vec<Value> = (claims);
+                __src
+                    .into_iter()
+                    .map(|__x| (__x).as_f64().unwrap())
+                    .collect::<Vec<f64>>()
+            };
             __global__channel_edit_claims()
                 .lock()
                 .unwrap()
@@ -2598,7 +2672,13 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
     claims.push(serde_json::to_value(&(now)).unwrap());
     {
         let __k = channel_id;
-        let __v = claims;
+        let __v = {
+            let __src: Vec<Value> = (claims);
+            __src
+                .into_iter()
+                .map(|__x| (__x).as_f64().unwrap())
+                .collect::<Vec<f64>>()
+        };
         __global__channel_edit_claims()
             .lock()
             .unwrap()
@@ -2674,7 +2754,56 @@ pub fn settings(guild_id: i64) -> Value {
     if !(template.is_string()) || !(template.strip()) {
         template = DEFAULT_TEMPLATE;
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (limit) escape into enclosing scope (core/support/server_assist/features/tempvoice.py:102:4)
+    let mut limit: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Value> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
+                limit = (__get_or(&raw, "user_limit", serde_json::to_value(&(0)).unwrap()) as i64);
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Value> {
+                                limit = 0;
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     serde_json::Value::Object(
         vec![
             (
@@ -2719,7 +2848,7 @@ pub fn settings(guild_id: i64) -> Value {
 pub fn _build_name(template: String, member: &Value) -> String {
     let mut name = {
         let __v = (template).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             DEFAULT_TEMPLATE.to_string()
@@ -2731,7 +2860,10 @@ pub fn _build_name(template: String, member: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             member
@@ -2746,7 +2878,10 @@ pub fn _build_name(template: String, member: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             "メンバー"
@@ -2765,7 +2900,7 @@ pub fn _build_name(template: String, member: &Value) -> String {
     __xlate_slice_str(
         &{
             let __v = (name.trim().to_string()).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "VC".to_string()
@@ -2830,48 +2965,48 @@ impl TempVoiceControlView {
     }
     pub fn new(cog: &Value) -> Self {
         let __item_rename: __XlateButton = {
-            let __ui_0 = Some("名前変更".to_string());
-            let __ui_1 = 1i64;
-            let __ui_2 = Some("assist:tempvoice:rename".to_string());
-            let __ui_3 = Some(0);
-            __XlateButton::new(
-                __ui_1, __ui_0, false, __ui_2, None, None, __ui_3, None, None,
-            )
-        };
-        let __item_limit: __XlateButton = {
-            let __ui_4 = Some("人数制限".to_string());
-            let __ui_5 = 2i64;
-            let __ui_6 = Some("assist:tempvoice:limit".to_string());
+            let __ui_4 = Some("名前変更".to_string());
+            let __ui_5 = 1i64;
+            let __ui_6 = Some("assist:tempvoice:rename".to_string());
             let __ui_7 = Some(0);
             __XlateButton::new(
                 __ui_5, __ui_4, false, __ui_6, None, None, __ui_7, None, None,
             )
         };
-        let __item_lock: __XlateButton = {
-            let __ui_8 = Some("ロック".to_string());
-            let __ui_9 = 4i64;
-            let __ui_10 = Some("assist:tempvoice:lock".to_string());
+        let __item_limit: __XlateButton = {
+            let __ui_8 = Some("人数制限".to_string());
+            let __ui_9 = 2i64;
+            let __ui_10 = Some("assist:tempvoice:limit".to_string());
             let __ui_11 = Some(0);
             __XlateButton::new(
                 __ui_9, __ui_8, false, __ui_10, None, None, __ui_11, None, None,
             )
         };
-        let __item_unlock: __XlateButton = {
-            let __ui_12 = Some("解除".to_string());
-            let __ui_13 = 3i64;
-            let __ui_14 = Some("assist:tempvoice:unlock".to_string());
+        let __item_lock: __XlateButton = {
+            let __ui_12 = Some("ロック".to_string());
+            let __ui_13 = 4i64;
+            let __ui_14 = Some("assist:tempvoice:lock".to_string());
             let __ui_15 = Some(0);
             __XlateButton::new(
                 __ui_13, __ui_12, false, __ui_14, None, None, __ui_15, None, None,
             )
         };
-        let __item_delete: __XlateButton = {
-            let __ui_16 = Some("削除".to_string());
-            let __ui_17 = 4i64;
-            let __ui_18 = Some("assist:tempvoice:delete".to_string());
+        let __item_unlock: __XlateButton = {
+            let __ui_16 = Some("解除".to_string());
+            let __ui_17 = 3i64;
+            let __ui_18 = Some("assist:tempvoice:unlock".to_string());
             let __ui_19 = Some(0);
             __XlateButton::new(
                 __ui_17, __ui_16, false, __ui_18, None, None, __ui_19, None, None,
+            )
+        };
+        let __item_delete: __XlateButton = {
+            let __ui_20 = Some("削除".to_string());
+            let __ui_21 = 4i64;
+            let __ui_22 = Some("assist:tempvoice:delete".to_string());
+            let __ui_23 = Some(0);
+            __XlateButton::new(
+                __ui_21, __ui_20, false, __ui_22, None, None, __ui_23, None, None,
             )
         };
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
@@ -2886,8 +3021,8 @@ impl TempVoiceControlView {
         };
         __this.cog = cog.clone();
         __this.__base = {
-            let __ui_20 = None;
-            __XlateView::new(__ui_20)
+            let __ui_24 = None;
+            __XlateView::new(__ui_24)
         };
         __this.__base.init_children(vec![
             __item_rename.clone().into_item(),
@@ -2977,7 +3112,7 @@ pub async fn _create_temp(
 ) {
     let mut existing = (_find_owned(guild.id, member.id)).await;
     if existing.is_some() {
-        let mut channel = guild.get_channel(existing.get("channel_id"));
+        let mut channel = guild.get_channel(__get(&existing.clone().unwrap(), "channel_id"));
         if channel.is_some() {
             // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:216:12)
             return;
@@ -3103,7 +3238,94 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
     }
 }
 
-// UNIMPLEMENTED: function `handle_action` has unannotated parameter(s): interaction (core/support/server_assist/features/tempvoice.py:275:0)
+pub async fn handle_action(cog: &Value, interaction: __XlateNamespace, action: String) {
+    if interaction.get_attr("guild").is_none() || interaction.get_attr("channel_id").is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("サーバー内で実行してください。"))
+        .await;
+    }
+    let mut key = __str_of(&interaction.get_attr("channel_id"));
+    let mut entry = __get(&(_entries_cache()).await, &key);
+    if entry.is_none() {
+        return (interaction
+            .get_attr("response")
+            .send_message("このVCは一時VCではありません。"))
+        .await;
+    }
+    if !(_allowed(interaction, entry)) {
+        return (interaction.get_attr("response").send_message(
+            "この操作はVCの作成者か「チャンネルの管理」権限を持つ人だけが実行できます。",
+        ))
+        .await;
+    }
+    let mut channel = interaction
+        .get_attr("guild")
+        .get_channel(interaction.get_attr("channel_id"));
+    if channel.is_none() {
+        (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
+        return (interaction
+            .get_attr("response")
+            .send_message("VCが見つかりません。"))
+        .await;
+    }
+    if action.as_str() == "rename" {
+        return (interaction
+            .get_attr("response")
+            .send_modal(TempVoiceRenameModal::new(
+                cog,
+                (interaction.get_attr("guild_id")).as_i64().unwrap(),
+                channel,
+            )))
+        .await;
+    }
+    if action.as_str() == "limit" {
+        return (interaction
+            .get_attr("response")
+            .send_modal(TempVoiceLimitModal::new(
+                cog,
+                (interaction.get_attr("guild_id")).as_i64().unwrap(),
+                channel,
+            )))
+        .await;
+    }
+    if std::collections::HashSet::from(["lock".to_string(), "unlock".to_string()]).contains(&action)
+    {
+        let mut default_role = interaction
+            .get_attr("guild")
+            .get("default_role")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if default_role.is_none() {
+            return (interaction
+                .get_attr("response")
+                .send_message("サーバーのロールを取得できませんでした。"))
+            .await;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:298:8)
+        (_update_panel(&(interaction.get_attr("guild")), channel, entry, cog)).await;
+        return (interaction
+            .get_attr("response")
+            .send_message(if action.as_str() == "lock" {
+                "VCをロックしました。"
+            } else {
+                "VCのロックを解除しました。"
+            }))
+        .await;
+    }
+    if action.as_str() == "delete" {
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:321:8)
+        (_pop_entry((interaction.get_attr("channel_id")).as_i64().unwrap())).await;
+        return (interaction
+            .get_attr("response")
+            .send_message("VCを削除しました。"))
+        .await;
+    }
+    (interaction
+        .get_attr("response")
+        .send_message("不明な操作です。"))
+    .await
+}
 
 // UNIMPLEMENTED: class TempVoiceRenameModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/tempvoice.py:330:0)
 
@@ -3124,11 +3346,11 @@ impl TempVoiceTemplateButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_21 = Some("名前テンプレート".to_string());
-            let __ui_22 = 1i64;
-            let __ui_23 = Some(2);
+            let __ui_25 = Some("名前テンプレート".to_string());
+            let __ui_26 = 1i64;
+            let __ui_27 = Some(2);
             __XlateButton::new(
-                __ui_22, __ui_21, false, None, None, None, __ui_23, None, None,
+                __ui_26, __ui_25, false, None, None, None, __ui_27, None, None,
             )
         };
         __this
@@ -3214,11 +3436,11 @@ impl TempVoiceLimitButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_24 = Some("既定の人数上限".to_string());
-            let __ui_25 = 1i64;
-            let __ui_26 = Some(2);
+            let __ui_28 = Some("既定の人数上限".to_string());
+            let __ui_29 = 1i64;
+            let __ui_30 = Some(2);
             __XlateButton::new(
-                __ui_25, __ui_24, false, None, None, None, __ui_26, None, None,
+                __ui_29, __ui_28, false, None, None, None, __ui_30, None, None,
             )
         };
         __this

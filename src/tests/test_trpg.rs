@@ -3430,7 +3430,7 @@ impl PackTest {
             .unwrap()
             .values()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (table, scenario, skills, skill, key) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, skill, scenario, skills, table) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }
@@ -3690,8 +3690,8 @@ impl SessionTest {
             __xlate_py_from_json(&(result["level"])),
             __XlatePyVal::Str(
                 (crate::core::game::trpg::system::success_level(
-                    result["roll"],
-                    result["effective"],
+                    (result["roll"]).as_i64().unwrap(),
+                    (result["effective"]).as_i64().unwrap(),
                     false,
                 ))
                 .to_string(),

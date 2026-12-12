@@ -781,7 +781,7 @@ pub fn configured_default_model() -> String {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             DEFAULT_MODEL.to_string()
@@ -880,7 +880,7 @@ pub fn api_key() -> String {
             .trim()
             .to_string())
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             std::env::var(&"DEEPAI_API_KEY")
@@ -903,7 +903,7 @@ pub fn _base_url() -> String {
                 .to_string()
         })
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             BASE_URL.to_string()
@@ -963,8 +963,8 @@ pub fn build_headers(lane: Option<String>) -> HashMap<String, String> {
     if !(fingerprint).is_empty() {
         headers["X-DeepAI-Code-Machine"] = serde_json::to_value(&(fingerprint)).unwrap();
     }
-    if (lane).is_some() {
-        headers["X-DeepAI-Code-Theos"] = serde_json::to_value(&(lane)).unwrap();
+    if (lane).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        headers["X-DeepAI-Code-Theos"] = serde_json::to_value(&(lane.clone().unwrap())).unwrap();
     }
     headers
 }
@@ -973,7 +973,7 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
     if __truthy(
         &({
             let __v = (messages).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 serde_json::to_value(
                     &(std::collections::HashSet::from([
                         "system".to_string(),
@@ -1015,8 +1015,61 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
 }
 
 pub fn _retry_after(value: Option<String>) -> f64 {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (seconds) escape into enclosing scope (core/general/ai/ai_deepai_code.py:141:4)
-    (1.0).max(std::cmp::min(seconds, 30.0))
+    let mut seconds: f64 = 0.0f64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<f64> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<f64> {
+                seconds = if value.is_some() {
+                    __xlate_parse_float(&value.clone().unwrap())
+                } else {
+                    30.0
+                };
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<f64> {
+                                seconds = 30.0;
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    (1.0).max((seconds).min(30.0))
 }
 
 // UNIMPLEMENTED: function `_request` has unannotated parameter(s): session (core/general/ai/ai_deepai_code.py:148:0)
@@ -1042,12 +1095,12 @@ pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, 
         if (payload.is_object()) {
             detail = __str_of(&{
                 let __v = (__get(&payload, "error")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     {
                         let __v = (__get(&payload, "detail")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::Value::String(("").to_string())
@@ -1080,19 +1133,19 @@ pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, 
 pub fn _is_free(theos_per_request: &Value) -> bool {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<bool> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_5: Option<bool> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 return Some(
                     __xlate_parse_float(&__str_of(&theos_per_request).trim().to_string()) == 0.0,
                 );
                 None
             }));
-        match __try_res_0 {
+        match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_5 = __r;
                 } else {
                 }
             }
@@ -1100,32 +1153,32 @@ pub fn _is_free(theos_per_request: &Value) -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 return Some(false);
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_7 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_5 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_6 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_6 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_6 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_5 {
             return __v;
         }
     }
@@ -1133,45 +1186,81 @@ pub fn _is_free(theos_per_request: &Value) -> bool {
 }
 
 pub fn _parse_models(payload: &Value) -> Vec<Value> {
+    let mut raw: Value = serde_json::Value::Null;
     if (payload.is_object()) {
-        let mut raw = __get_or(
+        raw = __get_or(
             &payload,
             "data",
             __get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap()),
         );
     } else if (payload.is_array()) {
-        let mut raw = payload;
+        raw = (payload).clone();
     } else {
-        let mut raw = vec![];
+        raw = vec![];
     }
     let mut models: Vec<Value> = Vec::new();
-    for item in if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        raw
-    } else {
-        vec![]
+    for item in {
+        let __v = (if (raw.is_array()) {
+            raw
+        } else {
+            serde_json::to_value(&(vec![])).unwrap()
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
     } {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if !(item.is_object()) {
             continue;
         }
-        let mut model_id = format!("{}", item.get("id") || !("").is_empty())
-            .trim()
-            .to_string();
+        let mut model_id = __str_of(&{
+            let __v = (__get(&item, "id")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
         if !(!(model_id).is_empty()) {
             continue;
         }
-        if format!("{}", item.get("api") || !("").is_empty())
-            .trim()
-            .to_string()
-            .to_lowercase()
-            .as_str()
+        if __str_of(&{
+            let __v = (__get(&item, "api")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string()
+        .to_lowercase()
+        .as_str()
             == "openai-responses"
         {
             continue;
         }
-        if !(_is_free(item.get("theosPerRequest"))) {
+        if !(_is_free(__get(&item, "theosPerRequest"))) {
             continue;
         }
-        let mut inputs = item.get("input") || !(vec![]).is_empty();
+        let mut inputs = {
+            let __v = (__get(&item, "input")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        };
         models.push(todo!(
             "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
         ));
@@ -1197,17 +1286,17 @@ pub async fn fetch_models() -> Vec<Value> {
     }
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<Vec<Value>> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_9: Option<Vec<Value>> = None;
+        let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:281:8)
                 None
             }));
-        match __try_res_4 {
+        match __try_res_8 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_9 = __r;
                 } else {
                 }
             }
@@ -1215,22 +1304,22 @@ pub async fn fetch_models() -> Vec<Value> {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "DeepAICodeError") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __xlate_raise(&__exc.kind, __exc.msg.clone());
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_11 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_9 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_10 = Some(__hp);
                             }
                         }
                     } else if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_12 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Vec<Value>> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -1240,26 +1329,26 @@ pub async fn fetch_models() -> Vec<Value> {
                                 None
                             },
                         ));
-                        match __h_res_8 {
+                        match __h_res_12 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_9 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_10 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_10 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_10 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_9 {
             return __v;
         }
     }
@@ -1298,7 +1387,7 @@ pub fn model_name(model_id: Option<String>) -> String {
     let mut bare = {
         let __s = &{
             let __v = (model_id).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 __v.unwrap()
             } else {
                 "".to_string()
@@ -1324,7 +1413,7 @@ pub fn model_name(model_id: Option<String>) -> String {
     }
     {
         let __v = (bare).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ("DeepAI Code").to_string()
@@ -1336,7 +1425,7 @@ pub fn supports_images(model_id: String) -> bool {
     let mut bare = {
         let __s = &{
             let __v = (model_id).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1376,7 +1465,7 @@ pub fn supports_reasoning_efforts(model_id: String) -> Vec<String> {
 pub async fn _ensure_free_model(bare: String) {
     let mut models = {
         let __v = (__global__models_cache().lock().unwrap().clone()).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             (fetch_models()).await
@@ -1401,7 +1490,7 @@ pub async fn _ensure_free_model(bare: String) {
         .cloned()
         .next()
         .unwrap_or(());
-    if r#match.is_none() || !(r#match.get("free")) {
+    if r#match.is_none() || !(__truthy(&(__get(&r#match.clone().unwrap(), "free")))) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }
@@ -1418,7 +1507,101 @@ pub async fn fetch_theos() -> Option<Value> {
     }
 }
 
-// UNIMPLEMENTED: function `chat_completion` has unannotated parameter(s): tool_choice (core/general/ai/ai_deepai_code.py:361:0)
+pub async fn chat_completion(
+    model_id: String,
+    messages: Vec<Value>,
+    max_tokens: i64,
+    timeout_seconds: Option<f64>,
+    tools: Option<Vec<Value>>,
+    tool_choice: Option<String>,
+) -> Value {
+    if !(!(api_key()).is_empty()) {
+        __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI CodeのAPIキーが未設定です。Pi の `.env` に `DEEPAI_API_KEY` を設定してください。"));
+    }
+    let mut bare = {
+        let __s = &{
+            let __v = (model_id).clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                "".to_string()
+            }
+        };
+        __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string()
+    };
+    if !(!(bare).is_empty()) {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeのモデルが指定されていません。"),
+        );
+    }
+    (_ensure_free_model(bare)).await;
+    let mut shaped = ensure_system_message(messages.iter().cloned().collect::<Vec<_>>());
+    let mut total_chars = shaped
+        .iter()
+        .map(|message| {
+            ((format!("{}", __get_str(&message, "content", "")))
+                .chars()
+                .count() as i64)
+        })
+        .sum::<i64>();
+    if total_chars > MAX_PROMPT_CHARS {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeへ送る内容は32,000文字までです。"),
+        );
+    }
+    let mut payload: Value = serde_json::Value::Object(
+        vec![
+            (
+                ("model").to_string(),
+                serde_json::to_value(&(bare)).unwrap(),
+            ),
+            (
+                ("messages").to_string(),
+                serde_json::to_value(&(shaped)).unwrap(),
+            ),
+            (
+                ("max_tokens").to_string(),
+                serde_json::to_value(&(max_tokens)).unwrap(),
+            ),
+            (
+                ("stream").to_string(),
+                serde_json::to_value(&(false)).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    if (tools).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        payload["tools"] = serde_json::to_value(&(tools.clone().unwrap())).unwrap();
+        payload["tool_choice"] = serde_json::to_value(
+            &({
+                let __v = (tool_choice).clone();
+                if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+                    __v.unwrap()
+                } else {
+                    "auto".to_string()
+                }
+            }),
+        )
+        .unwrap();
+    }
+    let mut timeout = if (timeout_seconds).as_ref().is_some_and(|__x| (*__x != 0.0)) {
+        aiohttp.ClientTimeout()
+    } else {
+        TIMEOUT
+    };
+    // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:391:4)
+    _raise_for_status(status, data, headers);
+    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        __xlate_raise(
+            "DeepAICodeError|RuntimeError|Exception",
+            format!("{}", "DeepAI Codeの応答形式が不正です。"),
+        );
+    }
+    data
+}
 
 pub async fn chat(
     model_id: String,
@@ -1432,7 +1615,7 @@ pub async fn chat(
     let mut bare = {
         let __s = &{
             let __v = (model_id).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1484,7 +1667,7 @@ pub async fn chat(
         .into_iter()
         .collect(),
     );
-    let mut timeout = if (timeout_seconds).is_some() {
+    let mut timeout = if (timeout_seconds).as_ref().is_some_and(|__x| (*__x != 0.0)) {
         aiohttp.ClientTimeout()
     } else {
         TIMEOUT

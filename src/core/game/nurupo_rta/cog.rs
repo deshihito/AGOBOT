@@ -865,11 +865,11 @@ pub const NURUPO_PHRASES: (&str, &str) = ("ぬるぽ", "ヌルポ");
 
 pub const RECORDS_CAP: i64 = 1000;
 
-pub fn _normalize(content: String) -> String {
+pub fn _normalize(content: Option<String>) -> String {
     __xlate_unicode_normalize(&"NFKC", &{
         let __v = (content).clone();
-        if !__v.is_empty() {
-            __v
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            __v.unwrap()
         } else {
             "".to_string()
         }
@@ -879,7 +879,7 @@ pub fn _normalize(content: String) -> String {
 }
 
 pub fn is_nurupo(content: String) -> bool {
-    let mut text = _normalize(content);
+    let mut text = _normalize(Some(content));
     {
         let __t = (NURUPO_PHRASES);
         vec![__t.0.clone(), __t.1.clone()].into_iter()
@@ -887,7 +887,7 @@ pub fn is_nurupo(content: String) -> bool {
     .any(|phrase| text.contains(*phrase))
 }
 
-pub fn is_ga(content: String) -> bool {
+pub fn is_ga(content: Option<String>) -> bool {
     let mut text = _normalize(content);
     {
         let __cmp_0 = ((text).chars().count() as i64);

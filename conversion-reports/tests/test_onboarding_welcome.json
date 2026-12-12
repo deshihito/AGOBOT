@@ -2,8 +2,8 @@
  "source": "tests/test_onboarding_welcome.py",
  "from": "python",
  "to": "rust",
- "total": 321,
- "full": 265,
+ "total": 347,
+ "full": 295,
  "partial": 26,
  "unsupported": [
   {
@@ -86,30 +86,6 @@
   },
   {
    "src": "tests/test_onboarding_welcome.py:104:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onboarding_welcome.py:122:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

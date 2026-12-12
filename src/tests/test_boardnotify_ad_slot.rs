@@ -4755,9 +4755,11 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): BumpRtaSettingsView (tests/test_boardnotify_ad_slot.py:31:0)
 
+pub use crate::tests::test_bump_rta_record_ranks::make_cog;
 pub use crate::tests::test_bump_rta_record_ranks::make_message;
+pub use crate::tests::test_bump_rta_record_ranks::sent_embed;
 pub use crate::tests::test_bump_rta_record_ranks::FakeDb;
-// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): make_cog, seed_pending, sent_embed (tests/test_boardnotify_ad_slot.py:32:0)
+// UNIMPLEMENTED: project import `tests.test_bump_rta_record_ranks` has unresolved symbol(s): seed_pending (tests/test_boardnotify_ad_slot.py:32:0)
 
 pub use crate::tests::test_sokunuke_rta_improvements::FakeStore;
 // UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store (tests/test_boardnotify_ad_slot.py:35:0)
@@ -4785,7 +4787,7 @@ impl AdsFakeStore {
         __this._by_guild = serde_json::Value::Object(
             {
                 let __v = (by_guild).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())

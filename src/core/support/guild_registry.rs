@@ -762,7 +762,10 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -800,7 +803,7 @@ pub fn _structure(guild: &Value) -> Value {
                                 ""
                             })
                             .clone();
-                            if !__v.is_empty() {
+                            if !(__v).is_empty() {
                                 __v
                             } else {
                                 ""
@@ -869,7 +872,10 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -903,7 +909,7 @@ pub fn _structure(guild: &Value) -> Value {
                                 ""
                             })
                             .clone();
-                            if !__v.is_empty() {
+                            if !(__v).is_empty() {
                                 __v
                             } else {
                                 ""
@@ -954,7 +960,10 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -994,7 +1003,10 @@ pub fn _structure(guild: &Value) -> Value {
                                 ()
                             })
                             .clone();
-                            if false {
+                            if {
+                                let _ = (__v);
+                                false
+                            } {
                                 __v
                             } else {
                                 {
@@ -1003,7 +1015,7 @@ pub fn _structure(guild: &Value) -> Value {
                                         ""
                                     })
                                     .clone();
-                                    if !__v.is_empty() {
+                                    if !(__v).is_empty() {
                                         __v
                                     } else {
                                         ""
@@ -1062,7 +1074,10 @@ pub fn _structure(guild: &Value) -> Value {
                                 ()
                             })
                             .clone();
-                            if false {
+                            if {
+                                let _ = (__v);
+                                false
+                            } {
                                 __v
                             } else {
                                 {
@@ -1071,7 +1086,7 @@ pub fn _structure(guild: &Value) -> Value {
                                         ""
                                     })
                                     .clone();
-                                    if !__v.is_empty() {
+                                    if !(__v).is_empty() {
                                         __v
                                     } else {
                                         ""
@@ -1153,7 +1168,7 @@ impl GuildRegistry {
         };
         __this.kv = {
             let __v = (kv).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
@@ -1161,7 +1176,7 @@ impl GuildRegistry {
         };
         __this.history_kv = {
             let __v = (history_kv).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")

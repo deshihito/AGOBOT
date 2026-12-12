@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 59,
- "full": 48,
- "partial": 1,
+ "full": 46,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_api_client.py:3:0",
@@ -73,6 +73,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_api_client.py:72:49",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_api_client.py:73:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

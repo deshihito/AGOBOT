@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 113,
- "full": 83,
+ "full": 84,
  "partial": 10,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.status_updater.cog` has unresolved symbol(s): StatusUpdater"
-  },
-  {
-   "src": "cogs/support.py:280:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.ticket.cog` has unresolved symbol(s): get_ticket_settings"
   },
   {
    "src": "cogs/support.py:358:8",

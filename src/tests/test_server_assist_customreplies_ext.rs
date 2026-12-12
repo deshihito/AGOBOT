@@ -2712,7 +2712,7 @@ impl FakeGuild {
             serde_json::to_value(
                 &({
                     let __v = (role).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         FakeRole::new(serde_json::to_value(&(555)).unwrap(), 1)

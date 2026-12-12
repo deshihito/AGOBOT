@@ -1,3 +1,25 @@
+use std::collections::HashSet;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -92,6 +114,106 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -856,7 +978,260 @@ impl LifecycleMixin {
     // UNIMPLEMENTED: function `get_wolves_names` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:37:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/jinrou/lifecycle.py:51:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/jinrou/lifecycle.py:51:4)
-    // UNIMPLEMENTED: function `assign_roles` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:155:4)
+    pub fn assign_roles(&self, mut game: JinrouGame) {
+        let mut rng = __XlateSystemRandom::new();
+        if game.ai_fill {
+            // project import `core.game.jinrou` resolved via crate::
+            crate::core::game::jinrou::ai_fill::assign_preset_roles(game, rng);
+            return;
+        }
+        let mut num = ((game.players).len() as i64);
+        let mut num_wolves = std::cmp::max(1, __floordiv(num, 4));
+        let mut promotion_map = serde_json::Value::Object(
+            vec![
+                (
+                    ("人狼").to_string(),
+                    serde_json::to_value(&("デカ狼")).unwrap(),
+                ),
+                (
+                    ("騎士").to_string(),
+                    serde_json::to_value(&("罠師")).unwrap(),
+                ),
+                (
+                    ("一般通過あごむに").to_string(),
+                    serde_json::to_value(&("タフむに")).unwrap(),
+                ),
+                (
+                    ("狂人").to_string(),
+                    serde_json::to_value(&("狂信者")).unwrap(),
+                ),
+                (
+                    ("入狼").to_string(),
+                    serde_json::to_value(&("ワンころ")).unwrap(),
+                ),
+                (
+                    ("ハゲ").to_string(),
+                    serde_json::to_value(&("コウモリむに")).unwrap(),
+                ),
+                (
+                    ("霊媒師").to_string(),
+                    serde_json::to_value(&("大霊媒師")).unwrap(),
+                ),
+                (
+                    ("陽キャ").to_string(),
+                    serde_json::to_value(&("ミュージシャン")).unwrap(),
+                ),
+                (
+                    ("ビー玉ブレイカー").to_string(),
+                    serde_json::to_value(&("もくもく")).unwrap(),
+                ),
+                (
+                    ("メンヘラ").to_string(),
+                    serde_json::to_value(&("ヤンデレ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        // UNIMPLEMENTED: function `maybe_promote` has unannotated parameter(s): role (core/game/jinrou/lifecycle.py:181:8)
+        let mut excluded = game
+            .excluded_roles
+            .iter()
+            .cloned()
+            .collect::<std::collections::HashSet<_>>();
+        let mut required = game.required_roles.iter().cloned().collect::<Vec<_>>();
+        let mut pool = required.iter().cloned().collect::<Vec<_>>();
+        let mut wolf_in_req = required
+            .iter()
+            .filter(|r| vec!["人狼".to_string(), "デカ狼".to_string()].contains(&(__str_of(&(r)))))
+            .count() as i64;
+        let mut additional_wolves = std::cmp::max(0, num_wolves - wolf_in_req);
+        for _ in 0..std::cmp::min(additional_wolves, num - ((pool).len() as i64)) {
+            pool.push(maybe_promote("人狼"));
+        }
+        let mut candidates = vec![
+            "占い師".to_string(),
+            "騎士".to_string(),
+            "霊媒師".to_string(),
+            "パン屋".to_string(),
+            "マサイ族".to_string(),
+            "入狼".to_string(),
+            "議長".to_string(),
+            "ビー玉ブレイカー".to_string(),
+            "陽キャ".to_string(),
+            "狂人".to_string(),
+            "ハゲ".to_string(),
+            "メンヘラ".to_string(),
+            "あごむに破道砲".to_string(),
+            "ネット民".to_string(),
+            "アホ".to_string(),
+        ]
+        .iter()
+        .filter(|r| {
+            !excluded.contains(&**r) && !required.contains(&(serde_json::to_value(&(**r)).unwrap()))
+        })
+        .map(|r| *r)
+        .collect::<Vec<_>>();
+        rng.shuffle(&mut candidates);
+        let mut ci = 0;
+        while ((pool).len() as i64) < num {
+            if rng.random() < 0.65 && ci < ((candidates).len() as i64) {
+                let mut r = __xlate_index(&candidates, ci as i64);
+                ci += 1;
+                pool.push(maybe_promote(r));
+            } else {
+                pool.push(maybe_promote("一般通過あごむに"));
+            }
+        }
+        pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
+        if game.game_mode.as_str() == "プロ" && num >= 8 && rng.random() < 0.3 {
+            let mut pair_type = rng.choice(&vec!["リア充".to_string(), "貴族奴隷".to_string()]);
+            let mut pair_roles = if pair_type.as_str() == "リア充" {
+                vec!["リア充".to_string(), "リア充".to_string()]
+            } else {
+                vec!["貴族".to_string(), "奴隷".to_string()]
+            };
+            let mut replaceable = pool
+                .iter()
+                .enumerate()
+                .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+                .collect::<Vec<_>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (i, r) = __comp_item.clone();
+                    if vec!["一般通過あごむに".to_string(), "タフむに".to_string()]
+                        .contains(&(__str_of(&(r))))
+                    {
+                        Some(i)
+                    } else {
+                        None
+                    }
+                })
+                .collect::<Vec<_>>();
+            if ((replaceable).len() as i64) >= 2 {
+                let mut idxs = rng.sample(replaceable, 2);
+                for (i, idx) in idxs
+                    .into_iter()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 0, __x))
+                {
+                    pool[idx as usize] =
+                        serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                }
+            } else if ((replaceable).len() as i64) == 1 {
+                pool[replaceable[0 as usize] as usize] =
+                    serde_json::to_value(&(__xlate_index(&pair_roles, 0 as i64))).unwrap();
+                if ((pool).len() as i64) < num {
+                    pool.push(
+                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap(),
+                    );
+                } else {
+                    pool[-1 as usize] =
+                        serde_json::to_value(&(__xlate_index(&pair_roles, 1 as i64))).unwrap();
+                }
+            } else {
+                let mut safe = pool
+                    .iter()
+                    .enumerate()
+                    .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (i, r) = __comp_item.clone();
+                        if !vec![
+                            "人狼".to_string(),
+                            "デカ狼".to_string(),
+                            "占い師".to_string(),
+                        ]
+                        .contains(&(__str_of(&(r))))
+                        {
+                            Some(i)
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<Vec<_>>();
+                if ((safe).len() as i64) >= 2 {
+                    let mut idxs = rng.sample(safe, 2);
+                    for (i, idx) in idxs
+                        .into_iter()
+                        .enumerate()
+                        .map(|(__i, __x)| (__i as i64 + 0, __x))
+                    {
+                        pool[idx as usize] =
+                            serde_json::to_value(&(__xlate_index(&pair_roles, i as i64))).unwrap();
+                    }
+                }
+            }
+        }
+        pool = __xlate_slice_vec(&pool, None, Some(num as i64), None);
+        rng.shuffle(&mut pool);
+        for (i, p) in game
+            .players
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(__i, __x)| (__i as i64 + 0, __x))
+        {
+            game.roles[p.id] = serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            game.display_roles[p.id] =
+                serde_json::to_value(&(__xlate_index(&pool, i as i64))).unwrap();
+            game.ura_reveal_triggers[p.id] = serde_json::to_value(&(false)).unwrap();
+            if __xlate_index(&pool, i as i64).as_str() == Some("アホ") {
+                game.aho_fake_role[p.id] =
+                    serde_json::to_value(&(rng.choice(AHO_FAKE_CANDIDATES))).unwrap();
+            }
+        }
+        let mut wolves_ids = game
+            .roles
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .filter_map(|__comp_item| {
+                let (p_id, r) = __comp_item.clone();
+                if vec!["人狼".to_string(), "デカ狼".to_string()].contains(&(__str_of(&(r)))) {
+                    Some(p_id)
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        for (p_id, r) in game.roles.as_object().unwrap().iter() {
+            if r.as_str() == Some("ヤンデレ") && wolves_ids {
+                game.yandere_targets[p_id] =
+                    serde_json::to_value(&(rng.choice(wolves_ids))).unwrap();
+            }
+        }
+        let mut riacchu_ids = vec![];
+        // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/game/jinrou/lifecycle.py:261:8)
+        for p in game.players {
+            let mut role = (game.roles)
+                .get((p.id) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone();
+            if role.as_str() == Some("リア充") {
+                riacchu_ids.push(p.id);
+            } else if role.as_str() == Some("貴族") {
+                let mut kizoku_id = p.id;
+            } else if role.as_str() == Some("奴隷") {
+                let mut dorei_id = p.id;
+            }
+        }
+        if ((riacchu_ids).len() as i64) >= 2 {
+            game.riacchu_pairs.push((
+                __xlate_index(&riacchu_ids, 0 as i64),
+                __xlate_index(&riacchu_ids, 1 as i64),
+            ));
+        }
+        if kizoku_id && dorei_id {
+            game.kizoku_slave[kizoku_id] = serde_json::to_value(&(dorei_id)).unwrap();
+        }
+    }
     // UNIMPLEMENTED: function `_check_mokumoku_reveal` has unannotated parameter(s): game, dead_id (core/game/jinrou/lifecycle.py:274:4)
     // UNIMPLEMENTED: function `force_end` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:294:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/jinrou/lifecycle.py:351:4)

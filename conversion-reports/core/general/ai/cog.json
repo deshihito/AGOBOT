@@ -2,8 +2,8 @@
  "source": "core/general/ai/cog.py",
  "from": "python",
  "to": "rust",
- "total": 294,
- "full": 252,
+ "total": 299,
+ "full": 260,
  "partial": 23,
  "unsupported": [
   {
@@ -47,24 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:146:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:148:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:159:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (count) escape into enclosing scope"
   },
   {
    "src": "core/general/ai/cog.py:166:0",

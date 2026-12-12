@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/polls.py",
  "from": "python",
  "to": "rust",
- "total": 510,
- "full": 459,
- "partial": 30,
+ "total": 651,
+ "full": 568,
+ "partial": 49,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/polls.py:9:0",
@@ -43,24 +43,6 @@
    "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:167:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:167:42",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/polls.py:173:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/polls.py:184:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -82,7 +64,7 @@
    "src": "core/support/server_assist/features/polls.py:249:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "reason": "return type of `on_submit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/server_assist/features/polls.py:303:0",
@@ -91,22 +73,118 @@
    "reason": "function `handle_create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:312:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_vote` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/polls.py:315:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:376:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_close` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/polls.py:315:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/polls.py:413:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_refresh` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/polls.py:320:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:320:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:325:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:326:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:379:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:379:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:380:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:383:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:405:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:405:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:410:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:416:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:416:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:419:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:419:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:423:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:424:4",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
    "src": "core/support/server_assist/features/polls.py:446:4",
@@ -235,6 +313,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:312:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_vote` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:376:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_close` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/polls.py:413:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_refresh` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
   }
  ],
  "llm_filled": 0,

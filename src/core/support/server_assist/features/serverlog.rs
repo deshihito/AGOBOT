@@ -845,7 +845,10 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             vec![]
@@ -968,7 +971,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             ""
@@ -980,7 +983,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
         "内容".to_string(),
         {
             let __v = (__xlate_slice_str(&content, None, Some(1500 as i64), None)).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "*本文なし*".to_string()
@@ -994,7 +997,7 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]

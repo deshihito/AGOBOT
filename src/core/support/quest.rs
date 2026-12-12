@@ -6,6 +6,20 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -723,6 +737,271 @@ impl __XlateSelectOption {
         }
         serde_json::Value::Object(m)
     }
+}
+fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
+    let __neg = __int_part.starts_with('-');
+    let __digits = if __neg { &__int_part[1..] } else { __int_part };
+    let mut __out = String::new();
+    if __neg {
+        __out.push('-');
+    }
+    for (__i, __c) in __digits.chars().enumerate() {
+        if __i > 0 && (__digits.len() - __i) % 3 == 0 {
+            __out.push(__sep);
+        }
+        __out.push(__c);
+    }
+    __out
+}
+struct __XlateSpec {
+    fill: char,
+    align: Option<char>,
+    sign: Option<char>,
+    zero: bool,
+    width: usize,
+    grouping: Option<char>,
+    precision: Option<usize>,
+    ty: Option<char>,
+}
+fn __xlate_parse_spec(__spec: &str) -> __XlateSpec {
+    let __chars: Vec<char> = __spec.chars().collect();
+    let mut __i = 0usize;
+    let mut __fill = ' ';
+    let mut __align = None;
+    if __chars.len() >= 2 && matches!(__chars[1], '<' | '>' | '=' | '^') {
+        __fill = __chars[0];
+        __align = Some(__chars[1]);
+        __i = 2;
+    } else if !__chars.is_empty() && matches!(__chars[0], '<' | '>' | '=' | '^') {
+        __align = Some(__chars[0]);
+        __i = 1;
+    }
+    let mut __sign = None;
+    if __i < __chars.len() && matches!(__chars[__i], '+' | '-' | ' ') {
+        __sign = Some(__chars[__i]);
+        __i += 1;
+    }
+    if __i < __chars.len() && __chars[__i] == '#' {
+        __i += 1;
+    }
+    let mut __zero = false;
+    if __i < __chars.len() && __chars[__i] == '0' {
+        __zero = true;
+        __i += 1;
+    }
+    let mut __width = 0usize;
+    while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+        __width = __width * 10 + (__chars[__i] as usize - '0' as usize);
+        __i += 1;
+    }
+    let mut __grouping = None;
+    if __i < __chars.len() && matches!(__chars[__i], ',' | '_') {
+        __grouping = Some(__chars[__i]);
+        __i += 1;
+    }
+    let mut __precision = None;
+    if __i < __chars.len() && __chars[__i] == '.' {
+        __i += 1;
+        let mut __p = 0usize;
+        while __i < __chars.len() && __chars[__i].is_ascii_digit() {
+            __p = __p * 10 + (__chars[__i] as usize - '0' as usize);
+            __i += 1;
+        }
+        __precision = Some(__p);
+    }
+    let __ty = if __i < __chars.len() {
+        Some(__chars[__i])
+    } else {
+        None
+    };
+    __XlateSpec {
+        fill: __fill,
+        align: __align,
+        sign: __sign,
+        zero: __zero,
+        width: __width,
+        grouping: __grouping,
+        precision: __precision,
+        ty: __ty,
+    }
+}
+fn __xlate_pad_spec(__body: String, __sp: &__XlateSpec, __numeric: bool) -> String {
+    let __len = __body.chars().count();
+    if __sp.width <= __len {
+        return __body;
+    }
+    let __pad = __sp.width - __len;
+    let __align = __sp.align.unwrap_or(if __numeric { '>' } else { '<' });
+    if __sp.zero && __sp.align.is_none() && __numeric {
+        let __sign_len =
+            if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                1
+            } else {
+                0
+            };
+        return format!(
+            "{}{}{}",
+            &__body[..__sign_len],
+            "0".repeat(__pad),
+            &__body[__sign_len..]
+        );
+    }
+    match __align {
+        '<' => format!("{}{}", __body, __sp.fill.to_string().repeat(__pad)),
+        '^' => {
+            let __left = __pad / 2;
+            format!(
+                "{}{}{}",
+                __sp.fill.to_string().repeat(__left),
+                __body,
+                __sp.fill.to_string().repeat(__pad - __left)
+            )
+        }
+        '=' if __numeric => {
+            let __sign_len =
+                if __body.starts_with('-') || __body.starts_with('+') || __body.starts_with(' ') {
+                    1
+                } else {
+                    0
+                };
+            format!(
+                "{}{}{}",
+                &__body[..__sign_len],
+                __sp.fill.to_string().repeat(__pad),
+                &__body[__sign_len..]
+            )
+        }
+        _ => format!("{}{}", __sp.fill.to_string().repeat(__pad), __body),
+    }
+}
+fn __xlate_apply_sign(__body: String, __neg: bool, __sp: &__XlateSpec) -> String {
+    if __neg {
+        format!("-{}", __body)
+    } else {
+        match __sp.sign {
+            Some('+') => format!("+{}", __body),
+            Some(' ') => format!(" {}", __body),
+            _ => __body,
+        }
+    }
+}
+fn __xlate_group_body(__body: &str, __sp: &__XlateSpec) -> String {
+    if let Some(__sep) = __sp.grouping {
+        let (__int, __rest) = match __body.find('.') {
+            Some(__p) => (&__body[..__p], &__body[__p..]),
+            None => (__body, ""),
+        };
+        format!("{}{}", __xlate_group_digits(__int, __sep), __rest)
+    } else {
+        __body.to_string()
+    }
+}
+fn __xlate_pyformat_f64(__v: f64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('g');
+    if __v.is_nan() {
+        let __body = if __ty.is_uppercase() { "NAN" } else { "nan" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    if __v.is_infinite() {
+        let __body = if __ty.is_uppercase() { "INF" } else { "inf" };
+        let __signed = __xlate_apply_sign(__body.to_string(), __v.is_sign_negative(), &__sp);
+        return __xlate_pad_spec(__signed, &__sp, true);
+    }
+    let __neg = __v.is_sign_negative();
+    let __a = __v.abs();
+    let __body = match __ty {
+        'f' | 'F' => {
+            let __p = __sp.precision.unwrap_or(6);
+            __xlate_group_body(&format!("{:.*}", __p, __a), &__sp)
+        }
+        '%' => {
+            let __p = __sp.precision.unwrap_or(6);
+            format!(
+                "{}%",
+                __xlate_group_body(&format!("{:.*}", __p, __a * 100.0), &__sp)
+            )
+        }
+        'e' | 'E' => {
+            let __p = __sp.precision.unwrap_or(6);
+            let __raw = format!("{:.*e}", __p, __a);
+            let (__mant, __exp) = __raw.split_once('e').unwrap();
+            let __exp: i32 = __exp.parse().unwrap_or(0);
+            format!(
+                "{}{}{}{:02}",
+                __mant,
+                if __ty == 'E' { 'E' } else { 'e' },
+                if __exp < 0 { '-' } else { '+' },
+                __exp.abs()
+            )
+        }
+        _ => {
+            // 'g' / 'G' / default
+            let __p = __sp.precision.unwrap_or(6).max(1);
+            if __a == 0.0 {
+                "0".to_string()
+            } else {
+                let __exp = __a.log10().floor() as i32;
+                if __exp < -4 || __exp >= __p as i32 {
+                    let __raw = format!("{:.*e}", __p - 1, __a);
+                    let (__mant, __e) = __raw.split_once('e').unwrap();
+                    let __mant = __mant.trim_end_matches('0').trim_end_matches('.');
+                    let __e: i32 = __e.parse().unwrap_or(0);
+                    format!(
+                        "{}{}{}{:02}",
+                        __mant,
+                        if __ty == 'G' { 'E' } else { 'e' },
+                        if __e < 0 { '-' } else { '+' },
+                        __e.abs()
+                    )
+                } else {
+                    let __dec = (__p as i32 - 1 - __exp).max(0) as usize;
+                    let __raw = format!("{:.*}", __dec, __a);
+                    let __trimmed = if __raw.contains('.') {
+                        __raw
+                            .trim_end_matches('0')
+                            .trim_end_matches('.')
+                            .to_string()
+                    } else {
+                        __raw
+                    };
+                    __xlate_group_body(&__trimmed, &__sp)
+                }
+            }
+        }
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_i64(__v: i64, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __ty = __sp.ty.unwrap_or('d');
+    if matches!(__ty, 'f' | 'F' | 'e' | 'E' | 'g' | 'G' | '%') {
+        return __xlate_pyformat_f64(__v as f64, __spec);
+    }
+    let __neg = __v < 0;
+    let __a = (__v as i128).unsigned_abs() as u64;
+    let __body = match __ty {
+        'x' => format!("{:x}", __a),
+        'X' => format!("{:X}", __a),
+        'o' => format!("{:o}", __a),
+        'b' => format!("{:b}", __a),
+        'c' => char::from_u32(__a as u32)
+            .map(|__c| __c.to_string())
+            .unwrap_or_default(),
+        _ => __xlate_group_body(&__a.to_string(), &__sp),
+    };
+    let __signed = __xlate_apply_sign(__body, __neg, &__sp);
+    __xlate_pad_spec(__signed, &__sp, true)
+}
+fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
+    let __sp = __xlate_parse_spec(__spec);
+    let __body: String = match __sp.precision {
+        Some(__p) => __v.chars().take(__p).collect(),
+        None => __v.to_string(),
+    };
+    __xlate_pad_spec(__body, &__sp, false)
 }
 #[derive(Clone, Debug)]
 struct __XlateMatch {
@@ -2732,7 +3011,7 @@ pub const QUEST_LANG_KEYS: (&str, &str, &str, &str, &str) =
 pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     let mut code = format!("{}", {
         let __v = (language).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -2742,7 +3021,10 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     .to_string()
     .to_lowercase()
     .replace(&"_", &"-");
-    if !((__data__QUEST_LANG_RE().fullmatch(&code)).is_some()) {
+    if !((__data__QUEST_LANG_RE().fullmatch(&code))
+        .as_ref()
+        .is_some_and(|__x| true))
+    {
         return {
             let __src: HashSet<Value> = (std::collections::HashSet::new());
             __src
@@ -2754,7 +3036,7 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     {
         let __src: HashSet<Value> = ({
             let __v = (QUEST_LANGUAGE_COUNTRIES.get(&code).cloned()).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 {
                     let __src: HashSet<String> = (__v.unwrap());
                     __src
@@ -2839,44 +3121,135 @@ impl QuestRegion {
 // UNIMPLEMENTED: function `_quest_country` has unannotated parameter(s): value (core/support/quest.py:70:0)
 
 pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope (core/support/quest.py:79:4)
-    let mut rows = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        payload.get("quests")
+    let mut payload: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<HashMap<String, QuestRegion>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<HashMap<String, QuestRegion>> {
+                payload = serde_json::from_str::<serde_json::Value>(
+                    &data.removeprefix(vec![239u8, 187u8, 191u8]),
+                )
+                .unwrap();
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<HashMap<String, QuestRegion>> {
+                                let exc: String = __exc.msg.clone();
+                                __xlate_raise(
+                                    "QuestError|Exception|Exception",
+                                    format!(
+                                        "{}",
+                                        format!(
+                                            "リージョン情報のJSONを解析できませんでした（{}）。",
+                                            exc
+                                        )
+                                    ),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
+    let mut rows = if (payload.is_object()) {
+        (__get(&payload, "quests")).clone()
     } else {
         payload
     };
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !(rows.is_array()) {
         __xlate_raise(
             "QuestError|Exception|Exception",
             format!("{}", "リージョン情報の形式を認識できませんでした。"),
         );
     }
     let mut result: HashMap<String, QuestRegion> = HashMap::new();
-    for row in rows {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    for row in {
+        let __v = (rows);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    } {
+        if !(row.is_object()) {
             continue;
         }
-        let mut raw_id = row.get("id");
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            || !(!(format!("{}", raw_id).trim().to_string()).is_empty())
+        let mut raw_id = __get(&row, "id");
+        if (raw_id.is_boolean())
+            || !(raw_id.is_string() || (raw_id.is_i64() || raw_id.is_u64()))
+            || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
         {
             continue;
         }
-        let mut regions = row.get("regions");
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        let mut regions = __get(&row, "regions");
+        if (regions.is_array()) {
             let (mut include, mut exclude) = (regions, vec![]);
-        } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        } else if (regions.is_object()) {
             let (mut include, mut exclude) = (
-                regions.get("include") || !(vec![]).is_empty(),
-                regions.get("exclude") || !(vec![]).is_empty(),
+                {
+                    let __v = (__get(&regions, "include")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(vec![])).unwrap()
+                    }
+                },
+                {
+                    let __v = (__get(&regions, "exclude")).clone();
+                    if __truthy(&(__v)) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(vec![])).unwrap()
+                    }
+                },
             );
         } else {
             let (mut include, mut exclude) = (vec![], vec![]);
         }
         result.insert(
             __xlate_slice_str(
-                &format!("{}", raw_id).trim().to_string(),
+                &__str_of(&raw_id).trim().to_string(),
                 None,
                 Some(100 as i64),
                 None,
@@ -2910,7 +3283,7 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
                 .into_iter()
                 .copied()
                 .collect::<std::collections::HashSet<_>>(),
-                row.get("is_global") == true,
+                __get(&row, "is_global") == true,
             ),
         );
     }
@@ -3040,50 +3413,95 @@ impl QuestItem {
             "{} {} {}",
             self.reward_type, self.reward, self.title
         )))
-        .is_some()
+        .as_ref()
+        .is_some_and(|__x| true)
     }
 }
 
 // UNIMPLEMENTED: function `_quest_from_discord` has unannotated parameter(s): row (core/support/quest.py:140:0)
 
-pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
+pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
     data = data.removeprefix(vec![239u8, 187u8, 191u8]);
     if (vec![123u8], vec![91u8]).contains(&todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")) {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (payload) escape into enclosing scope (core/support/quest.py:186:8)
+        let mut payload: Value = serde_json::Value::Null;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_5: Option<Vec<QuestItem>> = None;
+            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<QuestItem>> {
+                payload = serde_json::from_str::<serde_json::Value>(&data).unwrap();
+                None
+            }));
+            match __try_res_4 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_5 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<QuestItem>> {
+                                let exc: String = __exc.msg.clone();
+                                crate::core::support::common::__data_logger().warning(&format!("QuestフィードのJSON解析に失敗: {} (size={}, head={}, tail={})", exc, ((data).len() as i64), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+                                __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("フィードのJSONを解析できませんでした（{}バイト受信: {}）。", __xlate_pyformat_i64(((data).len() as i64), ","), exc)));
+                                None
+                            }));
+                            match __h_res_7 {
+                                Ok(__hr) => { __try_ret_5 = __hr; }
+                                Err(__hp) => { __try_pend_6 = Some(__hp); }
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_6 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_5 {
+                return __v;
+            }
+        }
         let mut rows = payload;
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        if (payload.is_object()) {
             // UNIMPLEMENTED: `for ... else` is unsupported (core/support/quest.py:198:12)
         }
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if !((rows.is_array())) {
             __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = vec![];
-        for row in rows {
-            if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+            if !((row.is_object())) {
                 continue;
             }
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || row.contains(&"rewards_config") || todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            if (__get(&row, "config").is_object()) || row.get("rewards_config").is_some() || (__get(&row, "messages").is_object()) {
                 let mut converted = _quest_from_discord(row);
                 if converted.is_some() {
-                    items.push((converted.clone()).unwrap());
+                    items.push(converted.clone().unwrap().clone());
                 }
                 continue;
             }
-            let mut raw_id = row.get("id");
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(!(format!("{}", raw_id).trim().to_string()).is_empty()) {
+            let mut raw_id = __get(&row, "id");
+            if (raw_id.is_boolean()) || !((raw_id.is_string() || (raw_id.is_i64() || raw_id.is_u64()))) || !(!(__str_of(&raw_id).trim().to_string()).is_empty()) {
                 continue;
             }
-            items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { Some(format!("{}", row["ends_at"])) } else { { let _ = (()); None } }, _quest_http_url(row.get("image"))));
+            items.push(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } } } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&row, "url"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward_type")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "game")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&row, "ends_at"))) { Some(__str_of(&(row).get("ends_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at"))).clone())) } else { { let _ = (()); None } }, _quest_http_url(__get(&row, "image"))));
         }
-        if rows && !(!(items).is_empty()) {
-            let mut sample = rows.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).into_iter().next().unwrap_or(());
-            let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?".to_string() };
+        if __truthy(&({ let __v = (rows).clone(); if __truthy(&(__v)) { serde_json::to_value(&(!(!(items).is_empty()))).unwrap() } else { __v } })) {
+            let mut sample = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (r.is_object())).map(|r| r).iter().cloned().next().unwrap_or(());
+            let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) { __xlate_slice_vec(&{ let __v = (sample.clone().unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(12 as i64), None).join(", ") } else { "?".to_string() };
             __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
         return items;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:242:4)
-    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v.unwrap() } else { "".to_string() } }, "".to_string(), "".to_string(), "".to_string(), { None }, { None })).collect::<Vec<_>>()
+    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, "".to_string(), "".to_string(), "".to_string(), { None }, { None })).collect::<Vec<_>>()
 }
 
 #[derive(Debug)]
@@ -3130,8 +3548,8 @@ impl QuestFetcher {
     }
     pub fn _fail(&mut self, message: String, retry_after: Option<f64>) -> QuestError {
         self._failures += 1;
-        let mut delay = if (retry_after).is_some() {
-            retry_after
+        let mut delay = if (retry_after).as_ref().is_some_and(|__x| (*__x != 0.0)) {
+            retry_after.unwrap()
         } else {
             std::cmp::min(3600, QUEST_POLL_SECONDS * todo!("UNIMPLEMENTED: `**` with dynamic integer exponent is unsupported in Rust (sign determines i64 vs f64 return type in Python)"))
         };
@@ -3167,10 +3585,13 @@ impl QuestFetcher {
             .into_iter()
             .collect(),
         );
-        if (self._etag).is_some() {
+        if (self._etag).as_ref().is_some_and(|__x| !__x.is_empty()) {
             headers["If-None-Match"] = serde_json::to_value(&(self._etag)).unwrap();
         }
-        if (self._last_modified).is_some() {
+        if (self._last_modified)
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty())
+        {
             headers["If-Modified-Since"] = serde_json::to_value(&(self._last_modified)).unwrap();
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:295:8)
@@ -3207,7 +3628,7 @@ impl QuestFetcher {
         );
         if {
             let __v = (self._regions_etag).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 self.regions
             } else {
                 __v
@@ -3235,12 +3656,15 @@ impl QuestNotifyMessage {
         let __base: __XlateView = __XlateView::new_layout(Some(180.0f64));
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_0 = None;
-            __XlateView::new_layout(__ui_0)
+            let __ui_8 = None;
+            __XlateView::new_layout(__ui_8)
         };
         let mut children: Vec<__XlateUiItem> = vec![];
-        if (role_id).is_some() {
-            children.push(__XlateTextDisplay::new(format!("<@&{}>", role_id), None));
+        if (role_id).as_ref().is_some_and(|__x| (*__x != 0)) {
+            children.push(__XlateTextDisplay::new(
+                format!("<@&{}>", role_id.unwrap()),
+                None,
+            ));
         }
         children.push(__XlateTextDisplay::new(
             "### 🎯 新しい Discord Quest".to_string(),
@@ -3261,11 +3685,15 @@ impl QuestNotifyMessage {
             ));
         }
         let mut stamp = sns_epoch(item.ends_at);
-        if (stamp).is_some() {
-            lines.push(format!("期限: <t:{}:f>（<t:{}:R>）", stamp, stamp));
+        if (stamp).as_ref().is_some_and(|__x| (*__x != 0)) {
+            lines.push(format!(
+                "期限: <t:{}:f>（<t:{}:R>）",
+                stamp.unwrap(),
+                stamp.unwrap()
+            ));
         }
         children.push(__XlateTextDisplay::new(lines.join("\n"), None));
-        if (item.image).is_some() {
+        if (item.image).as_ref().is_some_and(|__x| !__x.is_empty()) {
             children.push(__XlateMediaGallery::new(
                 vec![todo!(
                     "UNIMPLEMENTED: discord.ui.MediaGalleryItem argument types are not provable"
@@ -3277,10 +3705,12 @@ impl QuestNotifyMessage {
             children.push(__XlateSeparator::new(true, 1i64, None));
             children.push(__XlateActionRow::new(
                 vec![{
-                    let __ui_1 = Some("詳細を開く".to_string());
-                    let __ui_2 = 5i64;
-                    let __ui_3 = Some(item.url);
-                    __XlateButton::new(__ui_2, __ui_1, false, None, __ui_3, None, None, None, None)
+                    let __ui_9 = Some("詳細を開く".to_string());
+                    let __ui_10 = 5i64;
+                    let __ui_11 = Some(item.url);
+                    __XlateButton::new(
+                        __ui_10, __ui_9, false, None, __ui_11, None, None, None, None,
+                    )
                 }
                 .into_item()],
                 None,
@@ -3359,8 +3789,8 @@ impl QuestSupportMixin {
     }
     // UNIMPLEMENTED: function `quest_guild_language` has unannotated parameter(s): guild (core/support/quest.py:669:4)
     // UNIMPLEMENTED: function `quest_language_label` has unannotated parameter(s): guild (core/support/quest.py:704:4)
-    // UNIMPLEMENTED: function `show_quest_notify_settings` has unannotated parameter(s): interaction (core/support/quest.py:716:4)
-    // UNIMPLEMENTED: function `show_quest_manual` has unannotated parameter(s): interaction (core/support/quest.py:739:4)
+    // UNIMPLEMENTED: return type of `show_quest_notify_settings` cannot be determined uniquely from its return statements (core/support/quest.py:716:4)
+    // UNIMPLEMENTED: return type of `show_quest_manual` cannot be determined uniquely from its return statements (core/support/quest.py:739:4)
     // UNIMPLEMENTED: function `_quest_channel` has unannotated parameter(s): guild, settings (core/support/quest.py:771:4)
     // UNIMPLEMENTED: function _quest_mentions: return type annotation has no Rust equivalent in v1 (core/support/quest.py:785:4)
     // UNIMPLEMENTED: function `quest_send_manual` has unannotated parameter(s): guild (core/support/quest.py:793:4)

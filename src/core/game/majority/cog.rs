@@ -3,10 +3,38 @@
 //! お題に全員が答えを出し、同じ答えを書いた人数が多いほど得点になる。
 //! 進行と集計は core/game/majority/majority.py。最終の最上位は party_ranking に記録。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -101,6 +129,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -1117,6 +1237,69 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -3491,7 +3674,225 @@ impl Majority {
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/majority/cog.py:72:4)
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, lobby_msg (core/game/majority/cog.py:88:4)
     // UNIMPLEMENTED: function `_bars_file` has unannotated parameter(s): rows (core/game/majority/cog.py:116:4)
-    // UNIMPLEMENTED: function `_play` has unannotated parameter(s): channel (core/game/majority/cog.py:121:4)
+    pub async fn _play(
+        &self,
+        channel: __XlateNamespace,
+        session: MajoritySession,
+        mut names: Option<Value>,
+    ) {
+        names = Some({
+            let __v = (names).clone();
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        });
+        while true {
+            let mut topic = session.next_round();
+            if topic.is_none() {
+                break;
+            }
+            let mut number = session.index + 1;
+            let mut view = AnswerPanel::new(self, session, format!("第{}ラウンド / {}", number, ROUNDS), format!("お題: **{}**\n「答えを出す」ボタンから、みんなが書きそうな答えを1つ出してください（{}秒）。", topic, ANSWER_SECONDS));
+            (crate::core::game::hub::game_panels::replace(
+                channel,
+                "party".to_string(),
+                vec![],
+                HashMap::from([("view".to_string(), view)]),
+            ))
+            .await;
+            for _ in 0..ANSWER_SECONDS * 2 {
+                if session.all_answered() {
+                    break;
+                }
+                (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            }
+            view.clone().stop();
+            let mut result = session.tally();
+            let mut lines: Vec<String> = Vec::new();
+            for (answer, uids) in {
+                let mut __v = (result)
+                    .get("groups")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "groups")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .clone();
+                let __kf = |kv| -((kv[1 as usize]).len() as i64);
+                __v.sort_by(|__a, __b| {
+                    __kf(__a)
+                        .partial_cmp(&__kf(__b))
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                if false {
+                    __v.reverse();
+                }
+                __v
+            } {
+                let mut group_names = ({
+                    let __v = (uids);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|u| {
+                    __get_or(
+                        &names.clone().unwrap(),
+                        u,
+                        serde_json::to_value(&(format!("プレイヤー{}", __str_of(&u)))).unwrap(),
+                    )
+                }))
+                .collect::<Vec<_>>()
+                .join(" ");
+                let mut pts = if __len(&uids) >= 2 { __len(&uids) } else { 0 };
+                lines.push(format!(
+                    "「{}」× {}人（+{}点）: {}",
+                    answer,
+                    __len(&uids),
+                    pts,
+                    group_names
+                ));
+            }
+            if !(!(lines).is_empty()) {
+                lines.push("回答がありませんでした。".to_string());
+            }
+            let mut bar_rows = {
+                let mut __v = (result)
+                    .get("groups")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "groups")))
+                    .clone()
+                    .as_object()
+                    .unwrap()
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .clone();
+                let __kf = |kv| -((kv[1 as usize]).len() as i64);
+                __v.sort_by(|__a, __b| {
+                    __kf(__a)
+                        .partial_cmp(&__kf(__b))
+                        .unwrap_or(std::cmp::Ordering::Equal)
+                });
+                if false {
+                    __v.reverse();
+                }
+                __v
+            }
+            .iter()
+            .filter_map(|__comp_item| {
+                let (answer, uids) = __comp_item.clone();
+                Some((answer, __len(&uids)))
+            })
+            .collect::<Vec<_>>();
+            let mut result_file = if bar_rows {
+                self._bars_file(bar_rows, "majority_round.png".to_string())
+            } else {
+                ()
+            };
+            (crate::core::game::hub::game_panels::replace(
+                channel,
+                "party".to_string(),
+                vec![],
+                HashMap::from([
+                    (
+                        "view".to_string(),
+                        text_panel(
+                            format!("第{}ラウンドの結果", number),
+                            __xlate_slice_str(&lines.join("\n"), None, Some(4000 as i64), None),
+                        ),
+                    ),
+                    ("file".to_string(), result_file),
+                ]),
+            ))
+            .await;
+            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        }
+        let mut rows = session.standings();
+        let mut medals = HashMap::from([
+            (1, ("🥇").to_string()),
+            (2, ("🥈").to_string()),
+            (3, ("🥉").to_string()),
+        ]);
+        let mut text = {
+            let __v = ((rows
+                .into_iter()
+                .enumerate()
+                .map(|(__i, __x)| (__i as i64 + 1, __x.clone()))
+                .collect::<Vec<_>>()
+                .into_iter()
+                .filter_map(|__comp_item| {
+                    let (i, (uid, score)) = __comp_item.clone();
+                    Some(format!(
+                        "{} {} — {}点",
+                        medals.get(&i).cloned().unwrap_or(format!("{}.", i)),
+                        __str_of(&__get_or(
+                            &names.clone().unwrap(),
+                            uid,
+                            serde_json::to_value(&(format!("プレイヤー{}", uid))).unwrap()
+                        )),
+                        score
+                    ))
+                }))
+            .collect::<Vec<_>>()
+            .join("\n"))
+            .clone();
+            if !(__v).is_empty() {
+                __v
+            } else {
+                "参加者がいませんでした。".to_string()
+            }
+        };
+        (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
+        let mut final_file = ();
+        if rows {
+            final_file = self._bars_file(
+                rows.into_iter()
+                    .filter_map(|__comp_item| {
+                        let (uid, score) = __comp_item.clone();
+                        Some((
+                            __get_or(
+                                &names.clone().unwrap(),
+                                uid,
+                                serde_json::to_value(&(format!("プレイヤー{}", uid))).unwrap(),
+                            ),
+                            score,
+                        ))
+                    })
+                    .collect::<Vec<_>>(),
+                "majority_final.png".to_string(),
+            );
+        }
+        (channel.send()).await;
+        let mut guild = channel
+            .attrs
+            .iter()
+            .find(|(k, _)| k == "guild")
+            .map(|(_, v)| v.clone())
+            .unwrap_or(serde_json::to_value(&(())).unwrap());
+        if guild.is_some() {
+            for uid in session.winners() {
+                (crate::core::game::hub::party_ranking::shared().record_win(
+                    guild.id,
+                    uid,
+                    GAME_ID.to_string(),
+                ))
+                .await;
+            }
+        }
+    }
 }
 
 pub async fn setup(bot: __XlateBot) {

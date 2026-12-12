@@ -2,9 +2,9 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1178,
- "full": 1090,
- "partial": 40,
+ "total": 1021,
+ "full": 936,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/ticket/cog.py:11:0",
@@ -61,10 +61,10 @@
    "reason": "method `strftime` has no rule"
   },
   {
-   "src": "core/support/ticket/cog.py:209:24",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   "src": "core/support/ticket/cog.py:143:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_ticket_settings` has unannotated parameter(s): store"
   },
   {
    "src": "core/support/ticket/cog.py:226:22",
@@ -469,24 +469,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/ticket/cog.py:143:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `get_ticket_settings` inferred from same-module call sites/defaults: store: GuildSettings"
-  },
-  {
-   "src": "core/support/ticket/cog.py:147:49",
-   "node": "SetLit",
-   "rule": "py-set",
-   "reason": "set literal lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "core/support/ticket/cog.py:150:4",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/support/ticket/cog.py:209:12",

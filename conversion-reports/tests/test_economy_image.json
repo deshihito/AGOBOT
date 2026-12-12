@@ -10,7 +10,7 @@
    "src": "tests/test_economy_image.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.economy_image` has unresolved symbol(s): render_market_chart_png, render_panel_png"
+   "reason": "project import `core.economy_image` has unresolved symbol(s): render_panel_png"
   },
   {
    "src": "tests/test_economy_image.py:38:12",

@@ -3260,13 +3260,44 @@ pub const EMBED_COLOR: i64 = 5793266;
 
 pub const FIELD_VALUE_LIMIT: i64 = 1024;
 
-// UNIMPLEMENTED: function `channel_list_text` has unannotated parameter(s): channel_ids (core/support/server_setup/cog.py:35:0)
+pub fn channel_list_text(channel_ids: Vec<i64>, limit: i64) -> String {
+    let mut ids = channel_ids.iter().cloned().collect::<Vec<_>>();
+    if !(!(ids).is_empty()) {
+        return "なし".to_string();
+    }
+    let mut shown: Vec<String> = vec![];
+    let mut best = ();
+    for cid in ids {
+        shown.push(cid);
+        let mut remaining = ((ids).len() as i64) - ((shown).len() as i64);
+        let mut suffix = if (remaining != 0) {
+            format!(" …他{}件", remaining)
+        } else {
+            "".to_string()
+        };
+        let mut candidate = format!(
+            "{}{}",
+            (shown.iter().cloned().map(|c| format!("<#{}>", c)))
+                .collect::<Vec<_>>()
+                .join(" "),
+            suffix
+        );
+        if ((candidate).chars().count() as i64) > limit {
+            break;
+        }
+        best = candidate;
+    }
+    if best.is_some() {
+        return best;
+    }
+    format!("{}件のチャンネル", ((ids).len() as i64))
+}
 
-// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel (core/support/server_setup/cog.py:61:0)
+// UNIMPLEMENTED: function `can_post` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:61:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel` has unannotated parameter(s): guild (core/support/server_setup/cog.py:71:0)
 
-// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel (core/support/server_setup/cog.py:83:0)
+// UNIMPLEMENTED: function `can_post_v2` has unannotated parameter(s): channel, me (core/support/server_setup/cog.py:83:0)
 
 // UNIMPLEMENTED: function `pick_welcome_channel_v2` has unannotated parameter(s): guild (core/support/server_setup/cog.py:93:0)
 
@@ -3466,7 +3497,7 @@ impl WelcomeView {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "catchphrase")))
                 .clone(),
         ];
-        if (stats).is_some() {
+        if (stats).as_ref().is_some_and(|__x| __truthy(__x)) {
             heading.push(todo!("UNIMPLEMENTED: keyword arguments are not supported"));
         }
         // UNIMPLEMENTED: annotated assignment `items` has an unsupported type annotation (core/support/server_setup/cog.py:214:8)
@@ -3544,8 +3575,8 @@ impl WelcomeView {
             None,
         ));
         items.push(__XlateSeparator::new(true, 1i64, None));
-        let mut dashboard_url = if (guild_id).is_some() {
-            format!("{}/dashboard/{}", SITE_URL, guild_id)
+        let mut dashboard_url = if (guild_id).as_ref().is_some_and(|__x| (*__x != 0)) {
+            format!("{}/dashboard/{}", SITE_URL, guild_id.unwrap())
         } else {
             format!("{}/dashboard", SITE_URL)
         };
@@ -3615,7 +3646,7 @@ pub fn _welcomed_recently(onboarding: &Value, now: Option<__XlateDatetime>) -> b
     let mut raw = __get(
         &{
             let __v = (onboarding).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -3667,7 +3698,7 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing")))
                     .clone())
                 .clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     (r).get("notes")
@@ -3794,8 +3825,11 @@ impl ServerSetup {
     }
     pub fn globalchat_cog(&self) -> Option<Value> {
         let mut cog = self.bot.get_cog_meta("GlobalChatCog");
-        if cog.is_some() && hasattr(cog, "active_channels") && hasattr(cog, "save_channels") {
-            cog
+        if cog.is_some()
+            && cog.clone().unwrap().get("active_channels").is_some()
+            && cog.clone().unwrap().get("save_channels").is_some()
+        {
+            Some(cog.clone().unwrap())
         } else {
             {
                 let _ = (());
@@ -3805,11 +3839,16 @@ impl ServerSetup {
     }
     pub fn mute_cog(&self) -> Option<Value> {
         let mut cog = self.bot.get_cog_meta("Muted");
-        if cog.is_some() && hasattr(cog, "admin_roles") && {
-            let _ = &getattr(cog, "save", ());
+        if cog.is_some() && cog.clone().unwrap().get("admin_roles").is_some() && {
+            let _ = &cog
+                .clone()
+                .unwrap()
+                .get("save")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
             false
         } {
-            cog
+            Some(cog.clone().unwrap())
         } else {
             {
                 let _ = (());
@@ -3818,12 +3857,67 @@ impl ServerSetup {
         }
     }
     pub fn _saved_locale(&self, guild_id: i64) -> String {
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/server_setup/cog.py:437:8)
+        let mut raw: Option<Value> = None;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_11: Option<String> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<String> {
+                    raw = Some(get_store().get(
+                        guild_id,
+                        crate::core::support::localization::localization::LANGUAGE_SECTION,
+                    ));
+                    None
+                }));
+            match __try_res_10 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_11 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "Exception") {
+                            let __h_res_13 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<String> {
+                                    raw = {
+                                        let _ = (());
+                                        None
+                                    };
+                                    None
+                                }),
+                            );
+                            match __h_res_13 {
+                                Ok(__hr) => {
+                                    __try_ret_11 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_12 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_12 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_12 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_12 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_11 {
+                return __v;
+            }
+        }
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && raw.get("locale")
         {
             return crate::core::support::localization::localization::normalize_locale(
-                raw["locale"],
+                &(raw["locale"]),
             );
         }
         crate::core::support::localization::localization::DEFAULT_LOCALE.clone()

@@ -136,7 +136,7 @@
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (client, error, _, response, trigger, cog) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (cog, response, client, trigger, _, error) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:105:8",

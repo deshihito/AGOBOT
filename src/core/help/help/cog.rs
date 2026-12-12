@@ -117,6 +117,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -1036,19 +1128,28 @@ pub const COLOR: i64 = 16777215;
 
 pub const VIEW_TIMEOUT: i64 = 600;
 
-pub fn clip(text: Option<String>, limit: i64) -> String {
+pub fn clip(mut text: Option<String>, limit: i64) -> String {
     text = Some({
         let __v = (text).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
         }
     });
-    if ((text).len() as i64) <= limit {
-        text
+    if ((text.clone().unwrap()).chars().count() as i64) <= limit {
+        text.clone().unwrap()
     } else {
-        todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "…"
+        format!(
+            "{}{}",
+            __xlate_slice_str(
+                &text.clone().unwrap(),
+                None,
+                Some(std::cmp::max(0, limit - 1) as i64),
+                None
+            ),
+            "…"
+        )
     }
 }
 
@@ -1056,7 +1157,7 @@ pub fn discord_markdown(text: String) -> String {
     __XlatePattern::new(&"^#{1,6}\\s*(.+?)\\s*$")
         .sub(&"**\\1**", &{
             let __v = (text).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 "".to_string()
@@ -1320,7 +1421,57 @@ pub fn __data_ACTION_CATEGORY_MAP() -> &'static HashMap<String, Vec<(String, Opt
 }
 
 pub fn panel_action_lines(category_id: String) -> Vec<String> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (specs) escape into enclosing scope (core/help/help/cog.py:92:4)
+    let mut specs: Vec<ActionSpec> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Vec<String>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> {
+                // project import `core.general` resolved via crate::
+                specs = crate::core::general::action_registry::default_registry().all();
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Vec<String>> {
+                                return Some(vec![]);
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     let mut targets = __data_ACTION_CATEGORY_MAP()
         .get(&category_id)
         .cloned()
@@ -1347,10 +1498,11 @@ pub fn panel_action_lines(category_id: String) -> Vec<String> {
             if genre.is_some() && spec.genre != genre {
                 continue;
             }
+            let mut route: String = String::new();
             if ("game".to_string(), "vc".to_string()).contains(&root) {
-                let mut route = format!("/{}", root);
+                route = format!("/{}", root);
             } else {
-                let mut route = format!("/{} → {}", root, spec.genre_label);
+                route = format!("/{} → {}", root, spec.genre_label);
             }
             lines.push(format!("・{}（{}）", spec.label, route));
         }
@@ -1505,15 +1657,15 @@ impl HelpCog {
             return;
         }
         let mut catalog = self.catalog();
-        if (command).is_some() {
-            let mut entry = find_command(catalog, command, false);
+        if (command).as_ref().is_some_and(|__x| !__x.is_empty()) {
+            let mut entry = find_command(catalog, command.clone().unwrap(), false);
             if entry.is_none() {
-                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message(format!("「{}」というコマンドは見つかりませんでした。`/help` で一覧を確認してください。", clip(command, 50)))).await;
+                (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported").send_message(format!("「{}」というコマンドは見つかりませんでした。`/help` で一覧を確認してください。", clip(Some(command.clone().unwrap()), 50)))).await;
                 return;
             }
             let mut panel = wrap_panel_view(CommandView::new(
                 catalog,
-                entry,
+                entry.clone().unwrap(),
                 todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
             ));
             (todo!("UNIMPLEMENTED: discord transport attribute .response is unsupported")

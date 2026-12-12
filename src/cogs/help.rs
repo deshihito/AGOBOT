@@ -7,8 +7,10 @@
 //! re-exports its names so existing imports and patch targets on
 //! cogs.help keep working."
 
+pub use crate::core::help::help::cog::_permission_note;
 pub use crate::core::help::help::cog::clip;
 pub use crate::core::help::help::cog::discord_markdown;
+pub use crate::core::help::help::cog::entry_line;
 pub use crate::core::help::help::cog::guide_embed;
 pub use crate::core::help::help::cog::panel_action_lines;
 pub use crate::core::help::help::cog::setup;
@@ -33,6 +35,6 @@ pub use crate::core::support::emojis::BOOK;
 pub use crate::core::support::emojis::LEFT;
 pub use crate::core::support::emojis::RIGHT;
 pub use crate::core::support::panel_v2::as_panel_v2;
-// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, find_command, registered_commands, visible_commands, edit_panel_v2, _category, _permission_note, entry_line, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand (cogs/help.py:10:0)
+// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, find_command, registered_commands, visible_commands, edit_panel_v2, _category, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand (cogs/help.py:10:0)
 
 fn main() {}

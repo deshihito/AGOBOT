@@ -2,7 +2,7 @@
  "source": "core/game/gambling/cog.py",
  "from": "python",
  "to": "rust",
- "total": 809,
+ "total": 803,
  "full": 751,
  "partial": 12,
  "unsupported": [
@@ -109,18 +109,6 @@
    "reason": "method `session` has no rule"
   },
   {
-   "src": "core/game/gambling/cog.py:260:48",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/game/gambling/cog.py:270:45",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/game/gambling/cog.py:274:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -157,12 +145,6 @@
    "reason": "method `user_state` has no rule"
   },
   {
-   "src": "core/game/gambling/cog.py:431:45",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/game/gambling/cog.py:435:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -187,22 +169,10 @@
    "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/game/gambling/cog.py:549:45",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "core/game/gambling/cog.py:553:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from _SessionPanel, discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/gambling/cog.py:716:45",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:720:0",
@@ -257,12 +227,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `map` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/gambling/cog.py:827:30",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/game/gambling/cog.py:831:0",

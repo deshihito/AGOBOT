@@ -2598,7 +2598,7 @@ impl FakeKV {
             serde_json::to_value(
                 &({
                     let __v = (rows).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         __v
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())

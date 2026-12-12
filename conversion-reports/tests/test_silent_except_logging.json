@@ -154,7 +154,7 @@
    "src": "tests/test_silent_except_logging.py:132:8",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope"
   },
   {
    "src": "tests/test_silent_except_logging.py:136:8",

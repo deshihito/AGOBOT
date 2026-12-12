@@ -736,12 +736,12 @@ impl Store {
         token
     }
     pub fn user_for_session(&mut self, token: Option<String>) -> Option<Value> {
-        if !((token).is_some()) {
+        if !((token).as_ref().is_some_and(|__x| !__x.is_empty())) {
             return { None };
         }
         let mut row = self._one(
             ("SELECT user_id, expires_at FROM sessions WHERE token=?").to_string(),
-            (token,),
+            (token.clone().unwrap(),),
         );
         if !(row)
             || row["expires_at"]
@@ -758,10 +758,13 @@ impl Store {
         )
     }
     pub fn drop_session(&mut self, token: String) {
-        self._exec(("DELETE FROM sessions WHERE token=?").to_string(), (token,));
+        self._exec(
+            ("DELETE FROM sessions WHERE token=?").to_string(),
+            (token.clone().unwrap(),),
+        );
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token.clone().unwrap(), login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
         self._one(

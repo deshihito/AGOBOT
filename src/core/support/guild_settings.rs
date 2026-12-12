@@ -405,7 +405,7 @@ impl GuildSettings {
         };
         __this.kv = {
             let __v = (kv).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
@@ -550,17 +550,79 @@ pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")));
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/guild_settings.py:171:4)
-    let mut value = raw.get("enabled");
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        value
-    } else {
-        AUTOPLAY_DEFAULTS
-            .iter()
-            .find(|(__k, _)| *__k == "enabled")
-            .map(|(_, __v)| *__v)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")))
+    let mut raw: Value = serde_json::Value::Null;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<bool> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
+                raw = get_store().get(guild_id.unwrap(), AUTOPLAY_SECTION.to_string());
+                None
+            }));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "Exception") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<bool> {
+                                return Some(
+                                    AUTOPLAY_DEFAULTS
+                                        .iter()
+                                        .find(|(__k, _)| *__k == "enabled")
+                                        .map(|(_, __v)| *__v)
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("{:?}", "enabled"))
+                                        }),
+                                );
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
     }
+    let mut value = __get(&raw, "enabled");
+    (if (value.is_boolean()) {
+        (value).clone()
+    } else {
+        serde_json::to_value(
+            &(AUTOPLAY_DEFAULTS
+                .iter()
+                .find(|(__k, _)| *__k == "enabled")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")))),
+        )
+        .unwrap()
+    })
+    .as_bool()
+    .unwrap()
 }
 
 pub const WEATHER_SECTION: &str = "weather";

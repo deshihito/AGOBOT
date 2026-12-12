@@ -2,9 +2,9 @@
  "source": "core/game/giveaway/cog.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 255,
- "partial": 9,
+ "total": 284,
+ "full": 261,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/giveaway/cog.py:18:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:41:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sample` has no rule"
   },
   {
    "src": "core/game/giveaway/cog.py:54:48",
@@ -145,6 +139,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/giveaway/cog.py:41:11",
+   "node": "MethodCall",
+   "rule": "py-boolop-module",
+   "reason": "optional instance or module-global instance dispatch"
   }
  ],
  "llm_filled": 0,

@@ -257,7 +257,10 @@ pub fn load_speakers() {
     if __global__speaker_cache().lock().unwrap().clone().is_some() {
         return {
             let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
-            if false {
+            if {
+                let _ = (__v);
+                false
+            } {
                 __v
             } else {
                 ()
@@ -267,7 +270,10 @@ pub fn load_speakers() {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_speaker_cache) escape into enclosing scope (core/vc/music/measured.py:31:4)
     {
         let __v = (__global__speaker_cache().lock().unwrap().clone()).clone();
-        if false {
+        if {
+            let _ = (__v);
+            false
+        } {
             __v
         } else {
             ()

@@ -2,9 +2,9 @@
  "source": "core/game/guess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 205,
- "full": 180,
- "partial": 6,
+ "total": 350,
+ "full": 307,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/guess/cog.py:6:0",
@@ -31,10 +31,112 @@
    "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/guess/cog.py:72:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `play` has unannotated parameter(s): interaction"
+   "src": "core/game/guess/cog.py:75:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:75:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:78:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:78:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:81:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/guess/cog.py:91:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:90:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:90:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:95:16",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:94:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:94:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:104:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/guess/cog.py:110:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:110:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:122:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:123:12",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:130:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/guess/cog.py:130:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/game/guess/cog.py:132:4",
@@ -151,6 +253,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/guess/cog.py:72:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `play` inferred from same-module call sites/defaults: interaction: FakeInteraction"
   }
  ],
  "llm_filled": 0,

@@ -3703,7 +3703,14 @@ pub fn draw(
     })
     .map(|u| u)
     .collect::<Vec<_>>();
-    (rng).is_some() || random.sample(pool, std::cmp::min(count, ((pool).len() as i64)))
+    ({
+        let __v = (rng).clone();
+        if let Some(__xlate_recv) = __v {
+            __xlate_recv.sample(&pool, std::cmp::min(count, ((pool).len() as i64)))
+        } else {
+            __xlate_rand_sample(&pool, std::cmp::min(count, ((pool).len() as i64)))
+        }
+    })
 }
 
 pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
@@ -3807,7 +3814,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
     } else if status == ENDED {
         let mut winners = {
             let __v = (__get(&g, "winner_ids")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -3842,7 +3849,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
         if __truthy(
             &({
                 let __v = (__get(&g, "winner_dm_message")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     __get(&g, "winner_dm_link")

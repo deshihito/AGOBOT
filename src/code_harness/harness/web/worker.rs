@@ -191,7 +191,7 @@ pub fn __py_main(spec_path: String) -> i64 {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
                 let mut cfg = HarnessConfig.from_dict({
                     let __v = (__get(&spec, "config")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -199,7 +199,7 @@ pub fn __py_main(spec_path: String) -> i64 {
                 });
                 let mut profile = cfg.profile({
                     let __v = (__get(&spec, "profile_name")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::Value::String(("main").to_string())

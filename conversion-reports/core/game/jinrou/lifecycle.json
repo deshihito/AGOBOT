@@ -2,9 +2,9 @@
  "source": "core/game/jinrou/lifecycle.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 14,
- "partial": 8,
+ "total": 444,
+ "full": 401,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/game/jinrou/lifecycle.py:7:0",
@@ -67,10 +67,52 @@
    "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
-   "src": "core/game/jinrou/lifecycle.py:155:4",
+   "src": "core/game/jinrou/lifecycle.py:181:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `assign_roles` has unannotated parameter(s): game"
+   "reason": "function `maybe_promote` has unannotated parameter(s): role"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:197:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:213:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:215:28",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `maybe_promote` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:226:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sample` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:238:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `sample` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:258:45",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `choice` has no rule"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:261:8",
+   "node": "Assign",
+   "rule": "py-assign-chained",
+   "reason": "chained assignment (`a = b = ...`) is unsupported"
   },
   {
    "src": "core/game/jinrou/lifecycle.py:274:4",
@@ -145,6 +187,78 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:155:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `assign_roles` inferred from same-module call sites/defaults: game: JinrouGame"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:158:14",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "SystemRandom draws from /dev/urandom per call"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:189:19",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:200:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:224:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:227:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:236:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:239:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:245:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:255:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:256:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/jinrou/lifecycle.py:262:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

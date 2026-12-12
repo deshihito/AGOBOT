@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 711,
- "full": 646,
+ "full": 649,
  "partial": 30,
  "unsupported": [
   {
@@ -32,24 +32,6 @@
   },
   {
    "src": "core/support/public_ranking/snapshot.py:222:59",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:236:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:237:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:238:44",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"

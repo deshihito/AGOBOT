@@ -154,7 +154,7 @@
    "src": "core/game/sokunuke_rta/cog.py:361:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `leaderboard` has unannotated parameter(s): interaction"
+   "reason": "return type of `leaderboard` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:372:4",
@@ -166,7 +166,7 @@
    "src": "core/game/sokunuke_rta/cog.py:380:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `sokunuke_command` has unannotated parameter(s): interaction"
+   "reason": "return type of `sokunuke_command` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:405:0",

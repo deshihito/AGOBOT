@@ -5418,14 +5418,8 @@ impl SelectCandidateTest {
     }
     pub fn test_global_fallback(&mut self) {
         let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
-            serde_json::Value::Object(vec![].into_iter().collect()),
-            Some({
-                let __src: Vec<String> = (vec![]);
-                __src
-                    .into_iter()
-                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
-                    .collect::<Vec<Value>>()
-            }),
+            Some(HashMap::new()),
+            Some(vec![]),
             Some(vec![_track("g1".to_string(), 5, (), (), true, ())]),
             &(serde_json::to_value(&(std::collections::HashSet::new())).unwrap()),
             Some(__XlateRandom::new_seeded(0)),

@@ -2,8 +2,8 @@
  "source": "core/game/jinrou/ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 343,
- "full": 280,
+ "total": 250,
+ "full": 205,
  "partial": 16,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "function `fill_seats` has unannotated parameter(s): game"
   },
   {
-   "src": "core/game/jinrou/ai_fill.py:162:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `assign_preset_roles` has unannotated parameter(s): game, rng"
-  },
-  {
    "src": "core/game/jinrou/ai_fill.py:176:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -97,112 +91,10 @@
    "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/game/jinrou/ai_fill.py:310:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:314:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:317:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:318:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:318:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:319:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:319:24",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:320:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:321:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:321:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:322:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:322:23",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:323:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:324:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:324:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:325:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:325:22",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:326:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
+   "src": "core/game/jinrou/ai_fill.py:298:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `parse_response` has unannotated parameter(s): legal_names"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:336:0",
@@ -345,6 +237,18 @@
    "reason": "return type of `__repr__` inferred as `String`"
   },
   {
+   "src": "core/game/jinrou/ai_fill.py:162:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `assign_preset_roles` inferred from same-module call sites/defaults: game: JinrouGame, rng: __XlateSystemRandom"
+  },
+  {
+   "src": "core/game/jinrou/ai_fill.py:166:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/game/jinrou/ai_fill.py:256:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -373,12 +277,6 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/jinrou/ai_fill.py:298:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `parse_response` inferred from same-module call sites/defaults: legal_names: Value"
   }
  ],
  "llm_filled": 0,

@@ -3300,7 +3300,7 @@ impl RotateByRoomLanguageTest {
         self._add_auto_room("en-room", "en");
         self._add_auto_room("ko-room", "ko");
         self._add_auto_room("legacy-room", "");
-        crate::core::vc::globalvc::rooms::rotate_room_themes(());
+        crate::core::vc::globalvc::rooms::rotate_room_themes({ None });
         __xlate_assert_in(
             __XlatePyVal::Str(
                 (crate::core::vc::globalvc::rooms::__global_ROOMS()

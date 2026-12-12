@@ -2150,7 +2150,7 @@ impl FakeMessage {
                 &(({
                     let __v = ({
                         let __v = (embeds).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             __v
                         } else {
                             serde_json::to_value(&(vec![])).unwrap()
@@ -2197,7 +2197,7 @@ impl FakeMessage {
         __this
     }
     pub fn embed(&mut self) -> Option<Value> {
-        if (self.embeds).is_some() {
+        if (self.embeds).as_ref().is_some_and(|__x| __truthy(__x)) {
             Some(self.embeds[0 as usize])
         } else {
             {
@@ -2209,7 +2209,7 @@ impl FakeMessage {
     pub fn text(&mut self) -> String {
         let mut parts = vec![{
             let __v = (self.content).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::String(("").to_string())
@@ -2225,7 +2225,7 @@ impl FakeMessage {
                 .map(|f| format!("{} {}", f.name, f.value))
                 .collect::<Vec<_>>();
         }
-        parts += _view_texts(self.view);
+        parts.extend(_view_texts(self.view));
         (parts.iter().cloned().filter(|p| __truthy(&(p))).map(|p| p))
             .collect::<Vec<_>>()
             .join(" ")
@@ -2607,11 +2607,11 @@ impl FakeChatMessage {
     }
 }
 
-// UNIMPLEMENTED: function `find_item` has unannotated parameter(s): view, name (tests/game_fakes.py:263:0)
+// UNIMPLEMENTED: function `find_item` has unannotated parameter(s): view (tests/game_fakes.py:263:0)
 
-// UNIMPLEMENTED: function `press` has unannotated parameter(s): view, name, interaction (tests/game_fakes.py:276:0)
+// UNIMPLEMENTED: function `press` has unannotated parameter(s): view (tests/game_fakes.py:276:0)
 
-// UNIMPLEMENTED: function `choose` has unannotated parameter(s): select, value, interaction (tests/game_fakes.py:280:0)
+// UNIMPLEMENTED: function `choose` has unannotated parameter(s): select, value (tests/game_fakes.py:280:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

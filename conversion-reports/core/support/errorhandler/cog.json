@@ -2,9 +2,9 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 346,
- "full": 302,
- "partial": 7,
+ "total": 319,
+ "full": 276,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/errorhandler/cog.py:16:0",
@@ -55,10 +55,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/support/errorhandler/cog.py:57:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (usage) escape into enclosing scope"
+   "src": "core/support/errorhandler/cog.py:53:0",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `prefix_usage` has unannotated parameter(s): command"
   },
   {
    "src": "core/support/errorhandler/cog.py:81:7",
@@ -253,12 +253,6 @@
    "node": "Call",
    "rule": "py-stdlib-uuid",
    "reason": "UUID modelled as its canonical string form"
-  },
-  {
-   "src": "core/support/errorhandler/cog.py:53:0",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `prefix_usage` inferred from same-module call sites/defaults: command: ()"
   },
   {
    "src": "core/support/errorhandler/cog.py:135:0",

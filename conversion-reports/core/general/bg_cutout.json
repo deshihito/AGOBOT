@@ -2,9 +2,9 @@
  "source": "core/general/bg_cutout.py",
  "from": "python",
  "to": "rust",
- "total": 379,
- "full": 330,
- "partial": 15,
+ "total": 463,
+ "full": 409,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:25:0",
@@ -55,36 +55,6 @@
    "reason": "method `encode` has no rule"
   },
   {
-   "src": "core/general/bg_cutout.py:148:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (given, payload) escape into enclosing scope"
-  },
-  {
-   "src": "core/general/bg_cutout.py:155:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/bg_cutout.py:157:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:158:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/bg_cutout.py:158:44",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/bg_cutout.py:180:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -127,10 +97,58 @@
    "reason": "function `_bgcut_start` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/bg_cutout.py:292:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_bgcut_choose` has unannotated parameter(s): interaction"
+   "src": "core/general/bg_cutout.py:303:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:303:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit_message` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:305:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:305:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:313:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:314:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:314:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit_message` has no rule"
+  },
+  {
+   "src": "core/general/bg_cutout.py:322:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/general/bg_cutout.py:322:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:337:4",
@@ -271,6 +289,12 @@
    "node": "Call",
    "rule": "py-stdlib-hmac",
    "reason": "compare_digest modelled as equality (timing differs)"
+  },
+  {
+   "src": "core/general/bg_cutout.py:292:4",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `_bgcut_choose` inferred from same-module call sites/defaults: interaction: _FakeInteraction"
   },
   {
    "src": "core/general/bg_cutout.py:366:8",

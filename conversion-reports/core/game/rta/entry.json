@@ -58,7 +58,7 @@
    "src": "core/game/rta/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _unix_to_ntp_bytes, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
+   "reason": "project import `core.game.rta.clock` has unresolved symbol(s): _BoundedSet, DiscordClock, _ntp_bytes_to_unix, _ntp_offset_and_delay, _query_ntp_once"
   },
   {
    "src": "core/game/rta/entry.py:17:0",

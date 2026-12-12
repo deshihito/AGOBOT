@@ -979,8 +979,7 @@ impl YotsubaGame {
             )
             .unwrap(),
         );
-        __this.rng =
-            Some(serde_json::to_value(&(if rng.is_some() { rng } else { random })).unwrap());
+        __this.rng = Some(serde_json::to_value(&(if rng.is_some() { rng } else { todo!("UNIMPLEMENTED: stdlib module used as a value is unsupported outside method dispatch") })).unwrap());
         __this.hints = HashMap::new();
         let mut pool = __this
             .players
@@ -1026,7 +1025,7 @@ impl YotsubaGame {
             .map(|h| {
                 format!("{}", {
                     let __v = (*h).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         __v
                     } else {
                         "".to_string()
@@ -1056,7 +1055,11 @@ impl YotsubaGame {
         if self.solve_index >= ((self.solve_order).len() as i64) {
             return { None };
         }
-        self.solve_order[self.solve_index as usize]
+        Some(
+            (self.solve_order[self.solve_index as usize])
+                .as_i64()
+                .unwrap(),
+        )
     }
     pub fn finished(&mut self) -> bool {
         self.current_board_owner().is_none()
@@ -1071,7 +1074,7 @@ impl YotsubaGame {
     }
     pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
         let mut owner = self.current_board_owner();
-        if owner.is_none() || solver_id == owner || !self.players.contains(&(solver_id)) {
+        if owner.is_none() || solver_id == owner.unwrap() || !self.players.contains(&(solver_id)) {
             return { None };
         }
         if !self.available_cards().contains(&(card_index)) || !(0, 1, 2, 3).contains(&rotation) {
@@ -1081,14 +1084,14 @@ impl YotsubaGame {
             self.used.insert(card_index);
         };
         self.placements
-            .insert((owner).unwrap(), (card_index, rotation));
-        let mut result = self.score_board((owner).unwrap());
+            .insert(owner.unwrap(), (card_index, rotation));
+        let mut result = self.score_board(owner.unwrap());
         self.solve_index += 1;
         Some(serde_json::Value::Object(
             vec![
                 (
                     ("owner").to_string(),
-                    serde_json::to_value(&(owner)).unwrap(),
+                    serde_json::to_value(&(owner.unwrap())).unwrap(),
                 ),
                 (
                     ("card_index").to_string(),
@@ -1123,16 +1126,16 @@ impl YotsubaGame {
         }
     }
     pub fn score_board(&mut self, owner: i64) -> i64 {
-        if !self.placements.contains_key(&owner) {
+        if !self.placements.contains_key(&owner.unwrap()) {
             return 0;
         }
         let (mut card_index, mut rotation) = self
             .placements
-            .get(&owner)
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner)))
+            .get(&owner.unwrap())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", owner.unwrap())))
             .clone();
         let (mut card_owner, mut card_words) = self.pool[card_index as usize];
-        if card_owner != owner {
+        if card_owner != owner.unwrap() {
             return 0;
         }
         let mut placed = placed_words(card_words, rotation);

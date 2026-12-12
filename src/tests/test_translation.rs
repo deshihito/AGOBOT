@@ -2200,8 +2200,30 @@ impl TranslationTest {
             )
             .unwrap(),
         )]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(crate::core::general::translation_settings::translation_settings(
+                    42,
+                    Some(99),
+                    Some(store),
+                )),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("source_locale").to_string()),
+                    __XlatePyVal::Str(("ja").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("target_locale").to_string()),
+                    __XlatePyVal::Str(("en").to_string()),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_kvstore_like_settings_are_read_from_load_local(&mut self) {
@@ -2239,7 +2261,20 @@ impl TranslationTest {
             )
             .unwrap(),
         )]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((crate::core::general::translation_settings::translation_settings(
+                    42,
+                    Some(99),
+                    Some(store),
+                ))
+                .get("enabled")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_update_settings_uses_user_id_as_storage_key(&mut self) {
         let mut store = __XlateNamespace::new(vec![("load_local".to_string(), serde_json::to_value(&(|| serde_json::Value::Object(vec![(("42").to_string(), (serde_json::Value::Object(vec![(("enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect()))).unwrap()), ("set".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);

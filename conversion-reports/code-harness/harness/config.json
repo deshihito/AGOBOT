@@ -2,15 +2,15 @@
  "source": "code-harness/harness/config.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 238,
- "partial": 22,
+ "total": 177,
+ "full": 159,
+ "partial": 12,
  "unsupported": [
   {
-   "src": "code-harness/harness/config.py:49:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
+   "src": "code-harness/harness/config.py:47:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `from_dict` has unannotated parameter(s): d"
   },
   {
    "src": "code-harness/harness/config.py:70:14",
@@ -19,22 +19,10 @@
    "reason": "unknown function `cls` (no rule; not defined in this module)"
   },
   {
-   "src": "code-harness/harness/config.py:96:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/config.py:100:31",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "code-harness/harness/config.py:102:44",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
+   "src": "code-harness/harness/config.py:88:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `from_dict` has unannotated parameter(s): d"
   },
   {
    "src": "code-harness/harness/config.py:111:4",
@@ -85,66 +73,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `REVIEWER_EXTRA` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "code-harness/harness/config.py:47:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `from_dict` inferred from same-module call sites/defaults: d: Value"
-  },
-  {
-   "src": "code-harness/harness/config.py:48:16",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "code-harness/harness/config.py:48:28",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "code-harness/harness/config.py:48:28",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "code-harness/harness/config.py:88:4",
-   "node": "Function",
-   "rule": "param-type-inference",
-   "reason": "parameter type(s) of `from_dict` inferred from same-module call sites/defaults: d: Value"
-  },
-  {
-   "src": "code-harness/harness/config.py:89:14",
-   "node": "Name",
-   "rule": "py-stdlib-unittest",
-   "reason": "cls lowered to the class name"
-  },
-  {
-   "src": "code-harness/harness/config.py:93:28",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "code-harness/harness/config.py:95:20",
-   "node": "SetComp",
-   "rule": "py-setcomp",
-   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "code-harness/harness/config.py:100:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "code-harness/harness/config.py:106:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "code-harness/harness/config.py:119:8",

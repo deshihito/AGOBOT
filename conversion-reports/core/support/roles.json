@@ -88,7 +88,7 @@
    "src": "core/support/roles.py:602:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_role_panel_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_role_panel_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/roles.py:626:4",
@@ -112,13 +112,13 @@
    "src": "core/support/roles.py:733:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `bulk_role_update` has unannotated parameter(s): guild, role"
+   "reason": "return type of `bulk_role_update` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/roles.py:793:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_role_bulk` has unannotated parameter(s): interaction, role"
+   "reason": "function `_role_bulk` has unannotated parameter(s): role"
   }
  ],
  "partial_notes": [

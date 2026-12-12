@@ -1517,7 +1517,7 @@ pub fn _clean_weather_text(text: String) -> String {
             &" ",
             &format!("{}", {
                 let __v = (text).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     "".to_string()

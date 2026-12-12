@@ -3,14 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 901,
- "full": 820,
+ "full": 822,
  "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_command_control.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.command_control` has unresolved symbol(s): get_settings, guard, guard_message"
+   "reason": "project import `core.support.command_control` has unresolved symbol(s): guard, guard_message"
   },
   {
    "src": "tests/test_command_control.py:50:4",
@@ -23,18 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `delete` has unannotated parameter(s): key"
-  },
-  {
-   "src": "tests/test_command_control.py:72:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_control.py:80:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_control.py:138:24",

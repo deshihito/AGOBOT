@@ -2594,7 +2594,7 @@ impl ChessRecordTest {
     }
     pub async fn test_checkmate_or_timeout_win_recorded(&mut self) {
         let mut g = self.make_game("human".to_string());
-        (crate::core::game::chess::cog::record_win(g, "black")).await;
+        (crate::core::game::chess::cog::record_win(g, "black".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2605,7 +2605,7 @@ impl ChessRecordTest {
             "players",
             serde_json::to_value(&(HashMap::from([("white".to_string(), user(3))]))).unwrap(),
         );
-        (crate::core::game::chess::cog::record_win(g, "white")).await;
+        (crate::core::game::chess::cog::record_win(g, "white".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

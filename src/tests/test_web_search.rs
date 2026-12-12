@@ -2,6 +2,16 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -2712,7 +2722,7 @@ impl ChunkedContent {
         __this
     }
     pub async fn read(&mut self, n: i64) -> Vec<u8> {
-        if !((self._chunks).is_some()) {
+        if !((self._chunks).as_ref().is_some_and(|__x| __truthy(__x))) {
             return Vec::<u8>::new();
         }
         self._chunks.pop(0)
@@ -3026,14 +3036,16 @@ impl RedirectTest {
             serde_json::to_value(
                 &(vec![FakeResponse::new(
                     200,
-                    serde_json::Value::Object(
+                    (serde_json::Value::Object(
                         vec![(
                             ("Content-Type").to_string(),
                             serde_json::to_value(&("text/html")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    ))
+                    .as_i64()
+                    .unwrap(),
                     "https://example.com/",
                     {
                         let __seq = (vec![120u8]);
@@ -3059,14 +3071,16 @@ impl RedirectTest {
             serde_json::to_value(
                 &(vec![FakeResponse::new(
                     200,
-                    serde_json::Value::Object(
+                    (serde_json::Value::Object(
                         vec![(
                             ("Content-Type").to_string(),
                             serde_json::to_value(&("text/html")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    ))
+                    .as_i64()
+                    .unwrap(),
                     "https://example.com/",
                     Vec::<u8>::new(),
                     vec![
@@ -3096,14 +3110,16 @@ impl RedirectTest {
             serde_json::to_value(
                 &(vec![FakeResponse::new(
                     200,
-                    serde_json::Value::Object(
+                    (serde_json::Value::Object(
                         vec![(
                             ("Content-Type").to_string(),
                             serde_json::to_value(&("text/html")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    ))
+                    .as_i64()
+                    .unwrap(),
                     "https://example.com/",
                     Vec::<u8>::new(),
                     vec![
@@ -3227,7 +3243,7 @@ impl PublicResolverTest {
         let mut resolver = crate::core::general::web_search::PublicResolver::new();
         resolver._resolver = todo!("UNIMPLEMENTED: TestCase method `Resolver` is unsupported");
         let __ut_res_0 = __xlate_catch_future(async {
-            (resolver.resolve("attacker.example", 80, socket.AF_INET)).await;
+            (resolver.resolve("attacker.example".to_string(), 80, socket.AF_INET)).await;
         })
         .await;
         let _ = __xlate_check_raises(

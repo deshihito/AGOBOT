@@ -10,13 +10,13 @@
    "src": "core/general/miq/miq_line.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_unit_width, _miq_wrap, miq_render_options, miq_resolve_format"
+   "reason": "project import `miq` has unresolved symbol(s): MIQ_NEW_H, MIQ_NEW_W, _MIQ_REPO_ROOT, _miq_draw_centered, _miq_draw_name_units, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_width, _miq_wrap, miq_render_options, miq_resolve_format"
   },
   {
    "src": "core/general/miq/miq_line.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_date_str, _miq_heart, _miq_rng"
+   "reason": "project import `miq_styles` has unresolved symbol(s): _miq_heart"
   },
   {
    "src": "core/general/miq/miq_line.py:65:0",

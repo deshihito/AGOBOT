@@ -313,11 +313,12 @@ pub fn __global_ROLE_IDS() -> &'static std::sync::Mutex<HashMap<String, String>>
 
 pub fn role_id(role: String, use_slug: Option<bool>) -> String {
     if (if use_slug.is_none() {
-        Some(ROLE_URL_USE_SLUG)
+        ROLE_URL_USE_SLUG
     } else {
-        use_slug
+        use_slug.unwrap()
     })
-    .is_some()
+    .as_ref()
+    .is_some_and(|__x| *__x)
     {
         if (__global_ROLE_IDS()
             .lock()
@@ -325,7 +326,8 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
             .clone()
             .get(&role)
             .cloned())
-        .is_some()
+        .as_ref()
+        .is_some_and(|__x| !__x.is_empty())
         {
             return __global_ROLE_IDS()
                 .lock()
@@ -340,11 +342,11 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
 }
 
 pub fn role_url(role: Option<String>) -> String {
-    if (role).is_some() {
+    if (role).as_ref().is_some_and(|__x| !__x.is_empty()) {
         format!(
             "{}/{}",
             ROLE_GUIDE_BASE_URL,
-            role_id((role).unwrap(), { None })
+            role_id(role.clone().unwrap(), { None })
         )
     } else {
         ROLE_GUIDE_BASE_URL.to_string()
@@ -435,17 +437,17 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
             "画面の案内に従ってください。".to_string(),
         ));
     let mut lines = vec![body];
-    if (role).is_some() {
+    if (role).as_ref().is_some_and(|__x| !__x.is_empty()) {
         let mut heading = if phase.as_str() == "night" {
-            format!("あなた（{}）の今夜やること", role)
+            format!("あなた（{}）の今夜やること", role.clone().unwrap())
         } else {
-            format!("あなたの役職: {}", role)
+            format!("あなたの役職: {}", role.clone().unwrap())
         };
         lines.push(format!("**{}**", heading));
         lines.push(if phase.as_str() == "night" {
-            night_todo((role).unwrap())
+            night_todo(role.clone().unwrap())
         } else {
-            win_condition((role).unwrap())
+            win_condition(role.clone().unwrap())
         });
     }
     lines.push(format!("役職ガイド: {}", role_url(role)));

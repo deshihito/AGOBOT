@@ -10,7 +10,7 @@
    "src": "core/support/person_analysis/store.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `person_analysis_enabled` has unannotated parameter(s): store, guild_id"
+   "reason": "function `person_analysis_enabled` has unannotated parameter(s): guild_id"
   },
   {
    "src": "core/support/person_analysis/store.py:115:0",

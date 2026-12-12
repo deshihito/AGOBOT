@@ -2,7 +2,7 @@
  "source": "core/game/yotsuba/yotsuba.py",
  "from": "python",
  "to": "rust",
- "total": 534,
+ "total": 535,
  "full": 519,
  "partial": 12,
  "unsupported": [
@@ -11,6 +11,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `placed_words` has unannotated parameter(s): card_words"
+  },
+  {
+   "src": "core/game/yotsuba/yotsuba.py:60:47",
+   "node": "Name",
+   "rule": "py-module-value",
+   "reason": "stdlib module used as a value is unsupported outside method dispatch"
   },
   {
    "src": "core/game/yotsuba/yotsuba.py:63:8",

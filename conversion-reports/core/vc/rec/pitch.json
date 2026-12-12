@@ -2,8 +2,8 @@
  "source": "core/vc/rec/pitch.py",
  "from": "python",
  "to": "rust",
- "total": 204,
- "full": 164,
+ "total": 202,
+ "full": 162,
  "partial": 15,
  "unsupported": [
   {

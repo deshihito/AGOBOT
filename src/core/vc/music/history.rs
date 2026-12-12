@@ -989,7 +989,7 @@ pub const HISTORY_TOP_PER_USER: i64 = 25;
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             _DEFAULT_PATH
@@ -998,12 +998,12 @@ pub fn default_path() -> PathBuf {
 }
 
 pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    if (b62_id).is_some() {
-        return format!("att:{}", b62_id);
+    if (b62_id).as_ref().is_some_and(|__x| !__x.is_empty()) {
+        return format!("att:{}", b62_id.clone().unwrap());
     }
     let mut text = {
         let __v = (source_input).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -1018,12 +1018,12 @@ pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bo
 }
 
 pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: bool) -> String {
-    if (b62_id).is_some() {
+    if (b62_id).as_ref().is_some_and(|__x| !__x.is_empty()) {
         return "file".to_string();
     }
     let mut text = {
         let __v = (source_input).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             "".to_string()
@@ -1096,7 +1096,7 @@ pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
                 0,
                 ({
                     let __v = (__get(&*item, "count")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
@@ -1146,7 +1146,7 @@ pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
                 serde_json::to_value(
                     &({
                         let __v = (__get(&track, "count")).clone();
-                        if __truthy(&__v) {
+                        if __truthy(&(__v)) {
                             (__v).clone()
                         } else {
                             serde_json::to_value(&(0)).unwrap()
@@ -1166,16 +1166,16 @@ pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
 }
 
 pub fn select_autoplay_candidate(
-    histories: Option<HashMap<i64, Vec<Value>>>,
+    mut histories: Option<HashMap<i64, Vec<Value>>>,
     related: Option<Vec<Value>>,
     global_pool: Option<Vec<Value>>,
     exclude_keys: &Value,
-    rng: Option<__XlateRandom>,
+    mut rng: Option<__XlateRandom>,
     last_user_id: Option<i64>,
 ) -> Option<(Value, String)> {
     rng = Some({
         let __v = (rng).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| true) {
             __v.unwrap()
         } else {
             __XlateRandom::new_unseeded()
@@ -1183,7 +1183,7 @@ pub fn select_autoplay_candidate(
     });
     let mut exclude = {
         let __v = (exclude_keys).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             Some((__v).clone())
         } else {
             {
@@ -1197,7 +1197,7 @@ pub fn select_autoplay_candidate(
     .collect::<std::collections::HashSet<_>>();
     histories = {
         let __v = (histories).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
@@ -1234,10 +1234,10 @@ pub fn select_autoplay_candidate(
             if !(eligible) {
                 continue;
             }
-            let mut picked = _weighted_pick(eligible, (rng).unwrap());
+            let mut picked = _weighted_pick(eligible, rng.clone().unwrap());
             if picked.is_some() {
                 return Some((
-                    _as_candidate(&(serde_json::to_value(&(picked)).unwrap()), user_id),
+                    _as_candidate(&(picked.clone().unwrap()), user_id),
                     "history".to_string(),
                 ));
             }
@@ -1245,7 +1245,7 @@ pub fn select_autoplay_candidate(
     }
     for track in {
         let __v = (related).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             {
@@ -1264,7 +1264,7 @@ pub fn select_autoplay_candidate(
     }
     let mut eligible_global = {
         let __v = (global_pool).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             {
@@ -1291,10 +1291,10 @@ pub fn select_autoplay_candidate(
     })
     .map(|track| *track)
     .collect::<Vec<_>>();
-    let mut picked = _weighted_pick(eligible_global, (rng).unwrap());
+    let mut picked = _weighted_pick(eligible_global, rng.clone().unwrap());
     if picked.is_some() {
         return Some((
-            _as_candidate(&(serde_json::to_value(&(picked)).unwrap()), { None }),
+            _as_candidate(&(picked.clone().unwrap()), { None }),
             "global".to_string(),
         ));
     }

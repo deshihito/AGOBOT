@@ -747,7 +747,7 @@ pub fn is_legal_raise(prev: Option<(i64, i64)>, new: (i64, i64)) -> bool {
     if prev.is_none() {
         return face != 1;
     }
-    let (mut pcount, mut pface) = prev;
+    let (mut pcount, mut pface) = prev.clone().unwrap();
     if pface == 1 {
         if face == 1 {
             return count > pcount;

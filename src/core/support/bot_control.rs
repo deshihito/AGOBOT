@@ -275,29 +275,71 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
     if !(rule.is_object()) {
         return { None };
     }
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (count, window) escape into enclosing scope (core/support/bot_control.py:43:4)
+    let mut count: i64 = 0i64;
+    let mut window: i64 = 0i64;
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_1: Option<Option<HashMap<String, i64>>> = None;
+        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Option<Option<HashMap<String, i64>>> {
+                count = (__get(&rule, "count") as i64);
+                window = (__get(&rule, "window_seconds") as i64);
+                None
+            },
+        ));
+        match __try_res_0 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_1 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<HashMap<String, i64>>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_3 {
+                            Ok(__hr) => {
+                                __try_ret_1 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_2 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_2 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_1 {
+            return __v;
+        }
+    }
     if {
-        let __cmp_0 = count;
-        (1 <= __cmp_0) && (__cmp_0 <= RATE_MAX_COUNT)
+        let __cmp_4 = count;
+        (1 <= __cmp_4) && (__cmp_4 <= RATE_MAX_COUNT)
     } && {
-        let __cmp_1 = window;
-        (1 <= __cmp_1)
-            && (__cmp_1 <= crate::core::support::command_control::__data_RATE_MAX_WINDOW_SECONDS())
+        let __cmp_5 = window;
+        (1 <= __cmp_5)
+            && (__cmp_5 <= crate::core::support::command_control::__data_RATE_MAX_WINDOW_SECONDS())
     } {
-        return serde_json::Value::Object(
-            vec![
-                (
-                    ("count").to_string(),
-                    serde_json::to_value(&(count)).unwrap(),
-                ),
-                (
-                    ("window_seconds").to_string(),
-                    serde_json::to_value(&(window)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        return Some(HashMap::from([
+            ("count".to_string(), count),
+            ("window_seconds".to_string(), window),
+        ]));
     }
     {
         None
@@ -306,11 +348,17 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
 
 pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
     let mut cleaned: Vec<i64> = vec![];
-    let mut seen: HashSet<i64> = std::collections::HashSet::new();
+    let mut seen: HashSet<i64> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| (__x).as_i64().unwrap())
+            .collect::<HashSet<i64>>()
+    };
     for value in {
         let __v = ({
             let __v = (values).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -382,7 +430,7 @@ pub fn plan(
     guild_id: i64,
     bot_id: i64,
     channel_id: i64,
-    counter: Option<RateCounter>,
+    mut counter: Option<RateCounter>,
     now: Option<f64>,
 ) -> Option<String> {
     let mut entry = __get(&settings, &format!("{}", bot_id));
@@ -402,24 +450,29 @@ pub fn plan(
     if __truthy(&(rule)) {
         counter = Some({
             let __v = (counter).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| true) {
                 __v.unwrap()
             } else {
                 __data__counter()
             }
         });
-        let mut retry = counter.check_and_record(
+        let mut retry = counter.clone().unwrap().check_and_record(
             guild_id,
             bot_id,
-            "bot_control",
-            (rule)
+            "bot_control".to_string(),
+            ((rule)
                 .get("count")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
-                .clone(),
-            (rule)
+                .clone())
+            .as_i64()
+            .unwrap(),
+            ((rule)
                 .get("window_seconds")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
-                .clone(),
+                .clone())
+            .as_i64()
+            .unwrap(),
+            now,
         );
         if retry.is_some() {
             return Some("rate".to_string());

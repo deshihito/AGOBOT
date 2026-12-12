@@ -64,7 +64,7 @@
    "src": "core/vc/globalvc/manage.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _can_delete_room, _disconnect_and_cleanup, _room_members"
+   "reason": "project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, _disconnect_and_cleanup, _room_members"
   },
   {
    "src": "core/vc/globalvc/manage.py:37:0",

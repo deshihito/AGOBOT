@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 546,
- "full": 483,
- "partial": 34,
+ "total": 721,
+ "full": 616,
+ "partial": 58,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
@@ -29,12 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:102:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (limit) escape into enclosing scope"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:144:4",
@@ -85,12 +79,6 @@
    "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:214:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/tempvoice.py:214:18",
    "node": "MethodCall",
    "rule": null,
@@ -133,10 +121,130 @@
    "reason": "method `get_channel` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/tempvoice.py:275:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `handle_action` has unannotated parameter(s): interaction"
+   "src": "core/support/server_assist/features/tempvoice.py:277:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:277:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:281:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:281:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:283:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:283:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:286:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:289:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:289:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:291:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_modal` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:293:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_modal` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:297:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:297:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:298:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:316:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:316:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:321:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:326:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:326:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:327:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:327:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:330:0",
@@ -253,6 +361,18 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:275:0",
+   "node": "Function",
+   "rule": "param-type-inference",
+   "reason": "parameter type(s) of `handle_action` inferred from same-module call sites/defaults: interaction: __XlateNamespace"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:294:17",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

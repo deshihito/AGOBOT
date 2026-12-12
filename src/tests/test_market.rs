@@ -3996,8 +3996,9 @@ impl TradeTest {
         let mut rng = __XlateRandom::new_seeded(7);
         for _ in 0..200 {
             let mut uid = format!("{}", rng.choice(&vec![1, 2, 3]));
+            let mut amount: f64 = 0.0f64;
             if rng.random() < 0.5 {
-                let mut amount = rng.randint(10, 5000);
+                amount = ((rng.randint(10, 5000)) as f64);
                 store.validate_buy(amount, { None }, { None }, { None });
                 store.apply_buy(uid, amount, { None });
                 user_aga -= amount;
@@ -4006,13 +4007,15 @@ impl TradeTest {
                 if balance < 1.0 {
                     continue;
                 }
-                let mut amount = __xlate_round_f64(rng.uniform(0.2, (balance).min(50.0)), Some(2));
+                amount = __xlate_round_f64(rng.uniform(0.2, (balance).min(50.0)), Some(2));
                 store.validate_sell(uid, amount, { None }, { None }, { None });
                 let mut result = store.apply_sell(uid, amount, { None });
-                user_aga += (result)
+                user_aga += ((result)
                     .get("net_aga")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net_aga")))
-                    .clone();
+                    .clone())
+                .as_i64()
+                .unwrap();
             }
         }
         let mut state = store.snapshot();
@@ -4374,12 +4377,66 @@ impl RegistryTest {
             GENERAL_GENRES,
         );
         let mut by_id = specs
-            .into_iter()
-            .map(|spec| (spec.id, spec))
+            .iter()
+            .map(|spec| ((*spec).id, *spec))
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:market").to_string()),
+            __XlatePyVal::Dict(
+                (by_id)
+                    .iter()
+                    .map(|(__pyk_27, __pyv_28)| {
+                        (
+                            __XlatePyVal::Str((__pyk_27).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_28)),
+                                "ActionSpec".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:token_buy").to_string()),
+            __XlatePyVal::Dict(
+                (by_id)
+                    .iter()
+                    .map(|(__pyk_31, __pyv_32)| {
+                        (
+                            __XlatePyVal::Str((__pyk_31).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_32)),
+                                "ActionSpec".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("general:token_sell").to_string()),
+            __XlatePyVal::Dict(
+                (by_id)
+                    .iter()
+                    .map(|(__pyk_35, __pyv_36)| {
+                        (
+                            __XlatePyVal::Str((__pyk_35).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_36)),
+                                "ActionSpec".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for action_id in {
             let __t = ((
                 "general:token_buy".to_string(),
@@ -4387,14 +4444,39 @@ impl RegistryTest {
             ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    (by_id
+                        .get(&action_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
+                        .clone()
+                        .risk)
+                        .to_string(),
+                ),
+                __XlatePyVal::Str(("blocked").to_string()),
+                self.__base.long_message,
+                None,
+            );
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
         let mut labels = specs
-            .into_iter()
-            .map(|spec| (spec.id, spec.label))
+            .iter()
+            .map(|spec| ((*spec).id, (*spec).label))
             .collect::<std::collections::HashMap<_, _>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((crate::core::general::market::market::TOKEN_NAME).to_string()),
+            __XlatePyVal::Str(
+                (labels
+                    .get("general:token_buy")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "general:token_buy"))
+                    })
+                    .clone())
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

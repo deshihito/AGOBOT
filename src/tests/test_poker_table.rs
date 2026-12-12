@@ -3185,7 +3185,7 @@ impl BettingRoundTest {
                 self.__base.long_message,
                 None,
             );
-            r.act(uid, "call");
+            r.act(uid, "call".to_string());
         }
         __xlate_assert_true(
             __XlatePyVal::Bool((r.is_complete())),
@@ -3218,7 +3218,7 @@ impl BettingRoundTest {
     pub fn test_bet_and_call_match(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
-        r.act(1, "raise");
+        r.act(1, "raise".to_string());
         __xlate_assert_eq(
             match &(r.current_bet) {
                 Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
@@ -3228,8 +3228,8 @@ impl BettingRoundTest {
             self.__base.long_message,
             None,
         );
-        r.act(2, "call");
-        r.act(3, "fold");
+        r.act(2, "call".to_string());
+        r.act(3, "fold".to_string());
         __xlate_assert_true(
             __XlatePyVal::Bool((r.is_complete())),
             self.__base.long_message,
@@ -3290,9 +3290,9 @@ impl BettingRoundTest {
     pub fn test_raise_reopens_action(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
-        r.act(1, "call");
-        r.act(2, "raise");
-        r.act(3, "call");
+        r.act(1, "call".to_string());
+        r.act(2, "raise".to_string());
+        r.act(3, "call".to_string());
         __xlate_assert_false(
             __XlatePyVal::Bool((r.is_complete())),
             self.__base.long_message,
@@ -3307,7 +3307,7 @@ impl BettingRoundTest {
             self.__base.long_message,
             None,
         );
-        r.act(1, "call");
+        r.act(1, "call".to_string());
         __xlate_assert_true(
             __XlatePyVal::Bool((r.is_complete())),
             self.__base.long_message,
@@ -3317,7 +3317,7 @@ impl BettingRoundTest {
     pub fn test_turn_order_after_raise(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
-        r.act(1, "raise");
+        r.act(1, "raise".to_string());
         __xlate_assert_eq(
             match &(r.current_player()) {
                 Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
@@ -3331,8 +3331,8 @@ impl BettingRoundTest {
     pub fn test_allin_call_for_less(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 5)]);
         let mut r = BettingRound(vec![1, 2], stacks);
-        r.act(1, "raise");
-        r.act(2, "call");
+        r.act(1, "raise".to_string());
+        r.act(2, "call".to_string());
         __xlate_assert_eq(
             __xlate_py_from_json(&(r.contributions[2 as usize])),
             __XlatePyVal::Int((5) as i128),
@@ -3348,7 +3348,7 @@ impl BettingRoundTest {
     pub fn test_out_of_turn_rejected(&mut self) {
         let mut r = BettingRound(vec![1, 2], HashMap::from([(1, 100), (2, 100)]));
         let __ut_res_16 = __xlate_catch(|| {
-            r.act(2, "call");
+            r.act(2, "call".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_16,

@@ -4,6 +4,10 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -1467,7 +1471,45 @@ impl Doubt {
         "".to_string()
     }
     // UNIMPLEMENTED: function `send_main_screen` has unannotated parameter(s): channel, game (core/game/doubt/cog.py:274:4)
-    // UNIMPLEMENTED: function `declare_winner` has unannotated parameter(s): channel, game, winner_id (core/game/doubt/cog.py:296:4)
+    pub async fn declare_winner(
+        &self,
+        channel: FakeChannel,
+        mut game: __XlateObject,
+        winner_id: i64,
+    ) {
+        (crate::core::game::hub::game_panels::clear(channel, "party".to_string())).await;
+        let mut announce = getattr(game, "last_announce", ());
+        if announce.is_some() {
+            game.last_announce = ();
+            (safe_delete(announce)).await;
+        }
+        let mut winner_member = if {
+            let _ = (getattr(channel, "guild", ()));
+            false
+        } {
+            channel.guild.get_member(winner_id)
+        } else {
+            ()
+        };
+        let mut winner_name = if winner_member {
+            winner_member.display_name
+        } else {
+            fallback_name(winner_id)
+        };
+        (channel.send()).await;
+        if __get(&self.games, channel.id) == game {
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/doubt/cog.py:307:12)
+            let mut guild = getattr(channel, "guild", ());
+            if guild.is_some() {
+                (crate::core::game::hub::party_ranking::shared().record_win(
+                    guild.id,
+                    winner_id,
+                    "doubt".to_string(),
+                ))
+                .await;
+            }
+        }
+    }
     // UNIMPLEMENTED: function `start_from_hub` has unannotated parameter(s): channel, player_ids, join_view (core/game/doubt/cog.py:313:4)
     // UNIMPLEMENTED: return type of `start_game` cannot be determined uniquely from its return statements (core/game/doubt/cog.py:341:4)
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/doubt/cog.py:350:4)

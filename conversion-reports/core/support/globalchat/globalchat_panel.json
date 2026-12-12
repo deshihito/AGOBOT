@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 34,
- "full": 20,
+ "full": 21,
  "partial": 2,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_panel.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
   },
   {
    "src": "core/support/globalchat/globalchat_panel.py:36:0",
@@ -70,13 +64,13 @@
    "src": "core/support/globalchat/globalchat_panel.py:210:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_globalchat_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_globalchat_settings` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/globalchat/globalchat_panel.py:219:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_globalchat_moderation` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_globalchat_moderation` cannot be determined uniquely from its return statements"
   }
  ],
  "partial_notes": [

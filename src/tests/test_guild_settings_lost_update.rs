@@ -2546,7 +2546,7 @@ impl FakeKV {
         __this.remote = Some(
             ({
                 let __v = (remote).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     __v
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
@@ -2729,14 +2729,16 @@ impl LostUpdateTest {
             123,
             "assist_timed".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(
                     ("last_sent").to_string(),
                     serde_json::to_value(&("2026-11-10T07:00:00")).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_eq(
@@ -2802,14 +2804,16 @@ impl LostUpdateTest {
             123,
             "assist_timed".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(
                     ("last_sent").to_string(),
                     serde_json::to_value(&("2026-11-10T07:00:00")).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_eq(
@@ -2862,14 +2866,16 @@ impl LostUpdateTest {
             123,
             "assist_timed".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(
                     ("last_sent").to_string(),
                     serde_json::to_value(&("2026-11-10T07:00:00")).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         store.reload_interval = ((0) as f64);
@@ -2922,11 +2928,13 @@ impl LostUpdateTest {
             123,
             "a".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![(("x").to_string(), serde_json::to_value(&(())).unwrap())]
                     .into_iter()
                     .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_eq(
@@ -2948,7 +2956,7 @@ impl LostUpdateTest {
             456,
             "assist_invites".to_string(),
             false,
-            serde_json::Value::Object(
+            (serde_json::Value::Object(
                 vec![
                     (
                         ("enabled").to_string(),
@@ -2961,7 +2969,9 @@ impl LostUpdateTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            ))
+            .as_bool()
+            .unwrap(),
         ))
         .await;
         __xlate_assert_eq(

@@ -639,7 +639,7 @@ impl LocalGitBackend {
                 __truthy(
                     &({
                         let __v = (**ln.trim().to_string()).clone();
-                        if !__v.is_empty() {
+                        if !(__v).is_empty() {
                             serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
@@ -670,7 +670,7 @@ impl LocalGitBackend {
                 "-m",
                 {
                     let __v = (message).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         __v.unwrap()
                     } else {
                         DEFAULT_MESSAGE.to_string()
@@ -705,7 +705,7 @@ impl LocalGitBackend {
     pub fn pull_request(
         &self,
         root: &PathBuf,
-        title: Option<String>,
+        mut title: Option<String>,
         body: Option<String>,
         repo: Option<String>,
     ) -> String {
@@ -718,7 +718,7 @@ impl LocalGitBackend {
             return pushed;
         }
         let mut branch = _current_branch(d);
-        if !((title).is_some()) {
+        if !((title).as_ref().is_some_and(|__x| !__x.is_empty())) {
             let (_, mut subject) = _git(
                 d,
                 vec![
@@ -730,7 +730,7 @@ impl LocalGitBackend {
             );
             title = Some({
                 let __v = (subject.trim().to_string()).clone();
-                if !__v.is_empty() {
+                if !(__v).is_empty() {
                     __v
                 } else {
                     DEFAULT_MESSAGE.to_string()
@@ -805,7 +805,7 @@ impl GatewayGitBackend {
                 "ERROR: {}",
                 __str_of(&{
                     let __v = (__get(&body, "error")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(format!("push failed (HTTP {})", code))).unwrap()
@@ -818,7 +818,7 @@ impl GatewayGitBackend {
             __str_of(&__get(&body, "branch")),
             {
                 let __v = (__get(&body, "pushed")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(vec![])).unwrap()
@@ -854,7 +854,7 @@ impl GatewayGitBackend {
                 "ERROR: {}",
                 __str_of(&{
                     let __v = (__get(&resp, "error")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(format!("PR creation failed (HTTP {})", code)))
@@ -865,7 +865,7 @@ impl GatewayGitBackend {
         }
         let mut urls = {
             let __v = (__get(&resp, "pr_urls")).clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::to_value(&(vec![])).unwrap()
@@ -873,7 +873,7 @@ impl GatewayGitBackend {
         };
         format!("{}{}", "OK: pull request created: ", {
             let __v = (urls.join(", ")).clone();
-            if !__v.is_empty() {
+            if !(__v).is_empty() {
                 __v
             } else {
                 ("(no url returned)").to_string()

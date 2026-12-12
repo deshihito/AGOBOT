@@ -10,6 +10,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2839,7 +2841,13 @@ impl Gauge {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.channels = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.guess_started = std::collections::HashSet::new();
+        __this.guess_started = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| (__x).as_i64().unwrap())
+                .collect::<HashSet<i64>>()
+        };
         __this
     }
     pub fn __xlate_cog_meta(&self) -> serde_json::Value {

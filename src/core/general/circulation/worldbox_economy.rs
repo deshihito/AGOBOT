@@ -490,7 +490,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
     let mut kind = __get(&op, "kind");
     let mut reason = __str_of(&{
         let __v = (__get(&op, "reason")).clone();
-        if __truthy(&__v) {
+        if __truthy(&(__v)) {
             (__v).clone()
         } else {
             serde_json::Value::String(("unknown").to_string())
@@ -540,7 +540,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                 serde_json::to_value(&(0)).unwrap(),
             ) + ({
                 let __v = (__get(&op, "amount")).clone();
-                if __truthy(&__v) {
+                if __truthy(&(__v)) {
                     (__v).clone()
                 } else {
                     serde_json::to_value(&(0)).unwrap()
@@ -564,7 +564,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
         .unwrap();
     }
     if bankroll.is_some() {
-        out["bankroll"] = serde_json::to_value(&(bankroll as i64)).unwrap();
+        out["bankroll"] = serde_json::to_value(&(bankroll.unwrap() as i64)).unwrap();
     }
     out
 }

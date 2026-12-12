@@ -2,9 +2,9 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 627,
- "full": 563,
- "partial": 29,
+ "total": 647,
+ "full": 584,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/support/localization/localization.py:4:0",
@@ -145,12 +145,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/localization/localization.py:198:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (locale) escape into enclosing scope"
-  },
-  {
    "src": "core/support/localization/localization.py:206:7",
    "node": "Call",
    "rule": "py-isinstance",
@@ -179,42 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:71:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/localization/localization.py:75:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/localization/localization.py:76:61",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:76:61",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:79:0",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (_ENGLISH_CATALOG) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/localization/localization.py:84:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   }
  ],
  "partial_notes": [

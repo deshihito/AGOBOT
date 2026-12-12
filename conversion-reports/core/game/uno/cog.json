@@ -100,7 +100,7 @@
    "src": "core/game/uno/cog.py:608:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+   "reason": "return type of `start_recruit` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/uno/cog.py:646:4",

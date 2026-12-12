@@ -37,6 +37,21 @@ fn __str_of(v: &serde_json::Value) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -131,6 +146,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
 }
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
@@ -713,12 +734,12 @@ impl DeepAIClient {
         };
         __this._api_key = {
             let __v = (api_key).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                 Some(__v.unwrap())
             } else {
                 {
                     let __v = (std::env::var(&"DEEPAI_CODE_API_KEY").ok()).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
                         Some(__v.unwrap())
                     } else {
                         std::env::var(&"DEEPAI_API_KEY").ok()
@@ -734,7 +755,10 @@ impl DeepAIClient {
         __this._lane = None;
         __this._catalog = None;
         __this._surrogate_helper = None;
-        if !((__this._api_key).is_some()) {
+        if !((__this._api_key)
+            .as_ref()
+            .is_some_and(|__x| !__x.is_empty()))
+        {
             __this._surrogate_helper = Some(
                 serde_json::to_value(
                     &({
@@ -761,7 +785,7 @@ impl DeepAIClient {
         todo!("UNIMPLEMENTED: method `_call` return type annotation has no Rust equivalent")
     }
     pub fn _resolve_lane(&mut self) -> String {
-        if (self._lane).is_some() {
+        if (self._lane).as_ref().is_some_and(|__x| !__x.is_empty()) {
             return (self._lane).unwrap();
         }
         for cand in {
@@ -877,8 +901,66 @@ impl DeepAIClient {
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
         for m in self.catalog(false) {
             if __get(&m, "id").as_str() == Some(model.as_str()) {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:215:16)
-                return if value > 0 { value } else { () };
+                let mut value: i64 = 0i64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_1: Option<Option<i64>> = None;
+                    let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        || -> Option<Option<i64>> {
+                            value =
+                                __xlate_parse_int(&__str_of(&__get(&m, &field)).trim().to_string());
+                            None
+                        },
+                    ));
+                    match __try_res_0 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_1 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                    let __h_res_3 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                                            return Some({ None });
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_3 {
+                                        Ok(__hr) => {
+                                            __try_ret_1 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_2 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_2 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_2 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_1 {
+                        return __v;
+                    }
+                }
+                return if value > 0 {
+                    Some(value)
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                };
             }
         }
         {
@@ -899,18 +981,70 @@ impl DeepAIClient {
     ) -> i64 {
         let mut cap = self.model_max_tokens(model);
         let mut base = if requested.is_some() {
-            requested
+            Some(requested.unwrap())
         } else {
             if cap.is_some() {
-                cap
+                cap.unwrap()
             } else {
-                Some(FALLBACK_MAX_TOKENS)
+                FALLBACK_MAX_TOKENS
             }
         };
         let mut window = self.model_context_window(model);
-        if (window).is_some() {
-            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (est_in) escape into enclosing scope (code-harness/harness/deepai.py:246:12)
-            let mut room = window - est_in - 512;
+        if (window).as_ref().is_some_and(|__x| (*__x != 0)) {
+            let mut est_in: i64 = 0i64;
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<i64> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                        est_in = __floordiv(
+                            ((serde_json::to_string(&messages).unwrap()).chars().count() as i64),
+                            3,
+                        );
+                        None
+                    }));
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<i64> {
+                                        est_in = 0;
+                                        None
+                                    }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return __v;
+                }
+            }
+            let mut room = window.unwrap() - est_in - 512;
             base = std::cmp::min(base, std::cmp::max(room, 1024));
         }
         std::cmp::max(1, base)
@@ -973,7 +1107,7 @@ impl GatewayClient {
                 "NotFreeModelError|DeepAIError|RuntimeError|Exception",
                 format!("{}", {
                     let __v = (__get(&body, "error")).clone();
-                    if __truthy(&__v) {
+                    if __truthy(&(__v)) {
                         (__v).clone()
                     } else {
                         serde_json::to_value(&(format!("{} is not a free model", model))).unwrap()
@@ -994,8 +1128,66 @@ impl GatewayClient {
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
         for m in self.free_models() {
             if __get(&m, "id").as_str() == Some(model.as_str()) {
-                // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:332:16)
-                return if value > 0 { value } else { () };
+                let mut value: i64 = 0i64;
+                {
+                    __xlate_install_exc_hook();
+                    let mut __try_ret_9: Option<Option<i64>> = None;
+                    let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+                    let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        || -> Option<Option<i64>> {
+                            value =
+                                __xlate_parse_int(&__str_of(&__get(&m, &field)).trim().to_string());
+                            None
+                        },
+                    ));
+                    match __try_res_8 {
+                        Ok(__r) => {
+                            if __r.is_some() {
+                                __try_ret_9 = __r;
+                            } else {
+                            }
+                        }
+                        Err(__payload) => {
+                            if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                let __exc = __exc.clone();
+                                if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                    let __h_res_11 = std::panic::catch_unwind(
+                                        std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                                            return Some({ None });
+                                            None
+                                        }),
+                                    );
+                                    match __h_res_11 {
+                                        Ok(__hr) => {
+                                            __try_ret_9 = __hr;
+                                        }
+                                        Err(__hp) => {
+                                            __try_pend_10 = Some(__hp);
+                                        }
+                                    }
+                                } else {
+                                    __try_pend_10 = Some(__payload);
+                                }
+                            } else {
+                                __try_pend_10 = Some(__payload);
+                            }
+                        }
+                    }
+                    if let Some(__p) = __try_pend_10 {
+                        std::panic::resume_unwind(__p);
+                    }
+                    if let Some(__v) = __try_ret_9 {
+                        return __v;
+                    }
+                }
+                return if value > 0 {
+                    Some(value)
+                } else {
+                    {
+                        let _ = (());
+                        None
+                    }
+                };
             }
         }
         {

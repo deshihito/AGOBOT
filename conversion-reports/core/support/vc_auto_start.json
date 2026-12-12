@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 11,
- "full": 4,
+ "full": 5,
  "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/vc_auto_start.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings"
-  },
   {
    "src": "core/support/vc_auto_start.py:14:0",
    "node": "Class",
@@ -40,7 +34,7 @@
    "src": "core/support/vc_auto_start.py:144:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `show_vc_auto_start_settings` has unannotated parameter(s): interaction"
+   "reason": "return type of `show_vc_auto_start_settings` cannot be determined uniquely from its return statements"
   }
  ],
  "partial_notes": [

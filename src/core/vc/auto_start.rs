@@ -17,8 +17,6 @@
 
 use std::collections::HashMap;
 
-use std::collections::HashSet;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -378,7 +376,7 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     if entry.is_none() {
         return false;
     }
-    let (mut noted_key, mut noted_at) = entry;
+    let (mut noted_key, mut noted_at) = entry.clone().unwrap();
     if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
         return false;
     }
@@ -440,27 +438,7 @@ pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value 
     settings
 }
 
-pub fn plan_auto_start(
-    settings: &Value,
-    active_session_features: HashSet<String>,
-) -> (Vec<String>, Vec<(String, String)>) {
-    let mut start: Vec<String> = vec![];
-    let mut skipped: Vec<(String, String)> = vec![];
-    for (key, _label, session_feature) in __data_AUTO_START_FEATURES() {
-        if !(__truthy(&(__get(&settings, &key)))) {
-            continue;
-        }
-        if key.as_str() != "music_panel" && active_session_features.contains(&session_feature) {
-            continue;
-        }
-        if key.as_str() == "global" && !(__truthy(&(__get(&settings, "global_room")))) {
-            skipped.push((key, "ルーム名が未設定".to_string()));
-            continue;
-        }
-        start.push(key.clone());
-    }
-    (start, skipped)
-}
+// UNIMPLEMENTED: function `plan_auto_start` has unannotated parameter(s): settings (core/vc/auto_start.py:103:0)
 
 pub fn _flatten_send(
     content: &Value,
@@ -472,8 +450,18 @@ pub fn _flatten_send(
     }
     if embed.is_some() {
         let mut parts = vec![
-            getattr(embed, "title", ()),
-            getattr(embed, "description", ()),
+            embed
+                .clone()
+                .unwrap()
+                .get("title")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
+            embed
+                .clone()
+                .unwrap()
+                .get("description")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()),
         ];
         return (parts
             .iter()

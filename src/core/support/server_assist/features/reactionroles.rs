@@ -210,6 +210,12 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -2661,7 +2667,7 @@ pub fn settings(guild_id: i64) -> Value {
             if __truthy(
                 &({
                     let __v = (emoji_text).clone();
-                    if !__v.is_empty() {
+                    if !(__v).is_empty() {
                         serde_json::to_value(&(role_int > 0)).unwrap()
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
@@ -2743,7 +2749,7 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
     let mut mappings: HashMap<String, i64> = HashMap::new();
     for token in __XlatePattern::new(&"[\\n,]+").split(&{
         let __v = (value).clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             "".to_string()
@@ -2786,7 +2792,60 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
             }
         };
         emoji = emoji.trim().to_string();
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (role_id) escape into enclosing scope (core/support/server_assist/features/reactionroles.py:62:8)
+        let mut role_id: i64 = 0i64;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<HashMap<String, i64>> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<HashMap<String, i64>> {
+                    role_id = __xlate_parse_int(&role_text.trim().to_string());
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                        let __exc = __exc.clone();
+                        if __xlate_exc_matches(&__exc, "ValueError") {
+                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                                || -> Option<HashMap<String, i64>> {
+                                    __xlate_raise(
+                                        "ValueError",
+                                        format!("{}", "ロールIDは数値で入力してください。"),
+                                    );
+                                    None
+                                },
+                            ));
+                            match __h_res_3 {
+                                Ok(__hr) => {
+                                    __try_ret_1 = __hr;
+                                }
+                                Err(__hp) => {
+                                    __try_pend_2 = Some(__hp);
+                                }
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    } else {
+                        __try_pend_2 = Some(__payload);
+                    }
+                }
+            }
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
         if !(!(emoji).is_empty()) || role_id <= 0 {
             __xlate_raise(
                 "ValueError",
@@ -2810,17 +2869,17 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
 pub fn _emoji(value: String) -> Value {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<Value> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_5: Option<Value> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 return Some(__XlatePartialEmoji::from_str(value.clone()));
                 None
             }));
-        match __try_res_0 {
+        match __try_res_4 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_5 = __r;
                 } else {
                 }
             }
@@ -2828,32 +2887,32 @@ pub fn _emoji(value: String) -> Value {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
                                 return Some(serde_json::to_value(&(value)).unwrap());
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_7 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_5 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_6 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_6 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_6 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_6 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_5 {
             return __v;
         }
     }
@@ -2895,8 +2954,14 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
         return 0;
     }
     let mut existing = {
-        let __v = (getattr(message, "reactions", vec![])).clone();
-        if !__v.is_empty() {
+        let __v = (message
+            .clone()
+            .unwrap()
+            .get("reactions")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
+        .clone();
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -2966,19 +3031,19 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
     if top_role.is_some() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<bool> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 =
+            let mut __try_ret_9: Option<bool> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                     if role >= top_role {
                         return Some(false);
                     }
                     None
                 }));
-            match __try_res_4 {
+            match __try_res_8 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_9 = __r;
                     } else {
                     }
                 }
@@ -2986,29 +3051,29 @@ pub fn _role_allowed(guild: &Value, role: &Value) -> bool {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "TypeError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<bool> { None },
-                            ));
-                            match __h_res_7 {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<bool> { None }),
+                            );
+                            match __h_res_11 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_9 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_10 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_10 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_10 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_9 {
                 return __v;
             }
         }
@@ -3071,7 +3136,14 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
         return;
     }
     let mut member = (_member(guild, (payload.user_id as i64))).await;
-    if member.is_none() || getattr(member, "bot", false) {
+    if member.is_none()
+        || member
+            .clone()
+            .unwrap()
+            .get("bot")
+            .cloned()
+            .unwrap_or(serde_json::to_value(&(false)).unwrap())
+    {
         return;
     }
     let mut role = guild.get_role(role_id);
@@ -3104,10 +3176,12 @@ impl ReactionRoleMessageButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_8 = Some("対象メッセージ".to_string());
-            let __ui_9 = 1i64;
-            let __ui_10 = Some(2);
-            __XlateButton::new(__ui_9, __ui_8, false, None, None, None, __ui_10, None, None)
+            let __ui_12 = Some("対象メッセージ".to_string());
+            let __ui_13 = 1i64;
+            let __ui_14 = Some(2);
+            __XlateButton::new(
+                __ui_13, __ui_12, false, None, None, None, __ui_14, None, None,
+            )
         };
         __this
     }
@@ -3192,11 +3266,11 @@ impl ReactionRoleMappingButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_11 = Some("絵文字とロール".to_string());
-            let __ui_12 = 1i64;
-            let __ui_13 = Some(2);
+            let __ui_15 = Some("絵文字とロール".to_string());
+            let __ui_16 = 1i64;
+            let __ui_17 = Some(2);
             __XlateButton::new(
-                __ui_12, __ui_11, false, None, None, None, __ui_13, None, None,
+                __ui_16, __ui_15, false, None, None, None, __ui_17, None, None,
             )
         };
         __this
@@ -3282,11 +3356,11 @@ impl ReactionRoleRefreshButton {
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_14 = Some("リアクションを反映".to_string());
-            let __ui_15 = 3i64;
-            let __ui_16 = Some(2);
+            let __ui_18 = Some("リアクションを反映".to_string());
+            let __ui_19 = 3i64;
+            let __ui_20 = Some(2);
             __XlateButton::new(
-                __ui_15, __ui_14, false, None, None, None, __ui_16, None, None,
+                __ui_19, __ui_18, false, None, None, None, __ui_20, None, None,
             )
         };
         __this

@@ -2516,9 +2516,9 @@ pub fn settings(guild_id: i64) -> Value {
         } {
             if (value.is_i64() || value.is_u64())
                 && !(value.is_boolean())
-                && !role_ids.contains(&(value))
+                && !role_ids.contains(&((value).as_i64().unwrap()))
             {
-                role_ids.push(value.clone());
+                role_ids.push((value.clone()).as_i64().unwrap());
             }
         }
     }
@@ -2590,7 +2590,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(vec![])).unwrap()))
         .clone();
-        if !__v.is_empty() {
+        if !(__v).is_empty() {
             __v
         } else {
             vec![]
@@ -2608,7 +2608,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
         roles.push(serde_json::to_value(&(role.clone())).unwrap());
     }
     if limit.is_some() {
-        __xlate_slice_vec(&roles, None, Some(limit as i64), None)
+        __xlate_slice_vec(&roles, None, Some(limit.unwrap() as i64), None)
     } else {
         roles
     }

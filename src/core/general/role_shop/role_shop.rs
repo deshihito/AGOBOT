@@ -568,7 +568,7 @@ pub fn products(section: Option<Value>) -> Vec<Value> {
     let mut items = __get(
         &{
             let __v = (section).clone();
-            if __v.is_some() {
+            if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                 __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -617,7 +617,7 @@ pub fn find_product(section: Option<Value>, role_id: i64) -> Option<Value> {
     }
 }
 
-pub fn with_product(section: Option<Value>, role_id: i64, price: i64, days: i64) -> Value {
+pub fn with_product(section: Option<Value>, role_id: i64, mut price: i64, mut days: i64) -> Value {
     price = (price as i64);
     days = (days as i64);
     if price < MIN_PRICE {
@@ -659,7 +659,7 @@ pub fn with_product(section: Option<Value>, role_id: i64, price: i64, days: i64)
             let __v = (__get(
                 &{
                     let __v = (section).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                         __v.unwrap()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -668,7 +668,7 @@ pub fn with_product(section: Option<Value>, role_id: i64, price: i64, days: i64)
                 "items",
             ))
             .clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -703,7 +703,7 @@ pub fn without_product(section: Option<Value>, role_id: i64) -> Value {
             let __v = (__get(
                 &{
                     let __v = (section).clone();
-                    if __v.is_some() {
+                    if (__v).as_ref().is_some_and(|__x| __truthy(__x)) {
                         __v.unwrap()
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
@@ -712,7 +712,7 @@ pub fn without_product(section: Option<Value>, role_id: i64) -> Value {
                 "items",
             ))
             .clone();
-            if __truthy(&__v) {
+            if __truthy(&(__v)) {
                 (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
@@ -815,7 +815,7 @@ pub fn __data__DEFAULT_PATH() -> &'static PathBuf {
 pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ROLE_SHOP_DATA_PATH").ok()).clone();
-        if __v.is_some() {
+        if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) {
             __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
